@@ -1,47 +1,57 @@
-# BOM del pivote delantero (2 conjuntos: izquierdo y derecho)
+# BOM del pivote delantero soldado en acero AISI 1018 HR (v3 consolidada — 2 conjuntos: izquierdo y derecho)
 
-Planos: `PIVOTE_CONJUNTO.png`, `SERVO_DETALLE.png`, `CUBO_DELANTERO_DETALLE.png`, `K1_mangueta.png`, `K2_K7_piezas.png`, `F2_soporte_pivote.png`. Verificación: `../memoria_10_pivote_delantero.m` y `../memoria_13_servo_y_buje_delantero.m`.
+Actualización v3 consolidada (`D1-A` a `D7-A` + `P1`, `P6`, `P7`, `P11`; cargas unificadas a masa de diseño **29.0 kg**, rueda Ø200 × **40 mm**, masa real **27.43 kg**):
+- **Mangueta de dirección soldada (`K1`, AISI 1018 HR, $S_y = 220\text{ MPa}$, $S_{ut} = 400\text{ MPa}$, 209 g B-Rep/lado):** 6 subpiezas soldadas (filete $h = 3\text{ mm}$, AWS E70XX / ER70S-6, $\tau_{\text{adm}} = 88.0\text{ MPa}$): cilindro horizontal de espiga ($\varnothing 18 \times \varnothing 10\text{ H7} \times 20\text{ mm}$), barra vertical recta ($14 \times 8 \times 152\text{ mm}$, $y = -71\text{ a }-63\text{ mm}$, **$+9.00\text{ mm}$ al neumático**), 2 brazos diagonales perpendiculares al eje del pivote ($14 \times 6\text{ mm}$, $L_{\text{inf}} = 15.6\text{ mm}$, $L_{\text{sup}} = 22.9\text{ mm}$) y 2 cilindros torneados ($\varnothing 16 \times \varnothing 10\text{ H7} \times 10\text{ mm}$ inferior para `BB0810DP4` y $\varnothing 16 \times \varnothing 8\text{ H7} \times 10\text{ mm}$ superior con chaflán $0.5 \times 45^\circ$ y chavetero `DIN 6885-1` $2 \times 1.0\text{ mm}$). Escariado coaxial $\varnothing 10/\varnothing 8\text{ H7}$, refrentado exterior a **$38.00 \pm 0.05\text{ mm}$** y chavetero realizados **después de soldar**.
+- **Soporte de pivote delantero soldado (`F2`, AISI 1018 HR, 290 g B-Rep/lado, `memoria_09`):** 9 subpiezas soldadas ($h = 3\text{ mm}$): alma $24 \times 4 \times 234\text{ mm}$ ($z = -4\text{ a }230\text{ mm}$), labio inferior $24 \times 20 \times 4\text{ mm}$, 2 brazos diagonales $16 \times 6\text{ mm}$ ($L_{\text{inf}} = 34.0$, $L_{\text{sup}} = 17.9\text{ mm}$), **2 pestañas tope soldadas de $6\text{ mm}$ con rosca `M4`** para limitación mecánica a $\pm 36^\circ$, 2 cilindros torneados ($\varnothing 14 \times \varnothing 8\text{ H7} \times 12\text{ mm}$ y $\varnothing 18 \times \varnothing 12\text{ H7} \times 12\text{ mm}$) y puente del servo ($44 \times 18 \times 4\text{ mm}$, $2 \times \text{M4}$ a $\pm 17\text{ mm}$ y **$2 \times \varnothing 3\text{ H7}$** para pasadores guía en $(-18, +6)$ y $(+18, -6)$). Escariado $\varnothing 8/\varnothing 12\text{ H7}$, refrentado interior a **$40.20 \pm 0.05\text{ mm}$** y taladros de precisión realizados **después de soldar**. Fijado al poste con **5 × `M5 × 10 ISO 4762`** ($z = 10, 60, 110, 175, 215\text{ mm}$).
+- **Bujes con brida autolubricados `GGB DP4`** (catálogo GGB p. 14, aptos movimiento oscilatorio de dirección en seco, $p_{\text{din}} = 140\text{ MPa}$, $p_{\text{est}} = 250\text{ MPa}$): **`BB0810DP4`** ($8 \times 10 \times 9.5\text{ mm}$, brida $\varnothing 15 \times 0.925\text{ mm}$) en el cilindro inferior de `K1` y **`BB1012DP4`** ($10 \times 12 \times 12\text{ mm}$, brida $\varnothing 18 \times 0.925\text{ mm}$) en el cilindro superior de `F2`; separación efectiva $40.45\text{ mm}$. Eliminan las arandelas separadas `SAE 660` y dejan una **holgura axial nominal de $0.35\text{ mm}$** (`[0.10, 0.60]` peor caso; reglable con arandelas calibradas `DIN 988`).
+- **Eje-brida superior escalonado `K3` (`Ø10 f7 / Ø8 h6 × 31.9 mm`) + chaveta `DIN 6885-A 2 × 2 × 8 mm`:** el escalón $\varnothing 10 \to \varnothing 8$ apoya directamente en la cara superior de `K1`, cerrando el apriete del tornillo axial **`M5 × 8 DIN 7984`** exclusivamente en `K1` (cero trabamiento sobre `F2`). El horn acopla desde arriba con **`4 × M3 × 8 ISO 7380`** alojados dentro del paso $\varnothing 26$ de `K7` ($+1.35\text{ mm}$ libres bajo el servo).
+- **Pasador inferior corto `K2` (`Ø8 j6/f7 × 25.5 mm`, sin `DIN 471`):** acortado para quedar al ras ($-0.5\text{ mm}$) dentro de `K1` y liberar **$18.5\text{ mm}$** de acceso en el centro del pivote; fijado en `F2` por ajuste **`Ø8 H7/j6` + `Loctite 638`**.
+- **Espiga fija `K5` + cubo-brida `K6` (`26 mm`) + `2 × NTN 6800-2RS`:** ajuste **`Ø10 H7/k6`** (Lamé sin fluencia) **+ tornillo axial trasero `M5 × 10` con arandela $\varnothing 16 \times 1.5\text{ mm}$** en $y = -53\text{ mm}$.
 
-| Item | Descripción | Uso | Cantidad | Fuente | Tipo |
+Planos: `PIVOTE_CONJUNTO.png`, `SERVO_DETALLE.png`, `CUBO_DELANTERO_DETALLE.png`, `K1_mangueta.png`, `F2_soporte_pivote.png`, `K2_K7_piezas.png` y planos individuales `K2_pasador_inferior.png`, `K3_eje_brida_superior.png`, `K5_espiga_fija.png`, `K6_cubo_brida_delantero.png`, `K6b_casquillo_separador.png`, `K7_placa_servo.png` (`.step`: `K1_mangueta_soldada.step`, `F2_soporte_pivote_soldado.step`).
+Verificación: `../memoria_09_soporte_pivote.m`, `../memoria_10_pivote_delantero.m`, `../memoria_13_servo_y_buje_delantero.m` y auditoría B-Rep 3D (`0.000 mm³` interferencia en $[-35^\circ,+35^\circ]$).
+
+| Pieza | Descripción | Uso | Cantidad | Fuente | Tipo |
 |---|---|---|---|---|---|
-| K1 | Mangueta, 6061-T6 mecanizada de placa de 20 mm | Une el pivote con la espiga de la rueda y la orienta | 2 | Propia | Plano K1 |
-| K2 | Pasador inferior del pivote, AISI 1045, Ø8 h6 × 29 con cabeza Ø12 × 3 | Fijo en el brazo inferior de F2; la mangueta gira sobre él | 2 | Propia | Plano K2 |
-| K3 | Eje del servo, AISI 1045, Ø8 h6 × 36 | Encajado en la mangueta, gira en el buje del brazo superior de F2 y recibe el acople | 2 | Propia | Plano K3 |
-| K4 | Acople servo-eje, 6061-T6, Ø24 × 10, agujero Ø8 H7, 4 × M3 al horn | Une el horn del servo con K3 | 2 | Propia | Plano K4 |
-| K5 | Espiga fija de la rueda, AISI 1045, Ø8 × 60 con resalte Ø12 × 16 y rosca M8 | Fija en la mangueta; la rueda gira sobre ella | 2 | Propia | Plano K5 |
-| K6 | Cubo-brida delantero, 6061-T6: disco Ø56 × 6, centrador Ø25 g6 × 10, agujero Ø16 H7 para dos 688 | Gira con la rueda (4 × M4 al núcleo) | 2 | Propia | Plano K6 |
-| K7 | Placa del servo, 6061-T6 de 3 mm, 54 × 32 con agujero Ø26 | Sostiene el cuerpo del servo sobre dos separadores | 2 | Propia | Plano K7 |
-| S8 | Separador hexagonal M4 hembra-hembra × 12 + 2 × M4 | Placa K7 sobre el brazo superior de F2 | 4 | Estándar | Estándar |
-| S1 | Buje de bronce SAE 660, 8 × 12 × 8 | Uno en el brazo inferior de K1 y otro en el brazo superior de F2 | 4 | 505 | Estándar |
-| S2 | Arandela de empuje de bronce 8.2 × 16 × 2 | Entre K1 y cada brazo de F2 (sobre refrentados perpendiculares al eje) | 4 | Pendiente de proveedor | Estándar |
-| S3 | Anillo de retención DIN 471, eje Ø8 | Retiene K2 sobre la mangueta | 2 | DIN 471 | Estándar |
-| S4 | Pasador elástico ISO 8752, Ø3 × 20 | K3 con K1 y K3 con K4 | 4 | ISO 8752 | Estándar |
-| S5 | Rodamiento 688-2RS, 8 × 16 × 5 | Dos por rueda, dentro del cubo-brida K6 (C0 necesaria ≥ 118 N; capacidad de catálogo a verificar) | 4 | Estándar | Estándar |
-| S6 | Tuerca M8 autoblocante con arandela Ø8, y 4 × M4 con tuerca para la rueda | Extremo de la espiga y unión rueda-cubo | 2 + 8 | Estándar | Estándar |
-| S7 | Tornillo M3 del acople al horn | Según la plantilla del horn | 8 | Pendiente | Pendiente |
-| R1 | Servo RDS3225 (cuerpo 40 × 20 × 40.5) con horn de aluminio | Actuador de dirección; su soporte en U no se usa | 2 | Dsservo | Comercial |
-| R2 | Rueda genérica Ø200 × 50, núcleo de 10 mm, agujero Ø25, 4 × M4 en PCD 40 | Rueda delantera (referencia; capacidad supuesta suficiente) | 2 | Supuesta (usuario) | Comercial |
+| Mangueta de dirección soldada (`K1`) | Acero AISI 1018 HR soldado (6 subpiezas, $h = 3\text{ mm}$, **209 g B-Rep**): espiga Ø18×Ø10×20, barra $14\times 8\times 152$, brazos $14\times 6$, cil. Ø16×Ø10×10 y Ø16×Ø8×10 ($2\times 1.0$) | Une pivote (`BB0810DP4`) y espiga `K5`; $+9.0\text{ mm}$ al neumático; refrentado post-soldadura a $38.00\pm 0.05$ | 2 | Propia | `K1_mangueta.png` / `.step` |
+| Pasador inferior corto (`K2`) | Acero AISI 1045 rectificado, largo **25.5 mm** (cabeza Ø12×3 + tramo Ø8 j6 × 12 + muñón Ø8 f7 × 10.5, sin ranura `DIN 471`) | Fijo en cil. inf. de `F2` (`Ø8 H7/j6` + `Loctite 638`); `K1` gira sobre él en `BB0810DP4` | 2 | Propia | `K2_pasador_inferior.png` |
+| Eje-brida superior escalonado (`K3`) | Acero AISI 1045, largo **31.9 mm**: muñón Ø8 h6 × 9.7 (chav. $2\times 1.2\times 8$ + rosca `M5`) $\to$ escalón `R0.4` $\to$ Ø10 f7 × 15.2 $\to$ brida Ø24×7 ($4\times\text{M3}$ ciego desde arriba) | Gira en `BB1012DP4` en `F2`, apoya axialmente su escalón Ø10→Ø8 en `K1` y transmite giro desde horn 25T | 2 | Propia | `K3_eje_brida_superior.png` |
+| Chaveta paralela `DIN 6885-A` | Acero C45K, **$2 \times 2 \times 8\text{ mm}$** ($l_{\text{ef}} = 6.0\text{ mm}$) | Transmite par del servo entre `K3` ($t_1 = 1.2$) y cilindro sup. de `K1` ($t_2 = 1.0$) | 2 | DIN 6885-A | Estándar |
+| Espiga fija escalonada Ø10/Ø14 (`K5`) | Acero AISI 1045, largo **67 mm** (20 mm Ø10 k6 en `K1` + **rosca trasera `M5 × 0.8` prof. 10**, resalte Ø14×9, Ø10 g6×26, M10×12) | Fija en `K1` (`H7/k6` + tornillo trasero `M5`); resalte Ø14 cumple $d_{a,\min} = 12$ de NTN `6800` | 2 | Propia | `K5_espiga_fija.png` |
+| Cubo-brida delantero compacto (`K6`) | Aluminio 6061-T6 (**26 mm**, $y = -108..-82$): disco Ø56×6 ($4\times$Ø4.5 PCD 40) + barril Ø25 g6, Ø19 H7 | Atraviesa núcleo 10 mm y aloja 2×`NTN 6800-2RS` sep. 21 mm; M10 enrasada en $-120$ | 2 | Propia | `K6_cubo_brida_delantero.png` |
+| Casquillo separador interno (`K6b`) | Tubo acero/aluminio Ø10.2 × Ø13 × **16.00 ±0.05 mm** | Entre pistas interiores de ambos `NTN 6800-2RS` | 2 | Propia / corte | `K6b_casquillo_separador.png` |
+| Placa de montaje del servo (`K7`) | Aluminio 6061-T6 de 3 mm, $54 \times 32\text{ mm}$: agujero Ø26, $2\times$Ø4.5 y **$2\times$Ø3 H7** en $(-18,+6),(+18,-6)$ | Fija `RDS3225` centrada por 2 pasadores guía Ø3 sobre 2 separadores M4×12 | 2 | Propia | `K7_placa_servo.png` |
+| Buje con brida `GGB BB0810DP4` | Metal-polímero `DP4` ($D_i=8, D_o=10, D_{\text{fl}}=15, S_{\text{fl}}=0.925, B=9.5\text{ mm}$) | Alojado en cilindro inf. Ø10 H7 de `K1` (apoyo radial + empuje axial inferior) | 2 | Catálogo GGB (p. 14) | Comercial |
+| Buje con brida `GGB BB1012DP4` | Metal-polímero `DP4` ($D_i=10, D_o=12, D_{\text{fl}}=18, S_{\text{fl}}=0.925, B=12.0\text{ mm}$) | Alojado en cilindro sup. Ø12 H7 de `F2` (apoyo radial sobre `K3` Ø10 f7) | 2 | Catálogo GGB (p. 14) | Comercial |
+| Arandelas reglaje `DIN 988` (opcional ajuste) | Arandela calibrada acero $10 \times 16 \times 0.1 / 0.2\text{ mm}$ | Ajuste de holgura axial post-soldadura si se requiere reducir juego de $0.35\text{ mm}$ | 4 | DIN 988 | Estándar |
+| Rodamiento `NTN 6800-2RS` | Rodamiento rígido de bolas $10 \times 19 \times 5\text{ mm}$ ($C = 2.03\text{ kN}$, $C_0 = 925\text{ N}$, 5 g) | Dos por rueda en `K6` (sep. 21 mm entre centros) | 4 | Ficha NTN `6800` | Estándar |
+| Pasador guía `DIN 6325 Ø3 h6 × 18` | Pasador cilíndrico templado $\varnothing 3\text{ h6} \times 18\text{ mm}$ | Posiciona coaxialmente `K7` respecto al puente `F2` ($+3$ en `F2`, $+12$ claro, $+3$ en `K7`) | 4 | DIN 6325 | Estándar |
+| Separador hexagonal `M4 × 12` | Separador hex. acero/latón M4 H-H × **12 mm** + tornillos M4 | Sostiene `K7` sobre el puente soldado de `F2` (cierra $2\text{ mm}$ sobre `F2` + brida Ø24×7) | 4 | Estándar | Estándar |
+| Tornillo `M5 × 8 DIN 7984` + arandela Ø10 | M5 × 8 cabeza cilíndrica baja ($h = 3.5\text{ mm}$) A2-70 + arandela $\varnothing 10 \times 1$ | Aprieta `K3` contra `K1` por abajo ($18.5\text{ mm}$ libres, $+6\text{ mm}$ de holgura de montaje) | 2 | DIN 7984 | Estándar |
+| Tornillo `M3 × 8 ISO 7380` | M3 × 8 cabeza alomada ($h = 1.65\text{ mm}$), A2-70 | Fija el horn 25T **desde arriba** a las roscas ciegas de `K3` dentro del paso Ø26 de `K7` | 8 | ISO 7380 | Estándar |
+| Tornillo trasero `M5 × 10` + arandela Ø16 | M5 × 10 `ISO 4762` + arandela ancha $\varnothing 16 \times 1.5\text{ mm}$ | Retención axial positiva de `K5` detrás de `K1` ($y = -53\text{ mm}$) | 2 | ISO 4762 | Estándar |
+| Tornillo tope `M4 × 25` + tuerca `DIN 934` | M4 × 25 `ISO 4762` + contratuerca `M4` | Topes mecánicos regulables a $\pm 36^\circ$ en las 2 pestañas soldadas de `F2` | 4 + 4 | ISO 4762 / DIN 934 | Estándar |
+| Tuerca `M10` + pernos rueda | Tuerca `DIN 985 M10` + arandela Ø10 (enrasadas $-120$) y $4\times\text{M4}$/rueda | Retención `K6` en espiga Ø10 y fijación al núcleo 10 mm | 2 + 8 | Estándar | Estándar |
+| Compuesto retenedor `Loctite 638` | Retenedor anaeróbico de alta resistencia (para `K2` $\varnothing 8\text{ H7/j6}$) | Inmoviliza `K2` en el cilindro inf. de `F2` sin sobrepasar $S_y$ del acero | — | Henkel Loctite 638 | Consumible |
+| Servomotor `RDS3225` | Cuerpo $40 \times 20 \times 40.5\text{ mm}$, 60 g, $2.35\text{ N}\cdot\text{m}$ bloqueo a 6.5 V, horn 25T | Actuador de dirección | 2 | Datasheet Dsservo | Comercial |
+| Rueda delantera | Rueda Ø200 × **40 mm**, 0.75 kg, núcleo 10 mm, Ø25, $4 \times$ M4 PCD 40 | Rueda directriz *(ref. placeholder: Shepherd Hardware `9613`, no altera dimensiones)* | 2 | Dato usuario | Comercial |
 
-## Cómo se mueve
+## Verificaciones v3 (`memoria_09`, `memoria_10`, `memoria_13` — cargas unificadas a 29.0 kg)
 
-1. El servo está fijo por su carcasa a la placa K7, que se apoya en dos separadores sobre el brazo superior de F2; su horn gira hacia abajo.
-2. El horn está atornillado al acople K4 (4 × M3).
-3. K4 hace girar el eje K3 mediante un pasador elástico Ø3.
-4. K3 hace girar la mangueta K1 mediante otro pasador elástico Ø3.
-5. La mangueta gira alrededor del eje del pivote inclinado 15.1°, apoyada abajo en el pasador K2 (con un buje en K1) y arriba en el buje del brazo superior de F2, donde gira K3.
-6. La espiga K5 está fija en la mangueta; la rueda gira sobre ella con el cubo-brida K6 (dos 688) y la mangueta la orienta.
-
-La carga vertical de la rueda empuja la mangueta hacia arriba y pasa al brazo superior de F2 por la arandela de empuje. El servo solo transmite par; los bujes toman las cargas radiales.
-
-## Cambios que esto introduce en otras piezas
-- **F2:** el brazo superior lleva el buje 8 × 12 × 8 en su agujero Ø12 H7; las caras de los brazos que tocan la mangueta (superior del brazo inferior e inferior del brazo superior) llevan un refrentado Ø18 de 1 mm perpendicular al eje. La carga vertical entra por el brazo superior (no por el inferior, como suponía la memoria 09) y la fuerza horizontal en cada brazo es de 142 N (no 93 N); los brazos siguen con FS > 30.
-- **505:** la espiga Ø10 con dos 6000 se reemplaza por un eje Ø8 en dos KFL08 con brida (rueda genérica); mangueta como pieza mecanizada de 20 mm (antes «horquilla en C de placa de 6 mm»); el servo gira el pivote a través de K4 y K3, no acoplado directamente al pasador.
+| Elemento | Resultado | Criterio | Estado |
+|---|---|---|---|
+| `2 × NTN 6800-2RS` (vert. din. $102.8\text{ N}$ / comb. lat. $76.6 + 46.0\text{ N}$) | $75.9\text{ N}$ ($s_0 = 12.19$) / $275.4\text{ N}$ ($s_0 = 3.36$) | $s_0 \ge 2.0$ | Cumple |
+| `NTN 6800-2RS` vida ISO 281 $L_{10h}$ (95.5 rpm) | $8.08 \times 10^6\text{ h}$ continuo ($3.34 \times 10^6\text{ h}$ cota din.) | ISO 281 | Cumple |
+| Espiga fija `K5` Ø10/Ø14 (escalón / raíz / asiento 1018) | $60.9\text{ MPa}$ ($\text{FS} = 5.09$) / $67.9\text{ MPa}$ ($\text{FS} = 4.57$) / $10.4\text{ MPa}$ ($\text{FS} = 21.2$) | $\text{FS} \ge 1.5$ | Cumple |
+| Ajuste `K5` ($\varnothing 10\text{ H7/k6}$) + tornillo trasero `M5` | Lamé $vM = 182.1\text{ MPa} < 220$ ($\text{FS} = 1.21$); `M5` $6390\text{ N}$ vs $46\text{ N}$ ($\text{FS} = 139$) | Sin fluencia / $\text{FS} \ge 1.5$ | Cumple |
+| Bujes `GGB DP4` (`BB0810DP4` / `BB1012DP4`, sep. $40.45\text{ mm}$) | $5.33\text{ MPa}$ ($\text{FS}_{\text{din}} = 26.3$) / $3.29\text{ MPa}$ ($\text{FS}_{\text{din}} = 42.5$); brida axial $0.83\text{ MPa}$; $pU \le 0.032$ | $p_{\text{din}} \le 140\text{ MPa}$ | Cumple |
+| Pasador `K2` Ø8 ($\text{H7/j6}$ + `Loctite 638`) | Flexión $37.8\text{ MPa}$ ($\text{FS} = 8.20$); Lamé $159.6\text{ MPa} < 220$; adherencia $4524\text{ N}$ ($\text{FS} = 46$) | $\text{FS} \ge 1.5$ | Cumple |
+| Eje-brida `K3` escalonado Ø10/Ø8 (escalón `R0.4` + asiento `K1`) | Escalón $63.0\text{ MPa}$ nom. ($\text{FS} = 4.92$) / $113.1\text{ MPa}$ con $K_t$ ($\text{FS} = 2.74$); asiento $100.5\text{ MPa}$ ($\text{FS} = 2.19$) | $\text{FS} \ge 1.5$ | Cumple |
+| Chaveta `DIN 6885-A 2×2×8` ($l_{\text{ef}} = 6.0\text{ mm}$) | Corte $49.0\text{ MPa}$ ($\text{FS} = 3.65$); aplast. `K1` 1018 $97.9\text{ MPa}$ ($\text{FS} = 2.25$); `K3` 1045 $81.6\text{ MPa}$ ($\text{FS} = 3.80$) | $\text{FS} \ge 1.5$ | Cumple |
+| Cadena de tolerancias axial (`F2` $40.20\pm 0.05$ vs `K1` $38.00\pm 0.05$) | Holgura **$0.35\text{ mm}$** nom.; $[0.10,\,0.60]\text{ mm}$ peor caso; $[0.22,\,0.48]\text{ mm}$ RSS | $> 0$ garantizada | Cumple |
+| Mangueta `K1` + soldaduras $h = 3\text{ mm}$ (E70XX) | Barra $98.1\text{ MPa}$ ($\text{FS} = 2.24$); brazos $\text{FS} \ge 9.67$; soldaduras $27.2$ / $11.9$ / $11.7\text{ MPa}$ ($\text{FS} = 3.24 / 7.38 / 7.53$) | $\text{FS} \ge 1.5$ / AISC | Cumple |
+| Soporte `F2` (brazos, labio, soldaduras, topes M4 $\pm 36^\circ$, 5×M5) | Brazos $\text{FS} \ge 5.99$; sold. $\text{FS} \ge 4.85$; tope M4 $57.9\text{ MPa}$ ($\text{FS} = 7.78$); 5×M5 $210.1\text{ N}$ ($\text{FS}_{\text{adm}} = 1.67$) / $307.4\text{ N}$ ($\text{FS}_{\text{adm}} = 1.14$, $\text{FS}_{\text{ult}} = 2.23$) | $\le 350.8\text{ N}$ / $\text{FS} \ge 1.5$ | Cumple |
 
 ## Pendientes
-- Plantilla de agujeros del horn y de la carcasa del RDS3225, y posición de la salida (10 mm de un extremo, supuesta): no están en la hoja de datos; medir el servo.
-- Comprobar con el rin real que el resalte de la espiga y el cubo-brida caben junto al núcleo (y = −73 a −95) y la holgura de 2 mm entre la mangueta y el neumático.
-- Capacidad de la arandela de empuje y del buje SAE 660 (presión 2.2 MPa), y carga de corte de ISO 8752 Ø3 (6.32 kN, valor supuesto).
-
-
-## Por qué no dos KFL08
-Una chumacera KFL lleva un rodamiento con aro exterior esférico (autoalineante): no resiste momento, por eso un eje en voladizo necesitaba dos. La alternativa adoptada (espiga fija + dos 688 dentro del cubo-brida) elimina las dos chumaceras, sus tornillos y el eje giratorio, deja la carga casi centrada entre los rodamientos (20 y 59 N) y mantiene los 27 mm del pivote al plano de la rueda. La espiga no gira, así que trabaja a flexión estática (FS 7.3).
+- Medir en el `RDS3225` físico la posición exacta de salida ($10\text{ mm}$ supuestos), el `PCD Ø14` y confirmar plantilla de carcasa y altura de rosca en el horn 25T.
+- Reemplazar la referencia *placeholder* de la rueda (`Shepherd Hardware 9613`) por la ficha exacta cuando se adquiera.

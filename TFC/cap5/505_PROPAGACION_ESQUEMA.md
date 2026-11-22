@@ -1,137 +1,86 @@
-# 505 — Cambios que se propagan desde la estructura (504)
+# 505 — Cambios propagados desde la estructura (504) y estado consolidado v3
 
-> No se editó `505_subsistema_traccion_direccion.tex` (indicación: por ahora solo `.md`). Esto es la lista de lo que hay que cambiar cuando se escriba.
-> Cálculo: `Calculos&Simulaciones/SubsistemaEstructura/propagacion_505.py` (mismas ecuaciones del `.tex`; reproduce los valores actuales: R = 0.83 m, N_f = 87.83 N, τ_piv = 1.165 y 1.377 N·m, T_servo = 1.80 y 2.11 N·m).
+> No se edita `505_subsistema_traccion_direccion.tex` hasta aprobación del usuario.
+> Cálculos vigentes: `propagacion_505.py`, `memoria_05_masas_cg.m`, `memoria_09_soporte_pivote.m`, `memoria_10_pivote_delantero.m`, `memoria_11_traccion_trasera.m`, `memoria_13_servo_y_buje_delantero.m`.
+> Criterios confirmados por el usuario: aluminio ADM $n_y = 1.65$, acero estático $\text{FS} \ge 1.5$, soldaduras AISC/Shigley $\tau_{\text{adm}} = 88.0\text{ MPa}$, fatiga rotativa DE-Goodman $n_f \ge 1.5$, rodamientos $s_0 \ge 2.0$ y vida ISO 281 $L_{10}$.
 
-## 1. Datos de entrada nuevos (de 504)
+---
 
-| Parámetro | Antes (505) | Ahora | Origen |
+## 1. Datos de entrada consolidados (504 → 505)
+
+| Parámetro | Antes (`505.tex`) | Ahora (consolidado v3) | Origen / estado |
 |---|---|---|---|
-| Vía $b$ (entre pivotes) | 380 mm | **600 mm** (centro a centro de rueda; el pivote queda ≈ 52 mm por dentro, ver 3) | decisión s = 100 mm |
-| Distancia entre ejes $L$ | 450 mm | **440 mm** | eje trasero en x = 50, delantero en x = 490 |
-| $L_{cm}$ desde el eje trasero | 225 mm | **173 mm** (sin ruedas) | `memoria_05_masas_cg.m` |
-| $h_{cm}$ | 180 mm | **288 a 390 mm** (ver 2) | 503 + 504, con suposición |
-| Radio de frotamiento $e$ | 15 mm | **≈ 40 mm** | media huella (27.5) + 12 mm de holgura |
-| Despeje al suelo | -- | ≈ 59 mm | eje de ruedas a 41 mm sobre la cara inferior |
-| Masa de diseño | 25 kg | 25 kg (se mantiene) | 21.4 kg sin ruedas; quedan 3.6 kg para 4 ruedas completas, semiejes, rodamientos, encoders, cubierta y cableado |
+| Vía entre ruedas $b_w$ | 380 mm | **600 mm** | Decisión $s = 100\text{ mm}$ (vuelco lateral y diferencial electrónico) |
+| Distancia entre pivotes $b_{\text{piv}}$ | 380 mm | **546 mm** | Pivotes en $y = -73$ y $473\text{ mm}$ a altura del eje (Ackermann) |
+| Distancia entre ejes $L$ | 450 mm | **440 mm** | Eje trasero en $x = 50\text{ mm}$, delantero en $x = 490\text{ mm}$ |
+| Masa real / de diseño | 25.0 kg | **27.43 kg** real / **29.0 kg** diseño | `memoria_05_masas_cg.m` (`F2` y `K1` soldados v3 AISI 1018 HR, masas Ensto y 4 ruedas; $+1.57\text{ kg}$ margen) |
+| Posición longitudinal del CG $L_{cm}$ | 225 mm | **183.4 mm** (desde eje trasero) | `memoria_05_masas_cg.m` (58.3 % atrás / 41.7 % adelante) |
+| Altura del CG global $h_{cm}$ | 180 mm | **217.7 mm** (desde el suelo) | `memoria_05_masas_cg.m` con $h_{CM,\text{elev}} = 330\text{ mm}$ (**SUJETO A CAMBIO**) |
+| Inclinación del pivote $\text{KPI}$ / $e$ | $0^\circ$ / $15\text{ mm}$ | **$15.1^\circ$** / **$0.0\text{ mm}$** | Prolongación del pivote corta el suelo en el centro de la huella |
+| Radio equivalente de huella $r_c$ | 25 mm (ancho 50–55) | **20 mm** (ancho 40 mm; también verificado a 25 mm conservador) | Mitad del ancho real de neumático ($40\text{ mm}$) |
+| Despeje al suelo | 100 mm | **59 mm** bajo largueros (**53 mm** bajo puente trasero) | Soporte monolítico trasero + travesaño interior enrasado |
+| Ruedas (×4) | Genérica Ø200×55 | **Rueda Ø200 × 40 mm (0.75 kg)** | Núcleo 10 mm, agujero Ø25, 4 × M4 en PCD 40, sin rodamientos internos (`% PLACEHOLDER` ref.: Shepherd Hardware `9613`, sin cambiar dimensiones) |
+| Motorreductor + encoder (×2) | 42PG-775-67 + Omron E6B2 | **Need-For-Power `NFP-42GP-775-EN` (24 V, 67:1)** | 0.8 kg, 136 mm tras brida, $T_{\text{nom}} = 4.90\text{ N}\cdot\text{m}$, tapa antipolvo, encoder Hall **17 PPR** base (`% PENDIENTE`: alternativa 24 V para tabla comparativa en lugar de goBILDA 12 V) |
 
-## 2. Altura del centro de gravedad: depende de una suposición
+---
 
-El CG vertical de la elevación (10.87 kg) no está calculado en 503. Con el resto (10.6 kg, CG a 155 mm del suelo) y tres alturas supuestas del CG de la elevación sobre la cara superior del bastidor:
+## 2. Resultados recalculados (`propagacion_505.py`)
 
-| Altura supuesta del CG de la elevación | $h_{cm}$ |
-|---|---|
-| 100 mm | 288 mm |
-| 200 mm | 339 mm |
-| 300 mm | 390 mm |
+Fórmula exacta de levantamiento por KPI según **Jazar** (`\citep{jazar2017vehicle}`, *Caster Theory*, $\phi = 0, s_a = 0, s_b = 0$):
+$$\Delta h(\delta) = R_w \sin^2(\text{KPI})(1 - \cos\delta) \implies \tau_{\text{lift}} = N_w \, R_w \sin^2(\text{KPI})\,\sin\delta$$
 
-**Falta:** el CG vertical de la elevación en θ = 15° (la memoria de masa de 503 solo da la masa). Hasta tenerlo, los valores de abajo se dan como rango.
-
-## 3. Resultados recalculados
-
-Con $b$ = 600 mm, $L$ = 440 mm, $L_{cm}$ = 173 mm, $e$ = 40 mm, $m$ = 25 kg, $r_c$ = 25 mm, μ = 0.60, $S$ = 1.30, $\eta_s$ = 0.90, $J_{mang}$ y $T_{s,s}$ sin cambio.
-
-| Resultado | Antes | Ahora ($h_{cm}$ = 288 / 339 / 390 mm) |
-|---|---|---|
-| Radio mínimo de giro $R$ | 0.83 m | **0.89 m** (corregido: $b$ es la distancia entre pivotes, 520 mm, no la vía de ruedas) |
-| Rueda exterior $\delta_o$ (con $\delta_{i,max}$ = 35°) | 23.8° | **21.0°** (con $b$ = 520 mm) |
-| Ángulo virtual $\delta$ | 28.4° | **25.4°** |
-| Relación de velocidades de las ruedas traseras ($b/2R$) | 0.228 | **0.323** (exterior 1.32, interior 0.68) |
-| Vuelco lateral estático | 46.5° | 46.1° / 41.5° / 37.6° (frente a 16°) |
-| $N_f$ subiendo 16°, $a$ = 0.3 m/s² | 87.83 N | 43.5 / 34.8 / 26.2 N |
-| $N_r$ subiendo | 147.91 N | 192.3 / 200.9 / 209.6 N |
-| Adherencia $\mu N_r$ frente a $F_{trac}$ = 86.89 N | 88.7 N (casi sin margen) | 115 / 121 / 126 N (margen 1.33 a 1.45) |
-| Carga por rueda delantera, plano | 61.31 N | 48.2 N ($N_f$ = 96.4 N: $L_{cm}/L$ = 0.393) |
-| Carga por rueda delantera, bajando 16° (crítica) | 72.46 N | 68.5 / 72.4 / 76.3 N |
-| $\tau_{piv}$ plano / pendiente | 1.165 / 1.377 N·m | 1.639 / 2.33 a 2.59 N·m |
-| **$T_{servo}$ plano / pendiente** | **1.80 / 2.11 N·m** | **2.49 / 3.48 a 3.87 N·m** |
-| Par de bloqueo del RDS3225 a 6.5 V | 2.35 N·m | 2.35 N·m |
-
-La fuerza de tracción ($F_{trac}$ = 79.39 N continua, 86.89 N en el arranque) y el torque de los motorreductores no cambian: dependen de la masa y la pendiente, no de la geometría.
-
-### Lo que esto cambia en el diseño
-1. **El servomotor RDS3225 ya no alcanza.** Con $e$ ≈ 40 mm, hasta en terreno plano pide 2.49 N·m (> 2.35 N·m de bloqueo) y en la pendiente de 3.5 a 3.9 N·m. La causa es $e$: pasó de 15 a 40 mm porque el pivote tiene que quedar por dentro de la rueda (huella de 55 mm).
-   Opciones, de menor a mayor cambio (decide el usuario): (a) pivote en el borde interior de la rueda, $e$ ≈ 27.5 mm (con $e$ = 27.5, $T_{servo}$ en pendiente ≈ 2.9 N·m, sigue sin alcanzar); (b) neumático delantero más angosto; (c) un servo de mayor torque (hay que volver a comparar, con la tensión de 6.5 V del convertidor y su corriente de 5 A); (d) una reducción 1:1.5 entre servo y pivote (rompe el acople directo de 505).
-2. **El eje delantero está poco cargado al subir.** $N_f$ cae a 26–43 N por rueda (13 a 22 N): con 16° y 0.3 m/s² el eje trasero toma el 82 al 89 % de la carga. El vuelco hacia atrás ocurre a ≈ 24° (con $h_{cm}$ = 390 mm) o más, por encima de los 16°, pero el margen baja. La tracción mejora (más carga en las ruedas motrices).
-3. **El radio de giro sube de 0.83 a 0.93 m** y la rueda exterior gira menos (19.7°): hay que revisar la tabla de parámetros, el cálculo de velocidades (505 usa 1.228 y 0.772) y el requisito del Req. 8 si se evaluó con 0.83 m.
-4. **Con la vía de 600 mm el vuelco lateral no preocupa** (≥ 37°).
-
-## 4. Edición pendiente en `505_subsistema_traccion_direccion.tex`
-
-| Línea | Cambio |
-|---|---|
-| 34 | Desglose de masas: motorreductor 0.8 kg c/u (hoja del fabricante, web de E-S Motor); servos 60 g; bastidor 3.40 kg; batería 2.16 kg con gabinete; ver 504. |
-| 36–37 | Vía 600 mm, distancia entre ejes 440 mm, CG: $L_{cm}$ = 173 mm y $h_{cm}$ (con la suposición declarada); ángulo de vuelco nuevo. Quitar el PENDIENTE de $h_{cm}$ solo cuando esté el CG vertical de la elevación. |
-| 38 | $\delta_o$ = 19.7°, $R_{min}$ = 0.93 m. |
-| 66–69, 75–77, 81, 83, 88 | Parámetros de la tabla: $b$, $L$, $L_{cm}$, $h_{cm}$, $\delta_o$, $\delta$, $R$, $N_f$ y $N_r$, $\tau_{piv}$, $T_{servo}$, y $e$ (línea del radio de frotamiento: 15 → ≈ 40 mm). |
-| 100 (suposición 1, [COMENTARIO]) | Cuerpo rígido: sustituir el comentario por la respuesta de 504: el bastidor tiene una rigidez torsional alta (~150 N·m/°; 0.75 mm de desnivel descarga una rueda) y se acepta el apoyo en 3 ruedas; con una rueda sin contacto la tracción queda con 4 N en la rueda trasera menos cargada. |
-| 239–248 | Fuerza de tracción sin cambio; las cargas por rueda (61.31 → 48.2 N plano; 72.46 → 68 a 76 N bajando). |
-| 244 | Razones de velocidad de ruedas traseras con $R$ = 0.93 m: 1.32 y 0.68. |
-| 315–357 | Selección del servo: el RDS3225 no cumple. Replantear (ver arriba) antes de redactar. |
-| 361–370 | Acople del servo y del pivote: ver 504, silla en U sobre el extremo del travesaño; el pivote 12 mm por dentro de la cara interior de la rueda. |
-| Semieje trasero, 302–309 | Hay ≈ 70 mm entre el motor y la rueda para el acople y los dos rodamientos (504). Cargas: 110.6 N con $k_d$ = 2 por rueda trasera. |
-
-## 5. Pendientes que siguen abiertos
-- CG vertical de la elevación (503) para fijar $h_{cm}$.
-- Masa de las ruedas completas, semiejes y chumaceras.
-- Decisión del servo / de $e$ (arriba).
-
-## 6. Opciones para que el RDS3225 alcance (`opciones_direccion.py`)
-
-Torque requerido con $h_{cm}$ = 339 mm, frente a 2.35 N·m de bloqueo a 6.5 V. La vía no aparece en la ecuación del torque de pivoteo: reducirla no lo baja. Lo que manda es $e$ y la carga de la rueda.
-
-| Opción | $e$ en el suelo | Plano [N·m] | Bajando 16° [N·m] | FS |
+| Resultado | Real 27.43 kg ($r_c = 20$) | Diseño 29.0 kg ($r_c = 20$) | Diseño 29.0 kg ($r_c = 25$ cons.) | Comentario |
 |---|---|---|---|---|
-| A. Actual: pivote vertical, huella 55 mm | 40 mm | 2.49 | 3.67 | 0.64 |
-| B. Vía menor (s = 60), mismo pivote | 40 mm | 2.49 | 3.67 | 0.64 |
-| C. Neumático de 30 mm, pivote vertical | 27 mm | 1.94 | 2.86 | 0.82 |
-| D. Pivote inclinado (KPI) 14°, huella 55 | 15 mm | 1.83 | 2.69 | 0.88 |
-| E. KPI 21.8°, huella 55 | 0 | 1.41 | 2.05 | 1.14 |
-| F. Pivote dentro del rin (hub-center), vertical | 15 mm | 1.44 | 2.10 | 1.12 |
-| G. Neumático de 30 mm + KPI 15.1° | 0 | 1.10 | 1.59 | 1.48 |
+| Radio mínimo de giro $R_{\min}$ | **0.901 m** | **0.901 m** | 0.901 m | Con $b_{\text{piv}} = 546\text{ mm}$, $\delta_i = 35^\circ$ |
+| Ángulo exterior $\delta_o$ / virtual $\delta$ | **20.5° / 26.0°** | **20.5° / 26.0°** | 20.5° / 26.0° | Diferencial trasero $\pm 33.3\%$ |
+| Vuelco lateral / trasero estático | **54.0° / 40.1°** | **54.0° / 40.1°** | 54.0° / 40.1° | Muy superior a $16^\circ$ |
+| Carga eje trasero subida $16^\circ$ ($N_r$) | 191.6 N ($95.8$/rueda) | **202.6 N** ($101.3$/rueda) | 202.6 N | Adherencia $\mu N_r = 121.5\text{ N}$ |
+| Fuerza de tracción continua / arranque | 87.1 / 95.3 N | **92.1 / 100.8 N** | 92.1 / 100.8 N | **Margen adherencia 1.21** |
+| Torque por motor (cont. / arranque) | 4.35 / 4.77 N·m | **4.60 / 5.04 N·m** | 4.60 / 5.04 N·m | Cont. $\le 4.90\text{ N}\cdot\text{m}$ nominal; arr. $\times 1.3 = 6.55 \le 6.75\text{ N}\cdot\text{m}$ (límite 8 A) |
+| Carga por rueda delantera bajando $16^\circ$ | 72.2 N | **76.4 N** (u.c. `76.6 N` en memorias) | 76.4 N | Crítica para dirección y rodamientos |
+| $T_{\text{servo}}$ plano / bajando $16^\circ$ | 1.08 / 1.36 N·m | **1.14 / 1.43 N·m** | 1.31 / 1.65 N·m | Incluye $J_m\ddot{\delta}$, $S = 1.30$, $\eta_s = 0.90$, $T_{s,s} = 0.10\text{ N}\cdot\text{m}$ (DP4 ligeramente engrasado $f \approx 0.07$; en seco $f = 0.15 \implies T_{\text{fric}} = 0.216\text{ N}\cdot\text{m}$, $T_{\text{servo}} = 1.55\text{ N}\cdot\text{m}$, $\text{FS}_{\text{bloqueo}} = 1.52 \ge 1.5$) |
+| Margen `RDS3225` frente a **par de bloqueo** ($2.35\text{ N}\cdot\text{m}$) | **2.17 / 1.73** | **2.07 / 1.64** | 1.80 / 1.42 | Declarar explícitamente como margen transitorio frente al par de bloqueo |
 
-Sin inclinación del pivote, $e$ debe ser ≤ 17 a 21 mm (según $h_{cm}$) para que alcance bajando y ≤ 37 mm en plano.
+---
 
-**Suposición:** el momento de levantamiento por la inclinación del pivote se aproxima como $N\,d\,\sin(\text{KPI})\,\sin\delta$ en el giro máximo (35°), con $d$ = 40 mm (27 mm con neumático de 30 mm) a la altura del eje. Hay que verificar la expresión con Gillespie o Jazar antes de usarla.
+## 3. Verificación B-Rep 3D de colisiones (`Ø200 × 40 mm`, arquitectura soldada v3, $\delta \in [-35^\circ,+35^\circ]$)
 
-**Corrección a la sección 3:** el $b$ de Ackermann es la distancia entre pivotes. Con el pivote 40 mm por dentro del plano de la rueda, $b$ = 520 mm (no 600): $R_{min}$ = 0.89 m y $\delta_o$ = 21.0°. La vía de ruedas (600 mm) sigue aplicando al vuelco y al diferencial electrónico de las ruedas traseras.
+Evaluado directamente sobre los sólidos `.step` (`K1_mangueta_soldada.step` y `F2_soporte_pivote_soldado.step`) más tornillería, bujes, separadores y pasadores en `auditoria_direccion.py`:
+- **Interferencia en todo el conjunto y barrido $[-35^\circ, +35^\circ]$:** **`0.000 mm³`** (0 colisiones).
+- **Topes mecánicos regulables (`2 × M4 × 25` + contratuerca):** $+0.17\text{ mm}$ libres a $\pm 35^\circ$, contacto positivo justo a **$\pm 36^\circ$** ($r_{\text{stop}} = 21.27\text{ mm}$, $F_{\text{stop}} = 110.5\text{ N}$, $\text{FS} = 7.78$).
+- **Neumático ($40\text{ mm}$) vs. barra vertical de `K1`:** **$+9.00\text{ mm}$** constantes.
+- **Neumático vs. chasis ($y = 0$) / brazo inferior de `F2`:** **$+23.26\text{ mm}$** / **$+30.3\text{ mm}$** a $-35^\circ$.
+- **Servo `RDS3225` vs. alma `F2` ($y = -4, z_{\text{top}} = 230$) / larguero superior (`E1_sup`, $y = 0$) / `K1` a $\pm 35^\circ$:** **$+7.40\text{ mm}$** / **$+4.33\text{ mm}$** / **$+28.20\text{ mm}$**.
+- **Accionamiento:** brida `K3` vs. separadores `M4×12` **$+1.50\text{ mm}$**; cabezas `M3×8 ISO 7380` en paso Ø26 de `K7` **$+3.15\text{ mm}$** radiales y **$+1.35\text{ mm}$** bajo servo; montaje `M5×8 DIN 7984` **$18.50\text{ mm}$** libres ($+6.0\text{ mm}$ sobrantes).
 
-## 7. Decisión (usuario, 2026-11-18): neumático delantero de 30 mm + pivote inclinado 15°
+---
 
-- Neumático delantero de Ø200 × 30 mm (el trasero sigue de 50 a 55 mm). Falta el modelo comercial y su ficha (capacidad de carga, radio de la huella).
-- Pivote inclinado (KPI) 15.1° hacia el bastidor, a 27 mm del plano de la rueda a la altura del eje (15 mm de media huella + 12 mm de holgura): su prolongación corta el suelo en el centro de la huella, $e$ ≈ 0.
-- Torque del servo: 1.10 N·m en plano y 1.59 N·m bajando 16°; FS = 1.48 frente a los 2.35 N·m de bloqueo del RDS3225 (incluye el momento de levantamiento aproximado; verificar la expresión con Gillespie o Jazar).
-- El plano de la rueda delantera se mantiene a s = 100 mm (vía 600 mm igual a la trasera); el pivote queda en y = −73 mm, de modo que $b$ (entre pivotes) = 546 mm, $R_{min}$ = 0.90 m y $\delta_o$ = 20.5°.
-- El servo va coaxial con el pivote, por lo que su base queda inclinada 15°: la silla en U de 504 lleva una cuña de 15°.
-- $r_c$ = 25 mm de 505 era para la huella de 50 a 55 mm; con 30 mm hay que tomarlo de la ficha del neumático (el resultado de arriba lo mantiene en 25 mm, conservador si la huella real es menor).
-- Efectos secundarios del KPI que 505 debe mencionar: cambio de caída de la rueda al girar y el momento de levantamiento, que tiende a recentrar la dirección.
+## 4. Arquitectura mecánica consolidada v3 para `505.tex`
 
-## 8. Pivote delantero definido en 504 (2026-11-18)
+1. **Odometría (`NFP-42GP-775-EN`):** encoder Hall AB integrado de $17\text{ PPR}$ base $\times 67:1 = \mathbf{1139\text{ PPR}}$ en rueda ($2278\text{ cuentas/rev}$ en $2\times$, **$0.276\text{ mm/cuenta}$**), $f_{\max} = 2.42\text{ kHz} \ll 100\text{ kHz}$, cubierta antipolvo incluida, $88\text{ mm}$ libres entre motores opuestos.
+2. **Tracción trasera (`memoria_11_traccion_trasera.m`):**
+   - **Soporte monolítico de rodamientos y placa puente de $6\text{ mm}$** (6061-T6, 1 pieza por lado): placa puente $\text{FS}_{\text{adm}} = 2.27$, pared $8\text{ mm}$ $\text{FS}_{\text{adm}} = 3.8$, 3 tuercas en T M5 $\text{FS}_{\text{adm}} = 2.15$.
+   - **2 × `SKF 6001-2RS`** ($C = 5.4\text{ kN}$, $C_0 = 2.36\text{ kN}$, $19.5\text{ g}$, montaje fijo-libre $a = 34$, $b = 38\text{ mm}$): $s_0 = 7.24$ vert. din., **$s_0 = 5.95$** comb. lat. ($\ge 2.0$), $L_{10h} > 790\,000\text{ h}$.
+   - **Semieje trasero liso Ø12** (AISI 1045, **$113\text{ mm}$**, SIN ranura `DIN 471` exterior): anillo `DIN 471-12` solo en $y = -24\text{ mm}$ ($M = 0$), casquillos separadores de $26$ y $23\text{ mm}$, tuerca `DIN 985 M12` enrasada en $y = -119\text{ mm}$. Estática $\text{FS} = 4.53$; fatiga rotativa DE-Goodman **$n_f = 5.25$** (cont.) / **$3.50$** (din.) / **$2.24$** (comb. lat.); chavetero $4 \times 4 \times 16$ $n_f = 4.96 / 3.35$ y brida 6061-T6 $\text{FS}_{\text{adm}} = 3.10$.
+   - **Acople flexible `STEPPERONLINE MH2530-8-12` (`Ø25 × 30 mm`, 8–12 mm, 30 g):** $T_{\text{nom}} = 6.0\text{ N}\cdot\text{m}$ ($\text{FS}_{\text{nom}} = 1.30$ continuo), $T_{\max} = 12.0\text{ N}\cdot\text{m}$ (**$\text{FS}_{\max} = 1.78 \ge 1.5$** al límite $8\text{ A}$), $k_t = 63\text{ N}\cdot\text{m/rad}$, $J = 7.6 \times 10^{-8}\text{ kg}\cdot\text{m}^2$, holgura $+8.5\text{ mm}$ sobre `E1`.
+3. **Dirección y rueda delantera (`memoria_09`, `memoria_10`, `memoria_13` — cargas unificadas a `29.0 kg`: $R_{\text{din}} = 102.8\text{ N}$, $N_w = 76.6\text{ N}$, $F_{\text{lat}} = 46.0\text{ N}$):**
+   - **Cubo-brida delantero compacto (`K6`)** (6061-T6, $26\text{ mm}$, $y = -108\text{ a }-82\text{ mm}$) con **2 × `NTN 6800-2RS`** ($C = 2.03\text{ kN}$, $C_0 = 925\text{ N}$, $5\text{ g}$, sep. $21\text{ mm}$): $s_0 = 12.19$ vert. din., **$s_0 = 3.36$** comb. lat. ($\ge 2.0$), $L_{10h} = 8.08 \times 10^6\text{ h}$ continuo ($3.34 \times 10^6\text{ h}$ cota din.). Tuerca `DIN 985 M10` **enrasada en $y = -120\text{ mm}$**.
+   - **Espiga fija escalonada Ø10/Ø14 (`K5`)** (AISI 1045, $67\text{ mm}$, voladizo $27\text{ mm}$): $\text{FS} = 5.09$ en escalón Ø10, $\text{FS} = 4.57$ en raíz Ø10, aplastamiento en cilindro AISI 1018 HR $10.4\text{ MPa}$ (**$\text{FS} = 21.2$**). Fijada por **ajuste `Ø10 H7/k6`** (Lamé $182.1\text{ MPa} < 220$) **+ tornillo axial trasero `M5 × 10` con arandela Ø16** ($\text{FS} = 139$).
+   - **Mangueta de dirección soldada (`K1`, AISI 1018 HR, 209 g B-Rep/lado):** 6 subpiezas soldadas con filete $h = 3\text{ mm}$ E70XX y mecanizadas post-soldadura ($38.00 \pm 0.05\text{ mm}$): barra vertical $98.1\text{ MPa}$ (**$\text{FS} = 2.24$**), brazos $\text{FS} = 9.67 / 13.50$, soldaduras $h = 3\text{ mm}$: $27.2\text{ MPa}$ barra–espiga (**$\text{FS} = 3.24$**) y $11.9 / 11.7\text{ MPa}$ brazos (**$\text{FS} = 7.38 / 7.53$**).
+   - **Bujes con brida autolubricados `GGB DP4`** (catálogo GGB p. 14, aptos movimiento oscilatorio en seco, $p_{\text{din}} = 140\text{ MPa}$, $p_{\text{est}} = 250\text{ MPa}$, sep. $40.45\text{ mm}$): **`BB0810DP4`** ($8 \times 10 \times 9.5$) en `K1` inf. $5.33\text{ MPa}$ (**$\text{FS}_{\text{din}} = 26.3$**, brida axial $0.83\text{ MPa}$) y **`BB1012DP4`** ($10 \times 12 \times 12$) en `F2` sup. $3.29\text{ MPa}$ (**$\text{FS}_{\text{din}} = 42.5$**); $pU \le 0.032\text{ MPa}\cdot\text{m/s} \ll 1.0$. Holgura axial nominal **$0.35\text{ mm}$** (`[0.10, 0.60]` WC; reglable con `DIN 988`).
+   - **Pasador corto `K2` ($25.5\text{ mm}$):** $\text{FS} = 8.20$, fijado en `F2` con **`Ø8 H7/j6` + `Loctite 638`** (Lamé $159.6\text{ MPa} < 220$; retención $4524\text{ N}$, $\text{FS} = 46$).
+   - **Eje-brida `K3` escalonado Ø10 f7 / Ø8 h6 ($31.9\text{ mm}$) + chaveta `DIN 6885-A 2 × 2 × 8 mm` ($l_{\text{ef}} = 6.0\text{ mm}$):** escalón Ø10→Ø8 apoya en `K1` cerrando apriete del **`M5 × 8 DIN 7984`** sin trabar `F2`; von Mises escalón $63.0\text{ MPa}$ nom. ($\text{FS} = 4.92$) / $113.1\text{ MPa}$ con $K_t$ (**$\text{FS} = 2.74$**); asiento en `K1` $100.5\text{ MPa}$ (**$\text{FS} = 2.19$**); chaveta corte $49.0\text{ MPa}$ (**$\text{FS} = 3.65$**), aplastamiento `K1` 1018 $97.9\text{ MPa}$ (**$\text{FS} = 2.25$**), `K3` 1045 $81.6\text{ MPa}$ (**$\text{FS} = 3.80$**). Horn atornillado desde arriba con **`4 × M3 × 8 ISO 7380`**, placa `K7` sobre **`2 × M4 × 12`** y centrada por **`2 × Ø3 h6 × 18 DIN 6325`**.
+   - **Soporte de pivote soldado (`F2`, AISI 1018 HR, 290 g B-Rep/lado):** alma $24 \times 4\text{ mm}$, $5 \times \text{M5} \times 10$: $\text{FS}_{\text{adm}} = 1.67$ vert. din., **$1.14$** ($\text{FS}_{\text{ult}} = 2.23$) comb. lat. + servo; topes `M4` a $\pm 36^\circ$ $\text{FS} = 7.78$.
 
-Ver `Calculos&Simulaciones/SubsistemaEstructura/Planos/BOM_pivote_delantero.md` y `memoria_10_pivote_delantero.m`. Para 505:
-- Mangueta K1 mecanizada de 6061-T6 de 20 mm (reemplaza la «horquilla en C de placa de 6 mm»).
-- Pivote: pasador fijo Ø8 abajo (K2) y eje del servo Ø8 arriba (K3), con bujes SAE 660 8 × 12 × 8; arandelas de empuje de bronce.
-- El servo no se acopla directo al pasador: mueve la mangueta por el horn, el acople K4 y el eje K3, con pasadores elásticos ISO 8752 Ø3.
-- Espiga K5 de 60 mm (antes 45 mm), asiento de 20 mm en la mangueta; rodamientos SKF 6000-2RSH sin cambio.
-- Verificaciones: bujes 2.2 MPa; pasador y eje Ø8 a flexión FS 12; torsión de K3 con agujero FS 3.8; pasador elástico FS 10.8; montante de la mangueta FS 9.8.
+---
 
-## 9. Tracción trasera definida en 504 (2026-11-18)
+## 5. Simulación FEA recomendada y pendientes abiertos para `505.tex`
 
-Ver `Calculos&Simulaciones/SubsistemaEstructura/Planos/BOM_traccion_trasera.md` y `memoria_11_traccion_trasera.m`. Para 505:
-- Semieje Ø12 de AISI 1045 sobre dos rodamientos 6001-2RS (antes «KFL001 con SKF 6001»), en un soporte en U (T1) atornillado al travesaño trasero E5.
-- Acople flexible de mandíbulas Ø20 × 30 (8 a 12 mm) entre el motor y el semieje; cubo con chaveta 4 × 4 y tuerca M12 × 1.25.
-- Carga radial de diseño: 216 N en el rodamiento exterior (110.6 N por rueda en el caso dinámico), en lugar de 73.96 N.
-- **Encoder (decisión del usuario):** 42PG-775-67 con encoder de fábrica (mismos pines que el anterior); largo total 147.5 mm desde la punta del eje. Se elimina el Omron E6B2 y su acople. En 505 y en el cap. 6 (602) cambia la resolución: el encoder mide el eje del motor, antes del reductor de 67:1, así que las cuentas por vuelta de rueda y la frecuencia de pulsos dependen de su hoja de datos (pendiente).
-
-## 10. Rueda genérica única (decisión del usuario, 2026-11-18)
-
-Rueda supuesta: Ø200, 50 mm de ancho, núcleo de 10 mm, agujero Ø25, 4 × M4 a 90° (PCD 40), capacidad suficiente. Ver `memoria_12_ruedas_brida.m` y `Planos/BRIDAS_rueda.png`.
-- **Delantera:** eje Ø8 en dos chumaceras KFL08 fijas a la mangueta, con brida de agujero Ø8 (prisioneros). Del pivote al plano de la rueda siguen siendo 27 mm (KFL08 13 + holgura 3 + brida 6 + medio núcleo 5), así que el servo mantiene FS 1.48. Reemplaza la espiga Ø10 y los dos 6000.
-- **Trasera:** brida con chaveta 4 × 4 × 16 sobre el semieje Ø12 (reemplaza el cubo); semieje de 112 mm. Rodamientos, T1 y voladizo sin cambio.
-- Pendiente: comprobar con el rin real el hueco junto al núcleo y la holgura de 2 mm entre la mangueta y el neumático.
-
-## 11. Revisión del servo y del cubo delantero (2026-11-19)
-
-Ver `memoria_13_servo_y_buje_delantero.m`, `Planos/SERVO_DETALLE.png` y `Planos/CUBO_DELANTERO_DETALLE.png`.
-- **Servo:** el soporte en U de 64 × 55.6 × 20 de la hoja de datos gira con la salida (va al horn y al eje trasero libre); no sirve como base. El servo se fija por su carcasa a una placa K7 (54 × 32 × 3, agujero Ø26) sobre dos separadores M4 × 12 en el brazo superior de F2, que pasa a 44 mm de ancho. La posición de la salida (10 mm de un extremo) y las plantillas de la carcasa y del horn no están publicadas: se miden en el servo.
-- **Cubo delantero:** se reemplazan las dos KFL08 (una sola no resiste momento por ser autoalineante) por una espiga fija Ø8 en la mangueta y un cubo-brida K6 con dos 688-2RS dentro del centrador Ø25. Cargas: 20 y 59 N; C0 necesaria ≥ 118 N. Se mantienen los 27 mm del pivote al plano de la rueda y el FS 1.48 del servo.
+- **Piezas más simples y cruciales para FEA en 505:**
+  1. **Mangueta de dirección soldada (`K1`, AISI 1018 HR)** bajo carga combinada vertical ($76.6\text{ N}$) + lateral ($46.0\text{ N}$ en el suelo) + par del servo ($2.35\text{ N}\cdot\text{m}$) — valida la flexión-torsión en la barra vertical $14 \times 8\text{ mm}$, la unión soldada barra–cilindro de espiga y la concentración en el chavetero $2 \times 1.0\text{ mm}$ del cilindro superior.
+  2. **Semieje trasero Ø12 (AISI 1045)** bajo carga combinada vertical + lateral + $6.75\text{ N}\cdot\text{m}$ — pieza axisimétrica con chavetero, ideal para validar concentración real en el extremo del chavetero ($y = -89\text{ mm}$) y en el asiento del rodamiento exterior ($y = -62\text{ mm}$).
+- **Pendientes explícitos (marcados `% PENDIENTE` / `% PLACEHOLDER` en el futuro `.tex`):**
+  1. Alternativa de motor 24 V para la tabla comparativa de motores (reemplazar goBILDA 12 V).
+  2. Reemplazar referencia *placeholder* de la rueda (`Shepherd Hardware 9613`) cuando se defina el proveedor real.
+  3. Definir $J_{\text{ruedas}}$ y $T_{s,t}$ del tren de tracción trasera (o quitar filas «Por redefinir» si no intervienen en las ecuaciones cerradas).
+  4. Medir plantilla física del `RDS3225` y del horn 25T (confirmando `PCD Ø14` y posición de salida `10 mm`) antes de fabricar.

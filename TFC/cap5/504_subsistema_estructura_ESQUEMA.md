@@ -1,221 +1,101 @@
-# 504 — Diseño de la estructura de soporte (esquema de trabajo)
+# 504 — Diseño de la estructura de soporte (esquema consolidado v3)
 
-> Borrador de estructura del futuro `504_subsistema_estructura.tex`. No es texto final.
-> Cálculos: `Calculos&Simulaciones/SubsistemaEstructura/memoria_01_bastidor.m` (primera pasada).
-> Convenciones: solo `\citep`, sin números de tablas o ecuaciones de las fuentes; sin el término «CAD»; sin protección IK por ahora.
+> Borrador estructurado del futuro `504_subsistema_estructura.tex`. No se edita el `.tex` hasta aprobación del usuario.
+> Cálculos vigentes: `calcular_J_alux2020.py`, `memoria_05_masas_cg.m`, `memoria_06_acople_motor.m`, `memoria_08_soporte_pivote_poste.m`, `memoria_09_soporte_pivote.m`, `memoria_10_pivote_delantero.m`, `memoria_11_traccion_trasera.m`, `memoria_13_servo_y_buje_delantero.m`.
+> Convenciones: solo `\citep`, sin números de tablas/ecuaciones de fuentes; sin el término «CAD»; sin clasificación IK; nombres descriptivos de piezas; criterios confirmados por el usuario (Aluminio ADM $n_y = 1.65$, acero estático $\text{FS} \ge 1.5$, soldaduras AISC/Shigley $\tau_{\text{adm}} = \min(0.30\,S_{ut,e}, 0.40\,S_y) = 88.0\text{ MPa}$, fatiga $n_f \ge 1.5$, rodamientos $s_0 \ge 2.0$ e ISO 281 $L_{10}$).
 
 ---
 
 ## 5.4.1 Descripción general del subsistema
 
-- Función: soportar y unir los subsistemas de elevación (503, con orientación encima), tracción y dirección (505), los gabinetes y la batería, y transmitir sus cargas a las cuatro ruedas.
-- Componentes:
-  1. Bastidor de perfil V-slot 2020 (6063-T5) con forma de caja de **500 × 400 × 260 mm** (largo × ancho × alto, envolvente exterior, dato del ensamble).
-  2. Dos largueros superiores de elevación, bajo los planos medios de las placas de la base (y = 200 ± 119.45 mm).
-  3. Dos travesaños inferiores que soportan la batería.
-  4. Uniones: escuadras / placas en L con tornillos M5 y tuercas en T.
-  5. Cubierta: sombra y protección mecánica de los gabinetes (el IP65 lo dan los gabinetes; ver 5.4.5).
-- Figura: vista isométrica del bastidor (`SOPORTE-VIGAS-ISO.png`, actualizar) y vista explosionada con los gabinetes.
-- Interfaces que esta sección cierra (nota [1] de `cap5.tex`):
-  - base de elevación y motorreductor NMRVS40 → largueros superiores (pendiente de la 503: «fijación de la base al chasis»);
-  - gabinetes de potencia y control → largueros laterales; gabinete de batería → travesaños inferiores;
-  - ejes de las ruedas → largueros inferiores. Los motorreductores traseros 42PG-775-67 quedan fuera del bastidor (dato del usuario); sus soportes se tratan en 505.
-
-## 5.4.2 Planteamiento inicial y parámetros de diseño
-
-### Requerimientos de la Tabla de requerimientos (205) que afectan a la estructura
-| Req. | Uso en la estructura |
-|---|---|
-| 1 Geometría (600×600×500 mm, < 20 kg) | Solo referencia (indicación del usuario). Se informa el cumplimiento o el exceso. |
-| 4 Pendiente 16° | Caso de carga de pendiente. |
-| 3 Velocidad 1 m/s / arranque 0.3 m/s² (505) | Caso de carga de arranque. |
-| 6 IP65, 10–45 °C | Lo cumplen los gabinetes; la estructura los soporta y les da sombra (606 supone gabinetes protegidos de la radiación directa). |
-| 2 Altura ≥ 1300 mm | La altura del bastidor fija $z_p$ de la 503 → recalcular las alturas de 904 y 1313.6 mm. |
-
-### Tabla de parámetros (formato: Parámetro | Símbolo | Valor | Fuente)
-| Parámetro | Valor | Fuente / estado |
-|---|---|---|
-| Envolvente del chasis | 500 × 400 × 260 mm | Ensamble (usuario) |
-| Distancia entre ejes / vía | 450 / 380 mm | 505 |
-| Posición de los ejes | centrados en el largo (25 y 475 mm) | **SUPOSICIÓN** |
-| Pivote actuado de elevación | 54 mm de la cara trasera | 503 (`parametros_elevacion`) |
-| Separación de las placas de la base | 238.9 mm | 503 |
-| Masa de elevación + orientación | 10.87 kg (4.33 kg móviles) | 503, memoria 12 |
-| Gabinetes potencia y control | Ensto Cubo S 175×250×100, lados largos, tapa afuera | cap. 6 |
-| Gabinete de batería | Ensto Cubo D 120×200×86, centrado en el piso | cap. 6 |
-| Masa de cada gabinete con contenido | 1.5 kg | **SUPOSICIÓN** — falta la masa del catálogo Ensto |
-| Batería | 1.56 kg + 0.6 kg del gabinete | 606 + **SUPOSICIÓN** |
-| Motorreductor 42PG-775-67 (×2, eje trasero, fuera del bastidor) | 0.8 kg c/u; reductor 53.5 mm + motor 66.5 mm + 22 mm de eje = 142 mm; cuerpo Ø42; brida Ø26 con 4×M4 en Ø35; eje Ø8 | Hoja de datos E-S Motor (plano); la masa figura en la página web de donde se descargó el PDF, citar como parte del PDF (dato del usuario) |
-| Tuerca en T M5 | 684 N última; admisible 351 N ($n_u = 1.95$) | Valor adoptado por indicación del usuario, el mismo de 503 (Ooznest) |
-| Placa en L 4 agujeros | 2 mm de espesor, 60×60 mm, Ø5.5 a 20 mm, 40 g | Probots, confirmado por el usuario |
-| Perfil 2020: $I_x = I_y$ | 6988 mm⁴ | Naylamp (catálogo V-slot) |
-| Perfil 2020: área, $J$, masa lineal | 160 mm², 1000 mm⁴, 0.49 kg/m | **SUPOSICIÓN** — Naylamp no los publica |
-| 6063-T5: $F_{ty}$, $E$, $G$ | 110 MPa, 69.6 GPa, 26.2 GPa | Aluminum Design Manual |
-| Admisible ($n_y = 1.65$) | 66.7 MPa | mismo criterio que 503 |
-| Factor dinámico vertical $k_d$ | 2.0 | **SUPOSICIÓN** (fuente 5, indicada por el usuario) |
-| Obstáculo bajo una rueda | 20 mm | **SUPOSICIÓN** (fuente 5) |
-
-### Suposiciones del modelo (lista numerada, como en 505)
-1. Uniones rígidas (las escuadras reales son semirrígidas → el modelo sobreestima la rigidez).
-2. Ruedas y neumáticos rígidos, sin suspensión.
-3. Las cargas de los gabinetes llegan a los largueros como cargas puntuales en 4 puntos.
-4. La elevación se representa por su peso y el momento de la parte móvil, aplicados como un par vertical sobre los largueros de elevación (entre x = 54 y 110 mm).
-
-## 5.4.3 Planteamiento estático
-
-- Modelo: pórtico espacial, método de rigidez directa con vigas 3D de 12 GDL (Shigley: deflexión y rigidez; problemas estáticamente indeterminados). Malla: 54 nodos y 62 elementos.
-- Apoyos: z en las 4 ruedas, x en las traseras (tracción) e y en las delanteras.
-- Casos de carga:
-  - **LC1** estático, θ = 15° (la parte móvil está más adelantada → mayor momento);
-  - **LC2** LC1 × $k_d$ (marcha sobre irregularidades);
-  - **LC3** pendiente de 16° + arranque a 0.3 m/s²;
-  - **LC4** una rueda delantera sobre un obstáculo (ruedas rígidas → la diagonal opuesta se descarga y el robot queda sobre 3 ruedas).
-- Pendiente para la próxima versión: viento lateral con θ máx. (±127.6 N en la base, 503) y la combinación pendiente + viento.
-- Figuras a preparar: esquema del pórtico con nodos, cargas y apoyos; DCL de cada caso.
-
-### Resultados de la primera pasada (`memoria_01_bastidor.m`)
-| Caso | σ máx [MPa] | FS (vs 66.7) | Flecha máx [mm] | Pitch en la base [°] | Rz RI / RD / FI / FD [N] |
-|---|---|---|---|---|---|
-| LC1 | 12.6 | 5.3 | 0.31 | 0.127 | 48.6 / 48.6 / 44.8 / 44.8 |
-| LC2 | 25.2 | 2.6 | 0.62 | 0.254 | 97.2 / 97.2 / 89.5 / 89.5 |
-| LC3 | 7.1 | 9.4 | 0.17 | 0.058 | 68.7 / 68.7 / 21.0 / 21.0 |
-| LC4 | 12.9 | 5.2 | 0.77 | 0.080 | 3.8 / 93.4 / 89.5 / 0 |
-
-- Elemento crítico (LC1–LC4): el larguero de elevación entre x = 110 y 250 mm, justo delante de la base.
-- Rigidez torsional del bastidor: ≈ 150 N·m/°. Basta **0.75 mm** de desnivel para descargar una rueda. Con $J$ tres veces menor, los resultados cambian menos de un 6 %.
-- **Decisión (usuario):** no se agrega eje basculante ni suspensión; se acepta que en terreno irregular el robot se apoye en 3 ruedas. La estructura se verifica con el caso LC4 (rueda levantada, bastidor rígido). Se declara como limitación; para 505, una rueda motriz puede quedar con ≈ 4 N y perder tracción en ese instante (el comentario de 505 sobre la suposición de cuerpo rígido: válida para la estructura, no para la tracción).
-- Uniones (ver 5.4.4): en las 8 esquinas, el mayor momento es 4.6 N·m (LC4) y el mayor cortante 62 N (LC2). El máximo de la malla (17.6 N·m, LC2; 295 N) está en el nudo donde se aplica la carga de la base de elevación, no en una esquina.
-- Pitch: el giro estático de 0.13° en la base es un desfase constante, que se puede calibrar. Compararlo con el criterio de pitch de la 502 (≥ 0.2° medible) solo si el usuario lo acepta como criterio.
-
-## 5.4.3b Distribución de componentes y acoples a las vigas
-
-Figura: `Recursos/Imagenes/ImagenesDisenoMecanico/ESTRUCTURA_DISTRIBUCION.png` (planta y lateral, medidas en mm). Origen: cara trasera, lado izquierdo, cara inferior del bastidor.
-
-### Posiciones (envolventes de las fichas; sin modelo 3D)
-| Componente | Volumen | Posición (x · y · z) | Acople a las vigas |
-|---|---|---|---|
-| Gabinete de potencia, Cubo S | 250 × 100 × 175 | x 90–340 · y 20–120 · z 20–195 | Tapa hacia afuera; cuatro tornillos M5 con tuercas en T al larguero inferior y al superior del lado izquierdo (dos y dos). |
-| Gabinete de control, Cubo S | 250 × 100 × 175 | x 90–340 · y 280–380 · z 20–195 | Igual, en el lado derecho. |
-| Batería en Cubo D | 200 × 120 × 86 | x 150–350 · y 140–260 · z 20–106 | Apoyado sobre los dos travesaños inferiores (x = 150 y 350), con cuatro tornillos M5; apoyo en cuatro puntos. |
-| Motorreductor 42PG-775-67 (×2) | Ø42 × 120 (+22 de eje) | Eje en x = 50, z ≈ 41 · y: 20–140 (izq.) y 260–380 (der.) | Brida (centrador Ø26, 4 × M4 en Ø35) a una placa de 4 mm de 6061-T6 atornillada con tuercas en T al travesaño del eje trasero y al larguero inferior; el cuerpo se apoya sobre el travesaño. |
-| Servomotor RDS3225 (×2), 40 × 20 × 40.5 (con soporte en U 64 × 55.6) | | En los extremos del travesaño delantero, y = −60 y 460 | Soporte en U atornillado a una placa sobre el extremo del travesaño; el pivote (505) queda vertical. |
-| Base de la elevación | 503 | Postes y placas sobre los largueros de elevación, y = 80.5 y 319.5 | Ver 503 (escuadras de tope y tuercas en T). |
-
-No hay interferencia entre los gabinetes (y 20–120 y 280–380), la batería (y 140–260) y los motores, que quedan detrás de los gabinetes (x < 90). Libre: x 350–480 entre el gabinete y la cara delantera.
-
-### Hallazgos que cambian otras secciones
-1. **La vía de 380 mm de la 505 no cabe.** El bastidor mide 400 mm de ancho y las ruedas (huella de 55 mm) quedan fuera de él. Con el plano de cada rueda a 100 mm de la cara lateral (**decidido**: s = 100 mm, para que quepan el acople y los dos rodamientos del semieje), la vía pasa a 600 mm y el ancho total a 655 mm. Hay que recalcular en 505 el ángulo de Ackermann y el radio de giro (dependen de la vía) y el vuelco (la vía crece, mejora).
-2. **Distancia entre ejes de 440 mm, no de 450 mm.** El eje trasero en x = 50 mm (el motor libra el poste de la esquina) y el delantero en el poste delantero (x = 490 mm).
-3. **Los ejes son travesaños de 2020 que sobresalen de cada lado hasta la cara interior de la rueda** (en el modelo, s = 100 mm: largo de 600 mm; uno atrás y el delantero ya existente). Si la rueda se apoyara en los largueros laterales, la carga excéntrica los torcería: con el área torsional supuesta, FS = 0.81 en el caso dinámico. Con los travesaños en voladizo y s = 100 mm, FS ≥ 1.7 (caso dinámico; la fuerza se aplica en el plano de la rueda, lo que es conservador). Es la única pieza que agrego respecto al bastidor original.
-4. **Despeje al suelo.** El eje de las ruedas (Ø200) queda a 41 mm sobre la cara inferior del bastidor, por lo que el bastidor queda a unos 59 mm del suelo . Esto fija $z_p$ de la 503.
-5. **Centro de gravedad y reparto de masa (sin ruedas): 21.4 kg** (`memoria_05_masas_cg.m`). El CG longitudinal queda a 223 mm de la cara trasera, es decir, a 173 mm del eje trasero (la 505 supone 225 mm desde el eje trasero con 450 mm de distancia entre ejes), con 61 % de la carga en el eje trasero. Las ruedas completas (neumático, rin, cubo) no tienen masa definida y no están incluidas.
-
-### Resultados de la segunda pasada (`memoria_04_distribucion.m`, s = 100 mm)
-| Caso | σ máx [MPa] | FS (vs 66.7) | Flecha máx [mm] | Pitch en la base [°] |
-|---|---|---|---|---|
-| LC1 estático | 19.8 | 3.4 | 0.48 | 0.104 |
-| LC2 dinámico | 39.5 | 1.7 | 0.95 | 0.208 |
-| LC3 pendiente + arranque | 27.2 | 2.5 | 0.43 | 0.017 |
-| LC4 rueda delantera sobre obstáculo | 28.6 | 2.3 | 1.78 | −0.012 |
-
-Masa del bastidor con los dos travesaños de eje: 3.40 kg. El elemento crítico es el larguero lateral inferior entre la esquina y el travesaño del eje trasero (recibe como torsión parte del momento del voladizo); con s = 60 mm el FS mínimo era 2.5.
-
-## 5.4.4 Dimensionamiento de componentes
-
-1. **Largueros de elevación**: flexión y flecha (tabla Parámetro | Valor calculado | Valor asignado).
-2. **Postes**: compresión y pandeo (Shigley, columnas). Esfuerzo bajo; verificar por completitud.
-3. **Uniones de esquina**: momento y cortante del modelo en cada nudo → fuerza por tornillo M5 y por tuerca en T.
-   - Placa en L de 4 agujeros, 6063-T5, 60 × 60 × 2 mm, agujeros de Ø5.5 a 20 mm (Probots).
-   - Alternativas de Naylamp: bracket L universal (3 mm, M5×8) y placa de unión en L de 5 agujeros (6105-T5, 60 × 60 × 4 mm, M5×10).
-   - Resultado de `memoria_02_uniones.m` (supone dos tuercas por rama a 20 mm y el momento de la placa repartido en dos ramas, ambas suposiciones): en las esquinas, 115 N por tuerca en el caso crítico (LC4) frente a 351 N admisibles, FS = 3.0. Basta una placa L de 4 agujeros por esquina.
-   - Tuerca de inserción M5 (Ooznest DIN-20-M5, acero niquelado). **La página guardada no muestra la capacidad de 684 N que usa la 503**: falta la pestaña de especificaciones o el dibujo.
-   - Tornillos ISO 4762 / A2-70: tracción y cortante (Shigley, uniones atornilladas).
-4. **Travesaños de la batería** y **soportes de los gabinetes** (flexión local).
-5. **Fijación de la base de elevación al chasis** (pendiente de la 503).
-6. **Presupuesto de masa del robot completo** y **centro de gravedad** → valores de $h_{cm}$ y $L_{cm}$ para la 505.
-   - Bastidor: 6.12 m de perfil ≈ 3.0 kg (con la masa lineal supuesta) + uniones.
-   - Suma parcial: 10.87 + 3.0 + 3.0 + 2.16 ≈ 19 kg **sin** ruedas, motores, servos ni cubierta → supera los 20 kg del Req. 1 (solo referencia). La 505 usa 25 kg.
-
-## 5.4.4b Acople de los motorreductores traseros (`memoria_06_acople_motor.m`)
-
-**Soporte (uno por motor):** pieza en L mecanizada de 6061-T6, de 4 mm.
-- *Ala vertical* (x 20–86, z 20–70, y 20–24): lleva el agujero de Ø26 H7 para el centrador de la brida (Ø26 −0.05, plano del fabricante) y los cuatro agujeros de Ø4.5 de los M4 (4 × M4 en Ø35, 5 mm de profundidad de rosca en el reductor).
-- *Ala horizontal* (y 0–24): apoya sobre la cara superior del larguero trasero, del travesaño del eje y del larguero delantero, con tres M5 y tuercas en T en la ranura superior (y = 10; x = 30, 50 y 70).
-- El ala vertical termina en x = 86 para dejar 4 mm de holgura al gabinete (empieza en x = 90).
-- El motor (Ø42) apoya además sobre el travesaño (el eje queda a 41 mm, ver 5.4.3b).
-
-**Cargas:** par de reacción de 6.75 N·m (límite de corriente, 505), peso del motor de 0.8 kg × $k_d$ = 2 a 60 mm de la brida.
-
-| Verificación | Carga | Capacidad | FS |
-|---|---|---|---|
-| Tornillos M4 de la brida, cortante | 96.4 N por tornillo (11.0 MPa) | $0.577 S_y$ con A2-70 (450 MPa) | 23.6 |
-| Aplastamiento del agujero de la placa | 5.4 MPa | 145 MPa ($F_{ty}/1.65$) | 27 |
-| Tuerca en T más cargada | 128 N (96 N por el par y 31 N por el peso) | 351 N (684 N / 1.95) | 2.7 |
-
-**Suposiciones de esta verificación:** ala horizontal rígida; el borde del ala es el pivote del par; el peso se reparte por igual entre las tres tuercas con 10 mm de brazo; tornillería M4 de acero inoxidable A2-70, y el área de esfuerzo del M4 de Shigley (8.78 mm²).
-
-**Pendiente:** el cortante de las tuercas en T no interviene porque el par se resuelve con fuerzas verticales de las tuercas y apoyo del ala (como en 503); el material del reductor no está publicado, por lo que no se verifica la rosca M4 de 5 mm de profundidad.
-
-## 5.4.4c Soporte de los servomotores de dirección (`memoria_07_soporte_servo.m`)
-
-**Soporte (uno por servo):** silla en U de 6061-T6 de 4 mm que abraza el extremo del travesaño delantero, con una cuña de 15° para que el servo quede coaxial con el pivote inclinado (decisión de 505: neumático delantero de 30 mm + KPI 15°; pivote en y = −73 mm). Placa superior para la base del servo (40 × 20 mm, soporte en U del fabricante de 64 × 55.6 mm) y dos labios laterales apoyados en las caras del perfil; dos M5 con tuercas en T en la ranura superior (y = −65 y −45 mm, con el extremo del travesaño en y = −70).
-
-**Cargas:** par de bloqueo de 2.35 N·m (6.5 V, tabla de 505) alrededor del eje vertical. Como los dos M5 están alineados con la ranura, el par no puede reaccionarse con ellos; lo toman los labios como par de fuerzas con 40 mm de brazo (suposición). La carga vertical de la rueda (39.6 N estática, 79.3 N con $k_d$ = 2, modelo 04) se transfiere por apoyo del casquillo del pivote contra el extremo del travesaño, sin tracción en las tuercas; eso depende del diseño de la mangueta en 505.
-
-| Verificación | Carga | Capacidad | FS |
-|---|---|---|---|
-| Fuerza en cada labio | 58.8 N | -- | -- |
-| Flexión en la raíz del labio (4 mm, 10 mm de largo de contacto) | 22.0 MPa | 145 MPa ($F_{ty}$/1.65) | 6.6 |
-| Presión de contacto labio-perfil | 0.59 MPa | -- | -- |
-
-**Suposiciones:** 40 mm de brazo entre labios, 10 mm de largo de contacto por labio y apoyo a 10 mm de altura.
-
-### Inconsistencias de geometría que esto deja al descubierto (para 505)
-1. **El travesaño no puede llegar al plano de la rueda.** Con s = 100 mm la huella de 55 mm ocupa y = −127.5 a −72.5; el extremo del travesaño debe quedar en y ≈ −70 (el modelo 04 aplica la fuerza en y = −100, por lo que el brazo de la rueda es 100 mm en lugar de ≈ 50 a 70 mm: conservador).
-2. **El radio de frotamiento de 505 (15 mm) no es compatible con la rueda.** El pivote vertical debe quedar por dentro de la cara interior de la rueda (media huella de 27.5 mm + 12 mm de holgura): $e$ ≈ 40 mm. Aumenta el torque de pivoteo y el del servo (505).
-3. **Espacio para el semieje trasero (resuelto con s = 100 mm).** Entre la cara exterior del bastidor y la cara interior de la rueda quedan 72.5 mm; el eje del motor termina en y = −2 mm, y quedan unos 70 mm para el acople y los dos rodamientos (acople ≈ 25 mm y dos rodamientos de 8 mm: dimensiones supuestas).
-
-## 5.4.5 Selección de componentes
-
-1. **Perfil estructural**: rehacer la tabla con datos citados (Naylamp para 2020/2040; para la opción de tubo, un proveedor de tubo cuadrado). Corregir la inconsistencia del tubo de 20×20×1.5 (la masa corresponde a 1.5 mm y la inercia a 2 mm).
-2. **Uniones**: comparar el bracket L interno, la placa L externa de 4–5 agujeros y el conector de esquina de aluminio maquinado (Naylamp / Probots).
-3. **Cubierta**: material (chapa de aluminio 5052-H32, ya usada en 503, frente a una impresa en 3D, ambas de la matriz morfológica del cap. 3). Función: sombra para los gabinetes (606) y protección mecánica. Sin clasificación IK por ahora.
-
-## 5.4.6 Simulación y validación
-
-- FEA del bastidor (estático) en LC2 y LC4, comparado con la memoria (Shigley, elemento finito: condiciones de borde y convergencia de malla).
-- Sensibilidad a la rigidez de las uniones (rígidas frente a articuladas en un eje).
-
-## 5.4.7 Resumen
-
-- Tabla de verificaciones (solo con los criterios que establece el texto; «--» donde no haya criterio).
-- Limitaciones: uniones rígidas, ruedas rígidas, $k_d$ y obstáculo supuestos, propiedades del perfil sin fuente.
+- Función: soportar y unir elevación (503, con orientación encima), tracción y dirección (505), gabinetes electrónicos y batería, y transmitir todas las cargas al suelo por las cuatro ruedas.
+- Arquitectura optimizada:
+  1. Bastidor espacial de perfil **Alux V-slot 2020** (EN-AW 6063-T66, verificado conservadoramente como 6063-T5 ADM) de envolvente **$500 \times 400 \times 260\text{ mm}$** (longitud total de corte **$6.32\text{ m}$**, masa de perfiles **$2.71\text{ kg}$**).
+  2. Dos largueros superiores de elevación ($y = 80.5$ y $319.5\text{ mm}$, separación $238.9\text{ mm}$), dos travesaños inferiores de batería ($x = 150, 350\text{ mm}$) y un **travesaño trasero interior enrasado** ($x = 50\text{ mm}$, $z = 0\text{--}20\text{ mm}$).
+  3. **Soportes monolíticos traseros de rodamientos y placa puente de $6\text{ mm}$** (6061-T6, **una sola pieza** por lado; despeje trasero **$53\text{ mm}$**, despeje bajo largueros **$59\text{ mm}$**).
+  4. **Soportes de pivote delantero soldados en acero AISI 1018 HR** (**290 g B-Rep/lado**, 9 subpiezas soldadas con filete $h = 3\text{ mm}$ AWS E70XX sobre mandril guía único y mecanizadas post-soldadura): alma esbelta de $24 \times 4 \times 234\text{ mm}$ ($z = -4\text{ a }230\text{ mm}$), labio inferior $24 \times 20 \times 4\text{ mm}$, 2 brazos diagonales $16 \times 6\text{ mm}$ perpendiculares al eje del pivote ($15.1^\circ$), 2 pestañas tope soldadas con tornillos regulables `M4 × 25` a $\pm 36^\circ$, 2 cilindros torneados coaxiales ($\varnothing 14 \times \varnothing 8\text{ H7} \times 12$ y $\varnothing 18 \times \varnothing 12\text{ H7} \times 12\text{ mm}$) y puente superior del servo ($44 \times 18 \times 4\text{ mm}$, $2 \times \text{M4}$ y $2 \times \varnothing 3\text{ H7}$ guía). Fijados con $5 \times \text{M5}\times 10\text{ ISO 4762}$ estándar + tuercas en T ($z = 10, 60, 110, 175, 215\text{ mm}$).
+  5. **Soportes de motor en L** (6061-T6 de $4\text{ mm}$), **soportes de gabinetes en L** (5052-H32 de $3\text{ mm}$) y **placa base de batería** (5052-H32 de $4\text{ mm}$).
+  6. Uniones: 44 escuadras L internas (`Naylamp ID 467`), 8 placas L externas en las caras delantera/trasera (`Probots PRO5665`), tornillería ISO 4762/10642 y 152 tuercas en T M5 (`Ooznest`, misma referencia de 503).
 
 ---
 
-## Qué falta para cerrar el 504
-**Datos que nadie ha definido todavía (suposición en el cálculo)**
-1. Constante de torsión $J$, área y masa lineal del perfil 2020 (fuente de proveedor). Con $J$ tres veces mayor, la torsión deja de ser crítica incluso con la rueda apoyada en los largueros.
-2. Masa de los gabinetes Ensto (1.5 kg supuestos) y de las ruedas completas.
-3. **Decidido (usuario, 2026-11-18):** vía de 600 mm (s = 100 mm), distancia entre ejes de 440 mm y despeje de ≈59 mm. Falta propagarlo: 503 ($z_p$ y las alturas de 904 y 1313.6 mm) y 505 (Ackermann, radio de giro, vuelco, $h_{cm}$ y $L_{cm}$ = 173 mm desde el eje trasero).
+## 5.4.2 Planteamiento inicial y parámetros de diseño
 
-**Verificaciones que no se han hecho**
-4. Fijación de la base de elevación al chasis (pendiente de la 503): el nudo de carga llega a 17.6 N·m.
-5. ~~Soportes de los motores~~ — hecho en 5.4.4b (FS mínimo 2.7 en la tuerca en T); falta solo la rosca M4 del reductor (material no publicado).
-6. ~~Soporte del servomotor~~ — hecho en 5.4.4c; falta el diseño de la mangueta y el pivote en 505.
-7. ~~Decidir s~~ — decidido s = 100 mm (ver 5.4.4c). Falta confirmar con el acople y los rodamientos que se elijan en 505.
-8. Pandeo de los postes y verificación del larguero de elevación por separado (comparación con la memoria).
-9. Validación por elementos finitos del bastidor (5.4.6).
-10. Cubierta (sin IK): material y geometría; protección de los motores contra el polvo (pendiente de la 505).
-11. Con todo lo anterior, el presupuesto final de masa del robot con ruedas y el CG vertical (la memoria 05 solo da el longitudinal).
+| Parámetro | Valor | Fuente / estado |
+|---|---|---|
+| Envolvente exterior del bastidor | $500 \times 400 \times 260\text{ mm}$ | Geometría del subsistema |
+| Batalla $L$ / vía $b_w$ / entre pivotes $b_{\text{piv}}$ | $440$ / $600$ / $546\text{ mm}$ | Ejes en $x = 50, 490\text{ mm}$; $s = 100\text{ mm}$ |
+| Despeje al suelo | $59\text{ mm}$ bajo largueros / $53\text{ mm}$ bajo puente trasero | Ruedas Ø200, eje en $z = 41\text{ mm}$ |
+| Masa de elevación + orientación | $10.874\text{ kg}$ ($4.33\text{ kg}$ móviles); $h_{CM} = 330\text{ mm}$ del suelo | 503 (`memoria_12`); $h_{CM}$ usuario (**SUJETO A CAMBIO**) |
+| Cargas de viento de elevación (503) | Par vertical $\pm 127.6\text{ N}$ en largueros de elev. + $50.5\text{ N}$ lateral | 503 (NTE E.020, $75\text{ km/h}$, $C = 1.5$) |
+| Gabinetes potencia y control (×2) | Ensto Cubo S **`SPCP182510G`** ($175 \times 250 \times 100\text{ mm}$, policarbonato, **$0.745\text{ kg}$**) | Catálogo Ensto (masa vacía exacta; $+0.755\text{ kg}$ contenido estimado $= 1.50\text{ kg}$ c/u) |
+| Gabinete de batería | Ensto Cubo D **`DABP122009G`** ($120 \times 200 \times 86\text{ mm}$, ABS, **$0.344\text{ kg}$**) | Cap. 6 (`606_energia.tex`) + Ensto ($1.560 + 0.344 = \mathbf{1.904\text{ kg}}$ exactos) |
+| Perfil Alux V-slot 2020 | $A = 162.10\text{ mm}^2$, $I_x = I_y = 6531\text{ mm}^4$, $W_x = W_y = 668.8\text{ mm}^3$, $0.429\text{ kg/m}$ | Ficha Alux Profile 2020 (STEP: $I = 6530.1\text{ mm}^4$) |
+| Constante torsional $J$ y módulo $W_t$ | **$J = 896.3\text{ mm}^4$**, **$W_t = 81.7\text{ mm}^3$** | Calculados exactamente (Prandtl 2D doblemente conexo) del archivo `.STEP` de Alux 2020 |
+| Aluminio 6063-T5 (bastidor, conservador) | $F_{ty} = 110\text{ MPa}$, $E = 69.6\text{ GPa}$, $G = 26.2\text{ GPa}$, $F_{\text{adm}} = 66.7\text{ MPa}$ ($n_y = 1.65$) | Aluminum Design Manual (conservador frente a 6063-T66 $R_{p0.2} \ge 200\text{ MPa}$) |
+| Aluminio 6061-T6 (soportes mecanizados) | $F_{ty} = 240\text{ MPa}$, $F_{\text{adm}} = 145.5\text{ MPa}$ ($n_y = 1.65$) | Aluminum Design Manual |
+| Acero soldable AISI 1018 HR (`F2`, `K1`) | $S_y = 220\text{ MPa}$, $S_{ut} = 400\text{ MPa}$, $E = 207\text{ GPa}$, $\rho = 7.85\text{ g/cm}^3$ | Shigley (rango óptimo soldable UNS G10140–G10230) |
+| Soldadura de filete (AWS E70XX / ER70S-6) | $S_{ut,e} = 482\text{ MPa}$, $\tau_{\text{adm}} = \min(0.30\,S_{ut,e},\,0.40\,S_y) = \mathbf{88.0\text{ MPa}}$ | AISC / Shigley (garganta $0.707\,h$, $h = 3\text{ mm}$) |
+| Tuerca en T M5 | $684\text{ N}$ última; **$350.8\text{ N}$** admisible ($n_u = 1.95$) | Ooznest (`ooznest_tnut`), misma referencia que 503 |
+| Ruedas (×4) | Ø200 × **40 mm**, **$0.75\text{ kg}$** c/u, núcleo $10\text{ mm}$, Ø25, $4 \times$ M4 PCD 40 | Dato del usuario (`% PLACEHOLDER` ref.: Shepherd Hardware `9613`, sin cambiar dimensiones) |
+| Factor dinámico $k_d$ y obstáculo | $k_d = 2.0$, $h_{\text{obst}} = 20\text{ mm}$ | **SUPOSICIÓN** de diseño |
 
+---
 
-## Armado para el modelo 3D (2026-11-18)
+## 5.4.3 Análisis estructural del bastidor (`memoria_08_soporte_pivote_poste.m`)
 
-Planos, BOM y vistas en `Calculos&Simulaciones/SubsistemaEstructura/Planos/` (generados por `generar_ensamble.py` y `generar_piezas.py`).
+Modelo 3D de pórtico espacial (60 nodos, 65 elementos V-slot 2020 + enlaces rígidos de los soportes delanteros y monolíticos traseros), con $J = 896.3\text{ mm}^4$ y $W_t = 81.7\text{ mm}^3$ del `.STEP` y la masa suspendida real completa (**$24.43\text{ kg}$**, masa total con ruedas **$27.43\text{ kg}$**).
 
-- **Topología:** largueros exteriores E1 de 500 mm continuos (arriba y abajo), postes E2 de 220 mm entre ellos, travesaños E3 de 360 mm entre largueros, largueros de elevación E4 de 460 mm entre los travesaños superiores. Total de perfil: 7020 mm.
-- **Travesaños de eje bajo los largueros (cambio):** E5 (540 mm) y E6 (520 mm) pasan por debajo de los largueros inferiores (z = −20 a 0) para ser continuos y trabajar a flexión; con el bastidor en un mismo nivel no podían cruzar los largueros sin cortarse. Despeje bajo E5 y E6: 39 mm. El modelo 04 los tiene en el plano de los largueros; el cambio no se ha recalculado.
-- **Gabinetes:** cada Cubo S se atornilla por su fondo a la pared del soporte F3 (plantilla de Ensto pendiente); la base de F3 se atornilla al larguero inferior y apoya sin tornillos en el travesaño de batería, porque ahí quedaría bajo el gabinete.
-- **Batería:** placa F4 de 4 mm con tornillos avellanados (ISO 10642) a los travesaños de batería, que quedan bajo el Cubo D.
-- **F2 en el poste delantero (decisión del usuario, 2026-11-18).** Se elimina el travesaño delantero en voladizo (E6). Cada F2 es una pieza mecanizada de 6061-T6 en la cara exterior del poste delantero: alma de 6 mm con 4 M5 (tres al poste y uno al larguero inferior), labio bajo el larguero inferior que toma la carga vertical por apoyo, brazo inferior (z = 160) con el pasador fijo Ø8 y brazo superior (z = 210) con el buje Ø12 y la base del servo a 15°. Ambos brazos quedan sobre la rueda (borde superior del neumático en z = 141). Verificación en `memoria_09_soporte_pivote.m`: tuerca en T más cargada 88 N frente a 351 N (FS 4.0), brazos con FS ≥ 36, labio con FS 31. El bastidor con este apoyo (`memoria_08_soporte_pivote_poste.m`) mantiene el FS mínimo de 1.69 (lado trasero). Perfil total: 6500 mm.
+| Caso de carga | $\sigma_{\max}$ [MPa] | $\tau_{\max}$ [MPa] | $\text{FS}_{\text{adm}}$ (vs $66.7$) | $n_y$ (vs $110$) | $w_{\max}$ [mm] | Pitch [°] | $R_z$ RI / RD / FI / FD [N] |
+|---|---|---|---|---|---|---|---|
+| **LC1** estático ($\theta = 15^\circ$) | 23.0 | 13.2 | 2.90 | 4.78 | 0.446 | $+0.109$ | 71.7 / 71.7 / 48.4 / 48.4 |
+| **LC2** dinámico ($k_d = 2$) | **46.0** | **26.4** | **1.45** | **2.39** | 0.891 | $+0.218$ | 143.5 / 143.5 / **96.9** / 96.9 |
+| **LC3** pendiente $16^\circ$ + arranque | 28.7 | 16.4 | 2.32 | 3.83 | 0.553 | $+0.079$ | 89.9 / 89.9 / 25.6 / 25.6 |
+| **LC4** obstáculo $20\text{ mm}$ (3 ruedas) | 31.3 | 17.5 | 2.13 | 3.51 | **1.566** | $+0.007$ | 23.3 / 120.2 / **96.9** / 0.0 |
+| **LC5** estático + viento lateral 503 | 29.7 | 16.9 | 2.25 | 3.70 | 0.605 | $+0.109$ | 135.4 / 8.1 / 61.6 / 35.3 |
+| **LC6** pendiente $16^\circ$ + viento lateral 503 | 35.2 | 20.1 | 1.89 | 3.13 | 0.602 | $+0.079$ | **153.6** / 26.3 / 38.8 / 12.4 |
+
+- **Elemento crítico:** tramo del larguero inferior trasero entre el poste ($x = 10$) y el eje trasero ($x = 50\text{ mm}$). Todos los casos cumplen $\sigma_{\max} \le 66.7\text{ MPa}$ (ADM 6063-T5, $n_y \ge 2.39 > 1.65$; en 6063-T66 real de Alux, $n_y \ge 4.35$).
+- **Estabilidad ante viento 503 ($75\text{ km/h}$):** en LC5 y LC6 todas las reacciones $R_z > 0$ (no hay levantamiento ni vuelco).
+- **Rigidez torsional:** $194.4\text{ N}\cdot\text{m}/^\circ$; desnivel de descarga diagonal en LC4: **$1.57\text{ mm}$** (declarado como limitación por carecer de suspensión).
+- **Pandeo de postes 2020 ($L = 220\text{ mm}$, $r_g = 6.35\text{ mm}$):** $\lambda(K=1) = 34.7$, $P_{\text{adm}}(\text{ADM}) = 10\,169\text{ N}$ frente a $P_{\text{comp,max}} = 140.3\text{ N}$ (**$\text{FS}_{\text{adm}} = 72.5$**).
+
+---
+
+## 5.4.4 Dimensionamiento de soportes, uniones y presupuesto de masa
+
+1. **Soporte monolítico trasero (`memoria_11_traccion_trasera.m`):** placa puente $40 \times 6\text{ mm}$ en 6061-T6 ($M = 15.40\text{ N}\cdot\text{m}$, $\sigma = 64.2\text{ MPa}$, **$\text{FS}_{\text{adm}} = 2.27$**); 3 tuercas en T M5 ($y = 10, 40, 70\text{ mm}$, $163.3\text{ N}$ vs $350.8\text{ N}$, **$\text{FS}_{\text{adm}} = 2.15$**); pared exterior de $8\text{ mm}$ ($\sigma = 38.1\text{ MPa}$, **$\text{FS}_{\text{adm}} = 3.8$**).
+2. **Soporte de pivote delantero soldado v3 (`memoria_09_soporte_pivote.m`, cargas unificadas a `29.0 kg`):** subconjunto soldado esbelto en **acero AISI 1018 HR** (**290 g B-Rep/lado** incluyendo pestañas tope) con dos cilindros torneados coaxiales al pivote ($\varnothing 14 \times \varnothing 8\text{ H7} \times 12$ y $\varnothing 18 \times \varnothing 12\text{ H7} \times 12\text{ mm}$ para `GGB BB1012DP4`, separación efectiva $40.45\text{ mm}$), brazos diagonales $16 \times 6\text{ mm}$ ($L_{\text{inf}} = 34.0$, $L_{\text{sup}} = 17.9\text{ mm}$), alma $24 \times 4 \times 234\text{ mm}$, labio $24 \times 20 \times 4\text{ mm}$, puente $44 \times 18 \times 4\text{ mm}$ con $2 \times \varnothing 3\text{ H7}$ guía y 2 pestañas tope con tornillos `M4 × 25` + contratuerca a $\pm 36^\circ$. Mecanizado final de precisión y refrentado a $40.20 \pm 0.05\text{ mm}$ **después de soldar**.
+   - **5 × tuercas en T M5** con tornillos estándar `M5 × 10 ISO 4762` ($z = 10, 60, 110, 175, 215\text{ mm}$): el par superior encajona simétricamente la raíz del brazo superior ($z_{\text{hi,w}} = 193.4\text{ mm}$) repartiendo la tracción ($260.4$ y $234.1\text{ N} + 47.0\text{ N}$ servo $= 307.4\text{ N} \le 350.8\text{ N}$, **$\text{FS}_{\text{adm}} = 1.14$**, $\text{FS}_{\text{ult}} = 2.23$); en vertical dinámico ($R_{\text{din}} = 102.8\text{ N}$) $210.1\text{ N}$ (**$\text{FS}_{\text{adm}} = 1.67$**, $\text{FS}_{\text{ult}} = 3.25$). Holgura al servo `RDS3225`: **$+7.40\text{ mm}$** al alma y **$+4.33\text{ mm}$** al larguero superior.
+   - **Esfuerzos en acero, soldaduras ($h = 3\text{ mm}$, E70XX), `K2` y topes:** alma $\le 40.7\text{ MPa}$ ($\text{FS} \ge 5.4$), brazos diagonales $36.7 / 13.0\text{ MPa}$ ($\text{FS} \ge 5.99$), labio $16.1\text{ MPa}$ ($\text{FS} = 13.70$), soldaduras $18.2 / 10.0\text{ MPa}$ frente a $88.0\text{ MPa}$ (**$\text{FS} = 4.85 / 8.81$**); fijación `K2` ($\varnothing 8\text{ H7/j6}$ + `Loctite 638`): Lamé $159.6\text{ MPa} < 220$, retención $4524\text{ N}$ ($\text{FS} = 46$); tope `M4` a $\pm 36^\circ$ $57.9\text{ MPa}$ ($\text{FS} = 7.78$).
+3. **Soporte de motor en L (`memoria_06_acople_motor.m`):** 6061-T6 de $4\text{ mm}$, ala de $20\text{ mm}$ sobre el larguero inferior ($3 \times$ M5 en $x = 30, 50, 70$): tuerca en T $128\text{ N}$ ($\text{FS}_{\text{adm}} = 2.7$), $4 \times$ M4 cortante ($\text{FS} = 23.6$), aplastamiento ($\text{FS}_{\text{adm}} = 27$).
+4. **Uniones de esquina (`memoria_02_uniones.m`):** 1 placa L externa `Probots` + 3 escuadras internas por esquina ($\text{FS}_{\text{adm}} \ge 3.0$).
+5. **Presupuesto de masa y CG (`memoria_05_masas_cg.m`):**
+   - Masa suspendida (sin ruedas): **$24.43\text{ kg}$**.
+   - **Masa real en orden de marcha** (incluyendo `F2` y `K1` soldados v3 en AISI 1018 HR, piezas mecanizadas, rodamientos SKF/NTN, herrajes, masas exactas Ensto y 4 ruedas de $0.75\text{ kg}$, sin cubierta ni cableado): **$27.43\text{ kg}$** (supera la meta referencial de $20/25\text{ kg}$, aceptado por el usuario).
+   - **Masa de diseño adoptada para 505** (con margen de $+1.57\text{ kg}$ para cubierta y cableado): **$29.0\text{ kg}$**.
+   - **CG global:** $L_{cm} = 183.4\text{ mm}$ desde el eje trasero ($58.3\%$ atrás / $41.7\%$ adelante), $h_{cm} = 217.7\text{ mm}$ desde el suelo.
+
+---
+
+## 5.4.5 Selección de componentes
+
+- **Perfil estructural:** tabla comparativa actualizada con **V-slot 2020 Alux** ($0.429\text{ kg/m}$, $I = 6531\text{ mm}^4$, $J = 896\text{ mm}^4$) frente a **V-slot 2040** ($I_x = 48\,163\text{ mm}^4$, $I_y = 12\,305\text{ mm}^4$, catálogo V-slot) y perfil $3030$. Se elige V-slot 2020 por menor masa, compatibilidad con 503 y suficiencia estructural ($\text{FS}_{\text{adm}} \ge 1.45$).
+- **Uniones:** escuadras L internas + placas L externas 4 agujeros (`Probots`) + tuercas en T M5 (`Ooznest`).
+- **Cubierta:** chapa de aluminio 5052-H32 (sombra térmica para gabinetes Ensto según 606; sin clasificación IK).
+
+---
+
+## 5.4.6 Simulación y validación (FEA recomendada)
+
+Piezas más simples y cruciales para validar por elementos finitos en 504:
+1. **Bastidor V-slot 2020 completo** en **LC2** (dinámico $k_d = 2$) y **LC4** (obstáculo $20\text{ mm}$), validando contra `memoria_08` (esfuerzo máximo en larguero trasero $46.0\text{ MPa}$ y deflexión $0.89 / 1.57\text{ mm}$).
+2. **Soporte monolítico trasero (puente + alojamiento)** bajo $R_z = 154\text{ N}$ + $M_{\text{lat}} = 6.13\text{ N}\cdot\text{m}$ (valida concentración en radio de transición entre placa puente de $6\text{ mm}$ y pared del alojamiento).
+3. **Soporte de pivote delantero soldado (`F2`, AISI 1018 HR, alma $24 \times 4\text{ mm}$, $5 \times$ M5)** bajo LC-C2 (valida el contacto unilateral contra el poste, el reparto en $z = 175, 215\text{ mm}$ y los cordones de filete $h = 3\text{ mm}$).
+
+---
+
+## 5.4.7 Pendientes menores antes de redactar `.tex`
+- Verificar plantilla de agujeros de fijación de `SPCP182510G` y `DABP122009G` en el catálogo Ensto (págs. 66–67 y 69) para el modelo 3D.
+- Ejecutar FEA en SolidWorks/ANSYS de las piezas listadas en 5.4.6.
+- Propagar altura final del bastidor ($z_p$) a la sección 503 si cambia el despeje ($59\text{ mm}$ actual).

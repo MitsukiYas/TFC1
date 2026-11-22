@@ -1,21 +1,19 @@
-﻿Item,Descripción,Uso,Cantidad,Fuente,Tipo
-E1,"Perfil V-slot 2020, 6063-T5, corte 500 mm",Larguero exterior (inferior y superior),4,Naylamp (catálogo V-slot),"Estándar, corte"
-E2,"Perfil V-slot 2020, corte 220 mm",Poste,4,Naylamp,"Estándar, corte"
-E3,"Perfil V-slot 2020, corte 360 mm","Travesaño de extremo (4) y de batería (2, centros en x = 150 y 350)",6,Naylamp,"Estándar, corte"
-E4,"Perfil V-slot 2020, corte 460 mm",Larguero de elevación (centros en y = 80.5 y 319.5),2,Naylamp,"Estándar, corte"
-E5,"Perfil V-slot 2020, corte 540 mm","Travesaño del eje trasero, bajo los largueros (y de −70 a 470)",1,Naylamp,"Estándar, corte"
-F1,"Soporte de motor en L, 6061-T6, 4 mm","Brida del 42PG al larguero inferior (izquierdo y derecho, simétricos)",2,Propia,Plano F1
-F2,"Soporte del pivote y del servo, 6061-T6 mecanizado","Cara exterior del poste delantero: pasador del pivote (brazo inferior), buje y servo (brazo superior); izquierdo y derecho, simétricos",2,Propia,Plano F2
-F3,"Soporte de gabinete en L, 5052-H32, 3 mm","Cubo S sobre el larguero inferior y el travesaño de batería (izquierdo y derecho, simétricos)",2,Propia,Plano F3
-F4,"Placa base de batería, 5052-H32, 4 mm",Cubo D sobre los travesaños de batería,1,Propia,Plano F4
-N1,"Escuadra L universal simple 20×20×14.5, 3 mm","Uniones internas: 3 por esquina (24), 2 por extremo de E3 de batería y de E4 (16), 2 por cruce de E5 con larguero (4)",44,Naylamp (ID 467),Estándar
-N2,"Placa de unión L de 4 agujeros 60×60×2, 6063-T5",Refuerzo exterior de esquina,8,Probots,Estándar
-N3,Tornillo M5×8 de bajo perfil,Escuadras N1 (2 por escuadra),88,Naylamp (ID 474),Estándar
-N4,Tornillo M5×10,"Placas N2 (32), F1 (6), F3 (6)",44,Naylamp (ID 475),Estándar
-N5,"Tuerca en T de inserción M5, acero niquelado",Una por tornillo M5,144,Naylamp (ID 599),Estándar
-N6,"Tornillo M4×8 de cabeza cilíndrica, ISO 4762, A2-70",Brida del motor a F1 (4 por motor),8,ISO 4762,Estándar
-N8,"Tornillo M5×10 de cabeza avellanada, ISO 10642",Placa F4 a los travesaños de batería,4,ISO 10642,Estándar
-N9,"Tornillo M5×12 de cabeza cilíndrica, ISO 4762, A2-70",F2 al poste y al larguero inferior (4 por pieza),8,ISO 4762,Estándar
-N7,Tapa de extremo 2020,Extremos expuestos de E5,2,Naylamp (ID 472),Estándar
-P1,Tornillería de los gabinetes a F3 y F4,Según la plantilla de fijación de Ensto,0,Pendiente,Pendiente
-P2,Tornillería del soporte del servo a F2,Según el soporte en U del RDS3225,0,Pendiente,Pendiente
+﻿Pieza,Descripción,Uso,Cantidad,Fuente,Tipo
+Larguero exterior,"Perfil V-slot 2020 (Alux 6063-T66 / 6063-T5), corte 500 mm",Largueros inferiores y superiores (y = 0 y 380),4,Alux Profile 2020 (0.429 kg/m),"Estándar, corte"
+Poste de esquina,"Perfil V-slot 2020, corte 220 mm",Cuatro esquinas verticales (z = 20 a 240),4,Alux Profile 2020,"Estándar, corte"
+Travesaño interior,"Perfil V-slot 2020, corte 360 mm","Extremos sup./inf. (4), batería en x = 150 y 350 (2), eje trasero enrasado en x = 50 (1)",7,Alux Profile 2020,"Estándar, corte"
+Larguero de elevación,"Perfil V-slot 2020, corte 460 mm",Base del subsistema de elevación (y = 80.5 y 319.5),2,Alux Profile 2020,"Estándar, corte"
+Soporte de motor en L,"Aluminio 6061-T6 mecanizado, 4 mm (66 × 20 × 50 mm)","Brida del NFP-42GP-775-EN sobre el larguero inferior (izq. y der., simétricos)",2,Propia,Plano F1_soporte_motor
+Soporte monolítico trasero,Aluminio 6061-T6 monolítico (puente 148×40×6 + alojamiento 46×40×61),Una sola pieza: aloja 2 × SKF 6001-2RS y ancla al larguero inferior y travesaño trasero enrasado,2,Propia,Plano T1_soporte_rodamientos
+Soporte de pivote delantero soldado,"Acero AISI 1018 HR soldado (alma 24×4×234, brazos diag. 16×6, pestañas tope ±36°, cil. Ø14/Ø18, puente 44×18×4 + 2×Ø3 H7; 290 g/lado)","Cara exterior del poste delantero (z = −4..230): K2 corto (Loctite 638), GGB BB1012DP4, topes ±36° y base servo (5 × M5×10 por lado)",2,Propia,Plano F2_soporte_pivote
+Soporte de gabinete en L,"Chapa aluminio 5052-H32 plegada, 3 mm (250 × 123 × 178 mm)","Soporte de gabinetes Ensto Cubo S (SPCP182510G, PC, 0.745 kg), izq. y der.",2,Propia,Plano F3_soporte_gabinete
+Placa base de batería,"Chapa aluminio 5052-H32, 4 mm (230 × 140 mm)",Soporte de gabinete Ensto Cubo D (DABP122009G) sobre travesaños de batería,1,Propia,Plano F4_placa_bateria
+Escuadra L interna,"Escuadra L universal simple 20×20×14.5, 3 mm","Uniones internas: 3 por esquina (24), 2 por extremo de travesaños interiores (12) y largueros elevación (8)",44,Naylamp (ID 467),Estándar
+Placa de unión L externa,"Placa L de 4 agujeros 60×60×2, 6063-T5, 40 g",Refuerzo exterior en caras delantera/trasera (8 esquinas del bastidor),8,Probots (PRO5665),Estándar
+Tornillo M5×8 bajo perfil,M5 × 8 mm de cabeza baja,Escuadras internas (2 por escuadra),88,Naylamp (ID 474),Estándar
+Tornillo M5×10,M5 × 10 mm ISO 4762 / cabeza cilíndrica,"Placas L externas (32), soportes de pivote soldados (10), soportes de motor (6), soportes de gabinete (6)",54,Naylamp (ID 475) / ISO 4762,Estándar
+Tornillo M5×12 ISO 4762,"M5 × 12 mm cabeza cilíndrica, A2-70",Soportes monolíticos traseros (3 por lado),6,ISO 4762,Estándar
+Tornillo M5×10 avellanado,"M5 × 10 mm avellanado, ISO 10642",Placa base de batería a los travesaños de batería,4,ISO 10642,Estándar
+Tuerca en T M5,"Tuerca en T de inserción M5, acero niquelado (684 N)",Una por tornillo M5 del bastidor y soportes,152,Ooznest / Naylamp,Estándar
+Tornillo M4×8 ISO 4762,"M4 × 8 mm cabeza cilíndrica, A2-70",Brida de los motores NFP-42GP-775-EN al soporte de motor (4 por motor),8,ISO 4762,Estándar
+Fijación gabinetes,Tornillería de fijación Ensto Cubo S y Cubo D,Según plantilla de montaje del catálogo Ensto,0,Pendiente,Pendiente

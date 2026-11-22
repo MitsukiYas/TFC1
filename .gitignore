@@ -1,6 +1,7 @@
+# Referencias: solo local, fuera del repositorio (unos 700 MB)
+Referencias/
 
 # KiCad: archivos locales y respaldos
-Referencias/
 *-backups/
 *.kicad_prl
 *.lck
@@ -8,5 +9,28 @@ _autosave-*
 fp-info-cache
 *.bak
 
-# Referencias: solo local, fuera del repositorio
-Referencias/
+# LaTeX: archivos de compilación (se regeneran con latexmk)
+*.aux
+*.bbl
+*.bbl-SAVE-ERROR
+*.bcf
+*.blg
+*.fdb_latexmk
+*.fls
+*.lof
+*.lot
+*.log
+*.out
+*.run.xml
+*.toc
+*.synctex.gz
+
+# Simulink y MATLAB: cachés y autoguardados (los modelos .slx se versionan)
+slprj/
+*.slxc
+*.asv
+*.autosave
+
+# Python
+__pycache__/
+*.pyc

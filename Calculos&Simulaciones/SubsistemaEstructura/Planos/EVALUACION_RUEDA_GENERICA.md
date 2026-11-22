@@ -1,4 +1,12 @@
-# Evaluación: rueda genérica única (2026-11-18)
+# Evaluación: rueda genérica única (histórico 2026-11-18 — SUPERADO)
+
+> **Actualización 2026-11-19 (decisión vigente):** Rueda comercial del usuario de **Ø200 × 50 mm, masa 0.75 kg, núcleo de 10 mm, agujero Ø25, 4 × M4 en PCD 40, sin rodamientos internos**:
+> - **Eje delantero:** montada en un **cubo-brida delantero de aluminio 6061-T6** (`28 mm` de largo, pared `3.0 mm`) que atraviesa el núcleo de 10 mm y aloja **2 × `6800-2RS` separados 23 mm** ($s_0 = 3.93$ bajo momento lateral) sobre **espiga fija Ø10 × 75 mm** en la mangueta escalonada (+5.0 mm de holgura al neumático). Mantiene $e = 0$ con $\text{KPI} = 15.1^\circ$ y `FS_bloqueo = 1.64` en el `RDS3225` (Jazar exacto). Ver `BOM_pivote_delantero.md`.
+> - **Eje trasero:** brida trasera con centrador Ø25 g6 × 10 mm que entra en el núcleo de 10 mm (chaveta $4 \times 4 \times 16\text{ mm}$, `FS = 4.14`, $4 \times$ M4 en PCD 40) sobre el semieje Ø12 acortado a **107 mm** en el soporte compacto fijo-libre de 46 mm. Ver `BOM_traccion_trasera.md`.
+>
+> El contenido siguiente se conserva solo como registro de la evaluación previa.
+
+---
 
 **Rueda supuesta (indicación del usuario):** Ø200 exterior, 50 mm de ancho, agujero central Ø25, 4 agujeros M4 a 90° en un círculo que se elige (aquí PCD 40), capacidad de carga suficiente. La rueda no tiene rodamientos: se atornilla a una brida.
 

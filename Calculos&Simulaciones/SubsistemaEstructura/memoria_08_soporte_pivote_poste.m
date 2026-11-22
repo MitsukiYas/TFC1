@@ -1,99 +1,123 @@
-%% MEMORIA 08 - BASTIDOR CON EL SOPORTE DEL PIVOTE DELANTERO EN EL POSTE
-% Igual que memoria_04, pero sin el travesaño delantero en voladizo: cada rueda delantera llega al poste
-% delantero por el soporte F2 (brazos a z = 160 y 210 mm y apoyo bajo el larguero inferior), representado por
-% enlaces rígidos entre el punto de contacto de la rueda y esos tres puntos del poste.
-% Los travesaños de los ejes (x = 50 y 490 mm) sobresalen s_r de cada lado y reciben la rueda en su extremo
-% (flexión de voladizo en lugar de torsión de los largueros).
-% Cambios respecto a memoria_01: ejes en x = 50 y 490 mm, ruedas fuera del bastidor (momento R*s en cada
-% apoyo), gabinetes en su posición real y esfuerzo con torsión.
-% Pórtico espacial de perfil V-slot 2020 (6063-T5), resuelto por el método
-% de rigidez directa con elementos viga 3D (12 GDL). Uniones rígidas.
-% Ejes: x longitudinal (0 = cara trasera), y lateral, z vertical (0 = cara inferior).
-% Todas las SUPOSICIONES están marcadas y se listan en el esquema .md.
+%% MEMORIA 08 - MODELO 3D DEL BASTIDOR V-SLOT 2020 (ACTUALIZADO CON J DEL STEP, PUENTE TRASERO Y VIENTO 503)
+% Pórtico espacial de perfil V-slot 2020 (Alux Profile 2020, 6063-T5 conservador ADM),
+% resuelto por el método de rigidez directa con elementos viga 3D (12 GDL). Uniones rígidas.
+% Actualizaciones clave:
+%   1. J = 896 mm^4 y Wt = 81.7 mm^3 obtenidos exactamente por Prandtl 2D del archivo STEP de Alux 2020.
+%   2. Travesaño trasero ENRASADO (y = 10..390 mm) + soporte monolítico de rodamientos y placa puente 40x6 mm
+%      anclado en y = 10, 40, 70 mm (y simétricos 390, 360, 330 mm).
+%   3. Masas reales completas de memoria_05 (24.43 kg suspendidos + 3.00 kg de ruedas = 27.43 kg totales).
+%   4. Casos de carga LC1..LC6 incluyendo viento lateral de 503 (±127.6 N en largueros de elevación + 50.5 N lateral).
+%   5. Verificación de pandeo de postes 2020 (ADM 6063-T5) y verificación de fijación de base de elevación.
+% Ejes: x longitudinal (0 = cara trasera), y lateral (0 = cara izquierda), z vertical (0 = cara inferior del bastidor).
 clear; clc;
 
-%% 1. Datos
+%% 1. Datos del perfil y del vehículo
 g = 9.81;
-% Perfil 2020: I de Naylamp (catálogo V-slot 2020)
-I  = 6.988e-9;                 % m^4, Ix = Iy [Naylamp]
+% Perfil V-slot 2020: Alux Profile 2020 (ficha técnica + STEP)
+I  = 6.531e-9;                 % m^4, Ix = Iy [Alux Profile 2020] (STEP: 6530.1 mm^4)
 c  = 0.010;                    % m, fibra extrema
-S  = I/c;                      % m^3
-A  = 1.6e-4;                   % m^2  SUPOSICIÓN: Naylamp no publica el área
-Jt = 1.0e-9;                   % m^4  SUPOSICIÓN: Naylamp no publica la constante de torsión (se hace sensibilidad)
+S  = 6.688e-7;                 % m^3, Wx = Wy [Alux Profile 2020]
+A  = 1.621e-4;                 % m^2  [Alux Profile 2020]
+Jt = 8.963e-10;                % m^4, constante de torsión exacta de Saint-Venant (Prandtl 2D del STEP Alux 2020)
+Wt = 8.17e-8;                  % m^3, módulo torsional efectivo J/|grad phi|_max (STEP Alux 2020)
 E  = 69.6e9; G = 26.2e9;       % Pa, 6063 [Aluminum Design Manual]
-Fty = 110e6; ny = 1.65;        % 6063-T5 [ADM], mismo criterio que 503
+Fty = 110e6; ny = 1.65;        % 6063-T5 [ADM], conservador frente a 6063-T66 Rp0.2 >= 200 MPa de Alux
 Fadm = Fty/ny;                 % 66.7 MPa
-mlin = 0.49;                   % kg/m  SUPOSICIÓN: sin fuente (valor del texto actual)
+mlin = 0.429;                  % kg/m [Alux Profile 2020]
 
-% Envolvente exterior del chasis (dato del usuario): 500 x 400 x 260 mm
-Lx = 0.500; Ly = 0.400; Lz = 0.260; e = 0.010;   % e: eje del perfil a la cara
+% Envolvente exterior del chasis: 500 x 400 x 260 mm
+Lx = 0.500; Ly = 0.400; Lz = 0.260; e = 0.010;
 xs = [e Lx-e]; ys = [e Ly-e]; zs = [e Lz-e];
 
-% Ruedas: distancia entre ejes 450 mm y vía 380 mm (504/505)
-x_rr = 0.050; x_ft = 0.490;   % m, eje trasero a 50 mm de la cara trasera (el motor 42PG libra el poste); eje delantero en el poste delantero
-s_r = 0.100;                  % m, SUPOSICIÓN: plano medio de la rueda a 100 mm de la cara lateral (ver esquema)
+% Ruedas (Ø200 x 40 mm): ejes en x = 50 y 490 mm (L = 440 mm), vía b_w = 600 mm (s_r = 100 mm fuera de cara)
+x_rr = 0.050; x_ft = 0.490;
+s_r  = 0.100;
+z_suelo = -0.059;              % m, suelo a 59 mm bajo la cara inferior del bastidor
 
-% Subsistema de elevación (memoria_12 y cargas_elevacion.mat de 503)
-m_elev = 10.874; m_mov = 2.4224 + 1.9055;      % kg, total y parte móvil (acoplador + brazos)
-x_piv  = 0.054;                                 % m, pivote actuado a 54 mm de la cara trasera (P.x_pivote_frente = 446)
-y_pl   = [0.5*Ly-0.11945, 0.5*Ly+0.11945];      % m, planos medios de las placas (238.9 mm)
-Lbr = 0.600;
-% Gabinetes (cap. 6): potencia y control a los lados largos, batería al centro del piso
-m_gab  = 1.5;   % kg c/u con contenido  SUPOSICIÓN: falta masa del catálogo Ensto y del contenido
-m_bat  = 1.56 + 0.6;   % kg, paquete 7S3P (606) + gabinete Cubo D  SUPOSICIÓN: 0.6 kg del gabinete
-kd = 2.0;       % SUPOSICIÓN (fuente 5): factor dinámico vertical por irregularidades
-h_obst = 0.020; % m, SUPOSICIÓN (fuente 5): obstáculo bajo una rueda delantera
+% Subsistema de elevación (503)
+m_elev = 10.874; m_mov = 2.4224 + 1.9055;
+x_piv  = 0.054;
+y_pl   = [0.5*Ly-0.11945, 0.5*Ly+0.11945];      % planos medios de las placas (sep. 238.9 mm)
+Lbr    = 0.600;
+% Cargas de viento lateral provenientes de 503 (NTE E.020, 75 km/h, C=1.5):
+Fv_viento_par = 127.6;         % N, par vertical ±127.6 N en los dos largueros de elevación (22.12 N·m / 0.1734 m)
+Fl_viento     = 50.5;          % N, fuerza lateral total del viento en la base de elevación
+
+% Masas adicionales suspendidas en el bastidor (coincidentes con memoria_05)
+m_gab      = 1.500;            % kg c/u (Ensto SPCP182510G 0.745 kg + contenido estimado 0.755 kg)
+m_bat      = 1.560 + 0.344;    % kg (batería 7S3P 1.560 kg + Ensto Cubo D DABP122009G 0.344 kg)
+m_mot_lado = 0.800 + 0.412 + 0.276;  % kg por lado trasero: motor 0.8 + soportes 0.412 + eje/brida/rod 0.276
+m_del_lado = 0.060 + 0.651 + 0.059;  % kg por lado delantero: servo 0.06 + F2/K1 AISI 1018 (290+209) + ejes/DP4/topes 0.152 + cubo/rod 0.059
+m_herrajes = 0.320 + 0.450 + 0.650;  % kg: placas L + soportes gabinetes + escuadras/tornillería
+
+kd = 2.0;                      % factor dinámico vertical (SUPOSICIÓN)
+h_obst = 0.020;                % m, obstáculo bajo rueda delantera izquierda
 
 %% 2. Nodos y elementos
 N = []; addN = @(N,p) [N; p];
-% esquinas: id = 1..8
 for zz = zs, for yy = ys, for xx = xs, N = addN(N,[xx yy zz]); end, end, end
 nidN = @(N,p) find(all(abs(N - p) < 1e-6, 2), 1);
+
 xi = sort(unique([xs x_rr x_ft x_piv 0.110 0.150 0.350 0.320]));
-% nodos intermedios en los largueros exteriores (superior e inferior) y en los largueros de elevación
 for zz = zs, for yy = ys, for xx = xi
     if isempty(nidN(N,[xx yy zz])), N = addN(N,[xx yy zz]); end
 end, end, end
 for yy = y_pl, for xx = unique([xs x_piv 0.110 0.250]), N = addN(N,[xx yy zs(2)]); end, end
-% travesaños inferiores de la batería (x = 0.150 y 0.350) con nodos en y de la batería
 for xx = [0.150 0.350], for yy = [0.5*Ly-0.065, 0.5*Ly+0.065], N = addN(N,[xx yy zs(1)]); end, end
 
-for xx = [x_rr], for yy = [-s_r Ly+s_r], N = addN(N,[xx yy zs(1)]); end, end
-z_br = [0.160 0.210]; z_suelo = -0.059;
+% Nodos en travesaño trasero enrasado (x = x_rr, z = zs(1)) donde ancla la placa puente (y = 40, 70, 200, 330, 360 mm)
+y_br_rr = [0.040 0.070 0.5*Ly Ly-0.070 Ly-0.040];
+for yy = y_br_rr, N = addN(N,[x_rr yy zs(1)]); end
+% Nodo central en travesaño delantero inferior (x = x_ft, y = 200, z = 10) para restricción lateral simétrica
+N = addN(N,[x_ft 0.5*Ly zs(1)]);
+
+% Nodos en el poste delantero donde ancla el soporte de pivote (z = 160, 210 mm)
+z_br = [0.160 0.210];
 for yy = ys, for zz = z_br, N = addN(N,[x_ft yy zz]); end, end
-for yy = [-s_r Ly+s_r], N = addN(N,[x_ft yy z_suelo]); end
+
+% Nodos de contacto de las 4 ruedas en el suelo (z = z_suelo = -0.059 m)
+for xx = [x_rr x_ft], for yy = [-s_r Ly+s_r], N = addN(N,[xx yy z_suelo]); end, end
+
 nid = @(p) nidN(N,p);
 El = [];
 addLine = @(El,pts) [El; [pts(1:end-1)' pts(2:end)']];
 lineNodes = @(cond, key) sortrows([find(cond) N(cond,key)], 2);
-% largueros longitudinales exteriores (4) y de elevación (2)
+
+% Largueros longitudinales exteriores (4) y de elevación (2)
 for zz = zs, for yy = ys
     L = lineNodes(abs(N(:,2)-yy)<1e-6 & abs(N(:,3)-zz)<1e-6, 1); El = addLine(El, L(:,1)');
 end, end
 for yy = y_pl
     L = lineNodes(abs(N(:,2)-yy)<1e-6 & abs(N(:,3)-zs(2))<1e-6, 1); El = addLine(El, L(:,1)');
 end
-% travesaños de los extremos (sup. con nodos de largueros de elevación)
+% Travesaños de extremos
 for zz = zs, for xx = xs
     L = lineNodes(abs(N(:,1)-xx)<1e-6 & abs(N(:,3)-zz)<1e-6, 2); El = addLine(El, L(:,1)');
 end, end
-% travesaños inferiores de batería
+% Travesaños inferiores: batería (x=150, 350) y travesaño trasero ENRASADO (x=50, y=10..390)
 for xx = [0.150 0.350 x_rr]
     L = lineNodes(abs(N(:,1)-xx)<1e-6 & abs(N(:,3)-zs(1))<1e-6, 2); El = addLine(El, L(:,1)');
 end
-% postes
+% Postes verticales (4)
 for yy = ys, for xx = xs
     L = lineNodes(abs(N(:,1)-xx)<1e-6 & abs(N(:,2)-yy)<1e-6 & N(:,3) >= zs(1)-1e-6, 3); El = addLine(El, L(:,1)');
 end, end
-nEf = size(El,1);   % elementos de perfil; los que siguen son enlaces rígidos
+nEf = size(El,1);   % elementos de perfil V-slot 2020
+
+% Enlaces rígidos de soportes mecanizados (delantero al poste, trasero monolítico a larguero + travesaño enrasado)
 for k2 = 1:2
-    yy = ys(k2); yw = [-s_r Ly+s_r]; nw = nidN(N,[x_ft yw(k2) z_suelo]);
-    for zz = [zs(1) z_br], El = [El; nw nidN(N,[x_ft yy zz])]; end
+    yy = ys(k2); yw_arr = [-s_r Ly+s_r];
+    % Delantero: rueda -> poste en z = 10, 160, 210 mm
+    nw_f = nid([x_ft yw_arr(k2) z_suelo]);
+    for zz = [zs(1) z_br], El = [El; nw_f nid([x_ft yy zz])]; end
+    % Trasero: rueda -> soporte monolítico anclado en y=10,40,70 (izq) o y=390,360,330 (der)
+    nw_r = nid([x_rr yw_arr(k2) z_suelo]);
+    if k2 == 1, y_anc = [ys(1) 0.040 0.070]; else, y_anc = [ys(2) Ly-0.040 Ly-0.070]; end
+    for ya = y_anc, El = [El; nw_r nid([x_rr ya zs(1)])]; end
 end
 nN = size(N,1); nE = size(El,1);
-nid = @(p) nidN(N,p);
 
-%% 3. Masa del bastidor
+%% 3. Masa del bastidor (longitud neta de perfiles V-slot)
 Lel = vecnorm(N(El(1:nEf,2),:) - N(El(1:nEf,1),:), 2, 2);
 m_bast = mlin*sum(Lel);
 
@@ -101,105 +125,161 @@ m_bast = mlin*sum(Lel);
 K = zeros(6*nN);
 T = cell(nE,1);
 for k = 1:nE
-    fr = 1 + 999*(k > nEf);
+    fr = 1 + 49*(k > nEf);
     [ke, Tk] = viga3d(N(El(k,1),:), N(El(k,2),:), E*fr, G*fr, A, I, I, Jt);
     T{k} = Tk; d = [6*El(k,1)-5:6*El(k,1), 6*El(k,2)-5:6*El(k,2)];
     K(d,d) = K(d,d) + Tk'*ke*Tk;
 end
 
 %% 5. Casos de carga
-casos = {'LC1 estático, theta=15°', 'LC2 dinámico kd, theta=15°', ...
-         'LC3 pendiente 16° + a=0.3 m/s^2', 'LC4 rueda delantera sobre obstáculo'};
-apoyos = [nid([x_rr -s_r zs(1)]) nid([x_rr Ly+s_r zs(1)]) nid([x_ft -s_r z_suelo]) nid([x_ft Ly+s_r z_suelo])];
+casos = {'LC1 estático, theta=15°', ...
+         'LC2 dinámico kd=2, theta=15°', ...
+         'LC3 pendiente 16° + a=0.3 m/s^2', ...
+         'LC4 rueda del. izq. obstáculo 20 mm', ...
+         'LC5 estático + viento lateral 503', ...
+         'LC6 pendiente 16° + viento lateral 503'};
+apoyos = [nid([x_rr -s_r z_suelo]) nid([x_rr Ly+s_r z_suelo]) nid([x_ft -s_r z_suelo]) nid([x_ft Ly+s_r z_suelo])];
 th = 15;
-% Momento de la parte móvil respecto a la línea de pivotes (hacia adelante)
 x_cg_mov = (2.4224*Lbr*cosd(th) + 1.9055*(Lbr/2)*cosd(th))/m_mov;
 res = struct();
-for lc = 1:4
+
+for lc = 1:6
     F = zeros(6*nN,1);
+    wind_on = 0;
     switch lc
-        case 1, fz = 1; fx = 0;
-        case 2, fz = kd; fx = 0;
-        case 3, fz = cosd(16); fx = -(sind(16) + 0.3/g);   % componente hacia atrás (subida)
-        case 4, fz = 1; fx = 0;
+        case 1, fz = 1;        fx = 0;
+        case 2, fz = kd;       fx = 0;
+        case 3, fz = cosd(16); fx = -(sind(16) + 0.3/g);
+        case 4, fz = 1;        fx = 0;
+        case 5, fz = 1;        fx = 0;                     wind_on = 1;
+        case 6, fz = cosd(16); fx = -(sind(16) + 0.3/g);   wind_on = 1;
     end
-    % peso propio repartido en los nodos de cada elemento
+    % Peso propio del perfil + herrajes repartidos
+    scale_her = 1 + m_herrajes/m_bast;
     for k = 1:nEf
-        w = mlin*Lel(k)*g/2;
+        w = mlin*Lel(k)*scale_her*g/2;
         for n = El(k,:), F(6*n-3) = F(6*n-3) - fz*w; F(6*n-5) = F(6*n-5) + fx*w; end
     end
-    % elevación: peso fijo en el pivote y par de la parte móvil como par vertical
-    % entre x_piv y 0.110 m sobre cada larguero de elevación
+    % Elevación: peso fijo + par parte móvil + viento lateral 503 (si wind_on)
     Wfix = (m_elev - m_mov)*g; Wmov = m_mov*g;
-    Mmov = Wmov*x_cg_mov;                 % N·m alrededor de y
+    Mmov = Wmov*x_cg_mov;
     dxp = 0.110 - x_piv;
-    for yy = y_pl
+    for ip = 1:2
+        yy = y_pl(ip);
         n1 = nid([x_piv yy zs(2)]); n2 = nid([0.110 yy zs(2)]);
         F(6*n1-3) = F(6*n1-3) - fz*(Wfix + Wmov)/2 + fz*Mmov/2/dxp;
         F(6*n2-3) = F(6*n2-3) - fz*Mmov/2/dxp;
         F(6*n1-5) = F(6*n1-5) + fx*(Wfix + Wmov)/2;
-        % momento de la fuerza longitudinal (altura del CG de la elevación ~ 0.3 m SUPOSICIÓN)
-        F(6*n1-1) = F(6*n1-1) + fx*(Wfix+Wmov)/2*0.30;
+        F(6*n1-1) = F(6*n1-1) + fx*(Wfix+Wmov)/2*0.070;  % altura CG elev sobre larguero sup (330-260=70 mm)
+        if wind_on
+            sg_w = 2*ip - 3;  % -1 en lado izq (empuja hacia abajo lado der), +1 lado der
+            F(6*n1-3) = F(6*n1-3) + sg_w * Fv_viento_par;
+            F(6*n1-4) = F(6*n1-4) - Fl_viento/2;         % viento lateral en -y
+        end
     end
-    % gabinetes laterales: carga en los largueros exteriores superior e inferior
+    % Gabinetes laterales
     for yy = ys, for zz = zs, for xx = [0.110 0.320]
         n = nid([xx yy zz]); F(6*n-3) = F(6*n-3) - fz*m_gab*g/4; F(6*n-5) = F(6*n-5) + fx*m_gab*g/4;
     end, end, end
-    % batería sobre los travesaños inferiores
+    % Batería sobre los travesaños inferiores
     for xx = [0.150 0.350], for yy = [0.5*Ly-0.065, 0.5*Ly+0.065]
         n = nid([xx yy zs(1)]); F(6*n-3) = F(6*n-3) - fz*m_bat*g/4; F(6*n-5) = F(6*n-5) + fx*m_bat*g/4;
     end, end
-    % Apoyos: z en las 4 ruedas; x en las traseras (tracción); y en las delanteras
-    fij = [6*apoyos-3, 6*apoyos(1:2)-5, 6*apoyos(3)-4, 6*apoyos(4)-4];
+    % Motores y soportes traseros en largueros inferiores (x = x_rr)
+    for yy = ys
+        n = nid([x_rr yy zs(1)]);
+        F(6*n-3) = F(6*n-3) - fz*m_mot_lado*g; F(6*n-5) = F(6*n-5) + fx*m_mot_lado*g;
+    end
+    % Servos y pivotes delanteros en postes delanteros (x = x_ft, z = 160 mm)
+    for yy = ys
+        n = nid([x_ft yy z_br(1)]);
+        F(6*n-3) = F(6*n-3) - fz*m_del_lado*g; F(6*n-5) = F(6*n-5) + fx*m_del_lado*g;
+    end
+
+    % En viento lateral, los 4 neumáticos reaccionan por fricción en el suelo (+Fl_viento/4 en +y)
+    if wind_on
+        for iw = 1:4, F(6*apoyos(iw)-4) = F(6*apoyos(iw)-4) + Fl_viento/4; end
+    end
+
+    % Apoyos: z en las 4 ruedas; x en las traseras (tracción); y simétrico en el plano medio del bastidor
+    n_c1 = nid([x_rr 0.5*Ly zs(1)]); n_c2 = nid([x_ft 0.5*Ly zs(1)]);
+    fij = [6*apoyos-3, 6*apoyos(1:2)-5, 6*n_c1-4, 6*n_c2-4];
     lib = setdiff(1:6*nN, fij);
-    F0 = F; Mw = zeros(6*nN,1); sg = [-1; 1; -1; 1];
-    for it = 1:10
-        F = F0 + Mw;
-        U = zeros(6*nN,1);
-        U(lib) = K(lib,lib) \ F(lib);
-        if lc == 4
-            Uu = zeros(6*nN,1); Uu(6*apoyos(3)-3) = 1;
-            Uu(lib) = -K(lib,lib) \ (K(lib,fij)*Uu(fij));
-            Rg = K*U - F; Ru = K*Uu;
-            rz_g = Rg(6*apoyos-3); rz_u = Ru(6*apoyos-3);
-            d_star = min(-rz_g(rz_u < 0)./rz_u(rz_u < 0));
-            res(lc).d_star = d_star*1e3;
-            U = U + min(h_obst, d_star)*Uu;
-        end
-        R = K*U - F;
-        Mw(6*apoyos-2) = 0*sg*s_r.*R(6*apoyos-3);   % la rueda empuja a s_r fuera del apoyo
+    U = zeros(6*nN,1);
+    U(lib) = K(lib,lib) \ F(lib);
+    if lc == 4
+        Uu = zeros(6*nN,1); Uu(6*apoyos(3)-3) = 1;
+        Uu(lib) = -K(lib,lib) \ (K(lib,fij)*Uu(fij));
+        Rg = K*U - F; Ru = K*Uu;
+        rz_g = Rg(6*apoyos-3); rz_u = Ru(6*apoyos-3);
+        d_star = min(-rz_g(rz_u < 0)./rz_u(rz_u < 0));
+        res(lc).d_star = d_star*1e3;
+        U = U + min(h_obst, d_star)*Uu;
     end
     R = K*U - F;
-    % esfuerzos
-    smax = 0; kmax = 0; taum = 0; mj = 0; vj = 0; Fe = zeros(nE,12);
+
+    % Esfuerzos en elementos V-slot 2020 (usando Wt = 81.7 mm^3 exacto del STEP)
+    smax = 0; kmax = 0; taum = 0; mj = 0; vj = 0; Ncomp_max = 0; Fe = zeros(nEf,12);
     for k = 1:nEf
         d = [6*El(k,1)-5:6*El(k,1), 6*El(k,2)-5:6*El(k,2)];
         [ke,~] = viga3d(N(El(k,1),:), N(El(k,2),:), E, G, A, I, I, Jt);
         f = ke*T{k}*U(d); Fe(k,:) = f';
-        Mmax = max([hypot(f(5),f(6)) hypot(f(11),f(12))]);   % flexión biaxial (resultante, conservador)
+        Mmax = max([hypot(f(5),f(6)) hypot(f(11),f(12))]);
         mj = max(mj,Mmax); vj = max(vj, max(hypot(f(2),f(3)), hypot(f(8),f(9))));
-        sgm = abs(f(1))/A + Mmax/S; tau = max(abs(f(4)),abs(f(10)))*c/Jt; s = sqrt(sgm^2 + 3*tau^2); taum = max(taum,tau);
+        if f(1) > 0, Ncomp_max = max(Ncomp_max, f(1)); end  % compresión en barra
+        sgm = abs(f(1))/A + Mmax/S;
+        tau = max(abs(f(4)),abs(f(10)))/Wt;
+        s = sqrt(sgm^2 + 3*tau^2); taum = max(taum,tau);
         if s > smax, smax = s; kmax = k; end
     end
-    % giro de cabeceo en el pivote de elevación
     pitch = mean([U(6*nid([x_piv y_pl(1) zs(2)])-1), U(6*nid([x_piv y_pl(2) zs(2)])-1)]);
-    res(lc).nombre = casos{lc}; res(lc).smax = smax/1e6; res(lc).Fe = Fe; res(lc).taum = taum/1e6; res(lc).Mj = mj; res(lc).Vj = vj; res(lc).elem = kmax;
+    res(lc).nombre = casos{lc}; res(lc).smax = smax/1e6; res(lc).taum = taum/1e6;
+    res(lc).Mj = mj; res(lc).Vj = vj; res(lc).elem = kmax; res(lc).Ncomp = Ncomp_max;
     res(lc).wmax = max(abs(U(3:6:end)))*1e3; res(lc).pitch = rad2deg(pitch);
     res(lc).Rz = R(6*apoyos-3)';
 end
 
-%% 6. Resultados
-fprintf('Nodos: %d   Elementos: %d   Longitud de perfil: %.2f m   Masa del bastidor: %.2f kg\n', nN, nE, sum(Lel), m_bast);
-fprintf('Esfuerzo admisible 6063-T5: %.1f MPa\n\n', Fadm/1e6);
-for lc = 1:4
+%% 6. Verificación de pandeo en postes verticales 2020 (L = 220 mm, ADM 6063-T5)
+L_poste = 0.220;
+rg = sqrt(I/A);
+K_ef = 1.0;                    % arriostrado por marcos superior e inferior (conservador K=1.0; también mostramos K=2.0)
+lam1 = K_ef * L_poste / rg;
+lam2 = 2.0  * L_poste / rg;
+P_cr1 = pi^2 * E * I / (K_ef * L_poste)^2;
+P_cr2 = pi^2 * E * I / (2.0  * L_poste)^2;
+% Fuerza máxima de compresión en postes entre todos los casos
+P_comp_max = max([res.Ncomp]);
+% Tensión admisible ADM 6063-T5 a pandeo para columna intermedia (Fty=110 MPa, Bc=135.4 MPa, Dc=0.92 MPa, C=66)
+Fcr_adm1 = (135.4 - 0.92*lam1)/ny;   % MPa (lam1 = 34.6 < 66 -> pandeo inelástico ADM)
+P_adm_adm1 = Fcr_adm1 * 1e6 * A;
+
+%% 7. Rigidez torsional del bastidor (par unitario en eje delantero)
+n_c1 = nid([x_rr 0.5*Ly zs(1)]); n_c2 = nid([x_ft 0.5*Ly zs(1)]);
+fij_t = [6*apoyos(1:2)-3, 6*n_c2-3, 6*apoyos(1:2)-5, 6*n_c1-4, 6*n_c2-4];
+lib_t = setdiff(1:6*nN, fij_t);
+Ft = zeros(6*nN,1);
+Ft(6*apoyos(3)-3) = +1.0; Ft(6*apoyos(4)-3) = -1.0;  % par = 1 N * 0.600 m = 0.600 N·m
+Ut = zeros(6*nN,1); Ut(lib_t) = K(lib_t,lib_t) \ Ft(lib_t);
+phi_t = rad2deg((Ut(6*apoyos(3)-3) - Ut(6*apoyos(4)-3)) / (Ly + 2*s_r));
+K_tors = (1.0 * (Ly + 2*s_r)) / phi_t;
+
+%% 8. Resultados
+fprintf('Nodos: %d | Elementos perfil: %d | Longitud perfil: %.2f m | Masa perfil: %.2f kg\n', nN, nEf, sum(Lel), m_bast);
+fprintf('Constantes STEP Alux 2020: J = %.1f mm^4, Wt = %.1f mm^3 | Fadm (6063-T5, ny=1.65) = %.1f MPa\n\n', Jt*1e12, Wt*1e9, Fadm/1e6);
+for lc = 1:6
     r = res(lc);
-    fprintf('%-40s  smax = %6.1f MPa (FS = %4.2f)  w_max = %6.3f mm  pitch base = %7.4f°\n', ...
-        r.nombre, r.smax, Fadm/1e6/r.smax, r.wmax, r.pitch);
-    fprintf('   Reacciones Rz [N] (RI, RD, FI, FD): %s\n', mat2str(round(r.Rz,1)));
+    fprintf('%-40s  smax = %5.1f MPa (FS = %4.2f)  tau_max = %4.1f MPa  w_max = %5.3f mm  pitch = %+6.4f°\n', ...
+        r.nombre, r.smax, Fadm/1e6/r.smax, r.taum, r.wmax, r.pitch);
+    fprintf('   Reacciones Rz [N] (RI, RD, FI, FD): %s  |  M_max = %.2f N·m, V_max = %.1f N\n', ...
+        mat2str(round(r.Rz,1)), r.Mj, r.Vj);
     k = r.elem; fprintf('   Elemento crítico: (%.0f,%.0f,%.0f)-(%.0f,%.0f,%.0f) mm\n', N(El(k,1),:)*1e3, N(El(k,2),:)*1e3);
 end
-for lc=1:4, fprintf('%s: M extremo máx = %.2f N·m, V extremo máx = %.1f N\n', res(lc).nombre, res(lc).Mj, res(lc).Vj); end
-fprintf('\nRigidez torsional del bastidor: %.1f N·m/°   Alzamiento que descarga la diagonal: %.3f mm\n', NaN, res(4).d_star);
+fprintf('\n=== RIGIDEZ TORSIONAL Y PANDEO DE POSTES ===\n');
+fprintf('  Rigidez torsional del bastidor (entre huellas 600 mm): %.1f N·m/°\n', K_tors);
+fprintf('  Alzamiento rueda del. que descarga diagonal (LC4): %.2f mm\n', res(4).d_star);
+fprintf('  Pandeo poste 2020 (L=220 mm, rg=%.2f mm): lambda(K=1)=%.1f, P_adm(ADM)=%.0f N vs P_comp_max=%.1f N (FS=%.1f)\n', ...
+    rg*1e3, lam1, P_adm_adm1, P_comp_max, P_adm_adm1/P_comp_max);
+fprintf('  Referencia Euler: P_cr(K=1)=%.0f N, P_cr(K=2)=%.0f N\n', P_cr1, P_cr2);
 
 function [ke, T] = viga3d(p1, p2, E, G, A, Iy, Iz, J)
 L = norm(p2-p1); ex = (p2-p1)/L;

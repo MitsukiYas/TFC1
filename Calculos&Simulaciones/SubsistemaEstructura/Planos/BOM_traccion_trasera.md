@@ -1,44 +1,46 @@
-# BOM de la tracción trasera (2 conjuntos: izquierdo y derecho)
+# BOM de la tracción trasera optimizada (2 conjuntos: izquierdo y derecho)
 
-Planos: `TRACCION_CONJUNTO.png`, `T1_soporte_rodamientos.png`, `T2_semieje.png`, `BRIDAS_rueda.png`, `F1_soporte_motor.png` (en el BOM de la estructura). Verificación: `../memoria_11_traccion_trasera.m`, `../memoria_12_ruedas_brida.m` y `../memoria_06_acople_motor.m`.
+Actualización final (rueda Ø200 × **40 mm**, 0.75 kg, núcleo 10 mm, agujero Ø25, 4 × M4 en PCD 40; masa real 27.34 kg / diseño 29.0 kg):
+- **Soporte monolítico de rodamientos y placa puente inferior de 6 mm** mecanizado en **una sola pieza** de aluminio 6061-T6 sobre travesaño trasero interior enrasado (**despeje trasero 53 mm**; elimina la costura atornillada intermedia).
+- **Corrección de fatiga en semieje Ø12 (AISI 1045, 113 mm):** se **elimina la ranura DIN 471 exterior** en el rodamiento exterior (`n_f = 2.24` comb. lat., `n_f = 5.25` servicio continuo). Eje liso Ø12 en toda la zona de flexión; anillo `DIN 471-12` únicamente en $y = -24\text{ mm}$ ($M = 0$), dos casquillos separadores tubulares (`26 mm` y `23 mm`) y tuerca `DIN 985 M12` enrasada en $y = -119\text{ mm}$ ($1\text{ mm}$ dentro de la cara exterior de la rueda de $40\text{ mm}$).
+- **Rodamientos SKF `6001-2RS`** verificados con ficha técnica SKF adjunta ($C = 5.4\text{ kN}$, $C_0 = 2.36\text{ kN}$, masa $19.5\text{ g}$, $d_{a,\min} = 14\text{ mm}$, $D_{a,\max} = 26\text{ mm}$).
+- **Acople flexible `STEPPERONLINE MH2530-8-12` (`Ø25 × 30 mm`, 8–12 mm, 30 g):** $T_{\text{nom}} = 6.0\text{ N}\cdot\text{m}$ ($\text{FS}_{\text{nom}} = 1.30$ continuo), $T_{\max} = 12.0\text{ N}\cdot\text{m}$ (**$\text{FS}_{\max} = 1.78$** al límite de $8\text{ A}$), holgura $+8.5\text{ mm}$ sobre el larguero `E1`.
 
-| Item | Descripción | Uso | Cantidad | Fuente | Tipo |
+Planos: `TRACCION_CONJUNTO.png`, `T1_soporte_rodamientos.png`, `T2_semieje.png`, `BRIDAS_rueda.png`, `F1_soporte_motor.png`.
+Verificación: `../memoria_11_traccion_trasera.m` y `../memoria_06_acople_motor.m`.
+
+| Pieza | Descripción | Uso | Cantidad | Fuente | Tipo |
 |---|---|---|---|---|---|
-| T1 | Soporte de rodamientos en U, 6061-T6 mecanizado (base 64 × 40 × 4, dos paredes de 8 mm con Ø28 H7) | Sostiene el semieje sobre el travesaño E5 (x = 30 a 70, y = −2 a −66) | 2 | Propia | Plano T1 |
-| T2 | Semieje, AISI 1045, Ø12 h6 × 112, rosca M12 × 1.25 | Une el acople con la brida; gira en dos rodamientos | 2 | Propia | Plano T2 |
-| T3 | Brida trasera, 6061-T6: disco Ø56 × 6, centrador Ø25 g6 × 10, agujero Ø12 H7 con chavetero 4 × 1.8 | Une el semieje con el núcleo de la rueda (4 × M4); reemplaza el cubo | 2 | Propia | Plano BRIDAS_rueda |
-| M1 | Motorreductor E-S Motor 42PG-775-67, 24 V, con encoder de fábrica; 147.5 mm desde la punta del eje; 0.9 kg | Tracción y odometría, uno por rueda | 2 | Hoja del fabricante (505); largo dado por el usuario | Comercial |
-| A1 | Acople flexible de mandíbulas Ø20 × 30, agujeros 8 (con plano) y 12 mm | Eje del motor con el semieje | 2 | Pendiente de proveedor | Comercial |
-| B1 | Rodamiento 6001-2RS, 12 × 28 × 8 | En las paredes de T1 | 4 | Catálogo SKF (C0 = 2.36 kN, a verificar) | Estándar |
-| B2 | Anillo DIN 472 para agujero Ø28 | Retiene cada rodamiento en su pared | 4 | DIN 472 | Estándar |
-| B3 | Anillo DIN 471 para eje Ø12 | Ubica el semieje en los rodamientos | 4 | DIN 471 | Estándar |
-| B4 | Chaveta DIN 6885 A 4 × 4 × 16 | Semieje con la brida | 2 | DIN 6885 | Estándar |
-| B5 | Tuerca M12 × 1.25 autoblocante y 4 × M4 con tuerca para la rueda | Retiene la brida (dentro del agujero Ø25 del núcleo) y une rueda-brida | 2 + 8 | Estándar | Estándar |
-| B6 | Tornillo M5×10 + tuerca en T de inserción M5 | T1 a la ranura superior de E5 (y = −12 y −52) | 4 + 4 | Naylamp (ID 475 y 599) | Estándar |
-| R1 | Rueda genérica Ø200 × 50, núcleo de 10 mm, agujero Ø25, 4 × M4 en PCD 40 | Referencia (capacidad supuesta suficiente) | 2 | Supuesta (usuario) | Comercial |
+| Soporte monolítico trasero | Aluminio 6061-T6 mecanizado en **una sola pieza**: placa puente $148 \times 40 \times 6\text{ mm}$ ($z = -6..0$) + alojamiento $46 \times 40 \times 61\text{ mm}$ (paredes Ø28 H7, tope interior Ø25) | Aloja 2 × `SKF 6001-2RS` en montaje fijo-libre y ancla con 3 × M5 al larguero y travesaño enrasado | 2 | Propia | `T1_soporte_rodamientos.png` |
+| Semieje trasero liso Ø12 | Acero AISI 1045, Ø12 k5/h6 × **113 mm**, liso en zona flectada (sin ranura exterior), ranura `DIN 471-12` solo en $y = -24\text{ mm}$ ($M = 0$), chavetero $4 \times 2.5 \times 16$, rosca M12 × 1.75 | Une el acople con la brida trasera; gira en 2 × `SKF 6001-2RS` fijo-libre | 2 | Propia | `T2_semieje.png` |
+| Casquillo separador interior | Tubo acero/6061 Ø12.2 × Ø16 × 26 mm | Separa las pistas interiores de ambos `6001-2RS` ($y = -58$ a $-32\text{ mm}$) sin escalón en el eje | 2 | Propia / corte | `TRACCION_CONJUNTO.png` |
+| Casquillo separador exterior | Tubo acero/6061 Ø12.2 × Ø16 × 23 mm | Transmite el apriete axial entre la brida trasera y la pista interior del `6001-2RS` exterior (elimina la ranura DIN 471 exterior) | 2 | Propia / corte | `TRACCION_CONJUNTO.png` |
+| Brida de arrastre trasera | Aluminio 6061-T6: disco Ø56 × 6 + centrador Ø25 g6 × 10, agujero Ø12 H7 (chavetero $4 \times 1.8$), 4 × Ø4.5 PCD 40 | Centra y arrastra la rueda entrando en el agujero Ø25 del núcleo de 10 mm | 2 | Propia | `BRIDAS_rueda.png` |
+| Motorreductor con encoder | Need-For-Power `NFP-42GP-775-EN` (24 V, 67:1, 0.8 kg, 136 mm tras brida, 17 PPR Hall, tapa antipolvo) | Tracción y odometría ($1139\text{ PPR}$ en rueda; $0.276\text{ mm/cuenta}$ en $2\times$), uno por rueda | 2 | Ficha NFP-42GP-775-EN | Comercial |
+| Acople flexible de mandíbulas | `STEPPERONLINE MH2530-8-12`, Ø25 × 30 mm, 8–12 mm, aluminio, 30 g ($T_{\text{nom}} = 6\text{ N}\cdot\text{m}$, $T_{\max} = 12\text{ N}\cdot\text{m}$) | Transmite par del motor al semieje ($y = -19$ a $+11\text{ mm}$; $+8.5\text{ mm}$ sobre `E1`) | 2 | Ficha STEPPERONLINE | Comercial |
+| Rodamiento SKF 6001-2RS | Rodamiento rígido de bolas $12 \times 28 \times 8\text{ mm}$ ($C = 5.4\text{ kN}$, $C_0 = 2.36\text{ kN}$, 19.5 g) | Dos por rueda en montaje **fijo-libre** ($a = 34\text{ mm}$, $b = 38\text{ mm}$) | 4 | Ficha técnica SKF `6001` | Estándar |
+| Anillo DIN 472-28 | Anillo de retención interior para agujero Ø28 | Retiene **solo** la pista exterior del rodamiento exterior (lado fijo) | 2 | DIN 472 | Estándar |
+| Anillo DIN 471-12 | Anillo de retención exterior para eje Ø12 | Tope axial interior en $y = -24\text{ mm}$ (zona $M = 0$, sin fatiga por flexión) | 2 | DIN 471 | Estándar |
+| Chaveta DIN 6885 A | Chaveta paralela $4 \times 4 \times 16\text{ mm}$ ($l_{\text{ef}} = 12\text{ mm}$, acero SAE 1045) | Une el semieje Ø12 con la brida de arrastre trasera | 2 | DIN 6885 | Estándar |
+| Tornillería de brida y eje | Tuerca `DIN 985 M12` + arandela Ø12 (enrasadas en $y = -119$) y 4 × M4 con tuerca al núcleo (8) | Retención axial de la pila de casquillos/rodamientos y fijación al núcleo de 10 mm | 2 + 8 | Estándar | Estándar |
+| Rueda trasera | Rueda Ø200 × **40 mm**, masa 0.75 kg, núcleo 10 mm, agujero Ø25, 4 × M4 en PCD 40 | Rueda motriz *(ref. placeholder: Shepherd Hardware `9613`, no altera dimensiones)* | 2 | Dato del usuario | Comercial |
 
-F1 (soporte del motor), sus tornillos M4 y M5 y las tuercas en T ya están en el BOM de la estructura.
+*Nota:* El soporte de motor en L (`F1_soporte_motor.png`) y los $3 \times$ M5 × 12 con tuercas en T del soporte monolítico trasero están contabilizados en `BOM_estructura.md`.
 
-## Cómo se mueve
-1. El motorreductor está fijo a F1 por su brida (4 × M4); su eje de Ø8 con plano gira.
-2. El acople flexible pasa el par al semieje T2 y absorbe la desalineación entre F1 y T1.
-3. T2 gira en dos rodamientos 6001 montados en las paredes de T1, que está atornillado al travesaño E5.
-4. La brida T3, unida a T2 por una chaveta, mueve la rueda por sus 4 × M4.
+## Verificación (`memoria_11_traccion_trasera.m`: $R_{\text{din}} = 154.0\text{ N}$, $N_{\text{stat}} = 102.2\text{ N}$ + $M_{\text{lat}} = 6.13\text{ N}\cdot\text{m}$, $T_{\text{lim}} = 6.75\text{ N}\cdot\text{m}$)
 
-La carga de la rueda la toman los rodamientos, T1 y E5; el eje del motor solo recibe par.
-
-## Verificación (caso dinámico, 110.6 N por rueda; par de 6.75 N·m)
-| Elemento | Resultado | FS |
-|---|---|---|
-| Rodamiento exterior | 216 N frente a C0 = 2.36 kN | 10.9 |
-| Semieje Ø12 (von Mises, estático) | 42.4 MPa | 7.3 |
-| Chaveta 4 × 4 (aplastamiento en el cubo) | 35.2 MPa | 4.1 |
-| Pared exterior de T1 | 20.7 MPa | 7 |
-| Tornillo exterior de T1 (tuerca en T) | 243 N frente a 351 N | 1.44 |
-
-El tornillo exterior de T1 es el punto más ajustado. La fatiga del semieje (eje rotativo) no está verificada.
+| Elemento | Resultado | Criterio | Estado |
+|---|---|---|---|
+| `SKF 6001-2RS` (vertical dinámico / comb. lateral) | $326.1\text{ N}$ ($s_0 = 7.24$) / $396.8\text{ N}$ ($s_0 = 5.95$) | $s_0 \ge 2.0$ | Cumple |
+| `SKF 6001-2RS` vida ISO 281 $L_{10h}$ (95.5 rpm) | $2.71 \times 10^6\text{ h}$ continuo ($7.92 \times 10^5\text{ h}$ cota din.) | ISO 281 | Cumple |
+| Semieje Ø12 estática von Mises (din. / comb. lat.) | $48.8\text{ MPa}$ ($\text{FS} = 6.36$) / $68.4\text{ MPa}$ ($\text{FS} = 4.53$) | $\text{FS} \ge 1.5$ | Cumple |
+| Semieje Ø12 fatiga DE-Goodman en rod. ext. ($y = -62$, liso) | $n_f = 5.25$ (cont.) / $3.50$ (din.) / **$2.24$** (comb. lat.) | $n_f \ge 1.5$ | Cumple |
+| Semieje Ø12 fatiga DE-Goodman en chavetero ($y = -89$) | $n_f = 4.96$ (cont.) / $3.35$ (din.) / Langer $n_y = 2.25$ (pico lat.) | $n_f \ge 1.5$ | Cumple |
+| Chaveta $4 \times 4 \times 16$ ($l_{\text{ef}} = 12$): corte / aplast. 6061-T6 | $23.4\text{ MPa}$ ($\text{FS} = 7.6$) / $46.9\text{ MPa}$ ($\text{FS}_{\text{adm}} = 3.10$) | $\text{FS} \ge 1.5$ / ADM | Cumple |
+| Soporte monolítico: placa puente $40 \times 6\text{ mm}$ ($y = 0$) | $64.2\text{ MPa}$ frente a $145.5\text{ MPa}$ ($\text{FS}_{\text{adm}} = 2.27$) | ADM ($n_y = 1.65$) | Cumple |
+| Soporte monolítico: pared exterior $8\text{ mm}$ (comb. lat.) | $38.1\text{ MPa}$ frente a $145.5\text{ MPa}$ ($\text{FS}_{\text{adm}} = 3.8$) | ADM ($n_y = 1.65$) | Cumple |
+| Tuerca en T M5 más cargada (3 pernos en $y = 10, 40, 70$) | $163.3\text{ N}$ frente a $350.8\text{ N}$ ($\text{FS}_{\text{adm}} = 2.15$) | $\le 351\text{ N}$ (Ooznest) | Cumple |
+| Acople `MH2530-8-12` (continuo $4.60$ / pico $6.75\text{ N}\cdot\text{m}$) | $6.0\text{ N}\cdot\text{m}$ nom. ($\text{FS} = 1.30$) / $12.0\text{ N}\cdot\text{m}$ máx. ($\text{FS} = 1.78$) | $\text{FS}_{\max} \ge 1.5$ | Cumple |
 
 ## Pendientes
-- **Encoder (resuelto, 2026-11-18):** el 42PG-775-67 con encoder de fábrica en el extremo del motor (mismos pines que el encoder anterior); se eliminan el Omron externo y su acople. Pendiente: hoja de datos del encoder (pulsos por vuelta) (la masa con encoder es 0.9 kg, dato del usuario).
-- Proveedor del acople flexible y del rin con su interfaz con T3.
-- Fatiga del semieje; capacidad del rodamiento 6001 según el catálogo.
+- Reemplazar la referencia *placeholder* de la rueda (`Shepherd Hardware 9613`) por la ficha exacta cuando se adquiera.
