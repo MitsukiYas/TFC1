@@ -7,10 +7,22 @@
 clear; clc;
 
 h0 = 0.059;                                    % m, despeje del bastidor al suelo
-x_piv = 0.054; Lbr = 0.600; th = 15;
+H_bast = 0.260;                                % m, altura del bastidor
+% CM de elevación + orientación sobre la cara superior del bastidor (dato del usuario, 2026-11-22):
+% 142.4 mm en la posición baja (theta = 15°) y 243.0 mm en la alta (theta = 70.31°). Variable de entorno POS_ELEV.
+pos_elev = getenv('POS_ELEV'); if isempty(pos_elev), pos_elev = 'baja'; end
+if strcmp(pos_elev, 'alta'), th = 70; dz_el = 0.272643; else, th = 15; dz_el = 0.181; end
+% Base de la elevación (usuario, 2026-11-23): 2 x 2040 x 340 mm + 2 x 2020 x 50 mm, 40 mm de alto sobre el bastidor.
+% CM de base + elevación + orientación sobre la cara superior del bastidor: 181.0 mm (theta = 15°) y 272.643 mm (theta = 70°).
+% Masa de la base deducida del descenso del CM a 70° (243.0 + 40 = 283.0 mm sin base -> 272.643 mm con base; CM de la base
+% a 20 mm): m_base = 10.874 (283.0 - 272.643)/(272.643 - 20) = 0.446 kg. SUPOSICIÓN hasta confirmar con el modelo.
+m_base_el = 0.45;   % kg, masa de la base (usuario, 2026-11-23)
+x_base_el = 0.082;   % m, centro de la base entre los apoyos anteriores (x = 54 y 110 mm). SUPOSICIÓN
+fprintf('Posición de la elevación: %s (theta = %.2f°)\n', pos_elev, th);
+x_piv = 0.054; Lbr = 0.600;
 m_mov = 2.4224 + 1.9055; m_fij = 10.874 - m_mov;
 x_cg_mov = (2.4224*Lbr*cosd(th) + 1.9055*(Lbr/2)*cosd(th))/m_mov;
-x_el = (m_fij*x_piv + m_mov*(x_piv + x_cg_mov))/10.874;
+x_el = (m_fij*x_piv + m_mov*(x_piv + x_cg_mov) + m_base_el*x_base_el)/(10.874 + m_base_el);
 
 % Perfil V-slot 2020 (Alux Profile 2020): 0.429 kg/m * 6.32 m (travesaño trasero enrasado, sin E5/E6)
 m_bast = 0.429 * 6.32;
@@ -21,7 +33,7 @@ m_sop_mot    = 2 * 0.059;  % 2 x soporte de motor trasero (6061-T6)
 m_eje_tras   = 2 * 0.189;  % 2 x (semieje Ø12 AISI 1045 + 2 casquillos + chaveta + M12 + acople Ø25x30)
 m_brida_tras = 2 * 0.048;  % 2 x brida de arrastre trasera Ø25 g6 x 10 (6061-T6)
 m_rod_6001   = 4 * 0.0195; % 4 x SKF 6001-2RS (0.0195 kg c/u, datasheet SKF)
-m_sop_piv    = 2 * 0.290;  % 2 x soporte de pivote soldado (AISI 1018, alma 24x4 H=230 + topes ±36°, B-Rep 290 g c/u)
+m_sop_piv    = 2 * 0.388;  % 2 x soporte de pivote soldado (AISI 1018; B-Rep 290 g con alma 24x4 + 98 g por alma 24x6 H=230, memoria_09)
 m_mangueta   = 2 * 0.209;  % 2 x mangueta soldada (AISI 1018, cil. inf. Ø16, B-Rep 209 g c/u)
 m_piv_esp    = 2 * 0.152;  % 2 x (K2 corto + K3 escalonado Ø10/Ø8 + K5 + DP4 + chaveta 2x2x8 + tornillería/pasadores)
 m_cubo_del   = 2 * 0.049;  % 2 x cubo-brida delantero Ø25 g6 (6061-T6)
@@ -31,15 +43,15 @@ m_torn_esc   = 0.650;      % Escuadras interiores de esquina + tornillería M3/M
 
 %            nombre                                                masa [kg]    x [m]    z_suelo [m]  fuente
 T = {
- 'Elevación + orientación (theta = 15°)'                           10.874       x_el     0.330        '503; z_suelo = 330 mm (usuario, SUJETO A CAMBIO)';
+ 'Base + elevación + orientación'                                  10.874+m_base_el x_el h0+H_bast+dz_el '503 + base 40 mm; CM del usuario (2026-11-23)';
  'Bastidor perfil V-slot 2020 (6.32 m, 0.429 kg/m)'                m_bast       0.250    h0+0.130     'Alux Profile 2020';
  'Placas de unión L (8 esquinas, 40 g)'                            0.320        0.250    h0+0.130     'Probots';
  'Soportes gabinetes + placa batería (6061-T6)'                    m_sop_gab    0.230    h0+0.080     'Volumen nominal planos';
  'Escuadras interiores + tornillería + tuercas en T'               m_torn_esc   0.250    h0+0.130     'ESTIMADO (herrajes)';
- 'Gabinete de potencia (Ensto Cubo S SPCP182510G + contenido)'       1.500        0.215    h0+0.1075    'Ensto 0.745 kg (SABP 0.633) + 0.755 kg contenido (SUP.)';
- 'Gabinete de control (Ensto Cubo S SPCP182510G + contenido)'        1.500        0.215    h0+0.1075    'Ensto 0.745 kg (SABP 0.633) + 0.755 kg contenido (SUP.)';
+ 'Gabinete de potencia (Ensto Cubo S SPCP182510G + contenido)'       1.500        0.215    h0+0.1165    'Ensto 0.745 kg (SABP 0.633) + 0.755 kg contenido (SUP.)';
+ 'Gabinete de control (Ensto Cubo S SPCP182510G + contenido)'        1.500        0.215    h0+0.1165    'Ensto 0.745 kg (SABP 0.633) + 0.755 kg contenido (SUP.)';
  'Batería 7S3P (1.560) + Ensto Cubo D DABP122009G (0.344)'         1.904        0.250    h0+0.063     '606 (1.560 kg) + dato Ensto (0.344 kg)';
- 'Motorreductores NFP-42GP-775-EN con encoder (2 x 0.8 kg)'        1.600        0.050    h0+0.041     'NFP-42GP-775-EN datasheet';
+ 'Motorreductores CHP-42GP-775-02 con encoder (2 x 0.8 kg)'        1.600        0.050    h0+0.041     'Dato del usuario (0.8 kg)';
  'Soportes monolíticos traseros + soportes motor (6061-T6)'        m_sop_tras+m_sop_mot 0.050 h0+0.032 'Volumen nominal (6061-T6)';
  'Semiejes Ø12, acoples MH2530-8-12 (30 g), bridas y 4x6001'       m_eje_tras+m_brida_tras+m_rod_6001 0.050 0.100 'Volumen + MH2530 (30 g) + SKF 6001 (19.5 g)';
  'Servomotores RDS3225 (2 x 60 g)'                                 0.120        0.490    h0+0.250     'Datasheet RDS3225';

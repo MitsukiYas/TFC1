@@ -3,7 +3,7 @@
 #   - Se elimina el travesaño trasero descolgado E5 (z = -20..0); se reemplaza por un travesaño interior
 #     enrasado (360 mm, z = 0..20) + placas puente inferiores de 6 mm (z = -6..0) -> despeje trasero 53 mm.
 #   - Soporte de motor en L compactado a 20 mm sobre el larguero inferior (brida en y = 20 / 380);
-#     motores NFP-42GP-775-EN con encoder integrado (136 mm tras brida -> 88 mm libres entre ambos).
+#     motores CHP-42GP-775-02 con encoder (158 mm de la punta del eje a la base según la ficha -> 88 mm libres entre ambos).
 #   - Soportes de rodamientos traseros compactos (46 mm, fijo-libre) y ruedas PS200x50/2RS K12 N40.
 #   - Perfil V-slot 2020 Alux (0.429 kg/m), longitud total de corte: 6320 mm (2.71 kg).
 # x: 0 = cara trasera -> 500 delante; y: 0 = lado izquierdo -> 400; z: 0 = cara inferior del bastidor.
@@ -60,23 +60,23 @@ for y_base, y_w1, y_w2 in ((-68, -68, -32), (422, 422, 458)):
 add('Sop. motor', 20, 86, 0, 20, 20, 24, 'propia'); add('Sop. motor', 20, 86, 16, 20, 24, 70, 'propia')
 add('Sop. motor', 20, 86, 380, 400, 20, 24, 'propia'); add('Sop. motor', 20, 86, 380, 384, 24, 70, 'propia')
 
-# Soportes de pivote delantero soldados en acero AISI 1018 HR (alma 24x4 hasta z = 230, 5 x M5x10, 270 g/lado)
+# Soportes de pivote delantero soldados en acero AISI 1018 HR (alma 24x6 hasta z = 230, 5 x M5x10, 390 g/lado)
 for sg, y0 in ((1, 0), (-1, 400)):
     def yy(a, b):
         return (y0 + sg * a, y0 + sg * b) if sg == 1 else (y0 + sg * b, y0 + sg * a)
-    add('Sop. pivote', 478, 502, *yy(-4, 0), -4, 230, 'propia')
+    add('Sop. pivote', 478, 502, *yy(-6, 0), -4, 230, 'propia')
     add('Sop. pivote', 478, 502, *yy(0, 20), -4, 0, 'propia')
-    add('Sop. pivote', 482, 498, *yy(-50, -4), 137, 156, 'propia')
+    add('Sop. pivote', 482, 498, *yy(-50, -6), 137, 156, 'propia')
     add('Sop. pivote', 468, 512, *yy(-39, -4), 192, 207, 'propia')
     add('R', 470, 510, *yy(-35, -5), 216, 256, 'ref2', 0.35)
 
 # Soportes de gabinete en L (Cubo S) y placa base de batería (Cubo D)
-add('Sop. gab.', 90, 340, 0, 123, 20, 23, 'propia'); add('Sop. gab.', 90, 340, 120, 123, 23, 198, 'propia', 0.55)
-add('Sop. gab.', 90, 340, 277, 400, 20, 23, 'propia'); add('Sop. gab.', 90, 340, 277, 280, 23, 198, 'propia', 0.55)
+add('Sop. gab.', 90, 340, 0, 123, 20, 23, 'propia'); add('Sop. gab.', 90, 340, 120, 123, 23, 206, 'propia', 0.55)
+add('Sop. gab.', 90, 340, 277, 400, 20, 23, 'propia'); add('Sop. gab.', 90, 340, 277, 280, 23, 206, 'propia', 0.55)
 add('Placa bat.', 135, 365, 130, 270, 20, 24, 'propia')
 
-# Referencias (gabinetes, motores NFP-42GP-775-EN con encoder de 136 mm tras brida, ruedas Ø200 x 40 mm)
-add('R', 90, 340, 20, 120, 23, 198, 'ref', 0.25); add('R', 90, 340, 280, 380, 23, 198, 'ref', 0.25)
+# Referencias (gabinetes, motores CHP-42GP-775-02 con encoder (158 mm desde la punta del eje), ruedas Ø200 x 40 mm)
+add('R', 90, 340, 20, 120, 29, 204, 'ref', 0.25); add('R', 90, 340, 280, 380, 29, 204, 'ref', 0.25)
 add('R', 150, 350, 140, 260, 24, 110, 'ref', 0.25)
 add('R', 29, 71, 20, 156, 20, 62, 'ref2', 0.35); add('R', 29, 71, 244, 380, 20, 62, 'ref2', 0.35)
 for xc, w in ((50, 40), (490, 40)):
@@ -103,10 +103,12 @@ ax.legend(handles=[Patch(color=G['perfil'], label='Perfil V-slot 2020 Alux (6.32
                    Patch(color=G['puente'], label='Soporte monolítico trasero (puente 6 mm + rodamientos, despeje 53 mm)'),
                    Patch(color=G['propia'], label='Soportes propios (6061-T6 / 5052-H32 / AISI 1018 soldado)'),
                    Patch(color=G['ref'], alpha=.4, label='Gabinetes Ensto Cubo S y Cubo D DABP122009G (referencia)'),
-                   Patch(color=G['ref2'], alpha=.4, label='Motores NFP-42GP-775-EN y servos RDS3225 (ref.)'),
+                   Patch(color=G['ref2'], alpha=.4, label='Motores CHP-42GP-775-02 y servos RDS3225 (ref.)'),
                    Patch(color=G['rueda'], alpha=.2, label='Ruedas Ø200×40, núcleo 10 mm, 0.75 kg (ref.)')], loc='upper left', fontsize=8.8)
-ax.set_title('Ensamble optimizado de la estructura (504). Origen: esquina trasera izquierda inferior del bastidor', fontsize=11)
-plt.tight_layout(); plt.savefig('ENSAMBLE_ISO.png', dpi=140); plt.close()
+import os
+TESIS = os.environ.get('TESIS') == '1'
+if not TESIS: ax.set_title('Ensamble optimizado de la estructura (504). Origen: esquina trasera izquierda inferior del bastidor', fontsize=11)
+plt.tight_layout(); plt.savefig(r'C:\Users\Mitsuki\Documents\TESIS\Recursos\Imagenes\ImagenesDisenoMecanico\Estr_Ensamble_ISO.png' if TESIS else 'ENSAMBLE_ISO.png', dpi=140, bbox_inches='tight' if TESIS else None); plt.close()
 
 
 def vista(ax, pi, pj, flip, titulo):
@@ -152,20 +154,22 @@ bom = [
     ('Poste de esquina', 'Perfil V-slot 2020, corte 220 mm', 'Cuatro esquinas verticales (z = 20 a 240)', 4, 'Alux Profile 2020', 'Estándar, corte'),
     ('Travesaño interior', 'Perfil V-slot 2020, corte 360 mm', 'Extremos sup./inf. (4), batería en x = 150 y 350 (2), eje trasero enrasado en x = 50 (1)', 7, 'Alux Profile 2020', 'Estándar, corte'),
     ('Larguero de elevación', 'Perfil V-slot 2020, corte 460 mm', 'Base del subsistema de elevación (y = 80.5 y 319.5)', 2, 'Alux Profile 2020', 'Estándar, corte'),
-    ('Soporte de motor en L', 'Aluminio 6061-T6 mecanizado, 4 mm (66 × 20 × 50 mm)', 'Brida del NFP-42GP-775-EN sobre el larguero inferior (izq. y der., simétricos)', 2, 'Propia', 'Plano F1_soporte_motor'),
+    ('Soporte de motor en L', 'Aluminio 6061-T6 mecanizado, 4 mm (66 × 20 × 50 mm)', 'Brida del CHP-42GP-775-02 sobre el larguero inferior (izq. y der., simétricos)', 2, 'Propia', 'Plano F1_soporte_motor'),
     ('Soporte monolítico trasero', 'Aluminio 6061-T6 monolítico (puente 148×40×6 + alojamiento 46×40×61)', 'Una sola pieza: aloja 2 × SKF 6001-2RS y ancla al larguero inferior y travesaño trasero enrasado', 2, 'Propia', 'Plano T1_soporte_rodamientos'),
-    ('Soporte de pivote delantero soldado', 'Acero AISI 1018 HR soldado (alma 24×4×234, brazos diag. 16×6, pestañas tope ±36°, cil. Ø14/Ø18, puente 44×18×4 + 2×Ø3 H7; 290 g/lado)', 'Cara exterior del poste delantero (z = −4..230): K2 corto (Loctite 638), GGB BB1012DP4, topes ±36° y base servo (5 × M5×10 por lado)', 2, 'Propia', 'Plano F2_soporte_pivote'),
-    ('Soporte de gabinete en L', 'Chapa aluminio 5052-H32 plegada, 3 mm (250 × 123 × 178 mm)', 'Soporte de gabinetes Ensto Cubo S (SPCP182510G, PC, 0.745 kg), izq. y der.', 2, 'Propia', 'Plano F3_soporte_gabinete'),
-    ('Placa base de batería', 'Chapa aluminio 5052-H32, 4 mm (230 × 140 mm)', 'Soporte de gabinete Ensto Cubo D (DABP122009G) sobre travesaños de batería', 1, 'Propia', 'Plano F4_placa_bateria'),
-    ('Escuadra L interna', 'Escuadra L universal simple 20×20×14.5, 3 mm', 'Uniones internas: 3 por esquina (24), 2 por extremo de travesaños interiores (12) y largueros elevación (8)', 44, 'Naylamp (ID 467)', 'Estándar'),
+    ('Soporte de pivote delantero soldado', 'Acero AISI 1018 HR soldado (alma 24×6×234, brazos diag. 16×6, pestañas tope ±36°, cil. Ø14/Ø18, puente 44×18×4 + 2×Ø3 H7; 390 g/lado)', 'Cara exterior del poste delantero (z = −4..230): K2 corto (Loctite 638), GGB BB1012DP4, topes ±36° y base servo (5 × M5×10 por lado)', 2, 'Propia', 'Plano F2_soporte_pivote'),
+    ('Soporte de gabinete en L', 'Chapa aluminio 5052-H32 plegada, 3 mm (250 × 123 × 186 mm); 4 × Ø4.5 en 235 × 160', 'Soporte de gabinetes Ensto Cubo S (SPCP182510G, PC, 0.745 kg), elevado 6 mm sobre la base, izq. y der.', 2, 'Propia', 'Plano F3_soporte_gabinete'),
+    ('Placa base de batería', 'Chapa aluminio 5052-H32, 4 mm (230 × 140 mm); 4 × M4 roscados en 188 × 90', 'Soporte de gabinete Ensto Cubo D (DABP122009G) sobre travesaños de batería', 1, 'Propia', 'Plano F4_placa_bateria'),
+    ('Escuadra L interna', 'Escuadra L universal simple 20×20×14.5, 3 mm', 'Uniones internas: 3 por esquina (24), 2 por extremo de travesaños interiores (12), largueros elevación (8) postes del mecanismo de elevación sobre la base 2040 (3 por poste, 6) y base 2040 a los largueros (3)', 53, 'Naylamp (ID 467)', 'Estándar'),
     ('Placa de unión L externa', 'Placa L de 4 agujeros 60×60×2, 6063-T5, 40 g', 'Refuerzo exterior en caras delantera/trasera (8 esquinas del bastidor)', 8, 'Probots (PRO5665)', 'Estándar'),
-    ('Tornillo M5×8 bajo perfil', 'M5 × 8 mm de cabeza baja', 'Escuadras internas (2 por escuadra)', 88, 'Naylamp (ID 474)', 'Estándar'),
+    ('Tornillo M5×8 bajo perfil', 'M5 × 8 mm de cabeza baja', 'Escuadras internas (2 por escuadra)', 106, 'Naylamp (ID 474)', 'Estándar'),
     ('Tornillo M5×10', 'M5 × 10 mm ISO 4762 / cabeza cilíndrica', 'Placas L externas (32), soportes de pivote soldados (10), soportes de motor (6), soportes de gabinete (6)', 54, 'Naylamp (ID 475) / ISO 4762', 'Estándar'),
     ('Tornillo M5×12 ISO 4762', 'M5 × 12 mm cabeza cilíndrica, A2-70', 'Soportes monolíticos traseros (3 por lado)', 6, 'ISO 4762', 'Estándar'),
     ('Tornillo M5×10 avellanado', 'M5 × 10 mm avellanado, ISO 10642', 'Placa base de batería a los travesaños de batería', 4, 'ISO 10642', 'Estándar'),
-    ('Tuerca en T M5', 'Tuerca en T de inserción M5, acero niquelado (684 N)', 'Una por tornillo M5 del bastidor y soportes', 152, 'Ooznest / Naylamp', 'Estándar'),
-    ('Tornillo M4×8 ISO 4762', 'M4 × 8 mm cabeza cilíndrica, A2-70', 'Brida de los motores NFP-42GP-775-EN al soporte de motor (4 por motor)', 8, 'ISO 4762', 'Estándar'),
-    ('Fijación gabinetes', 'Tornillería de fijación Ensto Cubo S y Cubo D', 'Según plantilla de montaje del catálogo Ensto', 0, 'Pendiente', 'Pendiente'),
+    ('Tuerca en T M5', 'Tuerca en T de inserción M5, acero niquelado (684 N)', 'Una por tornillo M5 del bastidor y soportes', 170, 'Ooznest / Naylamp', 'Estándar'),
+    ('Tornillo M4×8 ISO 4762', 'M4 × 8 mm cabeza cilíndrica, A2-70', 'Brida de los motores CHP-42GP-775-02 al soporte de motor (4 por motor)', 8, 'ISO 4762', 'Estándar'),
+    ('Fijación Cubo S', 'Tornillo M4 ISO 4762 + arandela + tuerca DIN 934 (largo según espesor de la base del gabinete)', 'Cubo S a la pared del soporte en L (plantilla 235 × 160)', 8, 'ISO 4762 / DIN 934', 'Estándar'),
+    ('Fijación del reductor de elevación', 'Tornillo M6 ISO 4762 + tuerca en T M6 (mismas propiedades que la M5, 684 N)', 'Motorreductor de elevación a los perfiles 2040 de la base de elevación', 4, 'ISO 4762', 'Estándar'),
+    ('Fijación Cubo D', 'Tornillo M4 ISO 4762 + arandela (roscado en la placa de 4 mm)', 'Cubo D a la placa base de batería (plantilla 188 × 90)', 4, 'ISO 4762', 'Estándar'),
 ]
 with open('BOM_estructura.csv', 'w', newline='', encoding='utf-8-sig') as f:
     w = csv.writer(f); w.writerow(['Pieza', 'Descripción', 'Uso', 'Cantidad', 'Fuente', 'Tipo']); w.writerows(bom)

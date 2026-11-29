@@ -5,24 +5,24 @@
 \section{Arquitectura del sistema}
 
 
-A continuación se presenta la integración del sistema. La arquitectura mecatrónica del vehículo adopta una configuración modular distribuida en tres subsistemas mecánicos interconectados: el subsistema de tracción y dirección para la movilidad, el subsistema de elevación para el despliegue vertical del piranómetro, el subsistema de orientación goniométrica para el posicionamiento angular óptico, y la estructura de soporte y carcasa de protección ambiental. En la Figura \ref{fig:CADGENERAL} se ilustra la vista general del ensamble CAD consolidado, destacando la disposición espacial de cada subsistema.
+El diseño mecánico del robot se divide en cuatro subsistemas, cuya ubicación en el ensamble se señala en la Figura \ref{fig:CADGENERAL}. El subsistema de orientación inclina la plataforma del piranómetro para igualarla al plano de los módulos fotovoltaicos. El subsistema de elevación sube esa plataforma hasta la altura de medición. El subsistema de tracción y dirección desplaza el robot con dos ruedas motrices posteriores y lo hace virar con dos ruedas directrices delanteras. La estructura de soporte une los demás subsistemas, aloja los gabinetes de electrónica y la batería, y lleva todas las cargas al suelo a través de las cuatro ruedas.
 
 \begin{figure}[H]
 	\captionsetup{justification=raggedright, singlelinecheck=false, labelsep=none}
 	
-	\caption[Vista general del concepto óptimo.]{} 
-	
-	\textit{Vista general del concepto óptimo.} \par\medskip
+	\caption[Ensamble general del robot y ubicación de sus subsistemas.]{}
+
+	\textit{Ensamble general del robot y ubicación de sus subsistemas.} \par\medskip
 	
 	\centering
-	\includegraphics[width=0.6\textwidth]{Recursos/Imagenes/ImagenesDisenoMecanico/ENSAMBLAJE_GENERAL.png} \par\medskip
+	\includegraphics[width=0.75\textwidth]{Recursos/Imagenes/ImagenesDisenoMecanico/ENSAMBLAJE_GENERAL_SUBSISTEMAS.png} \par\medskip
 	
 	\raggedright
 	\footnotesize \textit{Nota.} Elaboración propia.
 	\label{fig:CADGENERAL}
 \end{figure}
 
-% [COMPLETAR] Qué podría colocar aquí? (Talvez un párrafo de conexión entre la intro y el análisis de subsistemas, así como una explicación de por qué está ordenado así)
+Los subsistemas se diseñan en el orden de las secciones siguientes, de modo que cada uno se dimensiona con las cargas de los anteriores ya conocidas. El peso del subsistema de orientación es una carga del mecanismo de elevación; las masas de ambos, junto con las de los gabinetes y la batería, definen las cargas sobre las ruedas y sobre el bastidor. Cada sección incluye también las uniones entre su subsistema y el diseñado antes.
 
 
 \end{document}

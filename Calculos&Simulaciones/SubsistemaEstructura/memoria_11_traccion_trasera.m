@@ -13,9 +13,9 @@
 %      Verificación de fatiga rotativa DE-Goodman (Shigley cap. 7, nf >= 1.5) y vida ISO 281 L10 (SKF 6001).
 clear; clc;
 
-% Cargas desde memoria_08 (masa real 27.34 kg) y propagacion_505 (masa diseño 29.0 kg)
-R_din  = 154.0;                    % N, envolvente vertical por rueda trasera (LC2=144.9 N, LC6=154.0 N)
-N_stat = 102.2;                    % N, carga vertical estática por rueda trasera en subida 16° (29.0 kg)
+% Cargas desde memoria_08 (masa de diseño: 26.00 kg suspendidos) y propagacion_505 (masa de diseño 29.0 kg; real 27.62 kg)
+R_din  = 180.8;                    % N, envolvente vertical por rueda trasera (memoria_08: LC2 con elevación alta y base = 180.8 N; LC6 baja = 167.6 N)
+N_stat = 126.2;                    % N, carga vertical por rueda trasera en subida 16° (29.0 kg, elevación alta)
 mu     = 0.60;                     % coeficiente de adherencia caucho-suelo (505)
 r_w    = 0.100;                    % m, radio de rueda Ø200
 T_lim  = 6.75;                     % N·m, par en el límite de corriente de 8 A del driver (pico de arranque)
@@ -51,7 +51,7 @@ Ri_v = R_din * b / a;
 F_lat = mu * N_stat;
 M_lat = F_lat * r_w;               % N·m, momento volcador por fricción lateral (6.13 N·m)
 Ro_c = N_stat * (a + b) / a + M_lat / a;
-% Carga equivalente de servicio continuo (subida 16° sin derrape, N_stat = 102.2 N)
+% Carga equivalente de servicio continuo (subida 16° sin derrape, N_stat = 126.2 N)
 Ro_op = N_stat * (a + b) / a;
 L10_op_Mrev = (C_6001 / Ro_op)^3;                    % millones de revoluciones
 L10h_op     = L10_op_Mrev * 1e6 / (60 * rpm_op);     % horas a 1.0 m/s

@@ -1,8 +1,8 @@
-# Evaluación: rueda genérica única (histórico 2026-11-18 — SUPERADO)
+# Evaluación: rueda genérica única (el contenido bajo la línea es histórico de 2026-11-18 y está SUPERADO)
 
-> **Actualización 2026-11-19 (decisión vigente):** Rueda comercial del usuario de **Ø200 × 50 mm, masa 0.75 kg, núcleo de 10 mm, agujero Ø25, 4 × M4 en PCD 40, sin rodamientos internos**:
-> - **Eje delantero:** montada en un **cubo-brida delantero de aluminio 6061-T6** (`28 mm` de largo, pared `3.0 mm`) que atraviesa el núcleo de 10 mm y aloja **2 × `6800-2RS` separados 23 mm** ($s_0 = 3.93$ bajo momento lateral) sobre **espiga fija Ø10 × 75 mm** en la mangueta escalonada (+5.0 mm de holgura al neumático). Mantiene $e = 0$ con $\text{KPI} = 15.1^\circ$ y `FS_bloqueo = 1.64` en el `RDS3225` (Jazar exacto). Ver `BOM_pivote_delantero.md`.
-> - **Eje trasero:** brida trasera con centrador Ø25 g6 × 10 mm que entra en el núcleo de 10 mm (chaveta $4 \times 4 \times 16\text{ mm}$, `FS = 4.14`, $4 \times$ M4 en PCD 40) sobre el semieje Ø12 acortado a **107 mm** en el soporte compacto fijo-libre de 46 mm. Ver `BOM_traccion_trasera.md`.
+> **Actualización 2026-11-22 (decisión vigente):** rueda genérica de **Ø200 × 40 mm, masa 0.75 kg, núcleo de 10 mm, agujero Ø25, 4 × M4 en PCD 40, sin rodamientos internos**; masa de diseño 29.0 kg (real 27.62 kg):
+> - **Eje delantero:** **cubo-brida `K6` de 6061-T6** (`26 mm` de largo, $y = -108$ a $-82$, pared `3.0 mm`) que atraviesa el núcleo y aloja **2 × `NTN 6800-2RS` separados 21 mm** ($s_0 = 3.15$ con momento lateral) sobre la **espiga fija `K5` Ø10/Ø14 × 67 mm** de la mangueta soldada `K1` (**+9.0 mm** de holgura al neumático). Mantiene $e = 0$ con $\text{KPI} = 15.1^\circ$; `FS_bloqueo` del `RDS3225` = 1.37 (huella de 20 mm) a 1.20 (25 mm) con la fricción de pivote de `memoria_10` (0.246 N·m) y el CM de elevación de la revisión 2026-11-22 b. Ver `BOM_pivote_delantero.md` y `memoria_13`.
+> - **Eje trasero:** brida trasera con centrador Ø25 g6 × 10 mm en el núcleo (chaveta $4 \times 4 \times 16\text{ mm}$, aplastamiento con `FS_adm = 3.10`, $4 \times$ M4 en PCD 40 a 84 N) sobre el semieje Ø12 × **113 mm** en el soporte monolítico. Ver `BOM_traccion_trasera.md` y `memoria_11`.
 >
 > El contenido siguiente se conserva solo como registro de la evaluación previa.
 

@@ -1,6 +1,6 @@
 %% MEMORIA 10 - PIVOTE Y MANGUETA SOLDADA K1 EN ACERO AISI 1018 HR + BUJES GGB DP4 (v3 CONSOLIDADA)
 % Actualizaciones de la propuesta consolidada (P1, P2, P3/E2, P4/E1, P6, P7):
-%   - Cargas unificadas a masa de diseño 29.0 kg (P1): R_din = 102.8 N, N_w = 76.6 N, F_lat = 46.0 N, T = 2.35 N·m.
+%   - Cargas unificadas a masa de diseño 29.0 kg (P1): R_din = 102.4 N, N_w = 82.5 N, F_lat = 49.5 N, T = 2.35 N·m.
 %   - Bujes con brida GGB DP4 [Catálogo GGB p. 14, aptos movimiento oscilatorio en seco/dirección]:
 %       * Inferior (en K1 Ø16xØ10 H7x10): BB0810DP4 (Di=8, Do=10, Dfl=15, Sfl=0.925 [max 1.0], B=9.5, Leff=8.5 mm).
 %       * Superior (en F2 Ø18xØ12 H7x12): BB1012DP4 (Di=10, Do=12, Dfl=18, Sfl=0.925 [max 1.0], B=12.0, Leff=11.0 mm).
@@ -12,10 +12,10 @@
 clear; clc;
 
 % Cargas unificadas a 29.0 kg (P1)
-R_din = 102.8;                     % N, carga vertical dinámica (LC2/LC4 escalado a 29.0 kg)
-N_w   = 76.6;                      % N, carga vertical estática bajando 16° (propagacion_505, 29.0 kg)
+R_din = 102.4;                     % N, carga vertical dinámica por rueda delantera (memoria_08, LC2/LC4 a masa de diseño)
+N_w   = 82.5;                      % N, carga vertical estática bajando 16° (propagacion_505, 29.0 kg, elevación baja con la base de 40 mm; 2026-11-23)
 mu    = 0.60;                      % adherencia caucho-suelo
-F_lat = mu * N_w;                  % 45.96 N, fuerza lateral en el suelo
+F_lat = mu * N_w;                  % 49.50 N, fuerza lateral en el suelo
 T     = 2.35;                      % N·m, par de bloqueo del servo RDS3225 a 6.5 V
 kpi   = 15.1; zg = -59; yw = -100;
 u_lo_b = 11.25; u_hi_b = 51.70; sep_b = u_hi_b - u_lo_b;   % 40.45 mm
@@ -43,17 +43,18 @@ fprintf('  Combinado + lateral (N=%.1f, Flat=%.1f N):  M = %.2f N·m -> Fh = %.1
 %% 2. Bujes con brida GGB DP4 (BB0810DP4 y BB1012DP4) + verificación de fricción en pivote
 p_lo_v = Fh_v / (8.0 * 8.5); p_lo_c = Fh_c / (8.0 * 8.5);
 p_hi_c = Fh_c / (10.0 * 11.0);
-A_fl = pi/4*(15.0^2 - 8.5^2); Fax = R_din * cosd(kpi);
+% El empuje vertical de la rueda sube por K1 y apoya en la brida del BB1012DP4 (D_fl = 18, holgura sobre K3 Ø10.5)
+A_fl = pi/4*(18.0^2 - 10.5^2); Fax = R_din * cosd(kpi); r_fl = (18.0 + 10.5)/4/1e3;   % 7.13 mm radio medio de fricción
 Fh_op = (N_w * (z_li - zg) * tand(kpi)) / sep_b;
-T_fric_op  = 0.15 * (Fh_op*(0.004+0.005) + (N_w*cosd(kpi))*0.0058); % régimen seco típico f=0.15
-T_fric_ext = 0.25 * (Fh_c*(0.004+0.005) + (N_w*cosd(kpi))*0.0058);  % cota superior extrema f=0.25 + derrape
+T_fric_op  = 0.15 * (Fh_op*(0.004+0.005) + (N_w*cosd(kpi))*r_fl); % régimen seco típico f=0.15
+T_fric_ext = 0.25 * (Fh_c*(0.004+0.005) + (N_w*cosd(kpi))*r_fl);  % cota superior extrema f=0.25 + derrape
 
 fprintf('\n=== 2. BUJES CON BRIDA GGB DP4 (p_din = 140 MPa, p_est = 250 MPa) ===\n');
 fprintf('  BB0810DP4 (8x10x9.5, Leff=8.5):  p_v = %.2f MPa | p_c = %.2f MPa (FS_din = %.1f, pU = %.4f vs 1.0)\n', ...
     p_lo_v, p_lo_c, p_dp4_din/p_lo_c, p_lo_c*U_lo);
 fprintf('  BB1012DP4 (10x12x12, Leff=11.0): p_c = %.2f MPa (FS_din = %.1f, pU = %.4f vs 1.0)\n', ...
     p_hi_c, p_dp4_din/p_hi_c, p_hi_c*U_hi);
-fprintf('  Brida axial BB0810DP4 (D_fl=15): p_ax = %.2f MPa (Fax = %.1f N, FS_din = %.0f)\n', Fax/A_fl, Fax, p_dp4_din/(Fax/A_fl));
+fprintf('  Brida axial BB1012DP4 (D_fl=18): p_ax = %.2f MPa (Fax = %.1f N, FS_din = %.0f)\n', Fax/A_fl, Fax, p_dp4_din/(Fax/A_fl));
 fprintf('  Par de fricción pivote: operación = %.3f N·m | cota extrema derrape f=0.25 = %.3f N·m (T_servo_req inc.)\n', T_fric_op, T_fric_ext);
 
 %% 3. Eje-brida superior K3 escalonado Ø10 f7 / Ø8 h6 (P3), pasador K2 (P4) y Chaveta DIN 6885-A 2x2x8 mm

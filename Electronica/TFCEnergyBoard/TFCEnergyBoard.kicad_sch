@@ -1180,7 +1180,7 @@
 				)
 			)
 		)
-		(property "Value" "Conn_01x06"
+		(property "Value" "CONECTOR SEÑALES"
 			(at 50.165 40.64 0)
 			(show_name no)
 			(do_not_autoplace no)

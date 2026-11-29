@@ -1,7 +1,7 @@
 """
 Planos técnicos detallados (vistas ortogonales con cortes achurados, cotas ISO y vistas isométricas 3D sombreadas)
 para las piezas K2 a K7 del conjunto delantero (505):
-  - K2_pasador_inferior.png       (Pasador inferior corto Ø8 x 25.5, H7/j6 + f7, sin DIN 471, AISI 1045)
+  - K2_pasador_inferior.png       (Pasador inferior corto Ø8 x 25.5, H7/js6 + f7, sin DIN 471, AISI 1045)
   - K3_eje_brida_superior.png     (Eje-brida escalonado Ø10 f7 / Ø8 h6 x 31.9 con chavetero 2x2x8 y M5, AISI 1045)
   - K5_espiga_fija.png            (Espiga fija Ø10/Ø14 x 67 con M10 y rosca trasera M5, AISI 1045)
   - K6_cubo_brida_delantero.png   (Cubo-brida delantero compacto 26 mm para 2x NTN 6800-2RS, 6061-T6)
@@ -187,14 +187,14 @@ def setup_iso_ax(ax, xlim, ylim, zlim, elev=22, azim=-48, title='Vista isométri
 
 
 # ==============================================================================
-# 1. K2 — PASADOR INFERIOR CORTO DEL PIVOTE (Ø8 j6/f7 x 25.5 mm, sin DIN 471, AISI 1045)
+# 1. K2 — PASADOR INFERIOR CORTO DEL PIVOTE (Ø8 js6/f7 x 25.5 mm, sin DIN 471, AISI 1045)
 # ==============================================================================
 def draw_k2(ax_iso_out=None):
     fig = plt.figure(figsize=(15.5, 8.2))
     gs = fig.add_gridspec(2, 3, width_ratios=[1.55, 0.8, 1.15], height_ratios=[1.25, 0.95],
                           left=0.04, right=0.97, top=0.88, bottom=0.10, wspace=0.18, hspace=0.28)
 
-    # Alzado principal: cabeza Ø12 (0..3), tramo fijo Ø8 j6 en F2 (3..15), muñón Ø8 f7 en BB0810DP4 (15..25.5)
+    # Alzado principal: cabeza Ø12 (0..3), tramo fijo Ø8 js6 en F2 (3..15), muñón Ø8 f7 en BB0810DP4 (15..25.5)
     ax = fig.add_subplot(gs[0, 0])
     top = [(0, 5.5), (0.5, 6), (3, 6), (3, 4), (24.9, 4), (25.5, 3.4)]
     bot = [(x, -y) for (x, y) in reversed(top)]
@@ -205,12 +205,12 @@ def draw_k2(ax_iso_out=None):
     centerline(ax, -3, 0, 29, 0)
 
     hdim(ax, 0, 3, 9.5, '3', ext_y=6)
-    hdim(ax, 3, 15.0, 9.5, '12 (Ø8 j6, F2)', ext_y=4)
+    hdim(ax, 3, 15.0, 9.5, '12 (Ø8 js6, F2)', ext_y=4)
     hdim(ax, 15.0, 25.5, 9.5, '10.5 (Ø8 f7, DP4)', ext_y=(4, 3.4))
     hdim(ax, 0, 25.5, 16.0, '25.5 ±0.1 total', ext_y=(6, 3.4))
     vdim(ax, -6, 6, -4.5, 'Ø12', ext_x=0, right=False)
-    vdim(ax, -4, 4, 29.0, 'Ø8 j6/f7', ext_x=24.9, right=True)
-    callout(ax, (9.0, -4.0), (8.0, -11.5), 'En F2 (Ø8 H7/j6)\n+ Loctite 638', fs=7.7, ha='center')
+    vdim(ax, -4, 4, 29.0, 'Ø8 js6/f7', ext_x=24.9, right=True)
+    callout(ax, (9.0, -4.0), (8.0, -11.5), 'En F2 (Ø8 H7/js6)\n+ Loctite 638', fs=7.7, ha='center')
     callout(ax, (20.2, -4.0), (22.5, -11.5), 'En buje GGB\nBB0810DP4 (Ø8 f7)', fs=7.7, ha='center')
     callout(ax, (25.2, 3.7), (28.5, 11.5), 'Chaflán 0.6 × 45°\n(al ras −0.5 en K1)', fs=7.6, ha='left')
     ax.set_aspect('equal'); ax.set_xlim(-12, 41); ax.set_ylim(-16, 21); ax.axis('off')
@@ -222,7 +222,7 @@ def draw_k2(ax_iso_out=None):
     ax2.add_patch(Circle((0, 0), 4, fc='#dce3ec', ec='#1a202c', lw=1.0))
     centerline(ax2, -8, 0, 8, 0); centerline(ax2, 0, -8, 0, 8)
     vdim(ax2, -6, 6, 8.5, 'Ø12', ext_x=0)
-    hdim(ax2, -4, 4, -9.0, 'Ø8 j6/f7', ext_y=0, above=False)
+    hdim(ax2, -4, 4, -9.0, 'Ø8 js6/f7', ext_y=0, above=False)
     ax2.set_aspect('equal'); ax2.set_xlim(-11, 16); ax2.set_ylim(-14, 12); ax2.axis('off')
     ax2.set_title('Vista de extremo', fontsize=10, weight='bold', color='#102a43')
 
@@ -236,7 +236,7 @@ def draw_k2(ax_iso_out=None):
     ax3.text(20.75, 4.65, 'BB0810DP4', ha='center', va='center', fontsize=7.4, color='#744210', weight='bold')
     ax3.add_patch(Rectangle((15.0, 4.0), 1.0, 2.2, fc=C_BRASS, ec='#8b5a00', lw=0.8, ls='--', alpha=0.65, zorder=6))
     ax3.text(15.5, 6.7, 'brida 0.925', ha='center', va='bottom', fontsize=7.2, color='#744210')
-    hdim(ax3, 3.0, 15.0, 7.6, 'Ø8 j6 (−0.002/+0.007) en F2', ext_y=5.8, fs=7.8, off=0.2)
+    hdim(ax3, 3.0, 15.0, 7.6, 'Ø8 js6 (±0.0045) en F2', ext_y=5.8, fs=7.8, off=0.2)
     hdim(ax3, 15.0, 25.5, 7.6, 'Ø8 f7 (−0.013/−0.028) en DP4', ext_y=5.3, fs=7.8, off=0.2)
     ax3.set_aspect('equal'); ax3.set_xlim(1.0, 28.0); ax3.set_ylim(1.6, 9.2); ax3.axis('off')
     ax3.set_title('Detalle A — Zonas de ajuste en F2 (Loctite 638) y buje con brida BB0810DP4', fontsize=9.8, weight='bold', color='#102a43')
@@ -254,7 +254,7 @@ def draw_k2(ax_iso_out=None):
         ax_iso_out.set_title('K2 · Pasador corto Ø8×25.5\n(AISI 1045 · 2 pzas)', fontsize=9.5, weight='bold', color='#102a43')
 
     title_block(fig, 'K2', 'Pasador inferior corto del pivote (sin anillo DIN 471)', 'Acero AISI 1045 rectificado', '2 piezas (izq. y der.)',
-                'Acortado a 25.5 mm para liberar 18.5 mm en el centro del pivote (permite insertar y apretar el M5×8 DIN 7984 de K3). Inmovilizado en F2 por Ø8 H7/j6 + Loctite 638.\n'
+                'Acortado a 25.5 mm para liberar 18.5 mm en el centro del pivote (permite insertar y apretar el M5×8 DIN 7984 de K3). Inmovilizado en F2 por Ø8 H7/js6 + Loctite 638.\n'
                 'Verificación (memoria_09 y 10): flexión combinada = 37.8 MPa (FS = 8.20); Lamé en F2 Ø14×Ø8 = 159.6 MPa (FS = 1.38); retención Loctite 638 = 4524 N (FS = 46).')
     fig.savefig('K2_pasador_inferior.png', dpi=160); plt.close(fig)
 
@@ -412,7 +412,7 @@ def draw_k5(ax_iso_out=None):
     hdim(ax, 29, 55, 11.0, '26 (2×NTN 6800)', ext_y=5.0)
     hdim(ax, 55, 67, 11.0, '12 (M10)', ext_y=(5.0, 4.0))
     hdim(ax, 0, 67, 17.5, '67.0 total', ext_y=(5.0, 4.0))
-    vdim(ax, -5, 5, -5.0, 'Ø10 k6', ext_x=0, right=False)
+    vdim(ax, -5, 5, -5.0, 'Ø10 j6', ext_x=0, right=False)
     vdim(ax, -7, 7, 24.5, 'Ø14', ext_x=29.0, right=True, fs=8.2, off=6.5)
     callout(ax, (5.0, -2.5), (5.0, -20.5), 'Rosca trasera M5×0.8 prof. 10\n(retención K5 en K1 + arandela Ø16)', fs=7.4, ha='center')
     callout(ax, (42, -5.0), (42, -20.5), 'Muñón Ø10 g6 (2×NTN 6800-2RS)', fs=7.7, ha='center')
@@ -457,8 +457,8 @@ def draw_k5(ax_iso_out=None):
         ax_iso_out.set_title('K5 · Espiga fija Ø10/Ø14×67\n(AISI 1045 · 2 pzas)', fontsize=9.5, weight='bold', color='#102a43')
 
     title_block(fig, 'K5', 'Espiga fija escalonada de rueda delantera (no rotativa, retención M5 trasera)', 'Acero AISI 1045', '2 piezas (izq. y der.)',
-                'Ajuste Ø10 H7/k6 en cilindro de mangueta soldada K1 (y = −73..−53 mm) + tornillo trasero M5×10 + arandela Ø16×1.5 mm contra carga lateral (FS = 139).\n'
-                'Verificación (memoria_13, 29.0 kg): escalón Ø10 = 60.9 MPa (FS = 5.09); raíz Ø10 = 67.9 MPa (FS = 4.57); asiento 1018 = 10.4 MPa (FS = 21.2); Lamé H7/k6 = 182.1 MPa (FS = 1.21).')
+                'Ajuste Ø10 H7/j6 + Loctite 638 en cilindro de mangueta soldada K1 (y = −73..−53 mm) + tornillo trasero M5×10 + arandela Ø16×1.5 mm contra carga lateral (FS = 139).\n'
+                'Verificación (memoria_13, 29.0 kg): escalón Ø10 = 61.1 MPa (FS = 5.07); raíz Ø10 = 68.1 MPa (FS = 4.55); asiento 1018 = 10.4 MPa (FS = 21.1); Lamé H7/j6 = 127.5 MPa (FS = 1.73).')
     fig.savefig('K5_espiga_fija.png', dpi=160); plt.close(fig)
 
 
@@ -637,7 +637,7 @@ def draw_k7(ax_iso_out=None):
     vdim(ax, -16, 16, 27.0, '32.0', ext_x=22)
     callout(ax, (9.2, 9.2), (25, 13.5), 'Ø26.0 pasante\n(aloja 4×M3×8 ISO 7380)', fs=7.7)
     callout(ax, (18, -6), (25, -9.5), '2 × Ø3 H7 pasadores guía\n(−18, +6) y (+18, −6)', fs=7.5)
-    callout(ax, (-17, -2.25), (-31, -23.5), '2 × Ø4.5 pasantes\n(separadores M4 × 12)', fs=7.6, ha='center')
+    callout(ax, (-17, -2.25), (-31, -23.5), '2 × Ø4.5 avellanados 90° × Ø9\n(M4 × 8 ISO 10642 a separadores M4 × 12)', fs=7.6, ha='center')
     callout(ax, (21.2, -15.2), (25, -16.5), '4 × R3', fs=7.6)
     ax.set_aspect('equal'); ax.set_xlim(-40, 44); ax.set_ylim(-29, 28); ax.axis('off')
     ax.set_title('Vista en planta (con envolvente del servo RDS3225)', fontsize=10, weight='bold', color='#102a43')
@@ -699,8 +699,9 @@ def draw_k7(ax_iso_out=None):
         ax_iso_out.set_title('K7 · Placa del servo 54×32×3\n(6061-T6 · 2 pzas)', fontsize=9.5, weight='bold', color='#102a43')
 
     title_block(fig, 'K7', 'Placa de montaje del servomotor RDS3225 (con pasadores guía Ø3 H7)', 'Chapa Aluminio 6061-T6, e = 3 mm', '2 piezas (izq. y der.)',
-                'Se monta sobre 2 × separadores hexagonales M4×12 mm y se posiciona con 2 × pasadores guía DIN 6325 Ø3 h6 × 18 mm (a ras en cara superior). El horn acopla por encima de K7 con 4×M3×8 ISO 7380.\n'
-                'Nota: taladrar los agujeros de fijación de la carcasa del RDS3225 tomando la plantilla directa sobre el servomotor físico.')
+                'Sobre 2 separadores M4×12 macho-hembra con 2 × M4×8 ISO 10642 a ras (el izquierdo queda bajo el servo); centrada con 2 pasadores DIN 6325 Ø3 h6 × 18.\n'
+                'El horn queda bajo K7, dentro del Ø26, fijado a K3 con 4 × M3×8 ISO 7380. Ver SERVO_DETALLE.png y SERVO_EXPLOSIONADO.png.\n'
+                'PENDIENTE: fijación del cuerpo del RDS3225 a K7 (la ficha no tiene orejas ni acota agujeros de la carcasa); se define junto con el rediseño de K7.')
     fig.savefig('K7_placa_servo.png', dpi=160); plt.close(fig)
 
 
@@ -731,12 +732,12 @@ def generar_todo():
 
     # Pies técnicos breves bajo cada miniatura 3D
     pies = [
-        (0.18, 0.49, 'Ø8 j6/f7 × 25.5 · Loctite 638 · sin DIN 471 · FS = 8.20'),
+        (0.18, 0.49, 'Ø8 js6/f7 × 25.5 · Loctite 638 · sin DIN 471 · FS = 8.20'),
         (0.50, 0.49, 'Ø10 f7 / Ø8 h6 / Ø24×7 · chaveta 2×2×8 · FS_Kt = 2.74'),
-        (0.82, 0.49, 'Ø10 k6/g6 / resalte Ø14 / rosca M5 · FS = 4.57'),
+        (0.82, 0.49, 'Ø10 j6/g6 / resalte Ø14 / rosca M5 · FS = 4.57'),
         (0.18, 0.025, 'Ø56×6 / barril Ø25 g6 · 2×NTN 6800 (sep. 21) · s0 = 3.36'),
         (0.50, 0.025, 'Ø10.2 × Ø13 × 16 mm · entre pistas interiores 6800-2RS'),
-        (0.82, 0.025, '54 × 32 × 3 mm · paso Ø26 · 2×Ø4.5 · 2×Ø3 H7 guía'),
+        (0.82, 0.025, '54 × 32 × 3 mm · paso Ø26 · 2×Ø4.5 avellanados · 2×Ø3 H7 guía'),
     ]
     for x, y, txt in pies:
         fig_sum.text(x, y, txt, ha='center', fontsize=8.3, color='#334e68',

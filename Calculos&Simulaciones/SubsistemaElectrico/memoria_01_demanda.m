@@ -31,9 +31,16 @@ V_serv = 6.5;               % V, linea de servomotores
 % Motorreductor 42PG-775-67 (603): <0.7 A en vacio, <6 A a 4.90 N.m; se toman como valores.
 M.I0 = 0.7; M.In = 6.0; M.Tn = 4.90; M.I_lim = 8.0;   % A, A, N.m, A (limite del controlador)
 M.V = 24; M.n0 = 120; M.nn = 105;                      % V, rpm en vacio, rpm en el punto nominal
-T.plano = 0.61; T.pend = 3.97; T.arr = 5.65;           % N.m por rueda (603)
-r_rueda = 3.97/(79.4/2);                               % m, radio implicito en 603 (0.10 m)
+% Torques por rueda de 505 (definitivo, masa de diseno 29.0 kg): 0.71 N.m en plano,
+% 4.60 N.m continuos en 16 grados y 6.60 N.m en el arranque (con S = 1.30).
+T.plano = 0.71; T.pend = 4.60; T.arr = 6.60;           % N.m por rueda (505)
+r_rueda = 0.10;                                        % m (505)
 v_robot = 1.0;                                         % m/s (606)
+% Fuerzas de traccion de 505 para el balance de energia de 606
+m_dis = 29.0; g = 9.81; f_r = 0.05;
+F_plano = f_r*m_dis*g;                                 % N, rodadura en plano (14.2 N)
+F_pend  = 92.1;                                        % N, continua en 16 grados (505)
+eta_mot = 4.90*(105*2*pi/60)/(24*6.0);                 % eficiencia nominal del motorreductor (0.374)
 Imot = @(T) M.I0 + (M.In - M.I0)/M.Tn*T;               % relacion lineal corriente-torque
 
 % Motores paso a paso, corriente en la barra (603)
@@ -125,10 +132,13 @@ fprintf('6. LINEA PROTEGIDA (LTC4364-2, filtro pi)\n');
 fprintf('   Maxima: %.2f A (a %.1f V); promedio: %.2f A\n\n', I_prot_max, V_prot_min, I_prot_prom);
 
 %% 7. Promedio total en la bateria
-P_trac_med = 77.6;   % W, 606
+P_mec_med = 0.75*F_plano*v_robot + 0.25*F_pend*v_robot;   % W, 75 % plano y 25 % pendiente (606)
+P_trac_med = P_mec_med/eta_mot;
+fprintf('   Traccion: %.1f N en plano y %.1f N en la pendiente; potencia mecanica media %.1f W; electrica %.1f W\n', ...
+    F_plano, F_pend, P_mec_med, P_trac_med);
 P_total = P_trac_med + S.P_ret_orient + S.P_ret_elev + 0.07 + 15.4 + 7.6;   % W, como en 606
 fprintf('7. PROMEDIO EN LA BATERIA\n');
-fprintf('   Potencia %.1f W (606: 103.2 W); corriente a %.1f V: %.2f A (606: 4.10 A)\n', P_total, V_nom, P_total/V_nom);
+fprintf('   Potencia %.1f W (606 anterior: 103.2 W); corriente a %.1f V: %.2f A (606 anterior: 4.10 A)\n', P_total, V_nom, P_total/V_nom);
 % Estimacion alternativa de la traccion media con un modelo de motor de corriente continua,
 % V = ke*w + R*I, ajustado a los dos puntos del fabricante a 24 V (vacio y nominal), ambos
 % referidos al eje de salida del reductor. kt = T/(I - I0) es menor que ke porque incluye la
@@ -141,9 +151,9 @@ w_r = v_robot/r_rueda;
 Pmot = @(T) (ke*w_r + R_m*Imot(T))*Imot(T);            % W por motor a 1 m/s
 n24 = @(T) (M.V - R_m*Imot(T))/ke*60/(2*pi);            % rpm con 24 V aplicados
 fprintf('   Modelo del motor: R = %.3f ohm, ke = %.3f V.s/rad, kt = %.3f N.m/A (kt/ke = %.2f)\n', R_m, ke, kt, kt/ke);
-fprintf('   Comprobacion: en la pendiente gira a %.0f rpm con 24 V (603: 108 rpm)\n', n24(T.pend));
+fprintf('   Comprobacion: en la pendiente gira a %.0f rpm con 24 V (505: 105.9 rpm)\n', n24(T.pend));
 P_pl = 2*Pmot(T.plano); P_pe = 2*Pmot(T.pend);
-fprintf('   A %.1f m/s: plano %.1f W (606: %.1f W), pendiente %.1f W (606: %.1f W)\n', v_robot, P_pl, 12.3/0.374, P_pe, 79.4/0.374);
+fprintf('   A %.1f m/s: plano %.1f W (606: %.1f W), pendiente %.1f W (606: %.1f W)\n', v_robot, P_pl, F_plano*v_robot/eta_mot, P_pe, F_pend*v_robot/eta_mot);
 P_trac_mod = 0.75*P_pl + 0.25*P_pe;
 P_total_mod = P_total - P_trac_med + P_trac_mod;
 I_med_mod = P_total_mod/V_nom;
@@ -183,5 +193,6 @@ D.I_meteo = I_met; D.I_prot_prom = I_prot_prom; D.I_prot_max = I_prot_max;
 D.P_total_prom = P_total; D.I_bat_prom = P_total/V_nom;
 D.motor = struct('R', R_m, 'ke', ke, 'kt', kt); D.P_trac_mod = P_trac_mod;
 D.P_total_mod = P_total_mod; D.I_bat_prom_mod = I_med_mod; D.C_bat_mod = C_mod;
+D.P_tr_plano = P_pl; D.P_tr_pend = P_pe;   % W, traccion de ambos motores a 1 m/s (modelo)
 D.I_bat_severo_nom = I_tot_nom; D.I_bat_severo_min = I_tot_min;
 save('demanda_electrico.mat', 'D');

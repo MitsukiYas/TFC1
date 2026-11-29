@@ -12,24 +12,27 @@ cd(carpeta);
 construir_modelo_traccion();
 archivo = fullfile(carpeta, 'resultados_traccion.txt');
 if exist(archivo, 'file'), delete(archivo); end
-diary(archivo);
-fprintf('SIMULACIÓN DEL CONTROL DE TRACCIÓN Y DIRECCIÓN\nGenerado: %s\n\n', datestr(now));
+global FID_REP; FID_REP = fopen(archivo, 'w', 'n', 'UTF-8');
+rep('SIMULACIÓN DEL CONTROL DE TRACCIÓN Y DIRECCIÓN\nGenerado: %s\n\n', datestr(now));
 
 [KT, PT] = parametros_traccion();
 dt = 0.002;
-fprintf('Geometría: L = %.0f mm, pivotes b = %.0f mm, vía trasera t = %.0f mm, R_min = %.3f m\n', ...
+rep('Geometría: L = %.0f mm, pivotes b = %.0f mm, vía trasera t = %.0f mm, R_min = %.3f m\n', ...
     PT.L*1e3, PT.b*1e3, PT.t*1e3, PT.Rmin);
-fprintf('Motor: R = %.3f ohm, ke = %.3f V·s/rad, kt = %.3f N·m/A, I0 = %.1f A ', PT.R, PT.ke, PT.kt, PT.I0);
-fprintf('(bloqueo a 24 V: %.1f A con este modelo; %.1f A según el fabricante)\n', 24/PT.R, PT.I_bloqueo_fab);
-fprintf('Encoder: %d pulsos/vuelta del motor (SUPOSICIÓN) -> %d cuentas por vuelta de rueda\n', PT.ppr, PT.cuentas);
-fprintf('Servo: %.0f°/s sin carga, %.0f°/s con %.2f N·m (de %.2f N·m de bloqueo)\n', ...
+rep('Motor: R = %.3f ohm, ke = %.3f V·s/rad, kt = %.3f N·m/A, I0 = %.1f A ', PT.R, PT.ke, PT.kt, PT.I0);
+rep('(bloqueo a 24 V: %.1f A con este modelo; %.1f A según el fabricante)\n', 24/PT.R, PT.I_bloqueo_fab);
+rep('Masa %.1f kg; CG con la elevación baja: L_cm = %.1f mm, h_cm = %.1f mm; J_rueda = %.2e kg·m², T_s,t = %.3f N·m\n', ...
+    PT.m, PT.Lcm*1e3, PT.hcm*1e3, PT.J_rueda, PT.T_st);
+rep('Encoder: %d pulsos/vuelta del motor -> %d cuentas por vuelta de rueda (%.3f mm/cuenta)\n', ...
+    PT.ppr, PT.cuentas, 2*pi*PT.r/PT.cuentas*1e3);
+rep('Servo: %.0f°/s sin carga, %.0f°/s con %.2f N·m (de %.2f N·m de bloqueo)\n', ...
     PT.w_servo0, PT.w_servo, PT.T_servo, PT.T_bloq_servo);
-fprintf('PI: Kp = %.4f /(rad/s), Ti = %.3f s (tau_m = %.3f s, tau_cl = %.2f s a %.1f V), Ts = %.0f ms\n\n', ...
+rep('PI: Kp = %.4f /(rad/s), Ti = %.3f s (tau_m = %.3f s, tau_cl = %.2f s a %.1f V), Ts = %.0f ms\n\n', ...
     KT.Kp, KT.Ti, KT.tau_m, KT.tau_cl, KT.V_dis, KT.Ts*1e3);
 Vb = [29.4 21.7];
 
 %% S1. Arranque en terreno plano
-fprintf('=== S1. Arranque en terreno plano hasta %.1f m/s (rampa de %.1f m/s²) ===\n', PT.v_nom, PT.a_ref);
+rep('=== S1. Arranque en terreno plano hasta %.1f m/s (rampa de %.1f m/s²) ===\n', PT.v_nom, PT.a_ref);
 figure('Name', 'S1', 'Position', [100 100 900 600]);
 for k = 1:2
     P = PT; P.V_bat = Vb(k); P.t_fin = 8;
@@ -40,27 +43,27 @@ end
 guardar(gcf, 'Ctrl_Trac_Plano');
 
 %% S2. Arranque en la pendiente de 16°
-fprintf('\n=== S2. Arranque desde el reposo en la pendiente de %d° ===\n', PT.pend);
+rep('\n=== S2. Arranque desde el reposo en la pendiente de %d° ===\n', PT.pend);
 figure('Name', 'S2', 'Position', [100 100 900 600]);
 for k = 1:2
     P = PT; P.V_bat = Vb(k); P.pend0 = PT.pend; P.t_fin = 10;
     s = simular(KT, P); t = tiempo(s, dt); r = metricas(s, t, P);
     informe(Vb(k), r, KT);
-    fprintf('     retroceso inicial %.1f mm; F máx. %.1f N frente a mu·N_r = %.1f N en ese instante -> %s\n', ...
+    rep('     retroceso inicial %.1f mm; F máx. %.1f N frente a mu·N_r = %.1f N en ese instante -> %s\n', ...
         r.retro*1e3, r.F_max, r.muN_en_Fmax, ok(r.F_max <= r.muN_en_Fmax));
     graficar(t, s, P, k, sprintf('Pendiente de %d°, V_{bat} = %.1f V', PT.pend, Vb(k)), KT);
 end
 guardar(gcf, 'Ctrl_Trac_Pendiente');
-fprintf('  Sensibilidad al neumático supuesto (V_bat = 29.4 V):\n');
+rep('  Sensibilidad al neumático supuesto (V_bat = 29.4 V):\n');
 for sp = [0.05 0.15]
     P = PT; P.V_bat = 29.4; P.pend0 = PT.pend; P.t_fin = 10; P.s_pico = sp;
     s = simular(KT, P); t = tiempo(s, dt); r = metricas(s, t, P);
-    fprintf('     deslizamiento al pico %.2f: v suelo %.3f m/s (deslizamiento %.1f %%), error de rueda %.3f m/s\n', ...
+    rep('     deslizamiento al pico %.2f: v suelo %.3f m/s (deslizamiento %.1f %%), error de rueda %.3f m/s\n', ...
         sp, r.v_fin, 100*r.desl, r.e_w);
 end
 
 %% S3. Entrada brusca en la pendiente a velocidad nominal
-fprintf('\n=== S3. Entrada en la pendiente de %d° a %.1f m/s ===\n', PT.pend, PT.v_nom);
+rep('\n=== S3. Entrada en la pendiente de %d° a %.1f m/s ===\n', PT.pend, PT.v_nom);
 figure('Name', 'S3', 'Position', [100 100 900 350]);
 for k = 1:2
     P = PT; P.V_bat = Vb(k); P.pend_t = [6 PT.pend]; P.t_fin = 10;
@@ -68,7 +71,7 @@ for k = 1:2
     vw = rueda_media(s, P);
     i6 = t >= 6; [vmin, j] = min(vw(i6)); t6 = t(i6);
     i_rec = find(t > t6(j) & abs(vw' - PT.v_nom) <= 0.02, 1);
-    fprintf('  V_bat = %.1f V: velocidad de rueda mínima %.3f m/s; vuelve a ±0.02 m/s en %s; I máx. %.2f A\n', ...
+    rep('  V_bat = %.1f V: velocidad de rueda mínima %.3f m/s; vuelve a ±0.02 m/s en %s; I máx. %.2f A\n', ...
         Vb(k), vmin, ternario(isempty(i_rec), 'no vuelve', sprintf('%.2f s', t(i_rec) - 6)), max(s(i6,9)));
     plot(t, vw, 'LineWidth', 1.2); hold on;
 end
@@ -77,7 +80,7 @@ legend('V_{bat} = 29.4 V', 'V_{bat} = 21.7 V', 'Entrada en la pendiente', 'Locat
 guardar(gcf, 'Ctrl_Trac_Escalon');
 
 %% S4. Viraje de radio mínimo: diferencial y mando de la dirección
-fprintf('\n=== S4. Viraje de radio %.2f m a %.1f m/s, V_bat = 29.4 V ===\n', PT.Rmin, PT.v_nom);
+rep('\n=== S4. Viraje de radio %.2f m a %.1f m/s, V_bat = 29.4 V ===\n', PT.Rmin, PT.v_nom);
 casos = {'sin diferencial', 0, 0, 0; ...
          'diferencial sin límite de velocidad en curva', 1, 0, 0; ...
          'diferencial con límite en curva, consigna de dirección sin limitar', 1, 0, 1; ...
@@ -88,10 +91,10 @@ for k = 1:4
     K = KT; K.w_servo = casos{k,3}; K.limitar_curva = casos{k,4};
     s = simular(K, P); t = tiempo(s, dt);
     ig = t >= 8 & t < 12; it = t >= 5.9 & t < 7;
-    fprintf('  %s:\n', casos{k,1});
-    fprintf('     en el viraje: I interior %.2f A, exterior %.2f A; T interior %+.2f, exterior %+.2f N·m; v %.3f m/s\n', ...
+    rep('  %s:\n', casos{k,1});
+    rep('     en el viraje: I interior %.2f A, exterior %.2f A; T interior %+.2f, exterior %+.2f N·m; v %.3f m/s\n', ...
         mean(s(ig,9)), mean(s(ig,10)), mean(s(ig,14)), mean(s(ig,15)), mean(s(ig,2)));
-    fprintf('     al entrar: I máx. %.2f A, I mín. %.2f A; servos en posición a los %.2f s\n', ...
+    rep('     al entrar: I máx. %.2f A, I mín. %.2f A; servos en posición a los %.2f s\n', ...
         max(s(it,9:10), [], 'all'), min(s(it,9:10), [], 'all'), t_servo(s, t, 6));
     subplot(4,1,k); plot(t, s(:,9), 'b', t, s(:,10), 'r', 'LineWidth', 1.2); hold on;
     xregion(6, 12, 'FaceColor', [0.85 0.85 1]); grid on; ylim([-6 8]);
@@ -101,18 +104,18 @@ end
 guardar(gcf, 'Ctrl_Trac_Viraje');
 for Vb_k = Vb
     w_lim = (min(KT.V_mot, KT.d_max_abs*Vb_k) - KT.R*KT.I_plano)/KT.ke;
-    fprintf('  Límite en curva con V_bat = %.1f V: rueda exterior hasta %.1f rpm -> v máx. %.3f m/s en R_min (%.3f m/s en recta)\n', ...
+    rep('  Límite en curva con V_bat = %.1f V: rueda exterior hasta %.1f rpm -> v máx. %.3f m/s en R_min (%.3f m/s en recta)\n', ...
         Vb_k, w_lim*60/(2*pi), w_lim*KT.r/(1 + KT.t*KT.kappa_max/2), min(PT.v_nom, w_lim*KT.r));
 end
 
 %% S5. Maniobra en S
-fprintf('\n=== S5. Maniobra en S: radio 2 m a la izquierda y luego a la derecha ===\n');
+rep('\n=== S5. Maniobra en S: radio 2 m a la izquierda y luego a la derecha ===\n');
 P = PT; P.giro = [5 8 1/2]; P.giro2 = [8 11 -1/2]; P.t_fin = 14;
 s = simular(KT, P); t = tiempo(s, dt);
-fprintf('  Ángulos máximos: izquierda %.1f°/%.1f°, derecha %.1f°/%.1f° (rueda izq/der)\n', ...
+rep('  Ángulos máximos: izquierda %.1f°/%.1f°, derecha %.1f°/%.1f° (rueda izq/der)\n', ...
     max(s(:,16)), max(s(:,17)), min(s(:,16)), min(s(:,17)));
 ie = (t >= 7 & t < 8) | (t >= 10 & t < 11);   % último segundo de cada tramo
-fprintf('  Corriente máx. %.2f A; error medio de rueda al final de cada tramo %.4f m/s\n', ...
+rep('  Corriente máx. %.2f A; error medio de rueda al final de cada tramo %.4f m/s\n', ...
     max(s(:,9:10), [], 'all'), mean(abs([s(ie,3)-s(ie,4); s(ie,5)-s(ie,6)]))*P.r);
 figure('Name', 'S5', 'Position', [100 100 900 350]);
 subplot(1,2,1); plot(t, s(:,16), 'b', t, s(:,17), 'r', 'LineWidth', 1.2); grid on;
@@ -122,17 +125,17 @@ xlabel('x [m]'); ylabel('y [m]'); title('Trayectoria del eje posterior');
 guardar(gcf, 'Ctrl_Trac_S');
 
 %% S6. Resolución del encoder
-fprintf('\n=== S6. Resolución del encoder del motor (plano, 1 m/s) ===\n');
-for ppr = [7 16 64]
+rep('\n=== S6. Resolución del encoder del motor (plano, 1 m/s) ===\n');
+for ppr = PT.ppr
     P = PT; P.ppr = ppr; P.cuentas = 2*ppr*P.i_red; P.t_fin = 8; K = KT; K.cuentas = P.cuentas;
     s = simular(K, P); t = tiempo(s, dt); ir = t >= 5;
-    fprintf('  %2d pulsos/vuelta (%4d cuentas por vuelta de rueda): paso de velocidad %.4f m/s; ', ...
+    rep('  %2d pulsos/vuelta (%4d cuentas por vuelta de rueda): paso de velocidad %.4f m/s; ', ...
         ppr, P.cuentas, 2*pi/P.cuentas/K.Ts*P.r);
-    fprintf('desviación del ciclo de trabajo %.4f; ondulación de v %.4f m/s\n', std(s(ir,7)), std(s(ir,2)));
+    rep('desviación del ciclo de trabajo %.4f; ondulación de v %.4f m/s\n', std(s(ir,7)), std(s(ir,2)));
 end
 
-diary off;
-fprintf('\nReporte: %s\n', archivo);
+fclose(FID_REP); FID_REP = [];
+rep('\nReporte: %s\n', archivo);
 
 %% =====================================================================
 function s = simular(K, PL)
@@ -172,9 +175,9 @@ ts = t(i) - t0;
 end
 
 function informe(Vb, r, K)
-fprintf('  V_bat = %.1f V: error de velocidad de rueda en régimen %.3f m/s; v suelo %.3f m/s (deslizamiento %.1f %%)\n', ...
+rep('  V_bat = %.1f V: error de velocidad de rueda en régimen %.3f m/s; v suelo %.3f m/s (deslizamiento %.1f %%)\n', ...
     Vb, r.e_w, r.v_fin, 100*r.desl);
-fprintf('     I máx. %.2f A (límite %.0f A), ciclo máx. %.2f\n', r.I_max, K.I_lim, r.d_max);
+rep('     I máx. %.2f A (límite %.0f A), ciclo máx. %.2f\n', r.I_max, K.I_lim, r.d_max);
 end
 
 function graficar(t, s, P, k, titulo, K)
@@ -196,4 +199,12 @@ end
 function guardar(h, nombre)
 theme(h, 'light');
 exportgraphics(h, fullfile(fileparts(mfilename('fullpath')), [nombre '.png']), 'Resolution', 200);
+end
+
+function rep(varargin)
+% Escribe en la ventana de comandos y en el reporte (diary no captura la salida
+% cuando el script se ejecuta desde un cliente externo de MATLAB).
+global FID_REP
+fprintf(varargin{:});
+if ~isempty(FID_REP) && FID_REP > 0, fprintf(FID_REP, varargin{:}); end
 end

@@ -1,74 +1,283 @@
 \documentclass[../../General.tex]{subfiles}
 \begin{document}
 
-\section{Diseño de estructura de soporte}
+\section{Diseño de estructura de soporte}\label{sec:subsistema_estructura}
 
 \subsection{Descripción general del subsistema}
 
-Finalmente, la estructura de soporte principal, conformada por un chasis de aluminio. Esta carcasa actúa como un escudo físico estático que aísla de forma hermética los componentes electrónicos de control y las baterías contra el ingreso de suciedad y las perturbaciones propias del entorno.
+La estructura de soporte une los demás subsistemas del robot y lleva todas sus cargas al suelo a través de las cuatro ruedas. Sobre ella se montan el mecanismo de elevación, con el subsistema de orientación en su extremo, el tren de tracción posterior, la dirección delantera, los dos gabinetes de electrónica y el gabinete de la batería.
+
+El núcleo de la estructura es un bastidor espacial de perfil de aluminio V-slot de $20 \times 20\text{ mm}$, con una envolvente exterior de $500 \times 400 \times 260\text{ mm}$, $6.32\text{ m}$ de perfil y $2.71\text{ kg}$ de masa (Figura \ref{fig:EstructuraEnsamble}). Además de los largueros, postes y travesaños del contorno, el bastidor tiene dos largueros superiores de $460\text{ mm}$ que reciben la base del mecanismo de elevación, separados $238.9\text{ mm}$ entre sus planos medios; dos travesaños inferiores, en $x = 150$ y $350\text{ mm}$, que sostienen la placa de la batería; y un travesaño interior trasero enrasado con la cara inferior del bastidor, sobre el que se apoyan los motorreductores.
+Sobre esos dos largueros se apoya la base del mecanismo de elevación, de $40\text{ mm}$ de alto: dos perfiles de $20 \times 40\text{ mm}$ de $340\text{ mm}$, dispuestos en dirección transversal, unidos por dos tramos de perfil de $20 \times 20\text{ mm}$ de $50\text{ mm}$. Los dos postes del mecanismo de elevación y el motorreductor se fijan a los perfiles de $20 \times 40\text{ mm}$, y la base eleva todo el mecanismo $40\text{ mm}$ para que el plano óptico alcance los $1300\text{ mm}$ requeridos (Sección \ref{sec:subsistema_elevacion}).
+La base se fija a los largueros con escuadras en L del mismo tipo que las del bastidor, en tres puntos.
+% PENDIENTE: posición de las tres escuadras de la base y verificación de sus tuercas en T con el momento de la elevación y el viento.
+
+Las ruedas quedan fuera del bastidor. En el eje posterior, cada rueda gira sobre un semieje apoyado en un soporte monolítico de rodamientos con placa puente, mecanizado en una sola pieza de aluminio 6061-T6 y fijado al travesaño trasero. En el eje delantero, cada mangueta pivota en un soporte soldado de acero AISI 1018 atornillado al poste delantero del bastidor. Completan la estructura los soportes en L de los motores, de aluminio 6061-T6 de $4\text{ mm}$; los soportes en L de los gabinetes, de chapa de aluminio 5052-H32 de $3\text{ mm}$; y la placa base de la batería, de la misma chapa en $4\text{ mm}$.
+
+\begin{figure}[H]
+	\captionsetup{justification=raggedright, singlelinecheck=false, labelsep=none}
+	\caption[Ensamble de la estructura de soporte.]{}
+	\textit{Ensamble de la estructura de soporte.} \par\medskip
+
+	\centering
+	\includegraphics[width=0.85\textwidth]{Recursos/Imagenes/ImagenesDisenoMecanico/Estr_Ensamble_ISO.png} \par\medskip
+
+	\raggedright
+	\footnotesize \textit{Nota.} El origen de coordenadas está en la esquina trasera izquierda inferior del bastidor; $x$ apunta hacia adelante, $y$ hacia la derecha y $z$ hacia arriba. Elaboración propia.
+	\label{fig:EstructuraEnsamble}
+\end{figure}
 
 \subsection{Planteamiento inicial y parámetros de diseño}
+% PENDIENTE: el obstáculo de 20 mm no tiene referencia; definirlo como requisito del terreno o añadir la fuente (\citep).
+% PENDIENTE: la masa de tornillería y herrajes (0.65 kg) y el contenido de cada gabinete (0.755 kg) no tienen referencia; añadir la fuente o declararlos como estimados.
+% PENDIENTE: el diámetro de los agujeros de las plantillas Ensto (M4) no está acotado en la plantilla; confirmarlo en el catálogo Ensto (\citep).
+% PENDIENTE: la cita de Shigley usa la clave Shigley11th (11.ª ed. en inglés), pero la copia consultada es la 11.ª ed. en español; definir qué edición va en la bibliografía.
 
-[COMPLETAR]
+Las ruedas, de $200\text{ mm}$ de diámetro, tienen sus ejes en $x = 50$ y $490\text{ mm}$, lo que da una distancia entre ejes de $440\text{ mm}$. Cada rueda queda a $100\text{ mm}$ de la cara lateral del bastidor, con un ancho de vía de $600\text{ mm}$; los pivotes de dirección quedan separados $546\text{ mm}$. Con el eje de las ruedas a $41\text{ mm}$ sobre la cara inferior del bastidor, el despeje bajo los largueros inferiores es de $59\text{ mm}$. Los puntos más bajos fuera de las ruedas son la placa puente trasera, a $53\text{ mm}$ del suelo, y el labio inferior del soporte de pivote, a $55\text{ mm}$.
+% PENDIENTE: ficha de la rueda de 200 x 40 mm (0.75 kg, núcleo de 10 mm, agujero de 25 mm, 4 x M4 en PCD 40).
+
+La Tabla \ref{tab:parametros_estructura} reúne los parámetros de diseño. Los materiales de aluminio se verifican con el esfuerzo admisible del Aluminum Design Manual, que divide el límite de fluencia entre un factor de $1.65$, y las uniones que fallan por rotura, como las tuercas en T, entre un factor de $1.95$ sobre la carga última \citep{aluminum2005manual}. Las piezas de acero deben tener un factor de seguridad de al menos $1.5$ frente a la fluencia, y las soldaduras de filete se verifican con el menor de $0.30\,S_{ut}$ del electrodo y $0.40\,S_y$ del metal base sobre la garganta \citep{Shigley11th}.
+
+El perfil se verifica de forma conservadora como aluminio 6063-T5, aunque el fabricante lo ofrece en 6063-T66, de mayor límite de fluencia. La constante de torsión y el módulo torsional del perfil no se publican; se calcularon a partir de la geometría de la sección resolviendo la función de esfuerzo de Prandtl en la sección doblemente conexa del perfil.
+% PENDIENTE: añadir la ficha del perfil Alux 2020 a la bibliografía (\citep) y citarla en la Tabla.
+
+\begin{center}
+    \footnotesize
+    \begin{xltabular}{\textwidth}{|p{3.8cm}|>{\centering\arraybackslash}p{4.2cm}|>{\centering\arraybackslash}X|}
+        \caption{Parámetros de diseño de la estructura de soporte\label{tab:parametros_estructura}} \\
+        \hline
+        \rowcolor[HTML]{D9E1F2}
+        Parámetro & Valor & Fuente u observación \\ \hline
+        \endfirsthead
+
+        \multicolumn{3}{c}%
+        {\tablename\ \thetable{} -- Continuación de la página anterior} \\
+        \hline
+        \rowcolor[HTML]{D9E1F2}
+        Parámetro & Valor & Fuente u observación \\ \hline
+        \endhead
+
+        \hline
+        \endfoot
+
+        \hline
+        \endlastfoot
+
+        Envolvente del bastidor & $500 \times 400 \times 260\text{ mm}$ & Geometría del subsistema \\ \hline
+        Distancia entre ejes / ancho de vía & $440$ / $600\text{ mm}$ & Ejes en $x = 50$ y $490\text{ mm}$ \\ \hline
+        Despeje bajo los largueros inferiores & $59\text{ mm}$ & Rueda de $200\text{ mm}$ \\ \hline
+        Perfil V-slot 2020: área, inercia y módulo resistente & $162.10\text{ mm}^2$, $6531\text{ mm}^4$, $668.8\text{ mm}^3$ & Ficha del fabricante \\ \hline
+        Perfil V-slot 2020: constante de torsión y módulo torsional & $896.3\text{ mm}^4$, $81.7\text{ mm}^3$ & Calculados de la sección \\ \hline
+        Masa lineal del perfil & $0.429\text{ kg/m}$ & Ficha del fabricante \\ \hline
+        Aluminio 6063-T5 (bastidor) & $F_{ty} = 110\text{ MPa}$, $E = 69.6\text{ GPa}$, $G = 26.2\text{ GPa}$; admisible $66.7\text{ MPa}$ & \citep{aluminum2005manual} \\ \hline
+        Aluminio 6061-T6 (soportes mecanizados) & $F_{ty} = 240\text{ MPa}$; admisible $145.5\text{ MPa}$ & \citep{aluminum2005manual} \\ \hline
+        Acero AISI 1018 laminado en caliente (soportes soldados) & $S_y = 220\text{ MPa}$, $S_{ut} = 400\text{ MPa}$ & \citep{Shigley11th} \\ \hline
+        Soldadura de filete E70XX, $h = 3\text{ mm}$ & Admisible en la garganta $88.0\text{ MPa}$ & \citep{Shigley11th} \\ \hline
+        Tuerca en T M5 & $684\text{ N}$ de extracción; admisible $350.8\text{ N}$ & \citep{ooznest_tnut} \\ \hline
+        Factor dinámico vertical & $k_d = 2.0$ & Carga aplicada de forma repentina \citep{Shigley11th} \\ \hline
+        Obstáculo bajo una rueda & $20\text{ mm}$ & Requisito del terreno \\ \hline
+        Cargas de la elevación por viento lateral & $\pm 139.2\text{ N}$ verticales por larguero y $50.5\text{ N}$ laterales & Sección \ref{sec:subsistema_elevacion}, viento de $75\text{ km/h}$ \citep{nte_e020}, con el brazo adicional de $40\text{ mm}$ de la base \\ \hline
+        Masa de la base, la elevación y la orientación & $11.32\text{ kg}$ & Sección \ref{sec:subsistema_elevacion} más la base de $40\text{ mm}$ \\ \hline
+        Centro de masa de ese conjunto sobre la cara superior del bastidor & $181.0\text{ mm}$ ($\theta = 15^\circ$) y $272.6\text{ mm}$ ($\theta = 70^\circ$) & Modelo del mecanismo \\ \hline
+    \end{xltabular}
+\end{center}
+% PENDIENTE: el par vertical de 139.2 N se estimó sumando al momento de 503 (22.12 N m) la fuerza lateral de 50.5 N por los 40 mm de la base; rehacer en 503 con la base.
+% PENDIENTE: la posición en x donde la base apoya en los largueros se tomó igual a la de la base anterior (x = 54 y 110 mm); confirmarla.
 
 \subsection{Planteamiento cinemático y estático}
 
-[COMPLETAR]
+El bastidor se analiza como un pórtico espacial de uniones rígidas mediante el método de rigidez directa. Cada tramo de perfil es un elemento de viga tridimensional de doce grados de libertad, con la inercia, el área y la constante de torsión de la Tabla \ref{tab:parametros_estructura}; el modelo tiene $60$ nodos y $65$ elementos de perfil, y las longitudes se miden entre los ejes de los perfiles. Los soportes de pivote delanteros y los soportes monolíticos traseros se representan como enlaces rígidos entre el bastidor y el centro de cada rueda, y el modelo se apoya verticalmente en el punto de contacto de las cuatro ruedas con el suelo. Cada masa se aplica en los nodos donde se fija: la elevación en los dos largueros superiores, los gabinetes en los largueros laterales, la batería en sus travesaños, los motorreductores en los largueros inferiores traseros y los servomotores con sus pivotes en los postes delanteros.
+
+El esfuerzo en cada elemento combina la carga axial, la flexión en los dos planos y la torsión:
+
+\begin{equation*}
+    \sigma = \frac{N}{A} + \frac{\sqrt{M_y^2 + M_z^2}}{W}, \qquad \tau = \frac{T}{W_t}, \qquad \sigma_{vM} = \sqrt{\sigma^2 + 3\tau^2}
+\end{equation*}
+
+Se evalúan seis casos de carga:
+\begin{enumerate}
+    \item LC1: el robot detenido en terreno plano.
+    \item LC2: el caso anterior multiplicado por el factor dinámico $k_d = 2$, que representa una carga aplicada de forma repentina \citep{Shigley11th}.
+    \item LC3: el arranque en la pendiente máxima de $16^\circ$ con la aceleración de $0.30\text{ m/s}^2$.
+    \item LC4: una rueda delantera sobre un obstáculo de $20\text{ mm}$; como el robot no tiene suspensión, el bastidor se tuerce hasta que la rueda delantera opuesta se descarga y el robot queda apoyado en tres ruedas.
+    \item LC5: el robot detenido en terreno plano con el viento lateral sobre la elevación.
+    \item LC6: el arranque en la pendiente máxima con el viento lateral.
+\end{enumerate}
+
+Cada caso se evalúa con la elevación en su posición más baja ($\theta = 15^\circ$) y en la más alta ($\theta = 70^\circ$), porque al subir la elevación su centro de masa se desplaza hacia atrás y hacia arriba. LC1, LC2 y LC4 dependen solo de la posición longitudinal del centro de masa; LC3, LC5 y LC6 dependen también de su altura.
+
+La Figura \ref{fig:DCLEstructura} muestra las cargas y los apoyos del modelo.
+
+\begin{figure}[H]
+	\captionsetup{justification=raggedright, singlelinecheck=false, labelsep=none}
+	\caption[Diagrama de cuerpo libre del bastidor.]{}
+	\textit{Diagrama de cuerpo libre del bastidor.} \par\medskip
+
+	\centering
+	\includegraphics[width=\textwidth]{Recursos/Imagenes/ImagenesDisenoMecanico/Estr_DCL.png} \par\medskip
+
+	\raggedright
+	\footnotesize \textit{Nota.} Izquierda: cargas que el modelo aplica en los nodos del bastidor y reacciones en el suelo. Derecha: apoyos en la huella de cada rueda (RI, RD, FI, FD) y par vertical $\pm\Delta V$ del viento lateral sobre los largueros de la elevación. Elaboración propia.
+	\label{fig:DCLEstructura}
+\end{figure}
+
+La suma de los componentes da una masa real de $28.07\text{ kg}$ en orden de marcha, sin la carcasa ni el cableado, de los cuales $11.32\text{ kg}$ corresponden a la base, la elevación y la orientación, y $3.00\text{ kg}$ a las cuatro ruedas. Se adopta una masa de diseño de $29.0\text{ kg}$; los $0.93\text{ kg}$ restantes cubren la carcasa y el cableado y se reparten sobre el bastidor en proporción a la longitud de perfil. La Tabla \ref{tab:cg_robot} da el centro de gravedad del robot en las dos posiciones de la elevación.
+% PENDIENTE: confirmar que la carcasa y el cableado caben en el margen de 0.93 kg; la carcasa aún no tiene geometría ni masa.
+% PENDIENTE: la masa de tornillería y herrajes (0.65 kg) y el contenido de cada gabinete (0.755 kg) son estimados (ver arriba).
+
+\begin{center}
+    \footnotesize
+    \begin{xltabular}{\textwidth}{|p{5.2cm}|>{\centering\arraybackslash}X|>{\centering\arraybackslash}X|}
+        \caption{Centro de gravedad del robot con la masa real\label{tab:cg_robot}} \\
+        \hline
+        \rowcolor[HTML]{D9E1F2}
+        Magnitud & Elevación baja ($\theta = 15^\circ$) & Elevación alta ($\theta = 70^\circ$) \\ \hline
+        \endfirsthead
+        \hline
+        \rowcolor[HTML]{D9E1F2}
+        Magnitud & Elevación baja ($\theta = 15^\circ$) & Elevación alta ($\theta = 70^\circ$) \\ \hline
+        \endhead
+        \hline
+        \endfoot
+        \hline
+        \endlastfoot
+        Altura del centro de gravedad sobre el suelo & $288.9\text{ mm}$ & $325.8\text{ mm}$ \\ \hline
+        Distancia al eje posterior & $182.8\text{ mm}$ & $137.8\text{ mm}$ \\ \hline
+        Reparto estático trasero / delantero & 58.5~\% / 41.5~\% & 68.7~\% / 31.3~\% \\ \hline
+        Ángulo de vuelco lateral / trasero & $46.1^\circ$ / $32.3^\circ$ & $42.6^\circ$ / $22.9^\circ$ \\ \hline
+    \end{xltabular}
+\end{center}
+
+Los ángulos de vuelco estático superan en todos los casos la pendiente máxima de $16^\circ$.
+
+Con el mismo modelo, aplicando un par de torsión entre las huellas de las ruedas delanteras, la rigidez torsional del bastidor es de $194.4\text{ N}\cdot\text{m}/^\circ$.
 
 \subsection{Dimensionamiento de componentes}
 
-[COMPLETAR]
+\subsubsection{Bastidor}
+
+La Tabla \ref{tab:resultados_bastidor} resume los resultados con la masa de diseño de $29.0\text{ kg}$, de la cual $26.0\text{ kg}$ quedan sobre el bastidor.
+
+\begin{center}
+    \footnotesize
+    \begin{xltabular}{\textwidth}{|p{3.6cm}|>{\centering\arraybackslash}p{1.8cm}|>{\centering\arraybackslash}p{1.6cm}|>{\centering\arraybackslash}p{1.6cm}|>{\centering\arraybackslash}X|}
+        \caption{Resultados del análisis del bastidor con la elevación baja y alta\label{tab:resultados_bastidor}} \\
+        \hline
+        \rowcolor[HTML]{D9E1F2}
+        Caso de carga & $\sigma_{vM,\max}$ [MPa] & FS frente a $66.7\text{ MPa}$ & Deflexión máx. [mm] & Reacciones RI / RD / FI / FD [N] \\ \hline
+        \endfirsthead
+
+        \multicolumn{5}{c}%
+        {\tablename\ \thetable{} -- Continuación de la página anterior} \\
+        \hline
+        \rowcolor[HTML]{D9E1F2}
+        Caso de carga & $\sigma_{vM,\max}$ [MPa] & FS frente a $66.7\text{ MPa}$ & Deflexión máx. [mm] & Reacciones RI / RD / FI / FD [N] \\ \hline
+        \endhead
+
+        \hline
+        \endfoot
+
+        \hline
+        \endlastfoot
+
+        LC1, elevación baja & $24.5$ & $2.72$ & $0.47$ & $76.3$ / $76.3$ / $51.2$ / $51.2$ \\ \hline
+        LC1, elevación alta & $29.1$ & $2.29$ & $0.56$ & $90.4$ / $90.4$ / $37.1$ / $37.1$ \\ \hline
+        LC2, elevación baja & $49.0$ & $1.36$ & $0.94$ & $152.6$ / $152.6$ / $102.4$ / $102.4$ \\ \hline
+        LC2, elevación alta & $58.2$ & $1.14$ & $1.11$ & $180.8$ / $180.8$ / $74.3$ / $74.3$ \\ \hline
+        LC3, elevación baja & $32.1$ & $2.08$ & $0.62$ & $100.3$ / $100.3$ / $22.3$ / $22.3$ \\ \hline
+        LC3, elevación alta & $37.6$ & $1.77$ & $0.72$ & $117.4$ / $117.4$ / $5.2$ / $5.2$ \\ \hline
+        LC4, elevación baja & $33.3$ & $2.00$ & $1.66$ & $25.1$ / $127.5$ / $102.4$ / $0$ \\ \hline
+        LC4, elevación alta & $35.4$ & $1.88$ & $1.20$ & $53.3$ / $127.5$ / $74.3$ / $0$ \\ \hline
+        LC5, elevación baja & $31.4$ & $2.12$ & $0.63$ & $144.3$ / $8.4$ / $64.7$ / $37.7$ \\ \hline
+        LC5, elevación alta & $36.0$ & $1.85$ & $0.56$ & $158.3$ / $22.5$ / $50.7$ / $23.6$ \\ \hline
+        LC6, elevación baja & $38.8$ & $1.72$ & $0.62$ & $168.2$ / $32.4$ / $35.8$ / $8.8$ \\ \hline
+        LC6, elevación alta & $44.4$ & $1.50$ & $0.72$ & $185.3$ / $49.4$ / $18.8$ / $-8.3$ \\ \hline
+    \end{xltabular}
+\end{center}
+
+En todos los casos el elemento más cargado es el tramo del larguero inferior trasero entre el poste y el eje posterior, que recibe la reacción de la rueda a través del soporte monolítico. Todos los casos cumplen el esfuerzo admisible. El margen más justo es el de LC2 con la elevación alta, con un factor de $1.14$ frente al admisible del 6063-T5 y de $1.89$ frente a su límite de fluencia; este margen es aceptable porque el factor dinámico ya representa la sobrecarga y porque el perfil real, en 6063-T66, tiene un límite de fluencia mayor.
+% PENDIENTE: citar el límite de fluencia del 6063-T66 de la ficha del perfil Alux.
+
+En LC4, la rueda delantera opuesta al obstáculo se descarga cuando la de su diagonal sube $1.66\text{ mm}$; a partir de ese punto el robot se apoya en tres ruedas. Algo parecido ocurre en LC6 con la elevación alta: subiendo la pendiente máxima con el viento lateral de diseño, la rueda delantera de sotavento queda con una reacción de $-8.3\text{ N}$, es decir, se levanta. Como las cargas de viento crecen con el cuadrado de la velocidad, con la elevación alta y en la pendiente de $16^\circ$ esa rueda pierde contacto a partir de unos $46\text{ km/h}$ de viento lateral; en terreno plano no se levanta con el viento de diseño, y con la elevación baja todas las reacciones son positivas. En ambos casos el robot no vuelca, porque las otras tres ruedas siguen apoyadas, pero pierde temporalmente una de las ruedas directrices. Como el robot no tiene suspensión, el apoyo en tres ruedas se acepta como una limitación del diseño.
+
+Los postes de $220\text{ mm}$ trabajan a compresión con a lo sumo $167\text{ N}$, frente a una carga admisible por pandeo de $10\,169\text{ N}$ según el Aluminum Design Manual \citep{aluminum2005manual}, de modo que el pandeo no gobierna el diseño.
+
+\subsubsection{Soportes de los motorreductores}
+
+Cada motorreductor se fija con los cuatro tornillos M4 de su brida a un soporte en L de aluminio 6061-T6 de $4\text{ mm}$, cuya ala inferior se atornilla al larguero inferior con tres tornillos M5 y tuercas en T en $x = 30$, $50$ y $70\text{ mm}$. El soporte recibe el par de reacción del motor y su peso, pero no la carga de la rueda, que va al semieje. Con el par de $6.75\text{ N}\cdot\text{m}$ que corresponde al límite de corriente del controlador (Sección \ref{sec:subsistema_traccion}), cada tornillo M4 de la brida soporta $96.4\text{ N}$ en cortante, con un esfuerzo de $11.0\text{ MPa}$ y un factor de seguridad de $23.6$, y el aplastamiento en la placa es de $5.4\text{ MPa}$ frente a los $145\text{ MPa}$ admisibles. Sumando el peso del motor multiplicado por el factor dinámico, la tuerca en T más cargada recibe $128\text{ N}$ frente a los $351\text{ N}$ admisibles, con un factor de seguridad de $2.74$.
+
+\subsubsection{Soportes de pivote y soportes de rodamientos traseros}
+
+El soporte de pivote delantero es un conjunto soldado de acero AISI 1018 de $390\text{ g}$ (Figura \ref{fig:PivoteConjunto} de la Sección \ref{sec:subsistema_traccion}). Un alma de $24 \times 6\text{ mm}$ se atornilla al poste delantero con cinco tornillos M5 y tuercas en T en $z = 10$, $60$, $110$, $175$ y $215\text{ mm}$; de ella salen dos brazos diagonales de $16 \times 6\text{ mm}$, perpendiculares al eje del pivote, que terminan en los dos cilindros que alojan los bujes del pivote. Un puente superior sostiene el servomotor. El conjunto se suelda con filetes de $3\text{ mm}$ sobre un mandril que mantiene coaxiales los dos cilindros, y estos se mecanizan después de soldar. El alma se detiene en $z = 230\text{ mm}$ porque más arriba chocaría con el servomotor, que queda a $5.40\text{ mm}$ del alma y a $4.33\text{ mm}$ del larguero superior.
+
+El soporte monolítico trasero une en una sola pieza de 6061-T6 el alojamiento de los dos rodamientos del semieje y una placa puente de $6\text{ mm}$ que se atornilla al travesaño trasero con tres tornillos M5 y tuercas en T (Figura \ref{fig:TraccionConjunto} de la Sección \ref{sec:subsistema_traccion}).
+Las cargas por rueda de diseño son $102.4\text{ N}$ en vertical dinámico delante (LC2), $82.5\text{ N}$ por rueda delantera bajando la pendiente con una fuerza lateral de $49.5\text{ N}$ en el suelo (el coeficiente de adherencia por la carga normal), y $180.8\text{ N}$ en vertical dinámico detrás (LC2 con la elevación alta).
+
+En el soporte de pivote, el empuje vertical de la rueda entra por la brida del buje superior, es decir por el brazo superior. Los brazos diagonales trabajan como mucho a $36.6\text{ MPa}$, con un factor de seguridad mínimo de $6.01$ frente a la fluencia del AISI 1018, y las soldaduras a $18.4\text{ MPa}$ frente a los $88.0\text{ MPa}$ admisibles, con un factor de $4.79$. El momento que el pivote transmite al poste lo toman las cinco tuercas en T del alma, que solo trabajan a tracción; el alma se modela como una viga con apoyo unilateral contra el poste. La tuerca más cargada, en $z = 215\text{ mm}$, recibe $180.3\text{ N}$ en el caso vertical dinámico, con un factor de $1.95$ frente al admisible, y $300.4\text{ N}$ en el caso con carga lateral más la reacción del servomotor, con un factor de $1.17$ frente al admisible y de $2.28$ frente a la carga última.
+
+En el soporte monolítico trasero, la placa puente de $40 \times 6\text{ mm}$ trabaja a $75.3\text{ MPa}$, con un factor de $1.93$ frente al admisible del 6061-T6; la pared del alojamiento de los rodamientos, a $47.1\text{ MPa}$ con carga lateral, con un factor de $3.1$; y la tuerca en T más cargada recibe $191.8\text{ N}$, con un factor de $1.83$.
+% PENDIENTE: los márgenes de la tuerca en T del soporte de pivote (1.17) y del bastidor en LC2 (1.14) son justos; se declaran en el texto y se aceptan frente al admisible, sin margen adicional.
+
+\subsubsection{Soportes de los gabinetes y de la batería}
+
+Los dos gabinetes de electrónica se fijan a la pared vertical de soportes en L de chapa 5052-H32 de $3\text{ mm}$, con cuatro tornillos M4 y tuercas según la plantilla de agujeros del fabricante, de $235 \times 160\text{ mm}$ \citep{ensto_catalog}. El gabinete se monta $6\text{ mm}$ por encima de la base del soporte, de modo que los agujeros inferiores de la plantilla quedan fuera de la zona del doblez; por ello la pared mide $186\text{ mm}$. El gabinete de la batería se fija a la placa base de $4\text{ mm}$ con cuatro tornillos M4 roscados en la placa, según su plantilla de $188 \times 90\text{ mm}$ \citep{ensto_catalog}; como esos agujeros caen sobre los travesaños inferiores, no cabe una tuerca bajo la placa. La placa se fija a los travesaños con cuatro tornillos M5 avellanados en $y = 45$ y $95\text{ mm}$, donde no interfieren con la plantilla.
 
 \subsection{Selección de componentes}
 
 \subsubsection{Selección del perfil estructural principal}
 
 \paragraph{Criterios de selección y carga estructural}
-El diseño del bastidor principal exige elementos que provean una alta rigidez flexional y torsional combinada con un bajo peso específico. Asimismo, se requiere facilidad de montaje para agilizar el ensamblaje y capacidad suficiente para soportar la masa del chasis, las baterías de 3.0 kg y los subsistemas de elevación y orientación sin deformaciones permanentes.
+El bastidor necesita rigidez a flexión y a torsión con poca masa, montaje modular que permita reubicar soportes durante la integración, y la misma familia de perfiles y tuercas que el mecanismo de elevación, para emplear un solo tipo de unión en todo el robot.
 
 \paragraph{Evaluación de alternativas comerciales}
-Se evalúan tres alternativas de perfilería estructural para la conformación del bastidor. La Opción A corresponde al perfil V-Slot de 20 por 20 mm fabricado en aluminio 6063-T5. La Opción B es el perfil T-Slot de 30 por 30 mm del mismo material. Finalmente, la Opción C plantea el uso de tubo cuadrado soldado de 20 por 20 por 1.5 mm en acero estructural A36.
+Se evalúan tres alternativas. La Opción A es el perfil V-slot de $20 \times 20\text{ mm}$ de aluminio 6063. La Opción B es el perfil T-slot de $30 \times 30\text{ mm}$ del mismo material. La Opción C es el tubo cuadrado de acero estructural A36 de $20 \times 20 \times 1.5\text{ mm}$, unido por soldadura.
+% PENDIENTE: los datos de las opciones B y C no tienen referencia; añadir la fuente de cada una (\citep).
 
 \begin{center}
     \footnotesize
     \begin{xltabular}{\textwidth}{|p{3.5cm}|>{\centering\arraybackslash}X|>{\centering\arraybackslash}X|>{\centering\arraybackslash}X|}
         \caption{Tabla comparativa de perfiles estructurales evaluados\label{tab:comp_perfiles}} \\
         \hline
-        \rowcolor[HTML]{D9E1F2} 
-        Especificación Técnica & Opción A V-Slot 20x20 mm & Opción B T-Slot 30x30 mm & Opción C Tubo 20x20x1.5 mm \\ \hline
+        \rowcolor[HTML]{D9E1F2}
+        Especificación Técnica & Opción A V-slot 20x20 mm & Opción B T-slot 30x30 mm & Opción C Tubo 20x20x1.5 mm \\ \hline
         \endfirsthead
-        
+
         \multicolumn{4}{c}%
         {\tablename\ \thetable{} -- Continuación de la página anterior} \\
         \hline
-        \rowcolor[HTML]{D9E1F2} 
-        Especificación Técnica & Opción A V-Slot 20x20 mm & Opción B T-Slot 30x30 mm & Opción C Tubo 20x20x1.5 mm \\ \hline
+        \rowcolor[HTML]{D9E1F2}
+        Especificación Técnica & Opción A V-slot 20x20 mm & Opción B T-slot 30x30 mm & Opción C Tubo 20x20x1.5 mm \\ \hline
         \endhead
-        
+
         \hline
         \endfoot
-        
+
         \hline
         \endlastfoot
-        
-        Material & Aluminio 6063-T5 & Aluminio 6063-T5 & Acero Estructural A36 \\ \hline
-        Masa Lineal & $0.49\text{ kg/m}$ & $0.85\text{ kg/m}$ & $0.87\text{ kg/m}$ \\ \hline
-        Momento de Inercia & $0.72\text{ cm}^4$ & $2.80\text{ cm}^4$ & $0.78\text{ cm}^4$ \\ \hline
-        Módulo de Sección & $0.72\text{ cm}^3$ & No evaluado por exceso masa & No evaluado por tipo unión \\ \hline
-        Modularidad de Ensamble & Excelente con ranura continua & Alta & Nula requiere soldadura \\ \hline
-        Penalización de Masa & Nula & Incremento del 73 por ciento & Susceptible a corrosión \\ \hline
+
+        Material & Aluminio 6063 & Aluminio 6063-T5 & Acero estructural A36 \\ \hline
+        Masa lineal & $0.429\text{ kg/m}$ & $0.85\text{ kg/m}$ & $0.87\text{ kg/m}$ \\ \hline
+        Momento de inercia & $0.653\text{ cm}^4$ & $2.80\text{ cm}^4$ & $0.78\text{ cm}^4$ \\ \hline
+        Módulo resistente & $0.669\text{ cm}^3$ & No evaluado & No evaluado \\ \hline
+        Unión & Tuercas en T en ranura continua & Tuercas en T en ranura continua & Soldadura \\ \hline
+        Compatibilidad con la elevación & Mismo perfil y tuercas & Otro tamaño de tuerca & Ninguna \\ \hline
     \end{xltabular}
 \end{center}
 
+% PENDIENTE: la clave ensto_catalog está en TFC/cap6/referencias_nuevas_cap6.bib, que no se carga con ddbibresource; añadirla a la bibliografía.
 \paragraph{Discusión y selección}
-Se selecciona la Opción A, correspondiente al perfil V-Slot de 20 por 20 mm, ya que minimiza el peso del bastidor a apenas 2.45 kg de aluminio estructural, soportando una deflexión máxima calculada inferior a 0.15 mm bajo la carga concentrada central de la batería y el sistema de elevación. Esto garantiza repetibilidad dimensional y un ensamble modular rápido. La Opción B, aunque posee mayor inercia, representa un volumen excesivo para el ancho de vía de 380 mm, mientras que la Opción C exige procesos destructivos de soldadura y presenta mayor susceptibilidad a la corrosión galvánica.
+Se selecciona la Opción A. Con $6.32\text{ m}$ de perfil, el bastidor pesa $2.71\text{ kg}$, frente a unos $5.4\text{ kg}$ con el perfil de la Opción B. Su menor inercia es suficiente: el bastidor cumple el esfuerzo admisible en todos los casos de carga evaluados, con una deflexión máxima de $0.55\text{ mm}$ en reposo. Además, comparte el perfil y las tuercas en T con el mecanismo de elevación. La Opción C exige soldar el bastidor completo, lo que impide reubicar soportes durante la integración.
 
 \subsubsection{Elementos de unión, escuadras y pernería estructural}
-Para asegurar la ortogonalidad y rigidez de los nodos, se utilizan escuadras de 90 grados inyectadas en aleación de aluminio fundido, junto con placas de unión de 4.0 mm de espesor mecanizadas en aluminio 6061-T6. La fijación se realiza mediante pernos M5 tipo Allen bajo la norma ISO 4762 \citep{iso4762_2004} en acero inoxidable de grado A2-70 \citep{iso3506_1_2020}, acoplados a tuercas T corredizas que se insertan en la ranura continua del perfil de 6 mm.
+Cada esquina del bastidor se une con tres escuadras internas en L de $20 \times 20\text{ mm}$ y $3\text{ mm}$ de espesor \citep{naylamp_2020} y, en las caras delantera y trasera, con una placa externa en L de cuatro agujeros de $60 \times 60 \times 2\text{ mm}$. Los travesaños interiores y los largueros de la elevación se unen con dos escuadras en cada extremo, y cada uno de los dos postes verticales del mecanismo de elevación se fija a la base de $40\text{ mm}$ con tres escuadras; en total se emplean $50$ escuadras. Todas las uniones usan tornillos M5 de cabeza cilíndrica según la norma ISO 4762 \citep{iso4762_2004}, de acero inoxidable A2-70 \citep{iso3506_1_2020}, con tuercas en T de inserción en la ranura del perfil \citep{ooznest_tnut}. El motorreductor de la elevación se fija a los perfiles de $20 \times 40\text{ mm}$ de la base con cuatro tornillos M6 y tuercas en T M6, que tienen las mismas propiedades y el mismo material que las M5.
+% PENDIENTE: añadir la referencia de la placa externa en L de 60 x 60 x 2 mm (\citep).
+% PENDIENTE: añadir la ficha de la tuerca en T M6 (\citep).
 
-\subsubsection{Diseño de la carcasa de protección y sellado ambiental}
-El conjunto se recubre con una cubierta protectora envolvente diseñada para otorgar un grado de protección IP65 \citep{iec60529_2013}. Este encapsulamiento aísla los componentes electrónicos frente al polvo solar abrasivo de naturaleza silícea y las ráfagas de viento del entorno de operación. Para mantener la disipación térmica sin comprometer la estanqueidad, se incorporan sistemas de ventilación con filtros laberínticos y mamparas internas aislantes.
+\subsubsection{Diseño de la carcasa de protección}
+El bastidor se cubre con una carcasa de chapa de aluminio 5052-H32 que da sombra a los gabinetes de electrónica y reduce su calentamiento por radiación solar (Capítulo 6). La carcasa no tiene un grado de protección IP ni IK definido; la protección de la electrónica contra el polvo la dan los gabinetes.
+% PENDIENTE: confirmar en el Capítulo 6 el grado de protección de los gabinetes Ensto y añadir la referencia (\ref).
 
 \subsection{Simulación y validación}
+% PENDIENTE: validación por elementos finitos del bastidor (LC2 y LC4), del soporte monolítico trasero y del soporte de pivote soldado.
 
 \end{document}

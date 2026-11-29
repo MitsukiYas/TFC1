@@ -55,7 +55,7 @@ fprintf('1. R_SNS = %.1f mohm: limite %.1f A (%.1f a %.1f A); con la salida en c
 fprintf('   Limite minimo sobre la demanda maxima: %s; perdida %.2f W con %.1f A\n\n', ok(I_lim(1) > I_bar), I_bar^2*R_sns, I_bar);
 
 %% 2. Conduccion de M1 y temperatura de su base
-I_pend = (215.4 + 0.69 + 1.85 + 0.07)/(21.7*(1-0.013));   % A, barra en la pendiente (memoria 01), a 21.42 V
+I_pend = (D.P_tr_pend + 0.69 + 1.85 + 0.07)/(21.7*(1-0.013));   % A, barra en la pendiente (memoria 01), a 21.42 V
 P_pend = I_pend^2*N.Rds(2); T_pend = T_A + P_pend*N.Rja;
 fprintf('2. Conduccion del PSMN4R8-100BSE (%.1f mohm a 100 C; %.0f K/W con la huella minima)\n', N.Rds(2)*1e3, N.Rja);
 fprintf('   Pendiente, %.1f A: %.2f W, %.0f C; demanda maxima (transitoria), %.1f A: %.2f W\n\n', I_pend, P_pend, T_pend, I_bar, I_bar^2*N.Rds(2));

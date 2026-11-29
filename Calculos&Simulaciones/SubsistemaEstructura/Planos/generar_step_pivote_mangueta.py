@@ -121,19 +121,19 @@ k1 = k1.cut(k1_spindle_bore).cut(k1_cyl_lo_bore).cut(k1_cyl_hi_bore).cut(k1_top_
 # ==============================================================================
 # 2. SOPORTE DE PIVOTE DELANTERO SOLDADO F2 (AISI 1018 HR, 9 subpiezas, v3)
 # ==============================================================================
-# 2a) Alma vertical 24 x 4 x 234 mm (y = -4..0, z = -4..230) + labio inferior 24 x 20 x 4 mm
+# 2a) Alma vertical 24 x 6 x 234 mm (y = -6..0, z = -4..230) + labio inferior 24 x 20 x 4 mm
 f2_web_lip = extrude_yz_sym(
-    [(-4.0, -4.0), (20.0, -4.0), (20.0, 0.0), (0.0, 0.0), (0.0, 230.0), (-4.0, 230.0)],
+    [(-6.0, -4.0), (20.0, -4.0), (20.0, 0.0), (0.0, 0.0), (0.0, 230.0), (-6.0, 230.0)],
     24.0,
 )
 
 # 2b) Brazos diagonales 16 x 6 mm (inf u = -3..+3; sup u = 49.2..55.2)
 f2_arm_lo = extrude_yz_sym(
-    [L2G(5.0, -3.0), L2G(v_at_y(-2.0, -3.0), -3.0), L2G(v_at_y(-2.0, 3.0), 3.0), L2G(5.0, 3.0)],
+    [L2G(5.0, -3.0), L2G(v_at_y(-4.0, -3.0), -3.0), L2G(v_at_y(-4.0, 3.0), 3.0), L2G(5.0, 3.0)],
     16.0,
 )
 f2_arm_hi = extrude_yz_sym(
-    [L2G(7.0, 49.2), L2G(v_at_y(-2.0, 49.2), 49.2), L2G(v_at_y(-2.0, 55.2), 55.2), L2G(7.0, 55.2)],
+    [L2G(7.0, 49.2), L2G(v_at_y(-4.0, 49.2), 49.2), L2G(v_at_y(-4.0, 55.2), 55.2), L2G(7.0, 55.2)],
     16.0,
 )
 
@@ -165,9 +165,9 @@ f2 = (
 
 # Cortes limpios finales:
 # - 5 x Ø5.5 en el alma (z = 10, 60, 110, 175, 215)
-web_hole_plane = cq.Plane(origin=(0.0, -5.0, 0.0), xDir=(1.0, 0.0, 0.0), normal=(0.0, 1.0, 0.0))
+web_hole_plane = cq.Plane(origin=(0.0, -7.0, 0.0), xDir=(1.0, 0.0, 0.0), normal=(0.0, 1.0, 0.0))
 for zb in (10.0, 60.0, 110.0, 175.0, 215.0):
-    f2 = f2.cut(cq.Workplane(web_hole_plane).center(0.0, zb).circle(2.75).extrude(6.0))
+    f2 = f2.cut(cq.Workplane(web_hole_plane).center(0.0, zb).circle(2.75).extrude(8.0))
 
 # - Taladros coaxiales Ø8 H7 (inf) y Ø12 H7 (sup, para BB1012DP4)
 f2 = f2.cut(kp_cyl(4.0, -7.0, 7.0)).cut(kp_cyl(6.0, 45.0, 59.5))

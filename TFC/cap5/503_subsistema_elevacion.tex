@@ -5,8 +5,7 @@
 
 \subsection{Descripción general del subsistema}
 
-% PENDIENTE: la altura máxima de 1313.6 mm es un valor sujeto a cambio; depende de z_p, que incluye la altura del chasis sobre el suelo, aún no definida.
-El subsistema de elevación, mostrado en la Figura \ref{fig:SubsistemaPosicionamiento}, eleva el subsistema de orientación mediante un mecanismo de cuadrilátero articulado en paralelogramo. El plano del mecanismo contiene la dirección de avance del robot. Como el acoplador del paralelogramo se traslada sin rotar, la plataforma de orientación conserva su orientación respecto al chasis en todo el recorrido, y el subsistema de orientación solo debe corregir el alabeo. El mecanismo lleva el plano óptico de medición del piranómetro hasta una altura máxima de $1313.6\text{ mm}$ sobre el suelo, por encima de los $1300\text{ mm}$ definidos en la Tabla \ref{tab:lista_requerimientos}.
+El subsistema de elevación, mostrado en la Figura \ref{fig:SubsistemaPosicionamiento}, eleva el subsistema de orientación mediante un mecanismo de cuadrilátero articulado en paralelogramo. El plano del mecanismo contiene la dirección de avance del robot. Como el acoplador del paralelogramo se traslada sin rotar, la plataforma de orientación conserva su orientación respecto al chasis en todo el recorrido, y el subsistema de orientación solo debe corregir el alabeo. El mecanismo lleva el plano óptico de medición del piranómetro hasta una altura máxima de $1302.7\text{ mm}$ sobre el suelo, por encima de los $1300\text{ mm}$ definidos en la Tabla \ref{tab:lista_requerimientos}.
 
 \begin{figure}[H]
 	\captionsetup{justification=raggedright, singlelinecheck=false, labelsep=none}
@@ -70,8 +69,7 @@ El subsistema debe llevar el plano óptico del piranómetro hasta $1300\text{ mm
         Sección de los brazos & -- & $31.75 \times 25.40 \times 2.0\text{ mm}$ & Tubo rectangular de aluminio 6061-T6; la dimensión mayor está en el plano del mecanismo. \\ \hline
         Ángulo mínimo & $\theta_{\text{mín}}$ & $15^\circ$ & Posición baja de los brazos respecto a la horizontal. \\ \hline
         Holgura angular & $\Delta\theta_{h}$ & $7.47^\circ$ & Margen antes del contacto entre brazos, que ocurre en $77.78^\circ$. \\ \hline
-        % PENDIENTE: z_p es un valor sujeto a cambio; incluye la altura del chasis sobre el suelo, que aún no está definida.
-        Altura del pivote actuado & $z_p$ & $419.7\text{ mm}$ & Sobre el suelo. \\ \hline
+        Altura del pivote actuado & $z_p$ & $408.8\text{ mm}$ & Sobre el suelo: despeje de $59\text{ mm}$, chasis de $260\text{ mm}$, base de $40\text{ mm}$ y $49.8\text{ mm}$ del pivote sobre la base. \\ \hline
         Pivote superior a plano óptico & $z_c$ & $179\text{ mm}$ & $43\text{ mm}$ del pivote al alma y $136\text{ mm}$ de la cara inferior de la viga 2040 al plano óptico. \\ \hline
         Ancho interior del acoplador & $w$ & $212\text{ mm}$ & Distancia entre las caras interiores de las alas (Sección \ref{subsubsec:acoplador_elev}). \\ \hline
         \multicolumn{4}{|l|}{\textbf{Masas}} \\ \hline
@@ -114,11 +112,11 @@ La masa del subsistema de orientación es la de su ensamble completo e incluye l
 
 	\begin{minipage}{0.5\textwidth}
 		\centering
-		\includegraphics[width=\linewidth]{Recursos/Imagenes/ImagenesDisenoMecanico/4Bar_DCL_1.png}
+		\includegraphics[width=\linewidth]{Recursos/Imagenes/ImagenesDisenoMecanico/Elev_Mov.png}
 	\end{minipage}\hfill
 	\begin{minipage}{0.5\textwidth}
 		\centering
-		\includegraphics[width=\linewidth]{Recursos/Imagenes/ImagenesDisenoMecanico/4Bar_DCL_2.png}
+		\includegraphics[width=\linewidth]{Recursos/Imagenes/ImagenesDisenoMecanico/Elev_DCL.png}
 	\end{minipage}
 	\par\medskip
 
@@ -126,7 +124,6 @@ La masa del subsistema de orientación es la de su ensamble completo e incluye l
 	\footnotesize \textit{Nota.} Elaboración propia.
 	\label{fig:DCLSubsistemaElevacion}
 \end{figure}
-% PENDIENTE: actualizar el esquema y el DCL con L, A, z_p, z_c, las cargas de viento, la pendiente y los resortes.
 
 \subsubsection{Geometría y alcance}
 
@@ -142,8 +139,11 @@ El ángulo máximo lo limita el contacto entre los brazos superior e inferior. L
     \theta_{\text{máx}} = \theta_{\text{choque}} - \Delta\theta_{h} = 77.78^\circ - 7.47^\circ = 70.31^\circ
 \end{equation}
 
-% PENDIENTE: las alturas de 904.0 y 1313.6 mm y el voladizo de 240.6 mm respecto al chasis son valores sujetos a cambio; dependen de z_p y de las dimensiones del chasis, aún no definidas.
-Con la Ecuación \ref{eq:altura_elev}, el plano óptico se ubica entre $904.0\text{ mm}$ ($\theta = 15^\circ$) y $1313.6\text{ mm}$ ($\theta = 70.31^\circ$), con un recorrido vertical de $409.6\text{ mm}$. En la posición baja, el subsistema de orientación sobresale $240.6\text{ mm}$ por delante de la cara frontal del chasis. En esa posición los brazos descansan sobre un soporte fijo a la base, de modo que no llegan a la horizontal.
+Con la Ecuación \ref{eq:altura_elev}, el plano óptico se ubica entre $893.1\text{ mm}$ ($\theta = 15^\circ$) y $1302.7\text{ mm}$ ($\theta = 70.31^\circ$), con un recorrido vertical de $409.6\text{ mm}$. En la posición baja, el subsistema de orientación sobresale $240.6\text{ mm}$ por delante de la cara frontal del chasis. En esa posición los brazos descansan sobre un soporte fijo a la base, de modo que no llegan a la horizontal.
+
+El mecanismo se monta sobre una base de $40\text{ mm}$ de alto, formada por dos perfiles de $20 \times 40\text{ mm}$ de $340\text{ mm}$ unidos por dos tramos de perfil de $20 \times 20\text{ mm}$ de $50\text{ mm}$, que se fija a los dos largueros superiores del chasis con escuadras en L en tres puntos. Los dos postes del mecanismo se fijan a los perfiles de $20 \times 40\text{ mm}$ con tres escuadras cada uno, y el motorreductor con cuatro tornillos M6. Sin esa base, el plano óptico no alcanzaría los $1300\text{ mm}$ con el chasis definido en la Sección \ref{sec:subsistema_estructura}; con ella, el requisito se cumple a $\theta = 69.6^\circ$, $0.7^\circ$ antes del ángulo máximo de operación.
+% PENDIENTE: la altura máxima de 1302.7 mm cumple el requisito con 2.7 mm de margen; cualquier cambio de despeje, de la base o del neumático lo afecta.
+% PENDIENTE: verificar las escuadras que fijan la base al chasis (tres puntos) con el momento de la elevación y el viento; falta su posición exacta.
 % PENDIENTE: diseñar el soporte inferior (tope en theta = 15°).
 
 La geometría del acoplador fija dos holguras adicionales. El tubo sobresale $25\text{ mm}$ más allá del pivote superior, y su esquina más alta sube a lo sumo $\sqrt{25^2 + 15.875^2} = 29.6\text{ mm}$ sobre el pivote, en $\theta = 57.6^\circ$. Como el pivote está a $43\text{ mm}$ de la cara superior del alma, la holgura mínima con la cara inferior del alma es de $10.4\text{ mm}$. En $\theta_{\text{máx}}$, la luz entre el brazo superior y el inferior es de $18.8\text{ mm}$, y la cartela superior con su tornillería ocupa $9.0\text{ mm}$, de modo que quedan $9.8\text{ mm}$ libres.
@@ -158,7 +158,7 @@ La plataforma recorre el barrido completo con un perfil trapezoidal de velocidad
 
 Para el barrido completo, $\Delta\theta = 55.31^\circ$ ($0.9653\text{ rad}$). Con $t_b = 10\text{ s}$ y $f_a = 0.25$, se obtiene $\omega_{\text{máx}} = 0.1287\text{ rad/s}$ ($7.37^\circ/\text{s}$, $1.23\text{ rpm}$) y $\ddot{\theta} = 0.0515\text{ rad/s}^2$. La velocidad máxima de cambio de altura es $L\cos\theta_{\text{mín}}\,\omega_{\text{máx}} = 74.6\text{ mm/s}$. El tiempo de barrido es un compromiso: un ajuste lento resta tiempo a la jornada del robot, pero los cambios de altura no son frecuentes y un movimiento suave evita excitar vibraciones en el sensor antes de medir.
 
-Los ajustes en ruta usan la misma velocidad máxima y la misma aceleración, por lo que un movimiento más corto tarda menos. Un ajuste típico del plano óptico de $1000$ a $1300\text{ mm}$ ($\theta$ de $24.8^\circ$ a $66.8^\circ$) dura $8.2\text{ s}$.
+Los ajustes en ruta usan la misma velocidad máxima y la misma aceleración, por lo que un movimiento más corto tarda menos. Un ajuste típico del plano óptico de $1000$ a $1300\text{ mm}$ ($\theta$ de $25.9^\circ$ a $69.6^\circ$) dura $8.4\text{ s}$.
 
 \subsubsection{Cargas sobre el mecanismo}
 
@@ -467,6 +467,7 @@ Las fuerzas por lado se obtienen de la envolvente de reacciones de la Sección \
 Las uniones de la base trabajan muy por debajo de su capacidad; sus factores de seguridad se recogen en la Tabla \ref{tab:resumen_fs_elev}. Una fuerza lateral que separa la placa del poste la hace bascular sobre la arista delantera del poste, con una extracción total de $126.4\text{ N}$ repartida entre las tuercas de la placa. Hacia abajo, el canto de la placa libre apoya en el chasis con $0.36\text{ MPa}$, y hacia arriba su canto superior apoya contra el travesaño con $1.09\text{ MPa}$; el travesaño pasa esa fuerza a los postes por sus tornillos de testa. Entre la placa y el travesaño queda una luz nominal de $0.2\text{ mm}$, que debe cerrarse en el montaje. Cada poste trabaja como voladizo desde el chasis frente a las cargas en la dirección de avance, con $15.0\text{ MPa}$ en el más cargado frente a $66.7\text{ MPa}$ admisibles.
 
 Los cuatro tornillos M5 del reductor a los largueros reciben el momento alrededor del eje de los pivotes, formado por el torque de reacción y la fuerza horizontal del eje a $49.8\text{ mm}$ de altura. No se descuenta el peso del motorreductor ($45.5\text{ N}$), lo que es conservador. En operación ($T_{\text{op}} = 24.4\text{ N}\cdot\text{m}$), la tuerca en T más cargada recibe $247.8\text{ N}$, con un factor de seguridad de $1.42$, y con el torque máximo del reductor ($38\text{ N}\cdot\text{m}$) recibe $345.2\text{ N}$, con un factor de $1.02$. La fijación cumple, pero sin margen ante la sobrecarga; si se quiere más margen, basta con pasar a tuercas en T de mayor capacidad o con añadir un par de tornillos. Los largueros forman parte del chasis.
+% DEFINIDO (2026-11-23): la fijación del reductor pasa a 4 tornillos M6 con tuercas en T M6 sobre los perfiles 2040 de la base de 40 mm; la tuerca en T M6 tiene las mismas propiedades y el mismo material que la M5 (dato del usuario, 2026-11-23): 684 N de extracción, 350.8 N admisibles. La verificación de extracción de esta sección sigue valiendo con esa capacidad; al redactar, cambiar M5 por M6 en el texto y citar la misma fuente que la M5.
 
 \subsubsection{Varillas de los resortes}
 
@@ -533,11 +534,13 @@ Con $3.0\text{ A}$, este torque varía entre $43.2\text{ N}\cdot\text{m}$, si el
 \end{itemize}
 Las dos protecciones dependen del software y del sensor. Si fallan a la vez, nada impide que el motor sobrecargue el reductor contra un tope, lo que se registra como una limitación del diseño.
 % PENDIENTE: definir el driver de lazo abierto (24 V, >= 3 A). El umbral de detección de atascos quedó en 0.5° del brazo (Sección 702, simulación en Calculos&Simulaciones/SubsistemaControl).
+% DEFINIDO (2026-11-22): el driver se definió en la sección de electrónica; añadir la referencia (\ref) a esa sección al redactar.
 
 \subsubsection{Juego angular y control de altura}
 
-El juego angular $\theta_j$ del reductor produce un error de altura $\Delta h = L\cos\theta\,\theta_j$. Para una tolerancia de $\pm 15\text{ mm}$ sin realimentación, el juego no debería superar $1.58^\circ$ a $1000\text{ mm}$ de altura ni $3.63^\circ$ a $1300\text{ mm}$. El fabricante no publica el juego del reductor; como referencia, el catálogo de Motovario indica de $18'$ a $34'$ para el tamaño 040 \citep{motovario_vsf}, es decir, menos de $0.6^\circ$. En todo caso, la altura se controla en lazo cerrado con el sensor MPU-6050 del brazo, de modo que el juego no se acumula: basta con que el ajuste final se haga siempre en el mismo sentido de giro. El error de altura que resulta de la banda muerta y de las holguras mecánicas se evalúa en la Sección \ref{subsubsec:error_altura_elev}.
+El juego angular $\theta_j$ del reductor produce un error de altura $\Delta h = L\cos\theta\,\theta_j$. Para una tolerancia de $\pm 15\text{ mm}$ sin realimentación, el juego no debería superar $1.59^\circ$ a $1000\text{ mm}$ de altura ni $4.10^\circ$ a $1300\text{ mm}$. El fabricante no publica el juego del reductor; como referencia, el catálogo de Motovario indica de $18'$ a $34'$ para el tamaño 040 \citep{motovario_vsf}, es decir, menos de $0.6^\circ$. En todo caso, la altura se controla en lazo cerrado con el sensor MPU-6050 del brazo, de modo que el juego no se acumula: basta con que el ajuste final se haga siempre en el mismo sentido de giro. El error de altura que resulta de la banda muerta y de las holguras mecánicas se evalúa en la Sección \ref{subsubsec:error_altura_elev}.
 % PENDIENTE: montaje del MPU-6050 en el brazo y efecto del cabeceo en el error de altura.
+% DEFINIDO (2026-11-22): el MPU-6050 va en la cara superior del brazo derecho de elevación (el unido a la brida del eje del motor), dentro de una carcasa de ABS que lo fija al brazo; MPU + carcasa + tornillería = 20 g, no cambia el CM ni los cálculos.
 
 \subsection{Simulación y validación}
 
@@ -609,10 +612,10 @@ Los errores mecánicos son tres. La banda muerta del control se fija en $0.1^\ci
         \hline
         \endlastfoot
 
-        $904$ & $15.0$ & $1.01$ & $0.50$ & $1.0$ & $2.5$ \\ \hline
-        $1000$ & $24.8$ & $0.95$ & $0.50$ & $1.0$ & $2.5$ \\ \hline
-        $1150$ & $42.0$ & $0.78$ & $0.50$ & $1.0$ & $2.3$ \\ \hline
-        $1300$ & $66.8$ & $0.41$ & $0.50$ & $1.0$ & $1.9$ \\ \hline
+        $893$ & $15.0$ & $1.01$ & $0.50$ & $1.0$ & $2.5$ \\ \hline
+        $1000$ & $25.9$ & $0.94$ & $0.50$ & $1.0$ & $2.4$ \\ \hline
+        $1150$ & $43.4$ & $0.76$ & $0.50$ & $1.0$ & $2.3$ \\ \hline
+        $1300$ & $69.6$ & $0.37$ & $0.50$ & $1.0$ & $1.9$ \\ \hline
     \end{xltabular}
 \end{center}
 
@@ -620,7 +623,7 @@ Los errores mecánicos suman como máximo $2.5\text{ mm}$, en la posición baja,
 
 \subsubsection{Presupuesto de masa}
 
-La Tabla \ref{tab:masa_elev} resume el presupuesto de masa, calculado con el volumen de cada pieza y las densidades que da \citet{Shigley11th}. Los largueros que soportan el motorreductor forman parte del chasis y no se incluyen. El conjunto pesa $10.87\text{ kg}$, de los que $4.64\text{ kg}$ son el motorreductor y $4.33\text{ kg}$ se mueven con el mecanismo. Las piezas del marco inferior (travesaño, cartelas, varilla transversal, piezas en L y su tornillería, $0.41\text{ kg}$ cerca del pivote) no se incluyeron en el momento gravitacional de la Ecuación \ref{eq:Mg_elev}. Aportan como máximo unos $0.22\text{ N}\cdot\text{m}$, el $1.2\%$ del torque de diseño, que cubre el factor de servicio.
+La Tabla \ref{tab:masa_elev} resume el presupuesto de masa, calculado con el volumen de cada pieza y las densidades que da \citet{Shigley11th}. El conjunto pesa $11.32\text{ kg}$, incluida la base de $40\text{ mm}$ sobre el chasis, de los que $4.64\text{ kg}$ son el motorreductor y $4.33\text{ kg}$ se mueven con el mecanismo. Las piezas del marco inferior (travesaño, cartelas, varilla transversal, piezas en L y su tornillería, $0.41\text{ kg}$ cerca del pivote) no se incluyeron en el momento gravitacional de la Ecuación \ref{eq:Mg_elev}. Aportan como máximo unos $0.22\text{ N}\cdot\text{m}$, el $1.2\%$ del torque de diseño, que cubre el factor de servicio.
 
 \begin{center}
     \footnotesize
@@ -648,8 +651,8 @@ La Tabla \ref{tab:masa_elev} resume el presupuesto de masa, calculado con el vol
         Brazos y marco inferior & $1.906$ \\ \hline
         Nodos de la base y resortes & $0.731$ \\ \hline
         Transmisión (motorreductor, eje, brida) & $4.931$ \\ \hline
-        Estructura de la base & $0.883$ \\ \hline
-        \textbf{Total} & $\mathbf{10.87}$ \\ \hline
+        Estructura de la base (postes, placas y base de $40\text{ mm}$) & $1.333$ \\ \hline
+        \textbf{Total} & $\mathbf{11.32}$ \\ \hline
     \end{xltabular}
 \end{center}
 
@@ -680,8 +683,7 @@ La Tabla \ref{tab:resumen_fs_elev} resume las verificaciones del subsistema. Par
         \endlastfoot
 
         \multicolumn{4}{|l|}{\textbf{Geometría}} \\ \hline
-        % PENDIENTE: 1313.6 mm es un valor sujeto a cambio; depende de z_p (altura del chasis aún no definida).
-        Altura máxima del plano óptico & $1313.6\text{ mm}$ & $\geq 1300\text{ mm}$ & Cumple \\ \hline
+        Altura máxima del plano óptico & $1302.7\text{ mm}$ & $\geq 1300\text{ mm}$ & Cumple \\ \hline
         Errores mecánicos de altura en la posición baja & $2.5\text{ mm}$ & $\leq 15\text{ mm}$ & Cumple; deja $1.23^\circ$ para el sensor \\ \hline
         \multicolumn{4}{|l|}{\textbf{Acoplador y brazos}} \\ \hline
         Brazos (6061-T6): carga axial y flexión, brazo accionado & interacción $0.077$ & -- & -- \\ \hline
@@ -747,5 +749,8 @@ El modelo de cálculo y el diseño tienen limitaciones que deben considerarse al
 \end{itemize}
 Estos valores deben confirmarse en el prototipo con una prueba del motor a $24\text{ V}$ y la medición del juego del reductor montado.
 % PENDIENTE: driver (umbral de atascos: 0.5°, ver 702), montaje del MPU-6050, fijación de la base al chasis y tope inferior en theta = 15°.
+% DEFINIDO (2026-11-22): driver (sección de electrónica), MPU-6050 (brazo derecho, carcasa de ABS) y fijación de la base al chasis (3 escuadras por poste vertical + 4 x M6 con tuercas en T M6 para el reductor).
+% PENDIENTE: tope inferior en theta = 15°.
+% PENDIENTE: añadir la base de 40 mm sobre el bastidor (ver la nota al inicio de la sección).
 
 \end{document}

@@ -209,3 +209,10 @@ P.cart.tallo_y = [12.7 32.7]; % mm, extensión del tallo desde el eje del brazo
 P.cart.y_torn_trav = 22.7;  % mm, fila de tornillos del travesaño (desde el eje del brazo)
 P.cart.du_torn_trav = 6.25; % mm, tornillos del travesaño en u = 65 +/- 6.25
 P.trav.holgura = 0.5;       % mm por lado entre travesaño y brazo
+
+% Base de 40 mm sobre el chasis (usuario, 2026-11-23): 2 x 2040 x 340 mm + 2 x 2020 x 50 mm, 0.45 kg.
+% Altura del pivote actuado sobre el suelo: 59 (despeje) + 260 (chasis) + 40 (base) + 49.8 (pivote sobre la base) = 408.8 mm.
+% Las alturas de cúpula se recalculan desde z_p (antes se tomaban de la medición del modelo con el chasis anterior, z_p = 419.7 mm).
+P.m_base = 0.45;            % kg, base de 40 mm (2 x 2040 + 2 x 2020)
+P.z_p    = 59 + 260 + 40 + 49.8;                                                      % mm
+P.H15_0  = P.z_p + P.blk.H_cupula_sobre_viga + P.U.z_piv_sup + P.A0 + P.L0*sind(15); % mm

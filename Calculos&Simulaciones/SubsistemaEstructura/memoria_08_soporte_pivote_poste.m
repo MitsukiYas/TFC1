@@ -5,7 +5,7 @@
 %   1. J = 896 mm^4 y Wt = 81.7 mm^3 obtenidos exactamente por Prandtl 2D del archivo STEP de Alux 2020.
 %   2. Travesaño trasero ENRASADO (y = 10..390 mm) + soporte monolítico de rodamientos y placa puente 40x6 mm
 %      anclado en y = 10, 40, 70 mm (y simétricos 390, 360, 330 mm).
-%   3. Masas reales completas de memoria_05 (24.43 kg suspendidos + 3.00 kg de ruedas = 27.43 kg totales).
+%   3. Masas reales completas de memoria_05 (24.62 kg suspendidos + 3.00 kg de ruedas = 27.62 kg totales).
 %   4. Casos de carga LC1..LC6 incluyendo viento lateral de 503 (±127.6 N en largueros de elevación + 50.5 N lateral).
 %   5. Verificación de pandeo de postes 2020 (ADM 6063-T5) y verificación de fijación de base de elevación.
 % Ejes: x longitudinal (0 = cara trasera), y lateral (0 = cara izquierda), z vertical (0 = cara inferior del bastidor).
@@ -35,20 +35,29 @@ s_r  = 0.100;
 z_suelo = -0.059;              % m, suelo a 59 mm bajo la cara inferior del bastidor
 
 % Subsistema de elevación (503)
-m_elev = 10.874; m_mov = 2.4224 + 1.9055;
+% Base de la elevación (usuario, 2026-11-23): 2 x 2040 x 340 mm + 2 x 2020 x 50 mm, 40 mm de alto sobre el bastidor.
+% CM de base + elevación + orientación sobre la cara superior del bastidor: 181.0 mm (theta = 15°) y 272.643 mm (theta = 70°).
+% Masa de la base deducida del descenso del CM a 70° (243.0 + 40 = 283.0 mm sin base -> 272.643 mm con base; CM de la base
+% a 20 mm): m_base = 10.874 (283.0 - 272.643)/(272.643 - 20) = 0.446 kg. SUPOSICIÓN hasta confirmar con el modelo.
+m_base_el = 0.45;   % kg, masa de la base (usuario, 2026-11-23)
+m_elev = 10.874 + m_base_el; m_mov = 2.4224 + 1.9055;
 x_piv  = 0.054;
 y_pl   = [0.5*Ly-0.11945, 0.5*Ly+0.11945];      % planos medios de las placas (sep. 238.9 mm)
 Lbr    = 0.600;
 % Cargas de viento lateral provenientes de 503 (NTE E.020, 75 km/h, C=1.5):
-Fv_viento_par = 127.6;         % N, par vertical ±127.6 N en los dos largueros de elevación (22.12 N·m / 0.1734 m)
+Fv_viento_par = 127.6*(22.12 + 50.5*0.040)/22.12;   % N, 139.2: par de 503 (22.12 N·m) + 50.5 N x 40 mm de la base. ESTIMACIÓN hasta rehacer 503
 Fl_viento     = 50.5;          % N, fuerza lateral total del viento en la base de elevación
 
 % Masas adicionales suspendidas en el bastidor (coincidentes con memoria_05)
 m_gab      = 1.500;            % kg c/u (Ensto SPCP182510G 0.745 kg + contenido estimado 0.755 kg)
 m_bat      = 1.560 + 0.344;    % kg (batería 7S3P 1.560 kg + Ensto Cubo D DABP122009G 0.344 kg)
 m_mot_lado = 0.800 + 0.412 + 0.276;  % kg por lado trasero: motor 0.8 + soportes 0.412 + eje/brida/rod 0.276
-m_del_lado = 0.060 + 0.651 + 0.059;  % kg por lado delantero: servo 0.06 + F2/K1 AISI 1018 (290+209) + ejes/DP4/topes 0.152 + cubo/rod 0.059
+m_del_lado = 0.060 + 0.749 + 0.059;  % kg por lado delantero: servo 0.06 + F2/K1 AISI 1018 (388+209) + ejes/DP4/topes 0.152 + cubo/rod 0.059
 m_herrajes = 0.320 + 0.450 + 0.650;  % kg: placas L + soportes gabinetes + escuadras/tornillería
+L_cut      = 6.320;            % m, suma de los largos de corte del BOM (BOM_estructura.md); el modelo usa ejes de perfil
+% Masa de diseño: 29.0 kg (memoria_05) frente a 27.62 kg reales -> 1.38 kg de cubierta y cableado.
+% SUPOSICIÓN: ese margen se reparte sobre el bastidor en proporción a la longitud de perfil (como los herrajes).
+m_margen   = 29.0 - (27.62 + m_base_el);     % kg (0.93 kg con la base de la elevación)
 
 kd = 2.0;                      % factor dinámico vertical (SUPOSICIÓN)
 h_obst = 0.020;                % m, obstáculo bajo rueda delantera izquierda
@@ -118,8 +127,8 @@ end
 nN = size(N,1); nE = size(El,1);
 
 %% 3. Masa del bastidor (longitud neta de perfiles V-slot)
-Lel = vecnorm(N(El(1:nEf,2),:) - N(El(1:nEf,1),:), 2, 2);
-m_bast = mlin*sum(Lel);
+Lel = vecnorm(N(El(1:nEf,2),:) - N(El(1:nEf,1),:), 2, 2);   % longitudes entre ejes de perfil (rigidez)
+m_bast = mlin*L_cut;                                         % masa con los largos de corte del BOM
 
 %% 4. Matriz de rigidez
 K = zeros(6*nN);
@@ -132,14 +141,24 @@ for k = 1:nE
 end
 
 %% 5. Casos de carga
-casos = {'LC1 estático, theta=15°', ...
-         'LC2 dinámico kd=2, theta=15°', ...
+casos = {'LC1 estático', ...
+         'LC2 dinámico kd=2', ...
          'LC3 pendiente 16° + a=0.3 m/s^2', ...
          'LC4 rueda del. izq. obstáculo 20 mm', ...
          'LC5 estático + viento lateral 503', ...
          'LC6 pendiente 16° + viento lateral 503'};
 apoyos = [nid([x_rr -s_r z_suelo]) nid([x_rr Ly+s_r z_suelo]) nid([x_ft -s_r z_suelo]) nid([x_ft Ly+s_r z_suelo])];
-th = 15;
+% Posición de la elevación (dato del usuario, 2026-11-22): CM de elevación + orientación a 142.4 mm
+% sobre la cara superior del bastidor en la posición baja (theta = 15°) y a 243.0 mm en la alta (theta = 70.31°).
+% Se elige con la variable de entorno POS_ELEV ('baja' o 'alta'; por defecto 'baja').
+pos_elev = getenv('POS_ELEV'); if isempty(pos_elev), pos_elev = 'baja'; end
+if strcmp(pos_elev, 'alta'), th = 70; dz_el = 0.272643; else, th = 15; dz_el = 0.181; end
+% ESTIMACIÓN opcional (2026-11-23): DZ_BASE [m] sube el CM por la base pendiente del 503 (0.040) y FV_PAR [N] reemplaza el par de viento.
+dz_base = str2double(getenv('DZ_BASE')); if isnan(dz_base), dz_base = 0; end
+dz_el = dz_el + dz_base;
+fv_env = str2double(getenv('FV_PAR')); if ~isnan(fv_env), Fv_viento_par = fv_env; end
+z_cg_el = dz_el + (Lz - zs(2));   % m, CM de elevación sobre el eje del larguero superior
+fprintf('Posición de la elevación: %s (theta = %.2f°), CM a %.1f mm sobre la cara superior\n', pos_elev, th, dz_el*1e3);
 x_cg_mov = (2.4224*Lbr*cosd(th) + 1.9055*(Lbr/2)*cosd(th))/m_mov;
 res = struct();
 
@@ -155,7 +174,8 @@ for lc = 1:6
         case 6, fz = cosd(16); fx = -(sind(16) + 0.3/g);   wind_on = 1;
     end
     % Peso propio del perfil + herrajes repartidos
-    scale_her = 1 + m_herrajes/m_bast;
+    % masa de perfil (largos de corte) + herrajes + margen de diseño, repartida según la longitud entre ejes
+    scale_her = (m_bast + m_herrajes + m_margen)/(mlin*sum(Lel));
     for k = 1:nEf
         w = mlin*Lel(k)*scale_her*g/2;
         for n = El(k,:), F(6*n-3) = F(6*n-3) - fz*w; F(6*n-5) = F(6*n-5) + fx*w; end
@@ -170,7 +190,7 @@ for lc = 1:6
         F(6*n1-3) = F(6*n1-3) - fz*(Wfix + Wmov)/2 + fz*Mmov/2/dxp;
         F(6*n2-3) = F(6*n2-3) - fz*Mmov/2/dxp;
         F(6*n1-5) = F(6*n1-5) + fx*(Wfix + Wmov)/2;
-        F(6*n1-1) = F(6*n1-1) + fx*(Wfix+Wmov)/2*0.070;  % altura CG elev sobre larguero sup (330-260=70 mm)
+        F(6*n1-1) = F(6*n1-1) + fx*(Wfix+Wmov)/2*z_cg_el;  % altura del CM de elevación sobre el eje del larguero superior
         if wind_on
             sg_w = 2*ip - 3;  % -1 en lado izq (empuja hacia abajo lado der), +1 lado der
             F(6*n1-3) = F(6*n1-3) + sg_w * Fv_viento_par;
@@ -264,7 +284,9 @@ phi_t = rad2deg((Ut(6*apoyos(3)-3) - Ut(6*apoyos(4)-3)) / (Ly + 2*s_r));
 K_tors = (1.0 * (Ly + 2*s_r)) / phi_t;
 
 %% 8. Resultados
-fprintf('Nodos: %d | Elementos perfil: %d | Longitud perfil: %.2f m | Masa perfil: %.2f kg\n', nN, nEf, sum(Lel), m_bast);
+fprintf('Nodos: %d | Elementos perfil: %d | Longitud entre ejes: %.2f m | Largo de corte (BOM): %.2f m | Masa perfil: %.2f kg\n', nN, nEf, sum(Lel), L_cut, m_bast);
+fprintf('Masa suspendida en el modelo (masa de diseño): %.2f kg (incluye %.2f kg de margen de cubierta y cableado)\n', ...
+    m_bast + m_herrajes + m_margen + m_elev + 2*m_gab + m_bat + 2*m_mot_lado + 2*m_del_lado, m_margen);
 fprintf('Constantes STEP Alux 2020: J = %.1f mm^4, Wt = %.1f mm^3 | Fadm (6063-T5, ny=1.65) = %.1f MPa\n\n', Jt*1e12, Wt*1e9, Fadm/1e6);
 for lc = 1:6
     r = res(lc);

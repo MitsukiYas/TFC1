@@ -5,48 +5,11 @@
 
 \subsection{Descripción general del subsistema}
 
-El subsistema de orientación, mostrado en la Figura \ref{fig:SubsistemaOrientacion}, ejecuta el giro de alabeo (\textit{roll}) de la plataforma que porta el piranómetro. El eje de giro es paralelo a la dirección de avance del robot; de este modo, cuando el robot circula por el pasillo paralelo a las filas de módulos, el giro de alabeo permite igualar la inclinación del sensor con la del plano de los módulos fotovoltaicos. Para sistemas de monitoreo Clase A, la norma IEC 61724-1 exige que los sensores de irradiancia alineados con el plano de los módulos mantengan una tolerancia de $0.5^\circ$ en inclinación y de $1.0^\circ$ en azimut \citep{IEC61724-1_2021}. Este subsistema controla la inclinación; la tolerancia de azimut depende del rumbo del robot respecto a la fila de módulos y no se controla con este subsistema.
+El subsistema de orientación, mostrado en la Figura \ref{fig:SubsistemaOrientacion}, gira la plataforma que porta el piranómetro alrededor de un eje paralelo a la dirección de avance del robot (giro de alabeo o \textit{roll}). Cuando el robot circula por el pasillo paralelo a las filas de módulos, este giro iguala la inclinación del sensor con la del plano de los módulos fotovoltaicos. Para sistemas de monitoreo Clase A, la norma IEC 61724-1 exige que los sensores de irradiancia alineados con ese plano tengan una tolerancia de $0.5^\circ$ en inclinación y de $1.0^\circ$ en azimut \citep{IEC61724-1_2021}. El subsistema controla la inclinación; el azimut depende del rumbo del robot respecto a la fila de módulos.
 
-El subsistema se monta sobre el de elevación (Sección \ref{sec:subsistema_elevacion}): una viga 2040 del subsistema de orientación se dispone en sentido longitudinal, paralela al avance, y se fija al alma de la pieza en U del subsistema de elevación. El motor NEMA 17 y la caja del tornillo sin fin quedan hacia el frente del robot.
+Un motor a pasos NEMA 17 mueve el eje mediante un tornillo sin fin, fabricado en torno CNC, y una corona, tallada en fresadora universal. La transmisión se autobloquea en reposo, de modo que el peso del sensor y el viento no hacen retroceder el mecanismo. Un sensor inercial MPU-6050, montado en una chapa solidaria al eje, mide el ángulo de alabeo y cierra el lazo de control de posición.
 
-El control de este subsistema corrige únicamente la inclinación lateral (\textit{roll}); no corrige el cabeceo (\textit{pitch}). Como el paralelogramo de elevación traslada la plataforma sin rotarla, el \textit{pitch} del sensor es el del chasis. Por ello, la medición se realiza solo en tramos casi planos. El MPU-6050 montado en el eje basculante mide el vector gravedad en tres ejes, de modo que entrega tanto el \textit{roll} como el \textit{pitch} de la plataforma, y es la medición más directa para verificar esa condición.
-
-Para una plataforma inclinada un ángulo $\beta$ alrededor del eje longitudinal, un \textit{pitch} $p$ desvía el azimut de la normal del sensor en $p \cot\beta$ aproximadamente. Con la tolerancia de azimut de $1.0^\circ$ de la IEC 61724-1, el \textit{pitch} admisible es $|p| \leq 1.0^\circ \cdot \tan\beta$, cuyos valores se muestran en la Tabla \ref{tab:pitch_admisible_tilt}. Este límite asigna toda la tolerancia de azimut al \textit{pitch}, es decir, supone que el rumbo del robot es paralelo a la fila de módulos. Si el rumbo se desvía, ese error consume parte de la misma tolerancia y el \textit{pitch} admisible se reduce en la misma proporción.
-
-\begin{center}
-    \footnotesize
-    \begin{xltabular}{0.8\textwidth}{|>{\centering\arraybackslash}X|>{\centering\arraybackslash}X|>{\centering\arraybackslash}X|}
-        \caption{\textit{Pitch} admisible según la inclinación de la plataforma\label{tab:pitch_admisible_tilt}} \\
-        \hline
-        \rowcolor[HTML]{D9E1F2}
-        Inclinación $\beta$ & \textit{Pitch} admisible [$^\circ$] & ¿Cumple $\geq 0.2^\circ$? \\ \hline
-        \endfirsthead
-
-        \multicolumn{3}{c}%
-        {\tablename\ \thetable{} -- Continuación de la página anterior} \\
-        \hline
-        \rowcolor[HTML]{D9E1F2}
-        Inclinación $\beta$ & \textit{Pitch} admisible [$^\circ$] & ¿Cumple $\geq 0.2^\circ$? \\ \hline
-        \endhead
-
-        \hline
-        \endfoot
-
-        \hline
-        \endlastfoot
-
-        $5^\circ$ & $0.087$ & No \\ \hline
-        $10^\circ$ & $0.18$ & No \\ \hline
-        $12^\circ$ & $0.21$ & Sí ($\beta_{\min}$) \\ \hline
-        $18^\circ$ & $0.32$ & Sí \\ \hline
-        $30^\circ$ & $0.58$ & Sí \\ \hline
-    \end{xltabular}
-\end{center}
-
-% PENDIENTE: la exactitud de 0.1° «tras la calibración de seis posiciones y la compensación de temperatura» se refiere al texto del MPU-6050 comentado en «Presupuesto de error angular»; cuando ese texto se coloque en su capítulo correspondiente, añadir aquí la referencia (\ref) a él.
-El límite de \textit{pitch} solo es verificable si supera la incertidumbre con la que se mide. Con la exactitud de $0.1^\circ$ del MPU-6050 tras la calibración de seis posiciones y la compensación de temperatura y un margen de 2, se exige $1.0^\circ \cdot \tan\beta \geq 0.2^\circ$, lo que da $\beta_{\min} = 11.3^\circ$, que se redondea a $\beta_{\min} = 12^\circ$. Para $\beta \geq 12^\circ$, el subsistema cumple la tolerancia de inclinación y la de azimut de la norma, siempre que el \textit{pitch} del chasis no supere el valor de la Tabla \ref{tab:pitch_admisible_tilt}. Para $\beta < 12^\circ$, solo se verifica la tolerancia de inclinación de $0.5^\circ$ y no se reclama la de azimut. La IEC 61724-1 exige nivelar los sensores de irradiancia global horizontal dentro de $0.5^\circ$ sin fijarles tolerancia de azimut, y, para los sensores en el plano de los módulos montados en una estructura independiente de ellos, establece que, si no puede lograrse la alineación, el error de alineación debe medirse y documentarse \citep{IEC61724-1_2021}. Por ello, para $\beta < 12^\circ$ el robot registra con cada medición el \textit{pitch} que mide el MPU-6050, del que se obtiene el error de azimut $p \cot\beta$. El umbral no excluye ninguna inclinación de módulo: solo define si se reclama la tolerancia de azimut o se documenta el error. El margen de 2 y el umbral de $12^\circ$ son criterios de diseño de este trabajo, no valores de la norma. El rango mecánico de $\pm 30^\circ$ no cambia.
-
-El giro se transmite desde un motor a pasos NEMA 17 mediante un tornillo sin fin, que se fabrica en torno CNC, y una corona, que se talla en fresadora universal. La transmisión se autobloquea en reposo, de modo que el peso del sensor y la carga de viento no hacen retroceder el mecanismo. Un sensor inercial MPU-6050, montado en una chapa solidaria al eje, mide el ángulo de alabeo y cierra el lazo de control de posición.
+La plataforma no gira en cabeceo (\textit{pitch}) respecto al chasis, así que el \textit{pitch} $p$ del sensor es el del chasis. Ese \textit{pitch} desvía el azimut de la normal del sensor en $p \cot\beta$, aproximadamente, donde $\beta$ es la inclinación de la plataforma, por lo que la medición se realiza en tramos casi planos. Para $|\beta| \geq 12^\circ$ se exige $|p| \leq 1.0^\circ \tan|\beta|$, suponiendo que el rumbo del robot es paralelo a la fila de módulos. Para $|\beta| < 12^\circ$ solo se reclama la tolerancia de inclinación, y el MPU-6050, que mide el vector gravedad en tres ejes, registra el \textit{pitch} con cada medición para documentar el error de azimut.
 
 \begin{figure}[H]
 	\captionsetup{justification=raggedright, singlelinecheck=false, labelsep=none}
@@ -171,11 +134,11 @@ Con $t_b = 5.0\text{ s}$ y $f_a = 0.25$, se obtiene $\omega_{\text{máx}} = 0.27
 
 	\begin{minipage}{0.5\textwidth}
 		\centering
-		\includegraphics[width=\linewidth]{Recursos/Imagenes/ImagenesDisenoMecanico/Tilt_DCL_1.png}
+		\includegraphics[width=\linewidth]{Recursos/Imagenes/ImagenesDisenoMecanico/Orient_Mov.png}
 	\end{minipage}\hfill
 	\begin{minipage}{0.5\textwidth}
 		\centering
-		\includegraphics[width=\linewidth]{Recursos/Imagenes/ImagenesDisenoMecanico/Tilt_DCL_2.png}
+		\includegraphics[width=\linewidth]{Recursos/Imagenes/ImagenesDisenoMecanico/Orient_DCL.png}
 	\end{minipage}
 	\par\medskip
 
@@ -187,7 +150,6 @@ Con $t_b = 5.0\text{ s}$ y $f_a = 0.25$, se obtiene $\omega_{\text{máx}} = 0.27
 \subsubsection{Cargas sobre el eje de giro}
 
 Según el diagrama de cuerpo libre de la Figura \ref{fig:DCLSubsistemaOrientacion}, el sensor y la plataforma generan momento gravitacional. El sensor lo genera por su excentricidad horizontal $d_{\text{cm}}$ y por la altura $z_s$ de su centro de masa sobre el eje; la plataforma, solo por la altura $z_{\text{plat}}$. El momento gravitacional en función del ángulo es:
-% RECORDATORIO: redibujar Tilt_DCL_2.png con la placa por encima del eje y los centros de masa del sensor y de la placa a las alturas z_s y z_{\text{plat}}.
 
 \begin{equation}\label{eq:Mpiv}
     M_{\text{piv}}(\theta) = g\left[m_{\text{carga}}\left(d_{\text{cm}} \cos\theta + z_s \sin\theta\right) + m_{\text{plat}}\, z_{\text{plat}} \sin\theta\right]
@@ -437,6 +399,10 @@ El torque máximo en el motor es de $0.0839\text{ N}\cdot\text{m}$ con la eficie
 \end{figure}
 
 \subsubsection{Esfuerzos en el eje basculante}
+% PENDIENTE: validación por elementos finitos del eje basculante (Fusion, tensión estática, pieza sola, AISI 1045 con E = 207 GPa, nu = 0.292, Sy = 310 MPa; cargas de MC-09 colineales; par como dos momentos opuestos en la corona y el soporte derecho).
+% Primer intento (2026-11-23): con restricción de pasador radial sobre toda la franja de 6 mm de cada rodamiento, el rodamiento derecho trabaja como empotramiento: 22.96 MPa de von Mises en su borde exterior (igual al voladizo empotrado calculado a mano, lo que confirma magnitudes y signos de las cargas), 0.885 MPa en la huella del soporte derecho y 0.018 mm de desplazamiento máximo en el extremo.
+% Corrección pendiente: apoyar cada rodamiento en la arista circular de su plano medio (10 y 121 mm desde el extremo izquierdo) con restricción fija solo transversal, activar «Eliminar modos de cuerpo rígido» y leer los esfuerzos a 1-2 mm de la arista. Esperado: 24-25 MPa junto al rodamiento derecho y 20-21 MPa junto a la huella; el pico en la huella daría el K_t que reemplaza al K_t = 2.0 sin referencia. Falta también el control de malla local en la huella (no se encontró en Fusion) y confirmar la posición angular de las huellas respecto a las cargas.
+% PENDIENTE: el modelo 3D del eje solo tiene las huellas de los soportes (23 y 108 mm del extremo); el texto dice que la corona y la chapa del sensor también llevan prisioneros sobre planos mecanizados. Unificar modelo y texto.
 
 La Figura \ref{fig:Eje_Tilt} muestra los diagramas de momento flector y torsor del eje. Como la reacción del rodamiento izquierdo es opuesta a las cargas, el momento flector crece casi linealmente entre los rodamientos, desde cero en el izquierdo hasta su máximo de $2.3127\text{ N}\cdot\text{m}$ en el derecho; la carga de la plataforma, que entra junto a los rodamientos, apenas cambia la pendiente del diagrama. En el voladizo, el momento disminuye hasta el valor del par de la fuerza axial en la corona y se anula más allá de ella. El momento torsor de $0.8289\text{ N}\cdot\text{m}$ actúa solo en el tramo entre la corona y el soporte derecho de la plataforma. Ambos diagramas confirman que la sección crítica es el rodamiento derecho.
 
@@ -540,7 +506,7 @@ Como referencia, en la planta solar Majes 20T (Arequipa), la velocidad media dia
 
 El lazo no detecta los errores entre el eje y la plataforma, es decir, el giro por torsión y el montaje de los soportes y del sensor, por lo que estos se mantienen en el presupuesto.
 % PENDIENTE: mover a otro capítulo el texto comentado a continuación (exactitud, calibración de seis posiciones y compensación por temperatura del MPU-6050); el error del sensor queda fuera del alcance del capítulo 5.
-% PENDIENTE: siguen dependiendo de ese texto el valor de 0.1° usado para beta_min (Requerimientos de alineación), la fila «Exactitud del sensor inercial» de la Tabla tab:error_angular_tilt y la frase «la calibración descrita» del párrafo siguiente. Cada uno lleva su propio PENDIENTE para añadir la referencia cuando el texto se coloque en su capítulo.
+% PENDIENTE: siguen dependiendo de ese texto la fila «Exactitud del sensor inercial» de la Tabla tab:error_angular_tilt y la frase «la calibración descrita» del párrafo siguiente. Cada uno lleva su propio PENDIENTE para añadir la referencia cuando el texto se coloque en su capítulo.
 % La hoja de datos del MPU-6050 no especifica una exactitud angular; especifica valores típicos de tolerancia del factor de escala de $\pm 3\%$ y de sensibilidad cruzada de $\pm 2\%$ \citep{invensense_mpu6050}. Si solo se calibra la desviación (\textit{offset}), una diferencia de escala $e$ entre los ejes Y y Z produce un error de alabeo de aproximadamente $e \sin\theta \cos\theta$, que a $30^\circ$ y con $e = 3\%$ es de $0.74^\circ$ y supera por sí solo la tolerancia. Por ello, el valor de $0.1^\circ$ de la Tabla \ref{tab:error_angular_tilt} exige calibrar el sensor en seis posiciones (desviación, escala y desalineación de ejes) y verificarlo frente a un inclinómetro de referencia. La temperatura también afecta la medición: la misma hoja de datos da una variación típica de la salida a cero $g$ de $\pm 35\text{ mg}$ en los ejes X e Y entre $0$ y $70^\circ\text{C}$, equivalente a unos $2^\circ$ de inclinación, y una variación de la sensibilidad de $\pm 0.02\%/^\circ\text{C}$ \citep{invensense_mpu6050}. Como el robot opera a la intemperie, la lectura del sensor inercial se compensa por temperatura con el sensor de temperatura integrado en el MPU-6050: durante la calibración se caracterizan la desviación y la sensibilidad a varias temperaturas, y el programa las corrige en cada medición. Con esta compensación, la deriva por temperatura no se incluye en el presupuesto de error, cuyo término de $0.1^\circ$ corresponde al sensor calibrado y compensado.
 % PENDIENTE: «la calibración descrita» se refiere al texto del MPU-6050 comentado arriba; cuando ese texto se coloque en su capítulo correspondiente, añadir aquí la referencia (\ref) a él.
 Con la suma lineal, que es el criterio más conservador, el error en lazo cerrado es de $0.377^\circ$, por debajo de la tolerancia de $0.5^\circ$, siempre que se cumplan la calibración descrita y la condición de operación de viento.

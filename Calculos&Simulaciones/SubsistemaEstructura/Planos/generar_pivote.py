@@ -4,6 +4,8 @@
 # Nota: K2_K7_piezas.png y los planos individuales K2-K7 se generan en generar_k2_k7_detallados.py.
 # Coordenadas globales: y negativo hacia afuera; z: 0 = cara inferior del bastidor; corte en x = 490.
 import os
+TESIS = os.environ.get('TESIS') == '1'   # figura para la tesis: sin recuadros de resultados ni títulos
+import os
 import math
 import numpy as np
 import matplotlib
@@ -186,11 +188,11 @@ rr(ax, 0, 20, 240, 260, CPOST, 0.68, z=1)
 rr(ax, 0, 20, 0, 20, CPOST, 0.68, z=1)
 ax.text(10, 128, 'poste\n2020', ha='center', fontsize=7.8, color='#334e68')
 
-# --- SOPORTE DE PIVOTE SOLDADO F2 EN ACERO AISI 1018 HR (290 g/lado) ---
-poly(ax, [(-4, -4), (20, -4), (20, 0), (0, 0), (0, 230), (-4, 230)], CF, 0.78, z=2)
-f2_arm_lo = [L2G(7, -3), L2G(v_at_y(-4, -3), -3), L2G(v_at_y(-4, 3), 3), L2G(7, 3)]
+# --- SOPORTE DE PIVOTE SOLDADO F2 EN ACERO AISI 1018 HR (390 g/lado, alma 6 mm) ---
+poly(ax, [(-6, -4), (20, -4), (20, 0), (0, 0), (0, 230), (-6, 230)], CF, 0.78, z=2)
+f2_arm_lo = [L2G(7, -3), L2G(v_at_y(-6, -3), -3), L2G(v_at_y(-6, 3), 3), L2G(7, 3)]
 poly(ax, f2_arm_lo, CF, 0.82, z=2)
-f2_arm_hi = [L2G(9, 49.2), L2G(v_at_y(-4, 49.2), 49.2), L2G(v_at_y(-4, 55.2), 55.2), L2G(9, 55.2)]
+f2_arm_hi = [L2G(9, 49.2), L2G(v_at_y(-6, 49.2), 49.2), L2G(v_at_y(-6, 55.2), 55.2), L2G(9, 55.2)]
 poly(ax, f2_arm_hi, CF, 0.82, z=2)
 # Pestaña tope ±36° (u = -3..+3, v = -9.5..+12.5 fuera de x=±8) + tornillo M4x25
 poly(ax, lrect(-9.5, 7, -3, 3), '#7aa4d0', 0.45, ls='--', lw=0.75, z=1.8)
@@ -202,8 +204,8 @@ poly(ax, lrect(-9, 9, 46.2, 58.2), CF, 0.90, z=3)
 poly(ax, lrect(-9, 9, 54.2, 58.2), '#356699', 0.95, z=3.5)
 for zb in (10, 60, 110, 175, 215):
     rr(ax, -9, 6, zb - 2.1, zb + 2.1, '#4a5568', 0.9, z=4)
-for (vw_a, u_a, du) in [(v_at_y(-4, -3), -3, -3), (v_at_y(-4, 3), 3, 3),
-                        (v_at_y(-4, 49.2), 49.2, -3), (v_at_y(-4, 55.2), 55.2, 3)]:
+for (vw_a, u_a, du) in [(v_at_y(-6, -3), -3, -3), (v_at_y(-6, 3), 3, 3),
+                        (v_at_y(-6, 49.2), 49.2, -3), (v_at_y(-6, 55.2), 55.2, 3)]:
     p_corner = L2G(vw_a, u_a)
     weld_tri(ax, p_corner, (p_corner[0], p_corner[1] + du), L2G(vw_a - 3.0, u_a))
 for (vc, uc, du) in [(7, -3, -2.5), (7, 3, 2.5), (9, 49.2, -2.5), (9, 55.2, 2.5)]:
@@ -265,37 +267,37 @@ ax.text(-97, -70, 'Centro de la huella (e = 0)', fontsize=8.2, color='#102a43')
 hdim(ax, -80, -71, 146, '+9.0', fs=7.6, dy=1.2)
 ax.text(-75.5, 154, 'holgura\nneumático', ha='center', fontsize=6.9, color='#1b4332')
 
-callout(ax, L2G(8, 92), (35, 250), 'Servo RDS3225 (+7.40 mm al alma;\n+4.33 mm al larguero sup. E1)', fs=7.8)
+callout(ax, L2G(8, 92), (35, 250), 'Servo RDS3225 (+5.40 mm al alma;\n+4.33 mm al larguero sup. E1)', fs=7.8)
 callout(ax, L2G(12, 71), (35, 224), 'Placa K7 (2×Ø3 guía) + horn\n+ 4×M3×8 ISO 7380 desde arriba', fs=7.7)
 callout(ax, L2G(5, 42), (35, 196), 'K3 escalonado Ø10/Ø8 + chaveta 2×2×8\n+ BB1012DP4 (tope axial en K1)', fs=7.7)
-callout(ax, (-4, 173), (35, 166), 'Soporte F2 soldado · AISI 1018 HR (290 g)\nAlma 24×4 mm (z = −4..230), 5×M5×10', fs=7.7)
-callout(ax, L2G(-5, -4), (35, 133), 'K2 corto Ø8×25.5 (H7/j6 + Loctite 638)\n+ BB0810DP4 + topes M4±36° (ref.)', fs=7.6)
+callout(ax, (-4, 173), (35, 166), 'Soporte F2 soldado · AISI 1018 HR (390 g)\nAlma 24×6 mm (z = −4..230), 5×M5×10', fs=7.7)
+callout(ax, L2G(-5, -4), (35, 133), 'K2 corto Ø8×25.5 (H7/js6 + Loctite 638)\n+ BB0810DP4 + topes M4±36° (ref.)', fs=7.6)
 callout(ax, (-71, 118), (-138, 172), 'Mangueta K1 soldada\nAISI 1018 HR (209 g)\nbarra 14×8 + brazos 14×6\n+ cil. inf. Ø16×Ø10×10', fs=7.7, ha='left')
 callout(ax, (-104, 53), (-142, 86), 'Espiga K5 Ø10/Ø14 + M5 tras.\nCubo K6 (26 mm) · 2×NTN 6800\nTuerca M10 enrasada en −120', fs=7.5, ha='left')
 
-ax.text(35, 108,
+if not TESIS: ax.text(35, 108,
         'Arquitectura consolidada soldada (AISI 1018 HR · 29.0 kg unificados · E70XX h = 3 mm):\n'
         '• Bujes con brida GGB DP4 (p_din = 140 MPa, osc. en seco): BB0810DP4 + BB1012DP4\n'
-        '  (sep. 40.45 mm -> p_comb = 5.33 MPa, FS_din = 26.3; holgura axial P6 = 0.35 mm nom.).\n'
+        '  (sep. 40.45 mm -> p_comb = 5.67 MPa, FS_din = 24.7; holgura axial P6 = 0.35 mm nom.).\n'
         '• K3 escalonado Ø10 f7 / Ø8 h6 + M5×8 DIN 7984: apriete cerrado en K1 (cero trabamiento);\n'
-        '  K3 FS_Kt = 2.74; chaveta 2×2×8 FS = 3.65 / 2.25; 4×M3×8 ISO 7380 dentro de K7 Ø26.\n'
-        '• K2 corto (25.5 mm, H7/j6 + Loctite 638, sin DIN 471): libera 18.5 mm de montaje.\n'
+        '  K3 FS_Kt = 2.62; chaveta 2×2×8 FS = 3.65 / 2.25; 4×M3×8 ISO 7380 dentro de K7 Ø26.\n'
+        '• K2 corto (25.5 mm, H7/js6 + Loctite 638, sin DIN 471): libera 18.5 mm de montaje.\n'
         '• K7 centrado con 2×pasadores guía Ø3 h6×18; topes mecánicos M4 a ±36° (FS = 7.78).\n'
-        '• K5 en H7/k6 + tornillo M5×10 trasero (FS = 139); F2 5×M5 FS_adm = 1.14 (FS_ult = 2.23).\n'
-        '• Holguras B-Rep (±35°): 0.000 mm³ interferencia; neumático +9.0 mm; servo +7.40 / +4.33 mm.',
+        '• K5 en H7/j6 + tornillo M5×10 trasero (FS = 131); F2 alma 6 mm, 5×M5 FS_adm = 1.18 (FS_ult = 2.30).\n'
+        '• Holguras B-Rep (±35°): 0.000 mm³ interferencia; neumático +9.0 mm; servo +5.40 / +4.33 mm.',
         fontsize=7.7, va='top', color='#102a43',
         bbox=dict(boxstyle='round,pad=0.55', fc='#f8fafc', ec='#bcccdc', lw=0.85))
 
 ax.set_aspect('equal')
-ax.set_xlim(-148, 272)
+ax.set_xlim(-148, 272 if not TESIS else 215)
 ax.set_ylim(-80, 298)
 ax.grid(alpha=0.14)
 ax.set_xlabel('y [mm] (negativo hacia afuera)', fontsize=9)
 ax.set_ylabel('z [mm]', fontsize=9)
-ax.set_title('Conjunto del pivote delantero izquierdo soldado v3 (AISI 1018 HR, GGB DP4, K3 escalonado, chaveta 2×2×8, topes ±36°)',
+if not TESIS: ax.set_title('Conjunto del pivote delantero izquierdo soldado v3 (AISI 1018 HR, GGB DP4, K3 escalonado, chaveta 2×2×8, topes ±36°)',
              fontsize=10.6, weight='bold', color='#102a43')
 plt.tight_layout()
-plt.savefig('PIVOTE_CONJUNTO.png', dpi=150)
+plt.savefig(r'C:\Users\Mitsuki\Documents\TESIS\Recursos\Imagenes\ImagenesDisenoMecanico\Dir_Pivote_Conjunto.png' if TESIS else 'PIVOTE_CONJUNTO.png', dpi=150)
 plt.close()
 
 # ======================= 2. SERVO_DETALLE.png =======================
@@ -398,7 +400,7 @@ b.set_title('Vista superior del servo, K7, puente y pasadores guía Ø3', fontsi
 fig.suptitle('Detalle del accionamiento v3 (GGB BB1012DP4, K3 escalonado Ø10/Ø8, M3×8 desde arriba, pasadores guía Ø3)',
              fontsize=10.4, weight='bold', color='#102a43')
 plt.tight_layout()
-plt.savefig('SERVO_DETALLE.png', dpi=150)
+# SERVO_DETALLE.png lo genera ahora generar_servo_detalle.py (detalle acotado + lista de piezas)
 plt.close()
 
 # ======================= 3. CUBO_DELANTERO_DETALLE.png =======================
@@ -443,19 +445,19 @@ hdim(ax, -82, -73, 66, '9', fs=7.5)
 hdim(ax, -108, -82, 74, '26 (cubo K6)', fs=7.6)
 hdim(ax, -120, -108, 74, '12 (M10)', fs=7.5)
 hdim(ax, -105.5, -84.5, 10, '21 (entre centros NTN 6800-2RS)', fs=7.6)
-vdim(ax, 36, 46, -42, 'Ø10 k6', fs=7.6)
+vdim(ax, 36, 46, -42, 'Ø10 j6', fs=7.6)
 callout(ax, (-77.5, 48), (-55, 68), 'resalte Ø14×9\n(NTN da,min=12)', fs=7.3)
-callout(ax, (-48, 45), (-32, 30), 'M5×10 + arandela Ø16\n(retención K5, FS = 139)', fs=7.4)
+callout(ax, (-48, 45), (-32, 30), 'M5×10 + arandela Ø16\n(retención K5, FS = 131)', fs=7.4)
 callout(ax, (-105.5, 31.5), (-142, 16), '2 × NTN 6800-2RS\n(10×19×5)', fs=7.5)
 
 ax.text(-35, 88, 'Cubo-brida delantero K6 (6061-T6, 26 mm, 29.0 kg unificados):\n'
         '• Disco Ø56 × 6 (−95..−89, 4×M4 PCD 40) + barril Ø25 g6 (−108..−82).\n'
-        '• 2 × NTN 6800-2RS sep. 21 mm: s0 = 12.19 vert. din. / 3.36 comb. lat.,\n'
-        '  L10h > 3.34 × 10⁶ h; hombro interior Ø16.5 + casquillo K6b de 16 mm.\n'
+        '• 2 × NTN 6800-2RS sep. 21 mm: s0 = 12.02 vert. din. / 3.15 comb. lat.,\n'
+        '  L10h > 3.20 × 10⁶ h; hombro interior Ø16.5 + casquillo K6b de 16 mm.\n'
         '• Arandela + tuerca DIN 985 M10 ENRASADAS en y = −120 mm.\n'
-        '• Espiga K5 Ø10/Ø14 (67 mm): FS = 5.09 en escalón, FS = 4.57 en raíz;\n'
-        '  ajuste Ø10 H7/k6 (Lamé 182 MPa < 220) + tornillo trasero M5×10 (FS = 139).\n'
-        '• Asiento en cilindro K1 AISI 1018 (Ø18×Ø10×20): 10.4 MPa (FS = 21.2).',
+        '• Espiga K5 Ø10/Ø14 (67 mm): FS = 4.78 en escalón, FS = 4.29 en raíz;\n'
+        '  ajuste Ø10 H7/j6 (Lamé 127.5 MPa, FS 1.73) + Loctite 638 + tornillo trasero M5×10 (FS = 131).\n'
+        '• Asiento en cilindro K1 AISI 1018 (Ø18×Ø10×20): 11.1 MPa (FS = 19.9).',
         fontsize=7.7, va='top', color='#102a43',
         bbox=dict(boxstyle='round,pad=0.5', fc='#f8fafc', ec='#bcccdc', lw=0.8))
 ax.set_aspect('equal')
@@ -512,7 +514,7 @@ callout(a, L2G(8, 40), (-12, 202), 'Cilindro sup. Ø16×Ø8 H7×10\n+ chaflán 0
 callout(a, L2G(8, 12), (-12, 166), 'Cilindro inf. Ø16×Ø10 H7×10\n(buje GGB BB0810DP4)', fs=7.4)
 callout(a, L2G(-15, 40), (-12, 132), 'Brazos diag. 14×6 a 90° del eje\nL_sup = 22.9 · L_inf = 15.6 mm', fs=7.4)
 callout(a, (-61.5, 51.5), (-12, 92), 'Soldadura filete h = 3 mm\nAWS E70XX / ER70S-6\n(todas las uniones)', fs=7.4)
-callout(a, (-53, 41), (-12, 46), 'Cilindro espiga Ø18×Ø10 H7×20\n(espiga Ø10 k6 + M5 trasero)', fs=7.4)
+callout(a, (-53, 41), (-12, 46), 'Cilindro espiga Ø18×Ø10 H7×20\n(espiga Ø10 j6 + M5 trasero)', fs=7.4)
 
 a.text(-110, 14, 'Mecanizado POST-SOLDADURA (P6/P7): tras punteado con mandril\n'
        'y soldadura simétrica, escariar Ø10 H7 / Ø8 H7 en línea,\n'

@@ -56,6 +56,7 @@ it = add(it, 5, 'Escuadra 20 x 20 x 38', 2, (20 + 17)*38*3*rAl, 'catálogo (apro
 % M6 como 1.5 veces un M5.
 it = add(it, 5, 'Tornillos M5 + tuerca en T (base y reductor)', 21, (436 + 138)*rIx, 'STEP (similar)');
 it = add(it, 5, 'Tornillos M6 placa-reductor', 4, 1.5*436*rIx, 'estimado');
+it = add(it, 5, 'Base 40 mm (2 x 2040 x 340 + 2 x 2020 x 50)', 1, P.m_base, 'usuario (2026-11-23)');
 % Largueros 2020 del reductor: largo según el chasis (no se incluyen).
 nomg = {'Acoplador y subsistema de orientación', 'Brazos y marco inferior', 'Nodos de la base y resortes', ...
         'Transmisión', 'Estructura de la base'};

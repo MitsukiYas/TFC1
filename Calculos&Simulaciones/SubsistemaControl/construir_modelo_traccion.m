@@ -30,6 +30,7 @@ for n = {'izq', 'der'}
     add_block('simulink/Discontinuities/Rate Limiter', [s '/Servo ' n{1}], ...
         'RisingSlewLimit', 'PL.w_servo', 'FallingSlewLimit', '-PL.w_servo');
     mlfb([s '/Motor y neumatico ' n{1}], cod_rueda(), {'PL'}, '');
+    add_block('simulink/Continuous/Integrator', [s '/Vel rueda ' n{1}], 'InitialCondition', '0');
     add_block('simulink/Continuous/Integrator', [s '/Giro rueda ' n{1}], 'InitialCondition', '0');
     add_block('simulink/Discontinuities/Quantizer', [s '/Encoder ' n{1}], 'QuantizationInterval', '2*pi/PL.cuentas');
 end
@@ -81,7 +82,9 @@ for k = 1:2
     c('Escenario/4', [m '/2']);
     c(sprintf('Cinematica/%d', k), [m '/3']);
     c('Escenario/3', [m '/4']);
-    c([m '/3'], ['Giro rueda ' n '/1']);
+    c([m '/3'], ['Vel rueda ' n '/1']);
+    c(['Vel rueda ' n '/1'], ['Giro rueda ' n '/1']);
+    c(['Vel rueda ' n '/1'], [m '/5']);
     c(['Giro rueda ' n '/1'], ['Encoder ' n '/1']);
     c([m '/2'], sprintf('Dinamica longitudinal/%d', k));
 end
@@ -100,7 +103,8 @@ c('Mux/1', 'Registro/1');
 
 agrupar(s, {'Geometria de direccion', 'Cinematica', 'Dinamica longitudinal', 'Velocidad', ...
     'Pose', 'Rumbo', 'Posicion x', 'Posicion y'}, 'Vehiculo');
-agrupar(s, {'Giro rueda izq', 'Giro rueda der', 'Encoder izq', 'Encoder der'}, 'Encoders');
+agrupar(s, {'Vel rueda izq', 'Vel rueda der', 'Giro rueda izq', 'Giro rueda der', ...
+    'Encoder izq', 'Encoder der'}, 'Ruedas y encoders');
 Simulink.BlockDiagram.arrangeSystem(s);
 Simulink.BlockDiagram.arrangeSystem([s '/Vehiculo']);
 save_system(s, archivo);
@@ -213,24 +217,20 @@ end
 
 function t = cod_rueda()
 t = strjoin({ ...
-'function [I, T, w] = motor_neumatico(d, V_bat, v_i, phi, PL)'
-'% Motorreductor con puente H (valores medios, sin inductancia) que mueve una'
-'% rueda posterior con deslizamiento longitudinal lineal hasta mu·N.'
+'function [I, T, dw] = motor_neumatico(d, V_bat, v_i, phi, w, PL)'
+'% Motorreductor con puente H (valores medios, sin inductancia) que mueve una rueda'
+'% posterior de inercia J_rueda (505), con deslizamiento longitudinal lineal hasta mu·N.'
+'%   w: velocidad angular de la rueda [rad/s]; v_i: velocidad del centro de la rueda [m/s]'
 'c = cosd(phi); s = sind(phi);'
 'N_r = PL.m*PL.g*c - (PL.m*PL.g*c*PL.Lcm - PL.m*PL.g*s*PL.hcm)/PL.L;'
-'N_i = N_r/2;'
-'F_max = PL.mu*N_i;'
+'F_max = PL.mu*N_r/2;'
 'vr = max(abs(v_i), PL.v_min);'
-'C = F_max/PL.s_pico;'
-'a0 = PL.kt*(d*V_bat/PL.R - PL.I0*tanh(v_i/0.05));'
-'a1 = PL.kt*PL.ke/PL.R;'
-'w = (a0 + C*PL.r*v_i/vr)/(a1 + C*PL.r^2/vr);'
-'F = C*(w*PL.r - v_i)/vr;'
-'if abs(F) > F_max'
-'    F = sign(F)*F_max;'
-'    w = (a0 - F*PL.r)/a1;'
-'end'
+'F = PL.r*w - v_i;'
+'F = min(max(F_max/PL.s_pico*F/vr, -F_max), F_max);'
 'I = (d*V_bat - PL.ke*w)/PL.R;'
+'% Torque en el eje: relación lineal de 505 (I0 en vacío) y fricción de los sellos'
+'T_m = PL.kt*(I - PL.I0*tanh(w/0.5)) - PL.T_st*tanh(w/0.5);'
+'dw = (T_m - F*PL.r)/PL.J_rueda;'
 'T = F*PL.r;'
 }, newline);
 end
@@ -264,7 +264,7 @@ t = strjoin({ ...
 'c = cosd(phi); s = sind(phi);'
 'F = (T_izq + T_der)/PL.r;'
 'F_rr = PL.fr*PL.m*PL.g*c*tanh(v/0.01);'
-'dv = (F - PL.m*PL.g*s - F_rr)/(PL.m + 2*PL.J_rueda/PL.r^2);'
+'dv = (F - PL.m*PL.g*s - F_rr)/PL.m;   % la inercia de las ruedas va en cada rueda'
 'N_f = (PL.m*PL.g*c*PL.Lcm - PL.m*PL.g*s*PL.hcm - PL.m*dv*PL.hcm)/PL.L;'
 'N_r = PL.m*PL.g*c - N_f;'
 }, newline);

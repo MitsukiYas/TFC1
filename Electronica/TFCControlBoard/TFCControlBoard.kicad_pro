@@ -430,7 +430,7 @@
         "uuid": "5ab49c40-2832-41b9-9245-3a2cf0e07f5a"
       }
     ],
-    "used_designators": "",
+    "used_designators": "#FLG1-3,#PWR1-22",
     "variants": []
   },
   "sheets": [
@@ -445,6 +445,10 @@
     [
       "e0bd04b5-6c9f-4c99-8e8d-b4fad07c7a72",
       "MÓDULO ACTUADORES"
+    ],
+    [
+      "db0b259e-5cf5-4a4b-89b6-d10824989dd8",
+      "MÓDULO COMUNICACIÓN"
     ]
   ],
   "text_variables": {},

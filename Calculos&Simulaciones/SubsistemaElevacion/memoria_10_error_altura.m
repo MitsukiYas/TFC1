@@ -21,7 +21,7 @@ fprintf('1. Mecánicos: banda muerta %.1f°, juego de agujeros %.2f mm, deformac
 
 %% 2. Errores mecánicos por altura del plano óptico y error angular disponible para el sensor
 H0 = P.H15_0 - P.L0*sind(15) + (P.A - P.A0);   % mm, H(theta = 0) (calibración de la memoria 01)
-Hs = [904 1000 1150 1300];
+Hs = [round(H0 + P.L*sind(15), 1) 1000 1150 1300];   % mm, la primera es la altura mínima (theta = 15°)
 fprintf('2. Error mecánico de altura (suma lineal) y error angular disponible para el sensor\n');
 fprintf('%10s %8s %12s %10s %12s %10s %14s\n', 'H (mm)', 'theta', 'banda (mm)', 'juego', 'deformación', 'total', 'sensor adm.');
 d_th_adm = inf;

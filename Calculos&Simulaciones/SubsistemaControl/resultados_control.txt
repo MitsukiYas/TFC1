@@ -1,0 +1,42 @@
+SIMULACIÓN DE LOS LAZOS DE ELEVACIÓN Y ORIENTACIÓN
+Generado: 23-Nov-2026 18:40:54
+
+Período del lazo 20 ms; ruido del sensor 0.091° rms; filtro tau = 0.20 s; espera 1.0 s
+Elevación: 0.0045°/pulso, juego 0.567°, banda 0.10°, w_max 7.37°/s, alfa 2.95°/s²
+Orientación: 0.00375°/pulso, juego 1.070°, banda 0.10°, w_max 16.00°/s, alfa 12.80°/s²
+
+=== E1. Ajuste de altura ===
+  1000 -> 1300 mm: en banda a los 9.34 s de la orden, 1 movimientos, error final -0.27 mm (tol. ±15) -> CUMPLE
+  1300 -> 1000 mm: en banda a los 11.34 s de la orden, 2 movimientos, error final -0.99 mm (tol. ±15) -> CUMPLE
+
+=== E2. Parada de emergencia a 1300 mm ===
+  SUPOSICIÓN: descenso de 0.10°/s durante 60 s de parada
+  Altura al rearmar: 1275.0 mm (25.0 mm bajo la consigna)
+  Altura mínima: 1275.0 mm; vuelve a la banda 4.76 s después del rearme; error final -0.41 mm -> CUMPLE
+
+=== E3. Detección de atascos ===
+  Discrepancia máxima sin atasco en 20 semillas de ruido:
+    elevación, subida: 0.092°; bajada: 0.093°
+    orientación, barrido de -30° a +30°: 1.157° (incluye el cruce del juego en 0°; 502 no define detección de atascos)
+  Brazo trabado a 45° durante la subida de 1000 a 1300 mm:
+  umbral [°]     falsas alarmas          detección [s] giro del motor tras traba [°]
+        0.25                  0                   0.12                     0.88
+        0.50                  0                   0.18                     1.33
+        1.00                  0                   0.28                     2.06
+        2.00                  0                   0.44                     3.24
+  Falsas alarmas: movimientos de elevación (de 40) cuya discrepancia supera el umbral.
+
+=== O1. Ajuste de inclinación ===
+   +0° -> +20°: en banda a los 3.44 s, 1 movimientos, error real -0.070° (tol. ±0.5°) -> CUMPLE
+  +20° -> -12°: en banda a los 5.72 s, 2 movimientos, error real -0.115° (tol. ±0.5°) -> CUMPLE
+
+=== O2. Ráfagas con los límites de 502 (21 km/h para 5° <= |theta| < 12°; 33 km/h para |theta| >= 12°) ===
+  beta = 20°, ráfaga de 33 km/h: M_ret 0.0947 N·m, M_rafaga 0.0577 N·m -> no cruza el juego
+     error máximo 0.001°; correcciones del lazo: 0; error al final +0.001°
+     tiempo con |error| > 0.5° durante y después de la ráfaga: 0.00 s
+  beta =  8°, ráfaga de 21 km/h: M_ret 0.0386 N·m, M_rafaga 0.0234 N·m -> no cruza el juego
+     error máximo 0.001°; correcciones del lazo: 0; error al final +0.001°
+     tiempo con |error| > 0.5° durante y después de la ráfaga: 0.00 s
+  beta = 10°, ráfaga de 33 km/h: M_ret 0.0481 N·m, M_rafaga 0.0577 N·m -> cruza el juego
+     error máximo 1.066°; correcciones del lazo: 2; error al final -0.075°
+     tiempo con |error| > 0.5° durante y después de la ráfaga: 2.70 s

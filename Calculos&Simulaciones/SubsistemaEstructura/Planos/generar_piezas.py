@@ -1,7 +1,7 @@
 # Planos de las piezas propias de la estructura (504) con nombres descriptivos. Medidas en mm.
 # Actualización consolidada v3 (acero soldado AISI 1018 HR en F2):
 #   - Soporte de motor en L: ala de apoyo compactada a 20 mm (igual al larguero 2020; brida en y = 20 mm).
-#   - Soporte de pivote delantero soldado (F2): acero AISI 1018 HR (290 g/lado B-Rep), alma 24 x 4 x 234 mm,
+#   - Soporte de pivote delantero soldado (F2): acero AISI 1018 HR (390 g/lado), alma 24 x 6 x 234 mm,
 #     5 x M5x10 estándar (z = 10, 60, 110, 175, 215), 2 brazos diag. 16 x 6 (inf. u=-3..3, sup. u=49.2..55.2),
 #     2 cilindros (Ø14xØ8 H7 y Ø18xØ12 H7 para GGB BB1012DP4), puente servo 44 x 18 x 4 con 2xØ3 H7 guía
 #     y 2 pestañas tope soldadas a ±36° (2 x M4x25 + tuerca). Mecanizado post-soldadura.
@@ -63,7 +63,7 @@ a.add_patch(Circle((30, 21), 17.5, fc='none', ec='0.5', lw=0.4, ls='-.'))
 hdim(a, 0, 66, 58, '66', 50); vdim(a, 0, 50, 72, '50', 66)
 hdim(a, 0, 30, -8, '30', 0); vdim(a, 0, 21, -12, '21', 0)
 a.text(47, 41, 'Ø26 H7\n4 × Ø4.5 en Ø35\n(a 45°)', fontsize=7.5)
-fin(a, 'Vista frontal (cara de la brida NFP-42GP-775-EN)', (-22, 92), (-16, 66))
+fin(a, 'Vista frontal (cara de la brida CHP-42GP-775-02)', (-22, 92), (-16, 66))
 a = axs[1]  # vista superior, x-y
 rect(a, 0, 0, 66, 20); rect(a, 0, 16, 66, 4, alpha=0.7)
 for x in (10, 30, 50):
@@ -98,16 +98,21 @@ vdim(a, 0, 10, -12, '10', 0)
 a.text(0, -38, '3 × Ø5.5 al larguero inferior (y = 10). La base apoya sin tornillos sobre los travesaños de batería (x = 150 y 350)', fontsize=7.5)
 fin(a, 'Vista superior (base)', (-22, 285), (-44, 150))
 a = axs[1]
-rect(a, 0, 0, 250, 178); rect(a, 0, 0, 250, 3, alpha=0.7)
-rect(a, 0, 3, 250, 175, ls='--')
-a.text(125, 90, 'Agujeros de fijación del Cubo S\nsegún plantilla del catálogo Ensto', fontsize=8, ha='center')
-hdim(a, 0, 250, 186, '250', 178); vdim(a, 0, 178, 258, '178', 250)
-fin(a, 'Vista desde el interior (pared)', (-10, 285), (-10, 200))
+rect(a, 0, 0, 250, 186); rect(a, 0, 0, 250, 3, alpha=0.7)
+rect(a, 0, 9, 250, 175, ls='--')
+for x in (7.5, 242.5):
+    for z in (16.5, 176.5):
+        hole(a, x, z, 4.5)
+a.text(125, 96, 'Ensto Cubo S SPCP182510G (250 × 175)\nelevado 6 mm sobre la base\n4 × Ø4.5 en 235 × 160 (plantilla de la base)', fontsize=8, ha='center')
+hdim(a, 0, 250, 194, '250', 186); vdim(a, 0, 186, 258, '186', 250)
+hdim(a, 0, 7.5, -10, '7.5', 0); hdim(a, 7.5, 242.5, -10, '235'); vdim(a, 0, 16.5, -12, '16.5', 0); vdim(a, 16.5, 176.5, -12, '160')
+a.text(0, -30, 'Los agujeros inferiores quedan a 14.25 mm del borde de la base (fuera del plegado R6 + 2t = 12 mm).\nTornillos M4 con tuerca por el lado interior (diámetro de agujero no acotado en la plantilla: confirmar en el catálogo Ensto).', fontsize=7.3)
+fin(a, 'Vista desde el interior (pared)', (-10, 285), (-40, 205))
 a = axs[2]
-a.add_patch(Polygon([(0, 0), (123, 0), (123, 178), (120, 178), (120, 3), (0, 3)], fc=C, ec='k', lw=0.8, alpha=0.5))
-hdim(a, 0, 123, 186, '123', 178); vdim(a, 0, 178, 130, '178', 123); vdim(a, 0, 3, -8, '3', 0)
+a.add_patch(Polygon([(0, 0), (123, 0), (123, 186), (120, 186), (120, 3), (0, 3)], fc=C, ec='k', lw=0.8, alpha=0.5))
+hdim(a, 0, 123, 194, '123', 186); vdim(a, 0, 186, 130, '186', 123); vdim(a, 0, 3, -8, '3', 0)
 a.text(30, 20, 'Plegado a 90°\nradio interior 6 (2t)', fontsize=7.5)
-fin(a, 'Vista lateral', (-20, 165), (-10, 200))
+fin(a, 'Vista lateral', (-20, 165), (-10, 205))
 fig.suptitle('Soporte de gabinete en L · 5052-H32, chapa de 3 mm plegada · 2 piezas (izquierda y derecha, simétricas)\n'
              'Montaje: base sobre el larguero inferior y travesaños de batería en x = 90 a 340 mm; pared en y = 120 a 123', fontsize=10)
 plt.tight_layout(); plt.savefig('F3_soporte_gabinete.png', dpi=150); plt.close()
@@ -116,13 +121,17 @@ plt.tight_layout(); plt.savefig('F3_soporte_gabinete.png', dpi=150); plt.close()
 fig, a = plt.subplots(figsize=(10, 6.5))
 rect(a, 0, 0, 230, 140)
 for x in (15, 215):
-    for y in (30, 110):
+    for y in (45, 95):
         hole(a, x, y, 5.5)
 rect(a, 15, 10, 200, 120, ls='--')
-a.text(115, 70, 'Ensto Cubo D DABP122009G (200 × 120)\nagujeros según plantilla del catálogo Ensto', fontsize=8, ha='center')
+for x in (21, 209):
+    for y in (25, 115):
+        hole(a, x, y, 3.3)
+a.text(115, 70, 'Ensto Cubo D DABP122009G (200 × 120)\n4 × M4 roscados en 188 × 90 (plantilla de la base)', fontsize=8, ha='center')
 hdim(a, 0, 230, 150, '230', 140); vdim(a, 0, 140, 240, '140', 230)
-hdim(a, 0, 15, -10, '15', 0); hdim(a, 15, 215, -10, '200'); vdim(a, 0, 30, -12, '30', 0); vdim(a, 30, 110, -12, '80')
-a.text(0, -26, '4 × Ø5.5 avellanados a 90° para M5 de cabeza avellanada (ISO 10642) a los travesaños de batería (x = 150 y 350):\nquedan bajo el gabinete, por eso van avellanados', fontsize=8)
+hdim(a, 0, 15, -10, '15', 0); hdim(a, 15, 215, -10, '200'); vdim(a, 0, 45, -12, '45', 0); vdim(a, 45, 95, -12, '50')
+hdim(a, 21, 209, 146, '188 (Cubo D)', 140); vdim(a, 25, 115, 256, '90', 230)
+a.text(0, -26, '4 × Ø5.5 avellanados a 90° para M5 ISO 10642 a los travesaños de batería (x = 150 y 350), en y = 45 y 95 para no cruzarse con el Cubo D.\n4 × M4 roscados (Ø3.3) para el Cubo D: caen sobre los travesaños, por eso van roscados en la placa (sin tuerca).\nDiámetro de agujero del Cubo D no acotado en la plantilla: confirmar en el catálogo Ensto.', fontsize=7.6)
 fin(a, 'Placa base de batería · 5052-H32, 4 mm · 1 pieza\nMontaje: x = 135 a 365, y = 130 a 270, sobre los travesaños de batería', (-25, 265), (-40, 165))
 plt.tight_layout(); plt.savefig('F4_placa_bateria.png', dpi=150); plt.close()
 
@@ -133,7 +142,7 @@ s15, c15, t15 = math.sin(RAD), math.cos(RAD), math.tan(RAD)
 yb = lambda z: -100.0 + (z + 59.0) * t15
 P0 = (yb(150.0), 150.0)
 L2G = lambda v, u: (P0[0] + v * c15 + u * s15, P0[1] - v * s15 + u * c15)
-v_web = lambda u: (-4.0 - P0[0] - u * s15) / c15
+v_web = lambda u: (-6.0 - P0[0] - u * s15) / c15
 lrect = lambda v0, v1, u0, u1: [L2G(v0, u0), L2G(v1, u0), L2G(v1, u1), L2G(v0, u1)]
 
 CF = '#4a7eb5'
@@ -160,7 +169,7 @@ gs = fig.add_gridspec(2, 3, width_ratios=[1.35, 0.80, 1.15], height_ratios=[1.15
 a = fig.add_subplot(gs[:, 0])
 a.add_patch(Rectangle((0, 0), 20, 260, fc='0.90', ec='0.55', lw=0.55, ls='--', zorder=1))
 a.text(10, 128, 'poste +\nlargueros\n(ref.)', ha='center', va='center', fontsize=6.8, color='0.4')
-a.add_patch(Polygon([(-4, -4), (20, -4), (20, 0), (0, 0), (0, 230), (-4, 230)], fc=CF, ec='k', lw=0.85, alpha=0.72, zorder=2))
+a.add_patch(Polygon([(-6, -4), (20, -4), (20, 0), (0, 0), (0, 230), (-6, 230)], fc=CF, ec='k', lw=0.85, alpha=0.72, zorder=2))
 a.add_patch(Polygon(arm_lo_pts, fc=CF, ec='k', lw=0.85, alpha=0.78, zorder=2))
 a.add_patch(Polygon(arm_hi_pts, fc=CF, ec='k', lw=0.85, alpha=0.78, zorder=2))
 # Pestañas tope laterales (v = -9.5..+12.5, u = -3..+3) + tornillo M4x25 + contratuerca
@@ -187,15 +196,15 @@ vdim(a, -4, 0, 23, '4', 20)
 vdim(a, 0, 150, 32, '150\n(z_inf)', 20)
 vdim(a, 0, 200.4, 52, '200.4\n(z_sup)', 20)
 vdim(a, -4, 230, 72, '234\ntotal', 20)
-hdim(a, -4, 0, -16, '4', -4)
+hdim(a, -6, 0, -16, '6', -4)
 hdim(a, 0, 20, -16, '20', -4)
 callout_f2(a, L2G(0, 57), (-118, 250), 'Puente 44×18×4 (2×M4 a ±17\n+ 2×Ø3 H7 pasadores guía)', fs=7.3)
 callout_f2(a, L2G(-9, 52), (-118, 214), 'Cil. sup. Ø18×Ø12 H7×12\n(buje GGB BB1012DP4)', fs=7.3)
-callout_f2(a, L2G(16, 52), (-118, 174), 'Brazo sup. 16×6 (L = 17.9)\nraíz en alma z = 193.4 mm', fs=7.3)
-callout_f2(a, L2G(-7, 0), (-118, 134), 'Cil. inf. Ø14×Ø8 H7×12\n(K2 Ø8 H7/j6 + Loctite 638)', fs=7.3)
+callout_f2(a, L2G(16, 52), (-118, 174), 'Brazo sup. 16×6 (L = 15.9)\nraíz en alma z = 193.4 mm', fs=7.3)
+callout_f2(a, L2G(-7, 0), (-118, 134), 'Cil. inf. Ø14×Ø8 H7×12\n(K2 Ø8 H7/js6 + Loctite 638)', fs=7.3)
 callout_f2(a, L2G(-10, 0), (-118, 96), '2×pestaña tope ±36° (6 mm)\n+ M4×25 + tuerca en x=±17.5', fs=7.3)
-callout_f2(a, (-4, 136), (-118, 56), 'Soldadura filete h = 3 mm\nAWS E70XX / ER70S-6\n(brazo inf. L = 34.0 mm)', fs=7.3)
-a.text(-118, 24, 'Mecanizado POST-SOLDADURA (P6/P7): escariar\nØ8 H7 / Ø12 H7 en línea y refrentar entre\ncaras a 40.20 ±0.05 mm. Holgura servo: +7.40 mm.', fontsize=7.3, va='top', color='#102a43')
+callout_f2(a, (-6, 136), (-118, 56), 'Soldadura filete h = 3 mm\nAWS E70XX / ER70S-6\n(brazo inf. L = 32.0 mm)', fs=7.3)
+a.text(-118, 24, 'Mecanizado POST-SOLDADURA (P6/P7): escariar\nØ8 H7 / Ø12 H7 en línea y refrentar entre\ncaras a 40.20 ±0.05 mm. Holgura servo: +5.40 mm.', fontsize=7.3, va='top', color='#102a43')
 fin(a, 'Vista lateral (y–z · cota interior 40.20 ±0.05)', (-124, 92), (-26, 272))
 
 # Panel 2 (arriba centro): Vista frontal (alma 24 x 234 con 5 x Ø5.5)
@@ -209,8 +218,8 @@ b.add_patch(Rectangle((-10, 197), 44, 6, fc='none', ec='#2c5282', lw=0.65, ls='-
 hdim(b, 0, 24, 242, '24', 230)
 for z0, z1, tx in ((-4, 10, '14'), (10, 60, '50'), (60, 110, '50'), (110, 175, '65'), (175, 215, '40')):
     vdim(b, z0, z1, 30, tx)
-b.text(-14, -22, '5 × Ø5.5 para M5×10 ISO 4762\n(z = 10, 60, 110, 175, 215 mm).\n175 y 215 reparten la carga\nde z = 193.4 mm (FS_adm = 1.14).', fontsize=7.1, va='top', color='#102a43')
-fin(b, 'Vista frontal (alma 24×4)', (-16, 52), (-54, 256))
+b.text(-14, -22, '5 × Ø5.5 para M5×10 ISO 4762\n(z = 10, 60, 110, 175, 215 mm).\nTuerca más cargada: z = 215\n(283.2 N, FS_adm = 1.24).', fontsize=7.1, va='top', color='#102a43')
+fin(b, 'Vista frontal (alma 24×6)', (-16, 52), (-54, 256))
 
 # Panel 3 (abajo centro): Vista normal al puente servo (con 2 x Ø3 H7 pasadores guía)
 c_ax = fig.add_subplot(gs[1, 1])
@@ -288,7 +297,7 @@ def hcyl3(c0, au, dv, dw, rin, rout, u0, u1, n=32):
 U3 = np.array([0.0, s15, c15]); V3 = np.array([0.0, c15, -s15]); W3 = np.array([1.0, 0.0, 0.0])
 P0_3 = np.array([0.0, P0[0], P0[1]])
 
-add_mesh_f2(box3(-12, 12, -4, 0, -4, 230), '#5b8ec2', zord=2)
+add_mesh_f2(box3(-12, 12, -6, 0, -4, 230), '#5b8ec2', zord=2)
 add_mesh_f2(box3(-12, 12, 0, 20, -4, 0), '#5b8ec2', zord=2)
 add_mesh_f2(prism_yz3(arm_lo_pts, -8, 8), '#4a7eb5', zord=3)
 add_mesh_f2(prism_yz3(arm_hi_pts, -8, 8), '#4a7eb5', zord=3)
@@ -310,14 +319,14 @@ ax3d.set_xlim(-38, 38); ax3d.set_ylim(-68, 32); ax3d.set_zlim(-15, 240)
 ax3d.set_box_aspect((76, 100, 255)); ax3d.view_init(elev=20, azim=-46); ax3d.axis('off')
 ax3d.set_title('Vista isométrica 3D (con pestañas tope ±36°)', fontsize=9.8, weight='bold', color='#102a43')
 
-fig.text(0.04, 0.955, 'F2 | Soporte de pivote delantero soldado en acero AISI 1018 HR (9 subpiezas · 290 g B-Rep)',
+fig.text(0.04, 0.955, 'F2 | Soporte de pivote delantero soldado en acero AISI 1018 HR (9 subpiezas · 390 g)',
          fontsize=12.5, weight='bold', color='#102a43')
 fig.text(0.04, 0.923, 'Material: Acero soldable AISI 1018 HR (Sy = 220 MPa, Sut = 400 MPa)  ·  Soldadura: filete h = 3 mm AWS E70XX  ·  Cantidad: 2 piezas simétricas  ·  Unidades: mm',
          fontsize=8.6, color='#334e68')
 fig.text(0.04, 0.025,
-         'Subpiezas: (1) Alma 24×4×234 (5×Ø5.5) · (2) Labio 24×20×4 · (3) Brazo inf. 16×6×34.0 · (4) Brazo sup. 16×6×17.9 · (5–6) 2×Pestaña tope 6 mm (M4) · (7–8) Cil. Ø14×Ø8 / Ø18×Ø12 (BB1012DP4) · (9) Puente 44×18×4 (2×M4 + 2×Ø3 H7).\n'
+         'Subpiezas: (1) Alma 24×6×234 (5×Ø5.5) · (2) Labio 24×20×4 · (3) Brazo inf. 16×6×32.0 · (4) Brazo sup. 16×6×15.9 · (5–6) 2×Pestaña tope 6 mm (M4) · (7–8) Cil. Ø14×Ø8 / Ø18×Ø12 (BB1012DP4) · (9) Puente 44×18×4 (2×M4 + 2×Ø3 H7).\n'
          'Post-soldadura: punteado con mandril guía; escariado Ø8 H7 / Ø12 H7, refrentado interior 40.20 ±0.05 mm y taladro Ø3 H7 tras soldar.\n'
-         'Verificación (memoria_09, 29.0 kg): 5×M5 210.1 N vert. (FS_adm = 1.67) / 307.4 N comb. (FS_adm = 1.14, FS_ult = 2.23); brazos FS >= 5.99; soldaduras FS >= 4.85; topes M4 FS = 7.78; K2 Loctite FS = 46.',
+         'Verificación (memoria_09, 29.0 kg, empuje vertical por el brazo superior): 5×M5 182.8 N vert. (FS_adm = 1.92) / 283.2 N comb. (FS_adm = 1.24); brazos FS >= 5.90; soldaduras FS >= 4.79; topes M4 FS = 7.78; K2 Lamé FS = 2.14 (H7/js6).',
          fontsize=7.8, color='#102a43',
          bbox=dict(boxstyle='round,pad=0.45', fc='#f8fafc', ec='#bcccdc', lw=0.8))
 

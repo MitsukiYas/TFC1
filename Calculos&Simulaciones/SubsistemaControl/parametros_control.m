@@ -60,6 +60,7 @@ KE.a_off     = KE.juego + KE.banda; % grados, se pasa por debajo de la consigna 
 KE.umbral    = 0.5;                 % grados, umbral de atasco (decisión del usuario, 2026-11-18; ver E3 en resultados_control.txt)
 KE.lim_min   = P.th_min;            % grados, límites por software (503)
 KE.lim_max   = C.th_max;
+KE.margen_lim = 0;                 % grados; el límite por software actúa en 15° y 70.31° (503)
 
 PE.H0        = H0;                  % mm
 PE.Lmm       = P.L;                 % mm
@@ -87,7 +88,9 @@ Po = S.P; Ro = S.R;
 KO.Ts        = Ts;
 KO.a         = a_f;
 KO.T_asent   = T_asent;
-% SUPOSICIÓN: 502 no define la banda muerta del lazo de inclinación; se usa la de 503.
+% 502 no define la banda muerta del lazo de inclinación. Su presupuesto en lazo cerrado
+% (0.377°, Tabla tab:error_angular_tilt) no la incluye y deja 0.5 - 0.377 = 0.123° de
+% margen frente a la tolerancia; se adopta la misma banda de 503 (0.1°), que cabe en él.
 KO.banda     = 0.1;
 KO.banda_re  = 2*KO.banda;
 KO.Kp        = 1.0;
@@ -100,6 +103,10 @@ KO.a_off     = 0;
 KO.umbral    = 1e3;                 % 502 no define detección de atascos: desactivada
 KO.lim_min   = rad2deg(Po.th_min);
 KO.lim_max   = rad2deg(Po.th_max);
+% La consigna se acota a ±30° (502), pero al cruzar 0° la corona cruza el juego y la
+% plataforma puede pasar la consigna en 1.07°; la mecánica admite hasta ±31.2° (dato del
+% usuario, 2026-11-23), así que el límite por software actúa en ±(30 + juego + banda) = ±31.17°.
+KO.margen_lim = KO.juego;
 
 PO.res       = KO.res;
 PO.b2        = KO.juego/2;
@@ -109,6 +116,7 @@ PO.sigma     = sigma_ang;
 PO.sesgo     = Po.err_imu;          % grados (0.1°, 502)
 PO.semilla   = 2;
 PO.th0       = 0;
+PO.lado0     = 1;                 % flanco inicial del juego (+1 o -1); ver ini_orient en simular_escenarios
 PO.V_rafaga  = 0; PO.t_rafaga = [1e6 1e6];   % km/h; s, inicio y fin
 PO.b_ini     = 0; PO.b_fin = 20; PO.t_ref = 1;  % grados, grados, s
 PO.V_lim     = [21 33];             % km/h, límites de ráfaga de 502 (5-12° y >= 12°)

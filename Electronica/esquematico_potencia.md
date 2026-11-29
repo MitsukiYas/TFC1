@@ -272,9 +272,60 @@ Quedan de montaje pasante: las borneras, Q103 y D102 con sus disipadores, K101, 
 1. **Correcciones pendientes en el esquemático (netlist del 2026-11-17):** D104 conserva la huella `D_SMA` (el SMBJ30A es `D_SMB`); un símbolo de tierra (#PWR063) sigue siendo de la biblioteca `PCM_SparkFun-PowerSymbol`. Ya corregidos: cruce de `N_SW` y `N_REL` en la raíz, terminal 4 de R304, R102 con cuatro terminales y valor de D304.
 2. **Terminales SHDN y FLT.** SHDN de U301 queda sin conectar (usuario, 2026-11-16), como admite la hoja de datos del LTC4364. Las dos FLT manejan ahora los LED rojos D205 y D306 (usuario, 2026-11-17): la hoja de datos indica que FLT es de drenador abierto, absorbe hasta 2 mA y soporta 80 V; con 15 kΩ la corriente máxima es de unos 1.8 mA a 29.4 V.
 3. **Terminal EN de U202 (TPS54560).** Resuelto (usuario, 2026-11-16): queda sin conectar.
-4. **Diodos D202 y D303** (en paralelo con las resistencias de 100 Ω): sin modelo.
+4. **Diodos D202 y D303** (en paralelo con las resistencias de 100 Ω): sin modelo; especificaciones en el punto 9.
 5. **Condensador C101** (1 µF en SENSE+ del LTC2944): lo pide la hoja de datos y no está en el texto.
 6. **Cantidad de condensadores de 100 nF** en la salida del convertidor de servomotores: el texto no la fija; se dibuja uno (C212).
 7. **Modelos sin definir:** fusible y portafusible, conectores, bobinas (6.8 µH × 2, 18 µH, 4.7 µH), resistencias de derivación, interruptor SW301, conmutador SW302, diodos Zener de 15 V, disipador del diodo D102. Faltan las huellas de casi todos los componentes.
-8. **SW301 y SW302:** en la placa o en el panel del gabinete con cable.
+8. **SW301 y SW302:** resuelto (usuario, 2026-11-28): van en el panel del gabinete, unidos a la placa con cables y borneras (607). Especificaciones en el punto 9.
 9. **LED indicadores (D107, D108, D204, D205, D206, D305, D306):** en el esquemático, no en el texto (606 o 607). Las resistencias suponen unos 2 V de tensión directa y unos 2 mA, valores típicos sin hoja de datos: recalcular al elegir los LED. Ninguno queda antes del interruptor principal, de modo que no descargan la batería guardada. No se sabe por la descripción del terminal cuánto tiempo sigue FLT en bajo durante el enfriamiento de 1.78 s: comprobar en el banco.
+
+## 9. Especificaciones para elegir los modelos (2026-11-28)
+
+**D202, D303: diodo en paralelo con R202/R307 (100 Ω), cátodo hacia C_HG.** La hoja de datos del LTC4364 lo pide para que, ante un escalón rápido de la entrada, la compuerta tenga un camino directo a C_HG y no se encienda sola; su aplicación de referencia usa un diodo de señal 1N4148W.
+
+| Parámetro | Requisito | De dónde sale |
+|---|---|---|
+| Tipo | Diodo de conmutación de señal, SOD-123 (huella ya asignada) | Aplicación de referencia del LTC4364 |
+| Tensión inversa | ≥ 64 V (preferible ≥ 75 V) | En inverso queda, como mucho, la tensión de C_HG: HGATE llega a SOURCE + 16 V; con la barra recortada a 48.4 V da 64.4 V. En la línea de control, 29.4 + 16 = 45.4 V |
+| Fuga inversa | ≤ 1 µA a esa tensión y 50 °C | Debe ser mucho menor que la corriente de carga mínima de HGATE, 10 µA, que fija la rampa del arranque suave |
+| Corriente directa | ≥ 100 mA continuos [supuesto: valor normal de un diodo de señal]; solo conduce pulsos breves | Descarga de C_HG (68 o 47 nF) |
+| Recuperación | Rápida (diodo de conmutación, del orden de ns) | Escalones rápidos de la entrada |
+
+**D101, D103, D201, D301, D302: Zener de compuerta de 15 V** (la hoja de datos del LTC4364 recomienda un Zener de 15 V entre compuerta y fuente para alimentaciones de 24 V o más).
+
+| Parámetro | Requisito | De dónde sale |
+|---|---|---|
+| Tensión Zener | 15 V nominal; máximo de tolerancia < 20 V | Por debajo de los ±20 V de compuerta del PSMN4R8-100BSE, el SUP40P10-43 y el FDMS86150 (±25 V el DMP4015SPS) |
+| Potencia | ≥ 200 mW (cualquier SOD-123 normal cumple) | D101: (29.4 − 15) V / 10 kΩ = 1.4 mA, 22 mW. D103 en el transitorio de 55.5 V: unos 4 mA, 60 mW. Los del LTC4364 conducen como mucho los 30 µA de la bomba de carga |
+| Fuga inversa | ≤ 1 µA con unos 12 V (para D201, D301, D302) | El accionamiento de compuerta del LTC4364 es de 10 a 16 V; la fuga se resta de los 10 µA mínimos de HGATE/DGATE |
+| Encapsulado | SOD-123 | Huella ya asignada |
+
+**D106** ya está especificado en 606: rectificador SMA de ≥ 50 V y ≥ 1 A medios.
+
+**SW301: interruptor de la barra meteorológica, en el panel.**
+
+| Parámetro | Requisito | De dónde sale |
+|---|---|---|
+| Configuración | Dos polos, dos posiciones (DPDT), de montaje en panel | 606 |
+| Tensión | ≥ 30 V **de corriente continua** (muchos interruptores dan solo el valor en alterna) | Línea protegida, hasta 29.4 V |
+| Corriente | ≥ 0.5 A en continua | Barra meteorológica, unos 0.31 A (tres instrumentos de 0.1 A) |
+| Accionamiento | Solo con el robot apagado (606), por lo que no corta corriente en carga | 606 |
+| Conexión | Terminales de soldadura o de tornillo para el cable | Va unido a la placa con cables; en la placa, una bornera de 5 vías (común A, posiciones A1 y A3, común B, posición B6; B4 sin conexión) |
+
+**SW302: conmutador de la tensión meteorológica, en el panel.**
+
+| Parámetro | Requisito | De dónde sale |
+|---|---|---|
+| Configuración | Rotativo, un polo y tres posiciones (sirve uno de más posiciones con tope ajustable a 3) | 606 |
+| Corriente | ≥ 20 mA | Corriente del divisor de ajuste: 1.25 V / 120 Ω ≈ 10.4 mA |
+| Tensión | ≥ 15 V | El terminal de ajuste está por debajo de 12 V |
+| Resistencia de contacto | ≤ 2 Ω (≪ 1 % de 200 Ω) | Va en serie con la resistencia inferior de 1 %; la de 200 Ω (3.3 V) es la más sensible |
+| Contacto | Corte antes de cierre o cierre antes de corte: indiferente, porque se acciona con el robot apagado (606) | 606 |
+| Conexión | Terminales para cable; en la placa, una bornera de 4 vías (común y tres posiciones) | — |
+
+**Modelos elegidos (usuario, 2026-11-28; comprobados contra el punto 9 y escritos en 603/606):**
+- D202, D303: Vishay BAV19W (SOD-123, 100 V, 100 nA a 25 °C y 15 µA a 100 °C con 100 V, 50 ns). Fuga a 50 °C estimada en ~0.5 µA (interpolación exponencial, supuesto declarado en 606).
+- D101, D103, D201, D301, D302: onsemi MMSZ4702T1G (SOD-123, 14.25–15.75 V con 50 µA, 50 nA con 11.4 V, 500 mW).
+- D106: Vishay S1B (SMA, 100 V, 1 A). El S1A (50 V) también cumple.
+- SW301: NKK M2022SS1W01 (DPDT ON-ON, plata, 4 A a 30 V DC, 10 mΩ, terminales de soldadura). Posición 1: 2-3 y 5-6; posición 2: 2-1 y 5-4, como el símbolo.
+- SW302: Grayhill 56A36-01-1-03N (1 polo, 3 posiciones, 36°, sin cortocircuito, 200 mA a 30 V DC, 100 mΩ, terminales de soldadura).

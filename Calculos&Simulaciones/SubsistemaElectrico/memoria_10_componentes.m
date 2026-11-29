@@ -59,9 +59,9 @@ fprintf('   Al final de la carga, la bateria queda unos %.2f V (%.0f mV por celd
 %% 3. Regimen de pendiente (criterio del usuario, 2026-11-16)
 % La pendiente de 16 grados ocupa como maximo el 10 % del tiempo de operacion, con tramos de hasta
 % 1 min seguidos. Corriente de la bateria por potencia, con la traccion del modelo de motor de
-% memoria 01 (53.2 W en plano y 215.4 W en la pendiente) y el resto de cargas de 606.
+% memoria 01 (D.P_tr_plano y D.P_tr_pend) y el resto de cargas de 606.
 P_resto = 0.69 + 1.85 + 0.07 + 15.4 + 7.6;      % W
-P_pl = 53.2 + P_resto; P_pe = 215.4 + P_resto;  % W
+P_pl = D.P_tr_plano + P_resto; P_pe = D.P_tr_pend + P_resto;  % W (memoria 01)
 V_al = 21.7*(1 - 0.013);                        % V, menor tension real de la alerta del LTC2944 (21.42 V)
 fprintf('\n3. Regimen de pendiente (10 %% del tiempo, tramos de hasta 1 min)\n');
 for V = [E.bat.V_nom V_al]

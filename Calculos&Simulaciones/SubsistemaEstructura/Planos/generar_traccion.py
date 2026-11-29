@@ -9,6 +9,8 @@
 #   - Rodamientos SKF 6001-2RS (C = 5.4 kN, C0 = 2.36 kN, 19.5 g): s0 = 5.95 comb. lat., L10h > 790 000 h.
 # Corte en x = 50 (eje trasero). y negativo hacia afuera; z: 0 = cara inferior del bastidor.
 import math
+import os
+TESIS = os.environ.get('TESIS') == '1'   # figura para la tesis: sin recuadros de resultados ni títulos
 import matplotlib
 matplotlib.use('Agg')
 import matplotlib.pyplot as plt
@@ -58,13 +60,13 @@ ax.text(70, -18, '3 × M5 (tuerca en T)', ha='center', fontsize=7.2)
 rr(ax, 0, 20, 20, 24, CP, 0.75); rr(ax, 16, 20, 24, 70, CP, 0.75)
 ax.text(18, 73, 'Soporte\nde motor', ha='center', fontsize=8, weight='bold')
 
-# Motorreductor NFP-42GP-775-EN con encoder (brida y = +20, cuerpo +20..+156 = 136 mm)
+# Motorreductor CHP-42GP-775-02 con encoder: 158 mm de la punta del eje a la base (ficha: eje 22 + caja 53.5 + motor 66.5 + encoder 16; punta en y = -2, base en y = +156)
 rr(ax, 20, 73.5, 20, 62, CM, 0.45)
 rr(ax, 73.5, 140, 21, 61, CM, 0.3)
 rr(ax, 140, 156, 19.5, 62.5, '#8a2be2', 0.35)
 rr(ax, 18, 20, 28, 54, CM, 0.6)
-ax.text(84, 72, 'NFP-42GP-775-EN (24 V, 67:1)\n0.8 kg · 136 mm tras brida\n(88 mm libres al motor opuesto)', ha='center', va='bottom', fontsize=7.8)
-ax.text(148, 66, 'encoder\n17 PPR\n(+tapa)', ha='center', fontsize=7.2)
+ax.text(84, 72, 'CHP-42GP-775-02 (24 V, 67:1)\n0.8 kg · 158 mm de la punta a la base\n(88 mm libres al motor opuesto)', ha='center', va='bottom', fontsize=7.8)
+ax.text(148, 66, 'encoder', ha='center', fontsize=7.2)
 rr(ax, -2, 20, 37, 45, '#555555', 0.9, z=2)
 
 # Acople flexible STEPPERONLINE MH2530-8-12 Ø25 x 30 (y = -19..+11, z = 28.5..53.5 -> +8.5 mm sobre E1)
@@ -95,7 +97,7 @@ pts = [(110, 41), (10, 41), (-8, 41), (-45, 41), (-100, 41), (-100, 0)]
 for i in range(len(pts) - 1):
     ax.annotate('', xy=pts[i + 1], xytext=pts[i], arrowprops=dict(arrowstyle='->', color='#d9534f', lw=1.7), zorder=10)
 
-ax.text(28, 136, 'Tracción trasera optimizada (rueda Ø200×40 mm, soporte monolítico):\n'
+if not TESIS: ax.text(28, 136, 'Tracción trasera optimizada (rueda Ø200×40 mm, soporte monolítico):\n'
         '1. Soporte de rodamientos y placa puente de 6 mm en UNA SOLA PIEZA 6061-T6 (despeje 53 mm).\n'
         '2. Semieje Ø12 liso en zona flectada (SIN ranura DIN 471 exterior): anillo DIN 471-12 en y = −24 (M = 0),\n'
         '   casquillos interior (26 mm) y exterior (23 mm), brida chaveteada y tuerca M12 (nf = 2.24 comb. lat.).\n'
@@ -104,7 +106,8 @@ ax.text(28, 136, 'Tracción trasera optimizada (rueda Ø200×40 mm, soporte mono
 ax.plot([-100, -100], [-59, 141], 'k-.', lw=0.5)
 ax.set_aspect('equal'); ax.set_xlim(-150, 235); ax.set_ylim(-68, 145); ax.grid(alpha=.15)
 ax.set_xlabel('y [mm] (negativo hacia afuera)'); ax.set_ylabel('z [mm]')
-ax.set_title('Tracción trasera izquierda optimizada: corte en x = 50 (el lado derecho es simétrico)', fontsize=11)
+ax.set_title('' if TESIS else 'Tracción trasera izquierda optimizada: corte en x = 50 (el lado derecho es simétrico)', fontsize=11)
+ax_corte = ax
 
 # ======================= PLANTA de la esquina =======================
 ax = axs[1]
@@ -121,13 +124,21 @@ rr(ax, 90, 160, 20, 120, '#e8b04b', 0.25); ax.text(112, 70, 'gabinete\nCubo S', 
 for yb in (10, 40, 70):
     ax.add_patch(Circle((50, yb), 2.75, fc='white', ec='k', lw=0.6, zorder=5))
 for t, x, y in (('E1', 100, 6), ('E3 trasero', 2, 140), ('travesaño\nenrasado', 62, 130), ('soporte\nmotor', 73, 18),
-                ('NFP-42GP\n+ encoder', 31, 102), ('acople\nØ25×30', 65, -8), ('soporte\nmonolítico', 73, -44),
+                ('CHP-42GP\n+ encoder', 31, 102), ('acople\nØ25×30', 65, -8), ('soporte\nmonolítico', 73, -44),
                 ('semieje\n(113)', 59, -128), ('brida', 82, -92), ('rueda\nØ200×40', -44, -100)):
     ax.text(x, y, t, fontsize=7.6)
 ax.set_aspect('equal'); ax.set_xlim(-60, 175); ax.set_ylim(162, -148); ax.grid(alpha=.15)
 ax.set_xlabel('x [mm]'); ax.set_ylabel('y [mm] (negativo hacia afuera)')
 ax.set_title('Planta de la esquina trasera izquierda (acople Ø25×30 y soporte monolítico con puente de 6 mm)', fontsize=11)
-plt.tight_layout(); plt.savefig('TRACCION_CONJUNTO.png', dpi=140); plt.close()
+plt.tight_layout()
+if TESIS:
+    ax_corte.set_ylim(-68, 90)
+    fig_ = plt.gcf(); fig_.canvas.draw()
+    bb = ax_corte.get_tightbbox(fig_.canvas.get_renderer()).transformed(fig_.dpi_scale_trans.inverted())
+    plt.savefig(r'C:\Users\Mitsuki\Documents\TESIS\Recursos\Imagenes\ImagenesDisenoMecanico\Trac_Conjunto.png', dpi=170, bbox_inches=bb.padded(0.05))
+else:
+    plt.savefig('TRACCION_CONJUNTO.png', dpi=140)
+plt.close()
 
 # ======================= SOPORTE MONOLÍTICO DE RODAMIENTOS Y PUENTE =======================
 fig, axs = plt.subplots(1, 3, figsize=(16, 6), gridspec_kw={'width_ratios': [1.45, 1, 1]})

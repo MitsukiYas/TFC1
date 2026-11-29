@@ -1,0 +1,53 @@
+SIMULACIÓN DEL CONTROL DE TRACCIÓN Y DIRECCIÓN
+Generado: 23-Nov-2026 17:22:51
+
+Geometría: L = 440 mm, pivotes b = 546 mm, vía trasera t = 600 mm, R_min = 0.901 m
+Motor: R = 0.557 ohm, ke = 1.879 V·s/rad, kt = 0.925 N·m/A, I0 = 0.7 A (bloqueo a 24 V: 43.1 A con este modelo; 24.5 A según el fabricante)
+Masa 29.0 kg; CG con la elevación baja: L_cm = 182.8 mm, h_cm = 288.9 mm; J_rueda = 7.51e-03 kg·m², T_s,t = 0.020 N·m
+Encoder: 17 pulsos/vuelta del motor -> 2278 cuentas por vuelta de rueda (0.276 mm/cuenta)
+Servo: 462°/s sin carga, 167°/s con 1.50 N·m (de 2.35 N·m de bloqueo)
+PI: Kp = 0.0182 /(rad/s), Ti = 0.049 s (tau_m = 0.049 s, tau_cl = 0.20 s a 25.2 V), Ts = 20 ms
+
+=== S1. Arranque en terreno plano hasta 1.0 m/s (rampa de 0.3 m/s²) ===
+  V_bat = 29.4 V: error de velocidad de rueda en régimen 0.002 m/s; v suelo 0.979 m/s (deslizamiento 2.2 %)
+     I máx. 2.26 A (límite 8 A), ciclo máx. 0.67
+  V_bat = 21.7 V: error de velocidad de rueda en régimen 0.002 m/s; v suelo 0.979 m/s (deslizamiento 1.9 %)
+     I máx. 2.21 A (límite 8 A), ciclo máx. 0.91
+
+=== S2. Arranque desde el reposo en la pendiente de 16° ===
+  V_bat = 29.4 V: error de velocidad de rueda en régimen 0.002 m/s; v suelo 0.902 m/s (deslizamiento 9.7 %)
+     I máx. 6.55 A (límite 8 A), ciclo máx. 0.75
+     retroceso inicial 21.6 mm; F máx. 106.4 N frente a mu·N_r = 132.5 N en ese instante -> CUMPLE
+  V_bat = 21.7 V: error de velocidad de rueda en régimen 0.026 m/s; v suelo 0.879 m/s (deslizamiento 9.8 %)
+     I máx. 6.47 A (límite 8 A), ciclo máx. 0.99
+     retroceso inicial 26.2 mm; F máx. 105.4 N frente a mu·N_r = 132.0 N en ese instante -> CUMPLE
+  Sensibilidad al neumático supuesto (V_bat = 29.4 V):
+     deslizamiento al pico 0.05: v suelo 0.965 m/s (deslizamiento 3.4 %), error de rueda 0.002 m/s
+     deslizamiento al pico 0.15: v suelo 0.902 m/s (deslizamiento 9.7 %), error de rueda 0.002 m/s
+
+=== S3. Entrada en la pendiente de 16° a 1.0 m/s ===
+  V_bat = 29.4 V: velocidad de rueda mínima 0.930 m/s; vuelve a ±0.02 m/s en 0.40 s; I máx. 6.19 A
+  V_bat = 21.7 V: velocidad de rueda mínima 0.924 m/s; vuelve a ±0.02 m/s en no vuelve; I máx. 6.15 A
+
+=== S4. Viraje de radio 0.90 m a 1.0 m/s, V_bat = 29.4 V ===
+  sin diferencial:
+     en el viraje: I interior 6.12 A, exterior -3.14 A; T interior +4.99, exterior -3.57 N·m; v 0.840 m/s
+     al entrar: I máx. 6.68 A, I mín. -4.85 A; servos en posición a los 0.20 s
+  diferencial sin límite de velocidad en curva:
+     en el viraje: I interior 2.48 A, exterior 0.50 A; T interior +1.63, exterior -0.21 N·m; v 0.953 m/s
+     al entrar: I máx. 4.77 A, I mín. -1.63 A; servos en posición a los 0.20 s
+  diferencial con límite en curva, consigna de dirección sin limitar:
+     en el viraje: I interior 1.51 A, exterior 1.47 A; T interior +0.73, exterior +0.69 N·m; v 0.906 m/s
+     al entrar: I máx. 3.82 A, I mín. -2.11 A; servos en posición a los 0.20 s
+  diferencial con límite en curva y consigna limitada a la velocidad del servo:
+     en el viraje: I interior 1.51 A, exterior 1.47 A; T interior +0.73, exterior +0.69 N·m; v 0.906 m/s
+     al entrar: I máx. 5.20 A, I mín. -2.39 A; servos en posición a los 0.20 s
+  Límite en curva con V_bat = 29.4 V: rueda exterior hasta 117.8 rpm -> v máx. 0.926 m/s en R_min (1.000 m/s en recta)
+  Límite en curva con V_bat = 21.7 V: rueda exterior hasta 105.0 rpm -> v máx. 0.825 m/s en R_min (1.000 m/s en recta)
+
+=== S5. Maniobra en S: radio 2 m a la izquierda y luego a la derecha ===
+  Ángulos máximos: izquierda 14.3°/11.0°, derecha -11.0°/-14.3° (rueda izq/der)
+  Corriente máx. 4.32 A; error medio de rueda al final de cada tramo 0.0064 m/s
+
+=== S6. Resolución del encoder del motor (plano, 1 m/s) ===
+  17 pulsos/vuelta (2278 cuentas por vuelta de rueda): paso de velocidad 0.0138 m/s; desviación del ciclo de trabajo 0.0010; ondulación de v 0.0002 m/s
