@@ -48,19 +48,24 @@ sh.hdim(m(21, 0)[0], m(26, 0)[0], m(21, -9.5)[1], m(26, -12.5)[1], MY - S * 28 -
         tx=m(26, 0)[0] + 6)
 sh.hdim(m(5, 0)[0], m(21, 0)[0], m(5, -9.5)[1], m(21, -9.5)[1], MY - S * 28 - 17, "(16)")
 
-# diametros
-sh.vdim(m(0, -28)[1], m(0, 28)[1], m(7, 0)[0], m(7, 0)[0], MX - 12, "Ø56")
-xi = m(2.5, 0)[0]                                                   # Ø19 H7 dentro del alojamiento
-sh.line([(xi, m(0, -9.5)[1]), (xi, m(0, 9.5)[1])], THIN)
-sh.arrow((xi, m(0, -9.5)[1]), (0, -1))
-sh.arrow((xi, m(0, 9.5)[1]), (0, 1))
-sh.leader((xi, MY + 4), (134, MY + 52), "Ø19 H7 (2×)", shelf=44, end="dot")
-sh.ra(123.5, MY + 52, "Ra 1,6", bar=11)
+# diametros: las cotas menores mas cerca de la pieza (Ø19 H7 dentro, Ø56 fuera)
+sh.vdim(m(0, -9.5)[1], m(0, 9.5)[1], m(0, 0)[0], m(0, 0)[0], MX - 12, "Ø19 H7 (2×)")
+sh.vdim(m(0, -28)[1], m(0, 28)[1], m(7, 0)[0], m(7, 0)[0], MX - 26, "Ø56")
 xs = m(13, 0)[0]                                                    # Ø16,5 del hombro
 sh.line([(xs, m(0, -8.25)[1]), (xs, m(0, 8.25)[1])], THIN)
 sh.arrow((xs, m(0, -8.25)[1]), (0, -1))
 sh.arrow((xs, m(0, 8.25)[1]), (0, 1))
 sh.text(xs - 0.8, MY - 4, "Ø16,5", rot=90, ha="right", va="center")
+# coaxialidad de los alojamientos respecto a A (propuesta): flecha alineada con la cota Ø19 H7
+y_top = m(0, 9.5)[1]
+sh.line([(MX - 12, y_top + 0.5), (MX - 12, y_top + 14)], THIN)
+sh.arrow((MX - 12, y_top + 0.3), (0, -1))
+sh.frame_gdt(MX - 12 - 5, y_top + 14, ["◎", "Ø0,02", "A"])
+# rugosidad de los alojamientos con linea de referencia
+sh.line([m(24.5, 9.5), (222, 240)], THIN)
+sh.arrow(m(24.5, 9.5), (m(24.5, 9.5)[0] - 222, m(24.5, 9.5)[1] - 240))
+sh.line([(222, 240), (250, 240)], THIN)
+sh.ra(229, 240, "Ra 1,6", bar=11)
 # Ø25 g6 a la derecha; referencia A en el extremo inferior de la linea de cota (eje del centrador)
 xd = m(26, 0)[0] + 12
 for r in (12.5, -12.5):
@@ -70,11 +75,7 @@ sh.arrow((xd, m(0, 12.5)[1]), (0, 1))
 sh.text(xd - 0.8, MY + 8, "Ø25 g6", rot=90, ha="right", va="center")
 sh.datum((xd, m(0, -12.5)[1]), (0, -1), "A")
 
-# coaxialidad de los alojamientos respecto a A (propuesta)
-sh.line([(92, MY + 52), (92, MY + 61)], THIN)
-sh.frame_gdt(90, MY + 61, ["◎", "Ø0,02", "A"])
-
-# rugosidad
+# rugosidad del centrador
 sh.ra(m(17.5, 12.5)[0], m(17.5, 12.5)[1], "Ra 3,2", bar=11)
 
 # ---------------------------------------------------------------- vista desde la izquierda
