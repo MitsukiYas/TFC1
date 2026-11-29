@@ -1,8 +1,8 @@
 """Plano normalizado (borrador) de la mangueta soldada K1, segun el curso 1MTR03.
 
-Geometria: geom_pivote.k1_parts(), que reproduce exactamente ../generar_step_pivote_mangueta.py
-(volumen identico al de K1_mangueta_soldada.step; masa 209 g). Las vistas se obtienen por
-proyeccion con eliminacion de lineas ocultas (proyeccion.py).
+Medidas segun el plano original K1_mangueta.png. Para proyectar las vistas se usa la geometria de
+geom_pivote.k1_parts() (mismo codigo que ../generar_step_pivote_mangueta.py), coherente con ese
+plano. Es un plano de despiece de una pieza soldada (clase 1): sin globos ni lista de piezas.
 
 Representacion (clases 1, 2, 3, 5 y 6):
 - Corte A-A por el plano medio, interrumpido en la barra (vista interrumpida), escala 2:1.
@@ -16,7 +16,7 @@ from pathlib import Path
 
 import geom_pivote as g
 import proyeccion as pr
-from dibujo_avanzado import (View, adim, balloon, draw_lines, hatch_regions, table, wavy_paper,
+from dibujo_avanzado import (View, adim, draw_lines, hatch_regions, wavy_paper,
                              weld_symbol)
 from plano_pucp import Sheet, THICK, THIN, CHAIN
 
@@ -70,15 +70,6 @@ sh.text(pc[0] - 3, pc[1] - r_ang - 2.5, "15,1°", 3.5, ha="right", va="top")
 sh.circle(mv(*g.L2G(-1, 26.0)), 2 * 27, THIN)                   # zona del detalle Y
 sh.text(mv(*g.L2G(-1, 26.0))[0] + 22, mv(*g.L2G(-1, 26.0))[1] + 24, "Y", 5)
 
-# globos de subpieza
-for n, pobj, cen in ((1, mv(-56, 35), (mv(-53, 0)[0] + 16, mv(0, 33)[1] - 4)),
-                     (2, mv(-67, 152), (mv(-63, 0)[0] + 14, mv(0, 152)[1] + 14)),
-                     (3, mv(*g.L2G(-16, 12)), (pc[0] + 14, mv(0, 150)[1] - 10)),
-                     (4, mv(*g.L2G(-22, 40)), (mv(-60, 0)[0], 270)),
-                     (5, mv(*g.L2G(4, 8)), (mv(-26, 0)[0], mv(0, 150)[1] + 2)),
-                     (6, mv(*g.L2G(4, 44)), (mv(-24, 0)[0], 262))):
-    balloon(sh, pobj, cen, n)
-
 # simbolos de soldadura (lado z3 = 3 mm, todo alrededor, procedimiento A)
 weld_symbol(sh, [mv(-63, 50)], (mv(-53, 0)[0] + 12, mv(0, 46)[1]))
 weld_symbol(sh, [mv(*g.L2G(g.v_at_y(-63, 12), 12)), mv(*g.L2G(g.v_at_y(-63, 40), 40))],
@@ -100,6 +91,10 @@ sh.line([sv(-7, 152), sv(7, 152)], THIN)
 sh.arrow(sv(-7, 152), (-1, 0))
 sh.arrow(sv(7, 152), (1, 0))
 sh.text(sv(0, 152)[0] - 4, sv(0, 152)[1] + 0.8, "14", 3.5)
+sh.line([sv(-7, 165), sv(7, 165)], THIN)
+sh.arrow(sv(-7, 165), (-1, 0))
+sh.arrow(sv(7, 165), (1, 0))
+sh.text(sv(0, 165)[0], sv(0, 165)[1] + 0.8, "14 (brazos)", 3.0)
 p18 = sv(9 * math.cos(math.radians(-30)), 41 + 9 * math.sin(math.radians(-30)))
 sh.leader(p18, (sv(0, 0)[0] + 24, sv(0, 41)[1] - 16), "Ø18", ha="left", shelf=12)
 p10 = sv(5 * math.cos(math.radians(45)), 41 + 5 * math.sin(math.radians(45)))
@@ -163,24 +158,15 @@ pb = xv(cX[0] + 4 * math.cos(math.radians(-60)), cX[1] + 4 * math.sin(math.radia
 sh.leader(pb, (xv(cX[0], 0)[0] + 4, xv(0, cX[1] - 8)[1] - 6), "Ø8 H7", ha="left", shelf=30)
 sh.ra(xv(cX[0], 0)[0] + 20, xv(0, cX[1] - 8)[1] - 6, "Ra 1,6", h=2.0)
 
-# ---------------------------------------------------------------- lista de subpiezas y notas
-rows = [["1", "Cilindro de espiga", "Ø18 × 20; agujero Ø10 H7", "1"],
-        ["2", "Barra vertical", "14 × 8; extremo inf. copiado a Ø18", "1"],
-        ["3", "Brazo inferior", "14 × 6 × 15,6; extremos a 15,1° y Ø16", "1"],
-        ["4", "Brazo superior", "14 × 6 × 22,9; extremos a 15,1° y Ø16", "1"],
-        ["5", "Cilindro inferior", "Ø16 × 10; agujero Ø10 H7", "1"],
-        ["6", "Cilindro superior", "Ø16 × 10; agujero Ø8 H7 y chavetero", "1"]]
-table(sh, 25, 124, [("N°", 8), ("Subpieza", 34), ("Corte y mecanizado", 98), ("Cant.", 10)], rows,
-      title="LISTA DE SUBPIEZAS (AISI 1018 HR)")
-sh.text(395, 280, "BORRADOR — no válido para fabricación", 3.5, ha="right", va="top", color="#c00000")
+# ---------------------------------------------------------------- lista de subpiezas y notassh.text(395, 280, "BORRADOR — no válido para fabricación", 3.5, ha="right", va="top", color="#c00000")
 sh.notes([
     "NOTAS:",
-    "1. Conjunto soldado de AISI 1018 HR; 209 g. Cantidad: 2 (izq. y der., simétricas).",
+    "1. Pieza soldada de AISI 1018 HR; 209 g. Cantidad: 2 (izq. y der., simétricas).",
     "2. Tolerancias generales ISO 2768-mK; ajustes: Ø10 H7 = +0,015 / 0; Ø8 H7 = +0,015 / 0.",
     "3. A: soldadura en ángulo z3, AWS E70XX (proceso 111) o ER70S-6 (proceso 135).",
     "4. Tras soldar: escariar en línea Ø10 H7 / Ø8 H7, refrentar a 38,00 ± 0,05, tallar chavetero.",
     "5. Chavetero de cubo DIN 6885-1, chaveta 2 × 2 × 8: t2 = 1,0 (+0,1); 2 JS9 = ±0,0125.",
-    "6. Brazos centrados en los cilindros; eje del pivote a 0,02 del centro de la cara de la espiga.",
+    "6. Brazos centrados en los cilindros; eje del pivote a 0,02 del centro de la espiga.",
     "7. Aristas sin cota: matar filo 0,3 × 45°.",
 ], y=76)
 sh.title_block("MANGUETA DE DIRECCIÓN SOLDADA", "AISI 1018 HR", "K1", "2:1", "Ra 6,3")
