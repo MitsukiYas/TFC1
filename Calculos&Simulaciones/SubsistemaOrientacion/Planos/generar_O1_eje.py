@@ -54,7 +54,7 @@ def hd(a, b, y, s, inside=True, tx=None, ya=R, yb=R):
 yt1, yt2, yt3 = MY + 24, MY + 33, MY + 42
 hd(0, 7, yt1, "7", ya=R - CH, yb=R + 1.6); hd(7, 13, yt1, "6", ya=R + 1.6, yb=R + 1.6)
 hd(0, 118, yt3, "118", ya=R - CH, yb=R + 1.6); hd(118, 124, yt1, "6", ya=R + 1.6, yb=R + 1.6)
-yb1, yb2, yb3, yb4 = MY - 30, MY - 38, MY - 46, MY - 54
+yb1, yb2, yb3, yb4 = MY - 34, MY - 42, MY - 50, MY - 58
 for (a, b), y in zip(FS, (yb1, yb1)):
     yy = yb1 if a < 50 else yb2
     hd(0, a, yy, f"{a:.2f}".replace(".", ","), ya=-(R - CH), yb=-(R - F), tx=m(a * 0.62, 0)[0] if a < 50 else None)
@@ -63,7 +63,7 @@ hd(0, FC[0], yb3, "163,5", ya=-(R - CH), yb=-hw)
 hd(FC[0], FC[1], yb3, "4", inside=False, tx=m(FC[0], 0)[0] - 7, ya=-hw, yb=-hw)
 hd(0, FI[0], yb4, "171", ya=-(R - CH), yb=-1.0)
 hd(FI[0], FI[1], yb4, "2", inside=False, tx=m(FI[1], 0)[0] + 7, ya=-1.0, yb=-1.0)
-hd(0, L, MY - 62, "174,5", ya=-(R - CH), yb=-(R - CH))
+hd(0, L, MY - 66, "174,5", ya=-(R - CH), yb=-(R - CH))
 # diametro y chaflanes
 xd = m(60, 0)[0]
 sh.line([(xd, m(0, -R)[1]), (xd, m(0, R)[1])], THIN); sh.arrow((xd, m(0, -R)[1]), (0, -1)); sh.arrow((xd, m(0, R)[1]), (0, 1))
