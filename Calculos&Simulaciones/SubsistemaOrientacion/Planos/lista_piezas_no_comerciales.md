@@ -8,8 +8,8 @@ Estado: ✔ plano normalizado hecho (borrador) · ☐ pendiente.
 | O1 | Eje basculante (`EJE ORIENTACIÓN`) | 1 | AISI 1045, barra calibrada rectificada | Ø10 × 174,5; 8 planos/cajeados de 0,25 para prisioneros | ✔ `O1_eje_basculante_A3` |
 | O2 | Tornillo sin fin (`WORM GEAR ORIENTACIÓN`) | 1 | AISI 1045, torno CNC | m 1, Z1 1, De 14,5, largo 48,45; agujero Ø5 en D | ✔ `O2_tornillo_sinfin_A3` |
 | O3 | Corona (`WORM WHEEL ORIENTACIÓN`) | 1 | Bronce SAE 660, fresa madre | z 30, De 32, ancho 10, cubo Ø15 × 8, agujero Ø10 H7 | ✔ `O3_corona_A3` |
-| O4 | Soporte de la plataforma (`SOPORTE PLATAFORMA ORIENTACIÓN`) | 2 | ABS impreso + insertos PEM IPFC-M4 | 28 × 25 × 15; cubo Ø20 / Ø10 | ☐ |
-| O5 | Placa de montaje del piranómetro (`PLATAFORMA MONTAJE PIRANÓMETRO`) | 1 | Aluminio, chapa de 3 | 90 × 100 × 3; rejilla de Ø5,5 | ☐ |
+| O4 | Soporte de la plataforma (`SOPORTE PLATAFORMA ORIENTACIÓN`) | 2 | ABS impreso + insertos PEM IPFC-M4 | 28 × 25 × 15; cubo Ø20 / Ø10 | ✔ `O4_soporte_plataforma_A3` |
+| O5 | Placa de montaje del piranómetro (`PLATAFORMA MONTAJE PIRANÓMETRO`) | 1 | Aluminio, chapa de 3 | 90 × 100 × 3; rejilla de Ø5,5 | ✔ `O5_placa_piranometro_A3` |
 | O6 | Alojamiento del rodamiento del eje (`COJINETE MR2010ZZ`) | 2 | ABS impreso, asiento rectificado | 36 × 39,2 × 28; asiento Ø20 | ☐ |
 | O7 | Carcasa de la caja del sin fin (`CARCASA WORM GEAR BOX ORIENTACIÓN`) | 1 | ABS impreso | 44,3 × 62,5 × 44; paso Ø14 | ☐ |
 | O8 | Tapa de la carcasa (`TAPA CARCASA GEAR BOX ORIENTACIÓN`) | 1 | ABS impreso | 42 × 62,5 × 36 | ☐ |
