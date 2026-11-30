@@ -21,7 +21,7 @@ SCREWS = [(y,z) for y in (38.578,69.578) for z in (-172.0,-141.0)]
 w = load("WORM_GEAR_ORIENTACIÓN_v21_1.brep")
 w = w.fuse(cyl(5.0, 11.0, 18.7)).fuse(cyl(10.0, 18.6, 22.5))           # rellena agujero y prisioneros M2
 w = w.cut(box(-20, -8.5, 0, 100, -200, -100))                           # muñón libre acortado a -8,5
-w = w.fuse(cyl(9.5, 22.4, 33.0)).fuse(cyl(8.0, 32.9, 40.0))
+w = w.fuse(cyl(10.0, 22.4, 33.0)).fuse(cyl(8.0, 32.9, 40.0))
 w = w.cut(ring(8.2, 7.6, 38.0, 38.9))                                    # ranura DIN 471-8 (d2 7,6, m 0,9)
 dbore = cyl(5.03, 18.0, 40.1).cut(box(17, 41, 0, 100, AZ+FLAT+0.05, AZ+10))
 w = w.cut(dbore).clean().fix()
@@ -50,7 +50,7 @@ c = c.cut(cyl(14.0, 24.0, 33.1))
 for y,z in SCREWS: c = c.cut(cyl(3.4, 30.5, 33.1, y, z))
 c = c.clean()
 # ---------------- comerciales
-brg = ring(16.0, 13.2, 33.0, 38.0).fuse(ring(18.0, 15.9, 33.0, 34.1)).fuse(ring(10.6, 8.0, 33.0, 38.0))   # F688-2RS (aros aprox.)
+brg = ring(16.0, 13.2, 33.0, 38.0).fuse(ring(18.0, 15.9, 33.0, 34.1)).fuse(ring(12.0, 8.0, 33.0, 38.0))   # F688-2RS (aro interior Ø12 medido)
 clip = ring(14.0, 7.6, 38.0, 38.8)                                         # DIN 471-8, s = 0,8
 washers, screws = [], []
 for y,z in SCREWS:

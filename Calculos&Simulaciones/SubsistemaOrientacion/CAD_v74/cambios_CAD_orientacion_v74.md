@@ -13,7 +13,7 @@ Figuras: [`opcion_c/conjunto_opcion_c.png`](opcion_c/conjunto_opcion_c.png), [`o
 - [ ] Quitar el agujero Ø5 del cubo (x 11,5 – 22,25) y los 2 agujeros M2 (y los 2 prisioneros M2 × 2 del ensamble).
 - [ ] Muñón libre Ø5: acortarlo a x = −8,5 (deja 0,5 al fondo del asiento de la carcasa). Ajuste Ø5 k5*: el aro interior del MR125ZZ va fijo al eje; el que desliza es el aro exterior, en el asiento Ø12,05 de la carcasa.
 - [ ] Filetes (m = 1, Z1 = 1, De 14,5, raíz Ø10) y tramo Ø10 hasta x = 22,5: sin cambios.
-- [ ] Nuevo tramo **Ø9,5** de x = 22,5 a 33,0 (su cara en x = 33,0 es el hombro del aro interior del F688).
+- [ ] Tramo **Ø10 continuo** desde los filetes hasta x = 33,0 (antes terminaba en 22,5); su cara en x = 33,0 es el hombro del aro interior del F688 (aro interior Ø12, medido).
 - [ ] Nuevo asiento **Ø8 k5*** de x = 33,0 a 40,0 (extremo del sin fin en x = 40,0).
 - [ ] **Ranura DIN 471-8**: Ø7,6 × 0,9, desde x = 38,0 (cara del rodamiento) hasta 38,9; quedan 1,1 al extremo (n mín. 0,6).
 - [ ] **Agujero en D** desde el extremo (x = 40,0) hasta x = 18,0 (22 de profundidad): Ø5 F7*, plano a 4,55 +0,05/0* (el eje del motor es Ø5 0/−0,012 con plano en D de 4,5 ± 0,1). Sin prisioneros.
@@ -29,7 +29,7 @@ Figuras: [`opcion_c/conjunto_opcion_c.png`](opcion_c/conjunto_opcion_c.png), [`o
 - [ ] Interior de las paredes a **42,6** (hoy 42,0: el motor mide 42,3 máx. según su ficha → interferencia en v74).
 
 ## 3. Carcasa (`CARCASA WORM GEAR BOX ORIENTACIÓN v27`) — dos cambios mínimos
-- [ ] Pared del lado del motor (x 25,0 – 33,0): cambiar el paso Ø5 + ranura Ø7,1 por un **paso Ø14** (deja pasar el tramo Ø9,5; la cara en x = 33,0 aprieta la pestaña y el aro exterior del F688 y no toca el aro interior).
+- [ ] Pared del lado del motor (x 25,0 – 33,0): cambiar el paso Ø5 + ranura Ø7,1 por un **paso Ø14** (deja pasar el tramo Ø10; la cara en x = 33,0 aprieta la pestaña y el aro exterior del F688 y no toca el aro interior).
 - [ ] 4 agujeros de los tornillos del motor en la pestaña (x 31 – 33): **Ø3,4** (hoy Ø2,5).
 - El resto de la carcasa no cambia (asiento Ø12,05 del MR125ZZ incluido).
 
