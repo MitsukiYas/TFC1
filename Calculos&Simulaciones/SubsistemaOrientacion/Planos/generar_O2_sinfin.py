@@ -106,7 +106,7 @@ sh.ra(kn[0] - 18, kn[1], "Ra 0,8")
 sh.leader(m(20.5, 7.25), (m(20.5, 0)[0] + 2, yt + 18), "flancos Ra 0,8", ha="left", shelf=26)
 # referencias y tolerancias geometricas
 sh.datum(m(4.0, -2.5), (0, -1), "A")
-sh.datum(m(45.6, -4.0), (0, -1), "B")
+sh.datum(m(XS + 2.5, -4.0), (0, -1), "B")             # alineada con la cota Ø8 k5 -> eje
 x_end = sh.frame_gdt(m(13.0, 0)[0] - 52, yt + 24, ["↗", "0,02", "A-B"])
 sh.line([(x_end, yt + 27.5), (m(14.5, 7.25)[0], yt + 27.5), m(14.5, 7.25)], THIN)
 sh.arrow(m(14.5, 7.25), (0, -1))
@@ -132,7 +132,7 @@ p = c(2.5 * math.cos(math.radians(-130)), 2.5 * math.sin(math.radians(-130)))
 p = c(2.5 * math.cos(math.radians(150)), 2.5 * math.sin(math.radians(150)))
 p = c(2.5 * math.cos(math.radians(-60)), 2.5 * math.sin(math.radians(-60)))
 sh.leader(p, (AX + 14, AY_ - 38), "Ø5 F7", ha="left", shelf=16)
-sh.ra(AX + 16, AY_ - 52, "Ra 1,6")
+sh.ra(AX + 14 + 18, AY_ - 38, "Ra 1,6")
 
 # ---------------------------------------------------------------- detalle B (10:1)
 D10 = 10.0
@@ -151,7 +151,7 @@ sh.leader(d(XG0 + 0.45, 3.8), (d(XG0, 0)[0] - 4, BY0 - 9), "Ø7,6 (DIN 471-8)", 
 
 # ---------------------------------------------------------------- cuadro DATOS
 TX, TY = 288.0, 72.0
-rows = [("DATOS", ""), ("módulo axial", "m = 1"), ("nº de entradas", "z₁ = 1"), ("ángulo de avance", "γ = 4,574°"),
+rows = [("DATOS", ""), ("módulo axial", "mₓ = 1"), ("nº de entradas", "z₁ = 1"), ("módulo normal", "mₙ = 0,997"), ("ángulo de avance", "γ = 4,574°"), ("ángulo de hélice", "β = 85,426°"),
         ("sentido de la hélice", "der."), ("paso axial", "pₓ = 3,1416"), ("ángulo de presión", "αₙ = 20°"),
         ("corona (plano O3)", "z₂ = 30"), ("distancia entre ejes", "a = 21,08")]
 rh = 6.0
@@ -170,7 +170,7 @@ sh.notes([
     "NOTAS:",
     "1. Acero AISI 1045 sin tratamiento térmico; flancos pulidos. Cantidad: 1.",
     "2. Tolerancias generales ISO 2768-mK, salvo indicación.",
-    "3. ISO 286: Ø5 k5 = +0,006 / +0,001; Ø8 k5 = +0,007 / +0,001; Ø5 F7 = +0,010 / +0,022.",
+    "3. ISO 286: Ø5 k5 = +0,006 / +0,001; Ø8 k5 = +0,007 / +0,001; Ø5 F7 = +0,022 / +0,010.",
     "4. Agujero en D desde el fondo hasta 7,45 del extremo; el resto, Ø5 F7 redondo.",
     "   Fondo plano. Plano en D por electroerosión o mortajado.",
     "5. Ranura para anillo de retención DIN 471-8 (d2 = 7,6; m = 0,9; tolerancias s/ DIN 471).",
