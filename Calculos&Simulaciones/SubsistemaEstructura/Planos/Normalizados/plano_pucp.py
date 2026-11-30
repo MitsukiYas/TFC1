@@ -205,7 +205,7 @@ class Sheet:
     def draft_mark(self, x=25, y=78):
         self.text(x, y, "BORRADOR — no válido para fabricación", 3.5, ha="left", va="bottom", color="#c00000")
 
-    def title_block(self, nombre, material, numero, escala, ra_general, fecha="29-11-2026", excepciones=True):
+    def title_block(self, nombre, material, numero, escala, ra_general, fecha="29-11-2026", excepciones=True, hoja="1 DE 1"):
         X0, Y0 = 180.0, 10.0
         g = lambda x, y: (X0 + x, Y0 + y)
         lw = 0.35 * MM2PT
@@ -227,7 +227,7 @@ class Sheet:
             self.ra(X0 + 37, Y0 + 22.5, "", h=1.8)
             self.text(X0 + 42, Y0 + 22, ")", 3.5)
         box(0, 32, 50, 39); cell(0, 32, 50, 39, "ACABADO SUPERFICIAL")
-        rows = [(0, 9, ["REVISADO POR:", "", "FECHA:", fecha, "FORMATO:", "A3", "N° DE HOJA:", "1 DE 1"]),
+        rows = [(0, 9, ["REVISADO POR:", "", "FECHA:", fecha, "FORMATO:", "A3", "N° DE HOJA:", hoja]),
                 (9, 18, ["ELABORADO POR:", "", "CÓDIGO:", "", "ESCALA:", escala, "UNIDADES:", "MM"])]
         cols = [50, 80, 118, 135, 160, 178, 190, 215, 230]
         for y0, y1, vals in rows:
