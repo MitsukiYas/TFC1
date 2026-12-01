@@ -17,10 +17,10 @@ Estado: ✔ plano normalizado hecho (borrador) · ☐ pendiente.
 | L10 | CARTELA T | 4 | Al 6061-T6 ✔ | chapa 3, T de 60 × 45,4 | ✔ `L10_cartela_T_A3` |
 | L11 | PLACA BASE ELEVACIÓN | 1 | Al 6061-T6 ✔ | 90 × 229,8 × 5 | ✔ `L11_placa_base_elevación_A3` |
 | L12 | PLACA MOTOR ELEVACIÓN | 1 | Al 6061-T6 ✔ | 90 × 229,8 × 5; Ø60 | ✔ `L12_placa_motor_elevación_A3` |
-| L13 | CASQUILLO RESORTES | 1 | POM-C * | Ø22 × 120,5, agujero Ø8,1 | ☐ |
-| L14 | L SOPORTE BRAZO RESORTE | 2 | Al 6061-T6 * (angular comercial 1" × 1") | 25,4 × 25,4 × 34,4 | ☐ |
-| L15 | VARILLA TRANSVERSAL | 1 | AISI 1045 calibrado, zincado * | Ø8 × 146, extremos Ø6 lisos (ajuste) | ☐ |
-| L16 | VARILLA DE ANCLAJE | 1 | AISI 1045 calibrado, zincado * | Ø8 × 246,9, extremos Ø6 lisos (ajuste) | ☐ |
+| L13 | CASQUILLO RESORTES | 1 | POM-C * | Ø22 × 120,5, agujero Ø8,1 | ✔ `L13_casquillo_resortes_A3` |
+| L14 | L SOPORTE BRAZO RESORTE | 2 | Al 6061-T6 * (fresado; no es angular comercial) | L invertida 18 × 18 × 34,4 | ✔ `L14_soporte_L_resorte_A3` |
+| L15 | VARILLA TRANSVERSAL | 1 | AISI 1045 calibrado, zincado * | Ø8 × 146, extremos Ø6 × 7,5 lisos (p6) | ✔ `L15_varilla_transversal_A3` |
+| L16 | VARILLA DE ANCLAJE | 1 | AISI 1045 calibrado, zincado * | Ø8 × 246,9, extremos Ø6 × 6,5 lisos (p6) | ✔ `L16_varilla_de_anclaje_A3` |
 
 Comerciales: perfiles V2020 cortados (246 × 2, 218,9), separadores (27.75 × 8, M8 × 26), NMRVS40-G50-D14, 34HS31-6004S,
 cubo con brida de 14 mm, 8 chumaceras KFL08, resortes LTL135T 03 / LTR135T 03, chavetas 5 × 5 × 20 y 6 × 6 × 40,
