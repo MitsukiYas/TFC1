@@ -8,7 +8,7 @@
 
 El sistema mecatrónico incorpora seis actuadores dedicados a los diferentes grados de libertad del vehículo, cuyas especificaciones de placa determinan las exigencias de potencia para los circuitos de conmutación.
 
-El actuador M1, destinado al giro de alabeo (\textit{roll}) de la plataforma del piranómetro, corresponde a un motor paso a paso híbrido bipolar NEMA 17 (modelo 17HS16-2004S1) con dos fases, ángulo de paso de $1.8^\circ$, corriente nominal de $2.0\text{ A/fase}$, resistencia de fase de $1.30\text{ }\Omega \pm 10\%$, inductancia de fase de $2.60\text{ mH} \pm 20\%$ y torque de retención de $0.45\text{ N}\cdot\text{m}$ \citep{stepperonline_17hs16}. Se configura con una corriente de $1.46\text{ A}$ de pico ($1.04\text{ A}$ eficaces). El motor acciona el eje basculante a través de un tornillo sin fin y corona de relación $30:1$; el torque máximo requerido en el motor es de $0.0658\text{ N}\cdot\text{m}$ a una velocidad máxima de $80\text{ rpm}$.
+El actuador M1, destinado al giro de alabeo (\textit{roll}) de la plataforma del piranómetro, corresponde a un motor paso a paso híbrido bipolar NEMA 17 (modelo 17HS16-2004S1) con dos fases, ángulo de paso de $1.8^\circ$, corriente nominal de $2.0\text{ A/fase}$, resistencia de fase de $1.30\text{ }\Omega \pm 10\%$, inductancia de fase de $2.60\text{ mH} \pm 20\%$ y torque de retención de $0.45\text{ N}\cdot\text{m}$ \citep{stepperonline_17hs16}. Se configura en $1.46\text{ A}$ de pico ($1.04\text{ A}$ eficaces), escalón discreto del driver inmediatamente superior a los $1.40\text{ A}$ de diseño de la Sección \ref{sec:subsistema_orientacion}. El motor acciona el eje basculante a través de un tornillo sin fin y corona de relación $30:1$; el torque máximo requerido en el motor es de $0.0839\text{ N}\cdot\text{m}$ a una velocidad máxima de $80\text{ rpm}$.
 
 El actuador M2, asignado a la elevación del mecanismo de cuadrilátero articulado (Sección \ref{sec:subsistema_elevacion}), consiste en un motor paso a paso híbrido bipolar NEMA 34 (modelo 34HS31-6004S) acoplado a un reductor de tornillo sin fin NMRVS40 de relación $50:1$. El motor presenta una corriente nominal de $6.0\text{ A/fase}$, resistencia de fase de $0.42\text{ }\Omega$, inductancia de $3.8\text{ mH}$ y torque de retención de $4.8\text{ N}\cdot\text{m}$. Se configura con una corriente de $4.20\text{ A}$ de pico ($3.00\text{ A}$ eficaces), la mitad de la nominal, con la que su torque de retención es de $2.4\text{ N}\cdot\text{m}$, frente a un torque de arranque requerido de $1.35\text{ N}\cdot\text{m}$ a una velocidad máxima de $61.5\text{ rpm}$. El ángulo de paso completo en el eje de salida del reductor es de $0.036^\circ$.
 
@@ -18,7 +18,7 @@ Los actuadores M5 y M6, responsables de la tracción en el eje posterior, son do
 
 \subsection{Controlador para el mecanismo de orientación de la plataforma}
 
-El controlador del actuador M1 debe operar con la barra de actuadores, que varía entre $21.0\text{ V}$ y $29.4\text{ V}$ con la batería 7S, y entregar una corriente de $1.46\text{ A}$ de pico. Se evalúan tres controladores de micropasos, cuyas características se contrastan en la Tabla \ref{tab:comp_driver_tilt}.
+El controlador del actuador M1 debe operar con la barra de actuadores, que varía entre $21.0\text{ V}$ y $29.4\text{ V}$ con la batería 7S, y entregar al menos los $1.40\text{ A}$ de diseño (ajustados a $1.46\text{ A}$ de pico en el driver seleccionado). Se evalúan tres controladores de micropasos, cuyas características se contrastan en la Tabla \ref{tab:comp_driver_tilt}.
 
 \begin{center}
     \footnotesize
@@ -58,7 +58,7 @@ El controlador del actuador M1 debe operar con la barra de actuadores, que varí
 
 Se selecciona el controlador Leadshine DM542, el mismo modelo que acciona el actuador M2 (Sección siguiente), de modo que los dos motores paso a paso comparten controlador, configuración y repuesto. El TMC2209 queda descartado porque su rango de operación no cubre los $29.4\text{ V}$ de la batería con carga completa.
 
-La corriente de fase se calibra con los interruptores DIP SW1 a SW3 en $1.46\text{ A}$ de pico ($1.04\text{ A}$ eficaces) \citep{leadshine_dm542}. La resolución se ajusta a $1/16$ de paso ($3200\text{ pulsos/rev}$ en el eje del motor), lo que con la reducción de tornillo sin fin de $30:1$ entrega una resolución de $0.00375^\circ/\text{pulso}$ en el eje basculante; a la velocidad máxima del motor ($80\text{ rpm}$), la frecuencia de pulsos es de $4267\text{ Hz}$. La reducción automática de corriente en reposo se habilita con SW4 en OFF, de modo que el driver mantiene la corriente de retención reducida, al $50\%$ de la dinámica, que exige la Sección del subsistema de orientación \citep{leadshine_dm542}.
+La corriente de fase se calibra con los interruptores DIP SW1 a SW3 en $1.46\text{ A}$ de pico ($1.04\text{ A}$ eficaces), escalón más cercano por encima de los $1.40\text{ A}$ de diseño \citep{leadshine_dm542}. La resolución se ajusta a $1/16$ de paso ($3200\text{ pulsos/rev}$ en el eje del motor), lo que con la reducción de tornillo sin fin de $30:1$ entrega una resolución de $0.00375^\circ/\text{pulso}$ en el eje basculante; a la velocidad máxima del motor ($80\text{ rpm}$), la frecuencia de pulsos es de $4267\text{ Hz}$. La reducción automática de corriente en reposo se habilita con SW4 en OFF, de modo que el driver mantiene la corriente de retención reducida, al $50\%$ de la dinámica, que exige la Sección del subsistema de orientación \citep{leadshine_dm542}.
 
 El manual del DM542 indica una tensión de alimentación de $20$ a $50\text{ V}$, que debe incluir las fluctuaciones de la fuente y la fuerza contraelectromotriz, recomienda fuentes de $20$ a $45\text{ V}$ y describe solo dos protecciones internas: sobrecorriente y sobretensión, esta última activa por encima de $52\text{ V}$; no menciona condensadores ni supresores en la entrada \citep{leadshine_dm542}. Por ello, en los bornes de potencia de cada DM542 se disponen un condensador electrolítico y un diodo TVS unidireccional SMBJ30A, cuya tensión de trabajo de $30\text{ V}$ supera los $29.4\text{ V}$ de la batería cargada y cuya tensión de limitación máxima, $48.4\text{ V}$ a $12.4\text{ A}$, queda por debajo de los $50\text{ V}$ admisibles por el driver \citep{vishay_smbj}. En la serie SMBJ es el único modelo que cumple ambas condiciones: el SMBJ28A tiene una tensión de trabajo de $28\text{ V}$ y el SMBJ33A limita a $53.3\text{ V}$ \citep{vishay_smbj}. Siguiendo el manual, los dos drivers se alimentan con conexiones independientes desde la barra de actuadores, sin encadenar sus bornes.
 
@@ -112,24 +112,19 @@ El mecanismo articulado de elevación demanda sostener y desplazar la masa de la
 
 Se selecciona el controlador industrial Leadshine DM542. El dispositivo cuenta con un procesador digital de señales (DSP) que implementa supresión de resonancia, identificación automática de los parámetros del motor y tres entradas optoacopladas de $5$ a $24\text{ V}$, con una corriente de señal de $7$ a $16\text{ mA}$ y una frecuencia de pulsos de hasta $200\text{ kHz}$ \citep{leadshine_dm542}, que se conectan en configuración de cátodo común, vinculando las señales de paso, dirección y habilitación a los terminales digitales correspondientes del microcontrolador.
 
-La parametrización física se realiza mediante el bloque de interruptores DIP integrados. La corriente de fase se calibra en $4.20\text{ A}$ de pico ($3.00\text{ A}_{\text{RMS}}$), el ajuste máximo del driver. El fabricante indica que el ajuste de pico es $1.4$ veces la corriente de fase del motor \citep{leadshine_dm542}, de modo que este ajuste equivale a la mitad de la corriente nominal de $6.0\text{ A}$ adoptada en la Sección \ref{subsec:actuador_elev}. El cuarto conmutador se configura en estado inactivo para habilitar la reducción automática de corriente al $50\%$ tras $1\text{ s}$ de inactividad motriz, lo que según el fabricante reduce el calentamiento del motor al $36\%$ del valor original \citep{leadshine_dm542}. Los conmutadores de resolución se ajustan a $1/8$ de paso ($1600\text{ pulsos/rev}$ en el eje del motor), lo que conjugado con la reducción de tornillo sin fin de $50:1$ entrega una resolución de $0.0045^\circ/\text{pulso}$ en el brazo accionado del cuadrilátero. A la velocidad máxima del motor ($61.5\text{ rpm}$), la frecuencia de pulsos es de $1640\text{ Hz}$. La alimentación se desacopla mediante un condensador electrolítico de $470\text{ }\mu\text{F}$ a $50\text{ V}$ ubicado en los bornes de potencia del módulo.
+La parametrización física se realiza mediante el bloque de interruptores DIP integrados. La corriente de fase se calibra en $4.20\text{ A}$ de pico ($3.00\text{ A}_{\text{RMS}}$), el ajuste máximo del driver. El fabricante indica que el ajuste de pico es $1.4$ veces la corriente de fase del motor \citep{leadshine_dm542}, de modo que este ajuste equivale a la mitad de la corriente nominal de $6.0\text{ A}$ adoptada en la Sección \ref{subsec:actuador_elev}. El cuarto conmutador se configura en estado inactivo para habilitar la reducción automática de corriente al $50\%$ tras $1\text{ s}$ de inactividad motriz, lo que según el fabricante reduce el calentamiento del motor al $36\%$ del valor original \citep{leadshine_dm542}. Los conmutadores de resolución se ajustan a $1/8$ de paso ($1600\text{ pulsos/rev}$ en el eje del motor), lo que conjugado con la reducción de tornillo sin fin de $50:1$ entrega una resolución de $0.0045^\circ/\text{pulso}$ en el brazo accionado del cuadrilátero. A la velocidad máxima del motor ($61.5\text{ rpm}$), la frecuencia de pulsos es de $1640\text{ Hz}$. La alimentación se desacopla mediante un condensador electrolítico de $470\text{ }\mu\text{F}$ a $50\text{ V}$ ubicado en los bornes de potencia del módulo. La conexión de ambos controladores DM542 con el microcontrolador se muestra en la Figura \ref{fig:MotorLiftTilt}.
 
 \begin{figure}[H]
 
 	\captionsetup{justification=raggedright, singlelinecheck=false, labelsep=none}
 	
-	\caption[.]{} 
+	\caption[Esquemático de conexión de los drivers de los motores paso a paso de elevación y orientación.]{} 
 	
-	\textit{.} \par\medskip
+	\textit{Esquemático de conexión de los drivers de los motores paso a paso de elevación y orientación.} \par\medskip
 	
-	\begin{minipage}{0.5\textwidth}
-		\centering
-		\includegraphics[width=\linewidth]{Recursos/Imagenes/ImagenesDisenoElectronico/MotorLift.png}
-	\end{minipage}\hfill
-	\begin{minipage}{0.5\textwidth}
-		\centering
-		\includegraphics[width=\linewidth]{Recursos/Imagenes/ImagenesDisenoElectronico/MotorTilt.png}
-	\end{minipage}
+	\centering
+	% PENDIENTE: reemplazar por las capturas actualizadas de los drivers DM542 (Electronica/TFCControlBoard/modulo_actuadores.kicad_sch).
+	\includegraphics[width=0.75\textwidth]{Recursos/Imagenes/Placeholder.png}
 	\par\medskip
 	
 	\raggedright
@@ -193,25 +188,20 @@ El control por PWMA y PWMB requiere dos salidas PWM por motor: para avanzar se m
 
 La orientación de las ruedas directrices frontales se ejecuta mediante los dos servomotores M3 y M4, cada uno acoplado directamente al pivote de su mangueta (Sección \ref{sec:subsistema_traccion}). Al integrar cada unidad su propio microcontrolador interno, potenciómetro de retroalimentación y puente de transistores (puente H), no se requiere un controlador de potencia externo adicional.
 
-Las líneas de comando de ambos servomotores se enlazan de forma directa con dos salidas de temporizador (PWM por hardware) del microcontrolador Arduino Mega 2560 Pro, el cual suministra trenes de pulsos periódicos a una frecuencia base de $50\text{ Hz}$ ($T = 20\text{ ms}$). El ancho de los pulsos modula continuamente entre $500\mu\text{s}$ para el tope angular extremo izquierdo y $2500\mu\text{s}$ para el tope derecho, situándose la posición neutra de avance en línea recta en $1500\mu\text{s}$. La potencia eléctrica se recibe de manera exclusiva desde la barra dedicada de $6.5\text{ V}$ provista por el convertidor reductor conmutado, cuyo banco de filtrado local de $940\mu\text{F}$ absorbe las transiciones de corriente asociadas a la corrección de rumbo sobre irregularidades del terreno.
+Las líneas de comando de ambos servomotores se enlazan de forma directa con dos salidas de temporizador (PWM por hardware) del microcontrolador Arduino Mega 2560 Pro, el cual suministra trenes de pulsos periódicos a una frecuencia base de $50\text{ Hz}$ ($T = 20\text{ ms}$). El ancho de los pulsos modula continuamente entre $500\mu\text{s}$ para el tope angular extremo izquierdo y $2500\mu\text{s}$ para el tope derecho, situándose la posición neutra de avance en línea recta en $1500\mu\text{s}$. La potencia eléctrica se recibe de manera exclusiva desde la barra dedicada de $6.5\text{ V}$ provista por el convertidor reductor conmutado, cuyo banco de filtrado local de $940\mu\text{F}$ absorbe las transiciones de corriente asociadas a la corrección de rumbo sobre irregularidades del terreno. La Figura \ref{fig:DCServoMotor} muestra la conexión de los controladores de tracción posterior y de los servomotores de dirección.
 
 
 \begin{figure}[H]
 
 	\captionsetup{justification=raggedright, singlelinecheck=false, labelsep=none}
 	
-	\caption[.]{} 
+	\caption[Esquemático de los controladores de tracción posterior y de los servomotores de dirección.]{} 
 	
-	\textit{.} \par\medskip
+	\textit{Esquemático de los controladores de tracción posterior y de los servomotores de dirección.} \par\medskip
 	
-	\begin{minipage}{0.5\textwidth}
-		\centering
-		\includegraphics[width=\linewidth]{Recursos/Imagenes/ImagenesDisenoElectronico/DCMotor.png}
-	\end{minipage}\hfill
-	\begin{minipage}{0.5\textwidth}
-		\centering
-		\includegraphics[width=\linewidth]{Recursos/Imagenes/ImagenesDisenoElectronico/ServoMotorCircuit.png}
-	\end{minipage}
+	\centering
+	% PENDIENTE: reemplazar por la captura actualizada de los puentes H Pololu H2 36v11 CS y conectores de servos (Electronica/TFCControlBoard/modulo_actuadores.kicad_sch y TFCEnergyBoard).
+	\includegraphics[width=0.75\textwidth]{Recursos/Imagenes/Placeholder.png}
 	\par\medskip
 	
 	\raggedright

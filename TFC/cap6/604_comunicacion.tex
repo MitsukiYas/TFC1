@@ -116,13 +116,16 @@ La comunicación inalámbrica transfiere periódicamente los parámetros operati
     2 al 3 & Irradiancia Solar & Lectura de radiación en vatios por metro cuadrado & Entero sin signo de 16 bits \\ \hline
     4 al 5 & Temperatura Ambiente & Registro térmico en centésimas de grado & Entero con signo de 16 bits \\ \hline
     6 al 7 & Humedad Relativa & Porcentaje de humedad en centésimas & Entero sin signo de 16 bits \\ \hline
-    8 al 9 & Celeridad del Viento & Magnitud de viento en décimas de metro por segundo & Entero sin signo de 16 bits \\ \hline
+    8 al 9 & Velocidad de Viento & Magnitud de viento en décimas de metro por segundo & Entero sin signo de 16 bits \\ \hline
     10 al 13 & Latitud Geográfica & Coordenada satelital escalada a siete decimales & Entero con signo de 32 bits \\ \hline
     14 al 17 & Longitud Geográfica & Coordenada satelital escalada a siete decimales & Entero con signo de 32 bits \\ \hline
-    18 al 19 & Banderas de Estado & Nivel de batería y alertas de seguridad & Entero sin signo de 16 bits \\ \hline
+    18 & Nivel de Batería & Estado de carga de la batería en porcentaje ($0$ a $100\%$) & Entero sin signo de 8 bits \\ \hline
+    19 & Banderas de Falla & Máscara de bits de fallas y alertas operativas del sistema & Entero sin signo de 8 bits \\ \hline
     20 & Verificación de Carga & Suma de redundancia para la capa de aplicación & Entero sin signo de 8 bits \\ \hline
 \end{xltabular}
 \end{center}
+
+El byte 19 (\textit{Banderas de Falla}) codifica mediante una máscara de ocho bits las condiciones anómalas supervisadas por el sistema: alerta de batería baja por la salida ALCC del LTC2944 por debajo de $21.7\text{ V}$ (bit 0), falla enclavada FLT del controlador de tracción izquierdo (bit 1) y derecho (bit 2), sobrecorriente o bloqueo de rueda en tracción (bit 3), atasco detectado en el mecanismo de elevación (bit 4), sobretemperatura en el chasis o gabinete por encima de $50^\circ\text{C}$ según el termistor NTC (bit 5), error de comunicación con los buses de sensores Modbus RTU o I$^2$C (bit 6) y pérdida de fijación satelital GNSS (bit 7). De este modo, el centro de control identifica cualquier falla sin incrementar la longitud de la trama.
 
 A la tasa en el aire de $2.4\text{ kbps}$, los $168$ bits de la trama de $21\text{ bytes}$ ocupan $70\text{ ms}$, sin contar el preámbulo y el encabezado que añade el módulo, cuya duración el fabricante no indica \citep{ebyte_e220_900t30d}, lo que permite actualizaciones continuas sin saturar el canal de radiofrecuencia.
 
@@ -134,7 +137,7 @@ El dispositivo se comunica con la computadora de a bordo mediante un enlace seri
 Las terminales de la computadora asignadas al receptor se indican en la Tabla \ref{tab:pines_rpi}.
 Se emplea la placa SparkFun GPS-15210, de $40.6 \times 40.6\text{ mm}$, que se alimenta con $3.3\text{ V}$, en este caso desde la línea del LM1084-3.3, y saca a terminales la UART, con una velocidad predeterminada de $9600\text{ baudios}$, y las señales de pulso por segundo, reinicio, arranque seguro e interrupción \citep{sparkfun_sam_m8q}. Su interfaz I$^2$C, con conectores Qwiic y resistencias pull-up de $2.2\text{ k}\Omega$ \citep{sparkfun_sam_m8q}, no se utiliza.
 
-Para evitar los cerca de $30\text{ s}$ que toma la adquisición de efemérides en un arranque en frío al encender el equipo en campo, la placa integra una pequeña batería de litio que se recarga mientras la placa está alimentada y mantiene energizados el reloj de tiempo real y la memoria de respaldo del receptor cuando se interrumpe la alimentación principal. Con ella, el receptor puede realizar un arranque en caliente, de alrededor de $1\text{ s}$, durante unas cuatro horas después del apagado \citep{sparkfun_sam_m8q}.
+Para evitar los cerca de $30\text{ s}$ que toma la adquisición de efemérides en un arranque en frío al encender el equipo en campo, la placa integra una pequeña batería de litio que se recarga mientras la placa está alimentada y mantiene energizados el reloj de tiempo real y la memoria de respaldo del receptor cuando se interrumpe la alimentación principal. Con ella, el receptor puede realizar un arranque en caliente, de alrededor de $1\text{ s}$, durante unas cuatro horas después del apagado \citep{sparkfun_sam_m8q}. La Figura \ref{fig:LoRaGPS} presenta el esquemático de interconexión del transceptor LoRa y del receptor GNSS.
 
 %%%--------------------------------------------------------------------------------------------%%%
 %%%--------------------------------------------------------------------------------------------%%%
@@ -143,12 +146,13 @@ Para evitar los cerca de $30\text{ s}$ que toma la adquisición de efemérides e
 	% Fuerza la alineación izquierda y quita los ":" después del número
 	\captionsetup{justification=raggedright, singlelinecheck=false, labelsep=none}
 	
-	\caption[.]{}
+	\caption[Esquemático de conexión del transceptor LoRa y del receptor GNSS.]{}
 	
-	\textit{.}\par\medskip
+	\textit{Esquemático de conexión del transceptor LoRa y del receptor GNSS.}\par\medskip
 	
 	\centering
-	\includegraphics[width=\textwidth]{Recursos/Imagenes/ImagenesDisenoElectronico/LoRaGPS.png} \par\medskip
+	% PENDIENTE: reemplazar por la captura actualizada (Electronica/TFCControlBoard/modulo_comunicaciones.kicad_sch).
+	\includegraphics[width=0.75\textwidth]{Recursos/Imagenes/Placeholder.png} \par\medskip
 	
 	\raggedright
 	\footnotesize \textit{Nota.} Elaboración propia.

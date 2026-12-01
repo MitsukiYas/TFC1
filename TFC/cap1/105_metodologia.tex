@@ -5,7 +5,7 @@
 
 El desarrollo del sistema mecatrónico se rige rigurosamente por los estándares internacionales de diseño en ingeniería: la directriz \textbf{VDI 2221} \citep{VDI2221_2019}, la metodología de diseño sistemático de \textbf{Pahl \& Beitz} \citep{Pahl2007} y el estándar específico para sistemas mecatrónicos y ciber-físicos \textbf{VDI/VDE 2206} \citep{VDI2206_2021}. 
 
-En la primera etapa (TFC1), se completaron las fases de clarificación de la tarea, análisis de requerimientos y diseño conceptual multidisciplinario, culminando en la selección del concepto de solución óptimo. Para el presente semestre (TFC2), la metodología se enfoca en la ingeniería de detalle, el prototipado virtual y la validación integral del sistema conforme al modelo en ``V'' de la VDI/VDE 2206, estructurándose en las siguientes etapas operativas:
+En la primera etapa (TFC1), se completaron las fases de clarificación de la tarea, análisis de requerimientos y diseño conceptual multidisciplinario, culminando en la selección del concepto de solución óptimo. Para el presente semestre (TFC2), la metodología se enfoca en la ingeniería de detalle, el modelado CAD 3D y la verificación del sistema mediante análisis FEA y simulaciones de control conforme al modelo en ``V'' de la VDI/VDE 2206, estructurándose en las siguientes etapas operativas:
 
 \subsection{Planificación y requerimientos detallado}
 En esta fase inicial se consolida la retroalimentación del anteproyecto de TFC1, se definen con precisión los objetivos específicos de TFC2, la metodología sistemática de trabajo, el índice preliminar unificado del documento y el cronograma de ejecución temporal.
@@ -18,15 +18,15 @@ Constituye el núcleo del desarrollo técnico en todos los dominios de la ingeni
 \begin{itemize} 
     \item \textbf{Dominio mecánico y estructural:} Selección final de materiales, análisis de esfuerzos estáticos y dinámicos, cálculo de transmisiones, diseño CAD 3D.
     \item \textbf{Dominio electrónico y de energía:} Diseño y esquemáticos de circuitos de potencia y control, ruteo de placas PCB, integración y acondicionamiento de los sensores meteorológicos, y dimensionamiento del banco de baterías y gestión energética.
-    \item \textbf{Dominio de control y software embebido:} Programación y estructuración de los algoritmos de navegación, implementación de sensores, y rutinas de evasión de obstáculos y seguridad.
-    \item \textbf{Dominio de comunicaciones y telemetría:} Configuración del protocolo de red inalámbrica, arquitectura cliente-servidor para la transmisión de datos climáticos y diseño de la interfaz gráfica de usuario para monitoreo remoto.
+    \item \textbf{Dominio de control y software embebido:} Diseño de los lazos de control de bajo nivel (tracción, dirección, elevación y orientación), algoritmo de seguimiento de trayectorias basado en \textit{Pure Pursuit} por puntos de referencia (\textit{waypoints}) y rutinas de seguridad.
+    \item \textbf{Dominio de comunicaciones y telemetría:} Diseño del enlace inalámbrico de largo alcance, cálculo del presupuesto de enlace y definición del protocolo y la trama binaria de telemetría para su integración con una estación base externa.
 \end{itemize}
 
-\subsection{Prototipado virtual, simulación y validación integrada}
-Conforme a la directriz VDI/VDE 2206, se implementa un prototipo virtual tridimensional para la verificación del sistema completo. Se realizan simulaciones multicuerpo de la dinámica del vehículo sobre terrenos irregulares y pendientes de hasta 16°, validación en lazo cerrado de los algoritmos de navegación y control de orientación de sensores, y pruebas de concurrencia y latencia en la transmisión de paquetes de telemetría.
+\subsection{Verificación mediante modelado CAD, análisis FEA y simulación}
+Conforme a la directriz VDI/VDE 2206, se verifica el diseño del sistema mediante el modelado CAD 3D de todos los subsistemas, análisis estructurales por elementos finitos (FEA) de los componentes críticos y simulaciones en lazo cerrado de los algoritmos de control de traslación, dirección, elevación y orientación sobre pendientes de hasta 16°.
 
 \subsection{Consolidación documental y evaluación económica}
-Se culmina con la integración total de la documentación técnica: Lista de Materiales (BOM), presupuesto total y análisis de costos de implementación, manuales y plan de mantenimiento preventivo/correctivo.
+Se culmina con la integración total de la documentación técnica del proyecto definitivo: planos mecánicos, esquemáticos electrónicos, Lista de Materiales (BOM) y presupuesto estimado de implementación.
 
 \end{document}
 

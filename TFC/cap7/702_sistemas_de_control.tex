@@ -358,7 +358,7 @@ La Tabla \ref{tab:variables_monitoreo_control} reúne las variables que el robot
         Ángulo de los brazos de elevación & MPU-6050 del brazo & I$^2$C del microcontrolador & Controlar & Altura del plano óptico; límites de $15^\circ$ a $70.31^\circ$; detección de atascos con umbral de $0.5^\circ$. \\ \hline
         Alabeo de la plataforma & MPU-6050 del eje basculante & I$^2$C del microcontrolador & Controlar & Inclinación igual a la de los módulos, con tolerancia de $0.5^\circ$ y banda muerta de $0.1^\circ$. \\ \hline
         Cabeceo de la plataforma & MPU-6050 del eje basculante & I$^2$C del microcontrolador & Monitorear & Verificación de $|p| \leq 1.0^\circ \cdot \tan|\beta|$ para $|\beta| \geq 12^\circ$; registro con cada medición para $|\beta| < 12^\circ$. \\ \hline
-        Tensión y carga de la batería & Monitor LTC2944 & I$^2$C y salida ALCC & Monitorear & Límite de ciclo de trabajo de tracción; límite de velocidad en curva; detención de los actuadores con la alerta de tensión baja de $21.7\text{ V}$ (Sección \ref{subsec:balance_energia}); envío en las banderas de estado. \\ \hline
+        Tensión y carga de la batería & Monitor LTC2944 & I$^2$C y salida ALCC & Monitorear & Límite de ciclo de trabajo de tracción; límite de velocidad en curva; detención de los actuadores con la alerta de tensión baja de $21.7\text{ V}$ (Sección \ref{subsec:balance_energia}); envío en la trama de telemetría (nivel de batería y bandera de falla). \\ \hline
         Temperatura del gabinete y del chasis & Termistor NTC & ADC del microcontrolador & Monitorear & -- \\ \hline
         Parada de emergencia & Pulsador & Sin procesador & -- & Corta la alimentación de todo el sistema (Sección \ref{subsec:parada_emergencia}). \\ \hline
     \end{xltabular}

@@ -5,7 +5,7 @@
 
 \subsection{Descripción general del subsistema}
 
-El subsistema de orientación, mostrado en la Figura \ref{fig:SubsistemaOrientacion}, gira la plataforma que porta el piranómetro alrededor de un eje paralelo a la dirección de avance del robot (giro de alabeo o \textit{roll}). Cuando el robot circula por el pasillo paralelo a las filas de módulos, este giro iguala la inclinación del sensor con la del plano de los módulos fotovoltaicos. Para sistemas de monitoreo Clase A, la norma IEC 61724-1 exige que los sensores de irradiancia alineados con ese plano tengan una tolerancia de $0.5^\circ$ en inclinación y de $1.0^\circ$ en azimut \citep{IEC61724-1_2021}. El subsistema controla la inclinación; el azimut depende del rumbo del robot respecto a la fila de módulos.
+El subsistema de orientación, mostrado en la Figura \ref{fig:SubsistemaOrientacion}, gira la plataforma que porta el piranómetro alrededor de un eje paralelo a la dirección de avance del robot (giro de alabeo o \textit{roll}), lo que inclina la plataforma lateralmente en el plano transversal del vehículo. Cuando el robot circula por el pasillo paralelo a las filas de módulos ---cuyos paneles están inclinados hacia un costado del pasillo---, el giro de alabeo iguala la inclinación del sensor con la del plano de los módulos fotovoltaicos. Para sistemas de monitoreo Clase A, la norma IEC 61724-1 exige que los sensores de irradiancia alineados con ese plano tengan una tolerancia de $0.5^\circ$ en inclinación y de $1.0^\circ$ en azimut \citep{IEC61724-1_2021}. El subsistema controla la inclinación; el azimut depende del rumbo del robot respecto a la fila de módulos.
 
 Un motor a pasos NEMA 17 mueve el eje mediante un tornillo sin fin, fabricado en torno CNC, y una corona, tallada en fresadora universal. La transmisión se autobloquea en reposo, de modo que el peso del sensor y el viento no hacen retroceder el mecanismo. Un sensor inercial MPU-6050, montado en una chapa solidaria al eje, mide el ángulo de alabeo y cierra el lazo de control de posición.
 
@@ -13,16 +13,16 @@ La plataforma no gira en cabeceo (\textit{pitch}) respecto al chasis, así que e
 
 \begin{figure}[H]
 	\captionsetup{justification=raggedright, singlelinecheck=false, labelsep=none}
-	\caption[Vista isométrica y derecha del subsistema de orientación.]{}
-	\textit{Vista isométrica y derecha del subsistema de orientación.} \par\medskip
+	\caption[Vistas isométricas del subsistema de orientación.]{}
+	\textit{Vistas isométricas del subsistema de orientación.} \par\medskip
 
 	\begin{minipage}{0.5\textwidth}
 		\centering
-		\includegraphics[width=\linewidth]{Recursos/Imagenes/ImagenesDisenoMecanico/MECANISMO_ORIENTACION_ISO1.png}
+		\includegraphics[width=\linewidth]{Recursos/Imagenes/ImagenesDisenoMecanico/Mecanismo_Orientacion_1.png}
 	\end{minipage}\hfill
 	\begin{minipage}{0.5\textwidth}
 		\centering
-		\includegraphics[width=\linewidth]{Recursos/Imagenes/ImagenesDisenoMecanico/MECANISMO_ORIENTACION_ISO2.png}
+		\includegraphics[width=\linewidth]{Recursos/Imagenes/ImagenesDisenoMecanico/Mecanismo_Orientacion_2.png}
 	\end{minipage}
 	\par\medskip
 
@@ -87,33 +87,13 @@ El subsistema debe orientar una plataforma que gira alrededor de un eje central 
         \multicolumn{4}{|l|}{\textbf{Actuador}} \\ \hline
         Factor de seguridad de torque & $S$ & $1.30$ & Margen para evitar la pérdida de pasos. \\ \hline
         Ángulo de paso y micropasos & -- & $1.8^\circ$, 1/16 & Configuración del motor y del driver. \\ \hline
-        Corriente configurada & $I_{\text{set}}$ & $1.40\text{ A}$ & Corriente del driver, $70\%$ de la nominal. \\ \hline
+        Corriente de diseño & $I_{\text{set}}$ & $1.40\text{ A}$ & Valor de diseño ($70\%$ de la nominal); el driver del Cap. 6 se ajusta al escalón superior de $1.46\text{ A}$ pico. \\ \hline
 	\end{xltabular}
 \end{center}
 
 La masa de diseño de $0.50\text{ kg}$ es una envolvente conservadora. El piranómetro de referencia, el EKO MS-80, tiene una masa de $0.35\text{ kg}$ ($0.41\text{ kg}$ en la versión MS-80S), un diámetro de $96\text{ mm}$ con la pantalla solar y una altura total de $101\text{ mm}$ \citep{eko_ms80_2023}. La envolvente admite cualquier piranómetro Clase A según ISO 9060 \citep{iso9060_2018} de masa igual o menor a $0.50\text{ kg}$. La plataforma y el sensor son simétricos respecto al plano vertical que contiene el eje, pero ambos quedan por encima de él: el centro de masa del sensor está $54.3\text{ mm}$ sobre el eje y el de la placa con su tornillería, $16.4\text{ mm}$. Por ello, ambos pesos generan momento cuando la plataforma se inclina. Con un ángulo de orientación nulo, el centro de masa del sensor queda prácticamente sobre la vertical del eje (a $0.1\text{ mm}$); aun así, se adopta una excentricidad horizontal de $25\text{ mm}$ para cubrir desbalances del soporte de interfaz, de los conectores y del cableado lateral. Los soportes de la plataforma y la chapa del sensor inercial se imprimen en ABS. Su masa no se cuenta en la altura $z_{\text{plat}}$: como su centro de masa está casi a la altura del eje ($3.6\text{ mm}$ por encima), omitirlos eleva $z_{\text{plat}}$, lo que es conservador para las cargas. La placa y su tornillería suman $0.066\text{ kg}$, de modo que el valor de diseño de $0.25\text{ kg}$ es conservador.
 
 El rango de $\pm 30^\circ$ cubre la inclinación de módulos fijos en el Perú, cuya latitud varía entre $0^\circ$ y $18^\circ$ S. En latitudes bajas, la inclinación óptima de un módulo fijo es cercana a la latitud del sitio \citep{jacobson2018tilt}. Como el robot circula sobre terreno inclinado, la plataforma debe compensar la suma de la inclinación del módulo y la pendiente del terreno; si esta suma supera $30^\circ$, la configuración queda fuera del rango operativo. Los seguidores solares de un eje alcanzan inclinaciones mayores y no se incluyen en el alcance de este subsistema.
-
-\begin{figure}[H]
-	\captionsetup{justification=raggedright, singlelinecheck=false, labelsep=none}
-	\caption[Plataforma basculante del piranómetro (izquierda) y mecanismo de transmisión de potencia al eje basculante (derecha).]{}
-	\textit{Plataforma basculante del piranómetro (izquierda) y mecanismo de transmisión de potencia al eje basculante (derecha).} \par\medskip
-
-	\begin{minipage}{0.5\textwidth}
-		\centering
-		\includegraphics[width=\linewidth]{Recursos/Imagenes/ImagenesDisenoMecanico/SubsistemaOrientacionDisenhoA1.png}
-	\end{minipage}\hfill
-	\begin{minipage}{0.5\textwidth}
-		\centering
-		\includegraphics[width=\linewidth]{Recursos/Imagenes/ImagenesDisenoMecanico/SubsistemaOrientacionDisenhoA2.png}
-	\end{minipage}
-	\par\medskip
-
-	\raggedright
-	\footnotesize \textit{Nota.} Derecha, flechas rojas representan la transmisión de potencia desde el motor hacia el eje.
-	\label{fig:SubsistemaOrientacionDisenhoA}
-\end{figure}
 
 \subsection{Planteamiento cinemático y estático}
 
@@ -243,7 +223,7 @@ La distancia entre centros del ensamble es de $21.08\text{ mm}$, $0.17\text{ mm}
 
 \subsubsection{Eje basculante}
 
-La Figura \ref{fig:SubsistemaOrientacionDisenhoA} muestra la disposición del eje. De izquierda a derecha se encuentran el rodamiento izquierdo, los dos soportes de la plataforma ubicados junto a cada rodamiento, el rodamiento derecho y, en voladizo fuera de los rodamientos, la corona y la chapa del sensor inercial. Los dos rodamientos están separados $111\text{ mm}$; cada soporte de la plataforma está a $13\text{ mm}$ de su rodamiento, el plano medio de la corona a $35.5\text{ mm}$ por fuera del rodamiento derecho y la chapa del sensor inercial a $54.6\text{ mm}$.
+En el eje basculante se disponen, de izquierda a derecha, el rodamiento izquierdo, los dos soportes de la plataforma ubicados junto a cada rodamiento, el rodamiento derecho y, en voladizo fuera de los rodamientos, la corona y la chapa del sensor inercial. Los dos rodamientos están separados $111\text{ mm}$; cada soporte de la plataforma está a $13\text{ mm}$ de su rodamiento, el plano medio de la corona a $35.5\text{ mm}$ por fuera del rodamiento derecho y la chapa del sensor inercial a $54.6\text{ mm}$.
 
 El eje se modela como una viga simplemente apoyada en los rodamientos, con un voladizo a la derecha. Las cargas son:
 \begin{itemize}

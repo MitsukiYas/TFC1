@@ -7,7 +7,7 @@ primer píxel no blanco, de modo que la punta queda sobre fondo blanco.
 import math, sys
 from PIL import Image, ImageDraw, ImageFont
 
-SRC = r"C:\Users\Mitsuki\Documents\TESIS\ImagenesPresentacion\ENSAMBLE COMPLETO.png"
+SRC = r"C:\Users\Mitsuki\Documents\TESIS\Recursos\Imagenes\ImagenesDisenoMecanico\Ensamble_Completo.png"
 OUT = sys.argv[1]
 S = 2            # supersampling
 GAP = 4          # separación punta-pieza [px, sin escalar]

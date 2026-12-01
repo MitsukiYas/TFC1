@@ -80,14 +80,14 @@ La computadora recibe los $5.0\text{ V}$ por las terminales 2 y 4 de su conector
     \end{xltabular}
 \end{center}
 
-\subsection{Análisis y selección del microcontrolador determinista en tiempo real}
+\subsection{Análisis y selección del microcontrolador en tiempo real}
 
 Para el monitoreo en tiempo real, el circuito requiere integrar la generación de señales de conmutación rápida para los controladores de potencia, la lectura por interrupciones del transductor de posición de las ruedas, la decodificación de sensores inerciales y la recepción de señales de seguridad. Con base en estos factores, se analizan tres alternativas de microcontroladores bajo las condiciones de trabajo del robot, cuyos parámetros se sintetizan en la Tabla \ref{tab:comp_mcu}.
 
 \begin{center}
     \footnotesize
     \begin{xltabular}{\textwidth}{|p{3.5cm}|>{\centering\arraybackslash}p{2.5cm}|>{\centering\arraybackslash}p{2.5cm}|>{\centering\arraybackslash}X|}
-        \caption{Tabla comparativa de microcontroladores evaluados para el control determinista de bajo nivel\label{tab:comp_mcu}} \\
+        \caption{Tabla comparativa de microcontroladores evaluados para el control de bajo nivel\label{tab:comp_mcu}} \\
         \hline
         \rowcolor[HTML]{D9E1F2} 
         \textbf{Parámetro Técnico} & \textbf{Opción A (Arduino Mega 2560)} & \textbf{Opción B (STM32F411)} & \textbf{Opción C (ESP32-WROOM)} \\ \hline
@@ -164,7 +164,7 @@ La salida ALCC del monitor de batería se conecta a la línea de $5.0\text{ V}$ 
 
 \subsection{Arquitectura de interconexión serial}\label{subsec:interconexion_serial}
 
-El canal de comunicación bidireccional entre la computadora monoplaca y el microcontrolador determinista se implementa a través de un enlace de bus USB. Esta topología aprovecha el convertidor integrado en la placa del microcontrolador, el cual se reconoce en el sistema operativo Linux como un puerto de comunicaciones.
+El canal de comunicación bidireccional entre la computadora monoplaca y el microcontrolador se implementa a través de un enlace de bus USB. Esta topología aprovecha el convertidor integrado en la placa del microcontrolador, el cual se reconoce en el sistema operativo Linux como un puerto de comunicaciones.
 
 Esta configuración ofrece ventajas sustanciales respecto a un cableado directo entre pines de propósito general (GPIO). En primer lugar, el controlador del bus resuelve internamente el acoplamiento de niveles lógicos entre el dominio de $3.3\text{ V}$ del procesador principal y el dominio de $5.0\text{ V}$ del microcontrolador, eliminando la necesidad de incorporar circuitos adaptadores con transistores discretos. En segundo lugar, el uso de cables blindados con malla metálica trenzada protege la integridad de las señales frente a las interferencias electromagnéticas generadas por la conmutación de los controladores de potencia.
 

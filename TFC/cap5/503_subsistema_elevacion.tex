@@ -9,16 +9,16 @@ El subsistema de elevación, mostrado en la Figura \ref{fig:SubsistemaPosicionam
 
 \begin{figure}[H]
 	\captionsetup{justification=raggedright, singlelinecheck=false, labelsep=none}
-	\caption[Vista isométrica y derecha del subsistema de elevación.]{}
-	\textit{Vista isométrica y derecha del subsistema de elevación.} \par\medskip
+	\caption[Vistas isométricas del subsistema de elevación.]{}
+	\textit{Vistas isométricas del subsistema de elevación.} \par\medskip
 
 	\begin{minipage}{0.5\textwidth}
 		\centering
-		\includegraphics[width=\linewidth]{Recursos/Imagenes/ImagenesDisenoMecanico/MECANISMO_ELEVACION_ISO1.png}
+		\includegraphics[width=\linewidth]{Recursos/Imagenes/ImagenesDisenoMecanico/Mecanismo_Elevacion_1.png}
 	\end{minipage}\hfill
 	\begin{minipage}{0.5\textwidth}
 		\centering
-		\includegraphics[width=\linewidth]{Recursos/Imagenes/ImagenesDisenoMecanico/MECANISMO_ELEVACION_ISO2.png}
+		\includegraphics[width=\linewidth]{Recursos/Imagenes/ImagenesDisenoMecanico/Mecanismo_Elevacion_2.png}
 	\end{minipage}
 	\par\medskip
 
@@ -26,8 +26,6 @@ El subsistema de elevación, mostrado en la Figura \ref{fig:SubsistemaPosicionam
 	\footnotesize \textit{Nota.} Elaboración propia.
 	\label{fig:SubsistemaPosicionamiento}
 \end{figure}
-% PENDIENTE: regenerar las figuras con L = 600 mm, A = 150 mm, w = 212 mm, el acoplador en U,
-% los resortes, el motorreductor NMRVS40 + NEMA 34 y la estructura de la base definitiva.
 
 El mecanismo está formado por cuatro brazos de tubo rectangular de aluminio 6061-T6 de $31.75 \times 25.40 \times 2.0\text{ mm}$, dispuestos en dos pares, uno a cada lado del plano medio. La distancia entre los pivotes de cada brazo es $L = 600\text{ mm}$ y la separación entre los dos pivotes de cada extremo es $A = 150\text{ mm}$. En la base, los pivotes se apoyan en una estructura de perfiles de aluminio 2020 unida al chasis. En el extremo superior, el acoplador es una sola pieza de chapa de aluminio 5052-H32 doblada en forma de U invertida: su alma sostiene la viga 2040 del subsistema de orientación y sus alas alojan los pivotes superiores. El ángulo de los brazos respecto a la horizontal varía entre $15^\circ$ y $70.3^\circ$. Este último valor deja una holgura de $7.47^\circ$ antes del ángulo en que los brazos superior e inferior entran en contacto ($77.78^\circ$).
 
@@ -269,7 +267,7 @@ La inercia respecto al pivote actuado incluye la masa que se traslada con el aco
 El reductor de tornillo sin fin no puede ser accionado desde la salida en reposo, por lo que el motor siempre debe impulsar la carga, incluso cuando la gravedad o el viento actúan a favor del giro. Por ello, el torque en el eje de salida se calcula sumando los módulos de todos los términos, y se toma la pendiente más desfavorable en cada ángulo:
 
 \begin{equation}\label{eq:Tout_elev}
-    T_{\text{out}}(t) = \max_{\varphi}\left|M_g\!\left(\theta(t), \varphi\right) - M_s\!\left(\theta(t)\right)\right| + \left|M_v\!\left(\theta(t)\right)\right| + T_{\text{rod}} + J\left|\ddot{\theta}(t)\right|
+    T_{\text{out}}(t) = \max_{\varphi}\,\lvert M_g(\theta(t), \varphi) - M_s(\theta(t))\rvert + \lvert M_v(\theta(t))\rvert + T_{\text{rod}} + J\,\lvert\ddot{\theta}(t)\rvert
 \end{equation}
 
 El término inercial es de apenas $J\ddot{\theta} = 0.0545\text{ N}\cdot\text{m}$, por lo que el torque está dominado por las cargas estáticas. Con los resortes, el torque máximo en el eje de salida es de $18.75\text{ N}\cdot\text{m}$, en $\theta = 56.7^\circ$; sin ellos sería de $23.77\text{ N}\cdot\text{m}$, de modo que la compensación reduce el torque de diseño en un $21\%$. Su variación a lo largo del barrido se analiza en la Sección \ref{subsubsec:torque_tray_elev}. Este torque se reparte entre los dos brazos inferiores a través del marco rígido que forman el travesaño y las cartelas; el motorreductor entrega el total al brazo accionado.
@@ -284,22 +282,8 @@ Los elementos de acero se verifican con los criterios de \citet{Shigley11th}: el
 
 \subsubsection{Acoplador en U}\label{subsubsec:acoplador_elev}
 
-El acoplador es una sola pieza de chapa de aluminio 5052-H32 de $3\text{ mm}$, cortada por láser y doblada en prensa plegadora en forma de U invertida (Figura \ref{fig:AcopladorU}). El alma, de $212 \times 34\text{ mm}$ interiores, sostiene la viga 2040 del subsistema de orientación, y las dos alas, de $34\text{ mm}$ de ancho y $213\text{ mm}$ de largo desde la cara superior del alma, alojan los pasadores de los pivotes superiores. El pivote superior está a $43\text{ mm}$ de la cara superior del alma, el inferior a $A = 150\text{ mm}$ por debajo de él, y bajo el pivote inferior quedan $20\text{ mm}$ de material. La masa de la pieza es de $0.174\text{ kg}$.
-
-\begin{figure}[H]
-	\captionsetup{justification=raggedright, singlelinecheck=false, labelsep=none}
-	\caption[Acoplador en U del subsistema de elevación.]{}
-	\textit{Acoplador en U del subsistema de elevación.} \par\medskip
-
-	\centering
-	% PENDIENTE: generar la figura del acoplador (plano o vista del ensamble).
-	\includegraphics[width=0.7\linewidth]{Recursos/Imagenes/Placeholder.png}
-	\par\medskip
-
-	\raggedright
-	\footnotesize \textit{Nota.} Elaboración propia.
-	\label{fig:AcopladorU}
-\end{figure}
+El acoplador es una sola pieza de chapa de aluminio 5052-H32 de $3\text{ mm}$, cortada por láser y doblada en prensa plegadora en forma de U invertida. El alma, de $212 \times 34\text{ mm}$ interiores, sostiene la viga 2040 del subsistema de orientación, y las dos alas, de $34\text{ mm}$ de ancho y $213\text{ mm}$ de largo desde la cara superior del alma, alojan los pasadores de los pivotes superiores. El pivote superior está a $43\text{ mm}$ de la cara superior del alma, el inferior a $A = 150\text{ mm}$ por debajo de él, y bajo el pivote inferior quedan $20\text{ mm}$ de material. La masa de la pieza es de $0.174\text{ kg}$.
+% PENDIENTE: referenciar el plano del acoplador en U en el anexo de planos mecánicos.
 
 El ancho $w$ entre las caras interiores de las alas es igual a la separación entre los brazos de la base, porque los dos pares de brazos son paralelos. Tres condiciones lo limitan: el apoyo de la viga 2040 sobre el alma exige al menos $66.6\text{ mm}$; la distancia entre los agujeros de la viga y el inicio del doblez, al menos $64.1\text{ mm}$; y el apilamiento de piezas en el nodo inferior, al menos:
 
@@ -315,22 +299,8 @@ La flexión del alma bajo la carga de la viga gobierna el diseño del acoplador:
 
 \subsubsection{Pasadores y chumaceras de los nodos}\label{subsubsec:nodos_elev}
 
-Cada nodo del acoplador lleva un solo pasador de $\varnothing 8 \times 242\text{ mm}$ de acero AISI 4140 bonificado, que atraviesa las dos alas (Figura \ref{fig:PasadorElev}). Su largo es la distancia de $218\text{ mm}$ entre las caras exteriores de las alas más $12\text{ mm}$ de rosca para cada perilla. Cada extremo tiene $20\text{ mm}$ de rosca M8, que alojan la perilla, el ala y la tuerca; los $202\text{ mm}$ centrales están rectificados a $\varnothing 8\text{ h6}$. Desde cada ala hacia el centro, el apilamiento es: tuerca, arandela DIN 125 A 8.4, tubo del brazo y chumacera KFL08. La perilla y la tuerca aprietan el ala entre ambas, de modo que el pasador queda fijo al acoplador y cada brazo gira sobre él a través de su chumacera. Los prisioneros del anillo interior de cada KFL08 se aprietan sobre un plano fresado en el pasador.
-
-\begin{figure}[H]
-	\captionsetup{justification=raggedright, singlelinecheck=false, labelsep=none}
-	\caption[Pasador de un nodo del acoplador.]{}
-	\textit{Pasador de un nodo del acoplador y piezas montadas sobre él.} \par\medskip
-
-	\centering
-	% PENDIENTE: generar la figura del pasador (vista longitudinal con rosca, zona rectificada y planos).
-	\includegraphics[width=0.85\linewidth]{Recursos/Imagenes/Placeholder.png}
-	\par\medskip
-
-	\raggedright
-	\footnotesize \textit{Nota.} Elaboración propia.
-	\label{fig:PasadorElev}
-\end{figure}
+Cada nodo del acoplador lleva un solo pasador de $\varnothing 8 \times 242\text{ mm}$ de acero AISI 4140 bonificado, que atraviesa las dos alas. Su largo es la distancia de $218\text{ mm}$ entre las caras exteriores de las alas más $12\text{ mm}$ de rosca para cada perilla. Cada extremo tiene $20\text{ mm}$ de rosca M8, que alojan la perilla, el ala y la tuerca; los $202\text{ mm}$ centrales están rectificados a $\varnothing 8\text{ h6}$. Desde cada ala hacia el centro, el apilamiento es: tuerca, arandela DIN 125 A 8.4, tubo del brazo y chumacera KFL08. La perilla y la tuerca aprietan el ala entre ambas, de modo que el pasador queda fijo al acoplador y cada brazo gira sobre él a través de su chumacera. Los prisioneros del anillo interior de cada KFL08 se aprietan sobre un plano fresado en el pasador.
+% PENDIENTE: referenciar el plano del pasador de los nodos en el anexo de planos mecánicos.
 
 Como la tuerca se monta desde el extremo del pasador, la rosca pasa también por el agujero del ala, y el agujero de $\varnothing 8\text{ H7}$ apoya sobre las crestas de la rosca y no sobre la zona rectificada. Se aceptó esta solución por su simplicidad, con dos consecuencias. La primera es que el juego entre las crestas de la rosca y el agujero anula el ajuste H7; la posición del pasador la fija en la práctica el apriete entre la perilla y la tuerca. La segunda es que la flexión del pasador junto al ala se verifica en la sección roscada, con el diámetro equivalente al área resistente, $d_s = d - 0.9382\,p = 6.83\text{ mm}$ \citep{iso3506_1_2020}.
 
@@ -398,7 +368,7 @@ El brazo más cargado es el inferior accionado, con un momento máximo de $20.42
 
 \subsubsection{Unión entre el reductor y el brazo accionado}\label{subsubsec:eje_salida_elev}
 
-El reductor tiene un eje de salida hueco de $\varnothing 18\text{ mm}$ y $78\text{ mm}$ de largo, con chavetero de $6\text{ mm}$ \citep{stepperonline_nmrvs40}. La brida comercial que se atornilla al brazo tiene un agujero de $\varnothing 14\text{ mm}$; una brida para $\varnothing 18\text{ mm}$ tendría su círculo de tornillos fuera de la cara de $31.75\text{ mm}$ del tubo. Por ello, la unión se resuelve con un eje escalonado de AISI 4140 bonificado (Figura \ref{fig:EjeSalida}), formado por:
+El reductor tiene un eje de salida hueco de $\varnothing 18\text{ mm}$ y $78\text{ mm}$ de largo, con chavetero de $6\text{ mm}$ \citep{stepperonline_nmrvs40}. La brida comercial que se atornilla al brazo tiene un agujero de $\varnothing 14\text{ mm}$; una brida para $\varnothing 18\text{ mm}$ tendría su círculo de tornillos fuera de la cara de $31.75\text{ mm}$ del tubo. Por ello, la unión se resuelve con un eje escalonado de AISI 4140 bonificado, formado por:
 \begin{itemize}
     \item un tramo de $\varnothing 18\text{ h6} \times 81\text{ mm}$ dentro del eje hueco, con chaveta DIN 6885-1 A $6 \times 6 \times 40$, retenido en el extremo opuesto con un anillo DIN 471 de $18\text{ mm}$;
     \item un collarín de $\varnothing 22 \times 2\text{ mm}$ que se apoya en el extremo del eje hueco, de $\varnothing 31\text{ mm}$;
@@ -406,21 +376,7 @@ El reductor tiene un eje de salida hueco de $\varnothing 18\text{ mm}$ y $78\tex
 \end{itemize}
 
 La brida es de acero AISI 303, con cubo de $\varnothing 24\text{ mm}$, $25\text{ mm}$ de largo total, ala de $\varnothing 36 \times 3\text{ mm}$ y cuatro agujeros de $\varnothing 3.5\text{ mm}$ en un círculo de $\varnothing 30\text{ mm}$. Se fija a la cara exterior del brazo con cuatro tornillos M3 A2-70, girados $45^\circ$ respecto al eje del tubo para que quepan en la cara, y con tuercas en la cara interior de la pared, a las que se accede por el extremo abierto del tubo.
-
-\begin{figure}[H]
-	\captionsetup{justification=raggedright, singlelinecheck=false, labelsep=none}
-	\caption[Eje escalonado de salida del reductor.]{}
-	\textit{Eje escalonado de salida del reductor y su unión con la brida y el brazo.} \par\medskip
-
-	\centering
-	% PENDIENTE: generar la figura del eje escalonado (corte del ensamble).
-	\includegraphics[width=0.85\linewidth]{Recursos/Imagenes/Placeholder.png}
-	\par\medskip
-
-	\raggedright
-	\footnotesize \textit{Nota.} Elaboración propia.
-	\label{fig:EjeSalida}
-\end{figure}
+% PENDIENTE: referenciar el plano del eje escalonado de salida del reductor en el anexo de planos mecánicos.
 
 Para la unión se consideran dos casos de torsión: la operación, con $T_{\text{op}} = S\,T_{\text{out}} = 24.37\text{ N}\cdot\text{m}$, y una sobrecarga igual al torque máximo permisible del reductor, $T_{\text{red}} = 38\text{ N}\cdot\text{m}$, de modo que la unión no sea más débil que el reductor. Como carga radial se toma, de forma conservadora, toda la reacción del pivote inferior de la base ($240.1\text{ N}$, Sección \ref{subsubsec:reacciones_elev}) aplicada en la cara de la brida apoyada en el tubo. Su brazo de palanca es de $27.0\text{ mm}$ hasta el hombro del tramo de $\varnothing 14\text{ mm}$ y de $29.0\text{ mm}$ hasta el extremo del eje hueco.
 
