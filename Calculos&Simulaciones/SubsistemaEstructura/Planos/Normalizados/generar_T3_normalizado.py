@@ -42,6 +42,11 @@ sh.hdim(m(0, 0)[0], m(16, 0)[0], m(0, 28)[1], m(16, 12.5)[1], MY + S * 28 + 18, 
 # diametros
 sh.vdim(m(0, -28)[1], m(0, 28)[1], m(0, 0)[0], m(0, 0)[0], MX - 12, "Ø56")
 sh.vdim(m(16, -12.5)[1], m(16, 12.5)[1], m(16, 0)[0], m(16, 0)[0], m(16, 0)[0] + 12, "Ø25 g6")
+# coaxialidad del centrador respecto del agujero (referencia A): marco alineado con la linea de cota (clase 5)
+xg = m(16, 0)[0] + 12
+yf = m(0, -12.5)[1] - 12
+sh.line([(xg, m(0, -12.5)[1]), (xg, yf)], THIN)
+sh.frame_gdt(xg - 14, yf - 7, ["◎", "Ø0,02", "A"])
 sh.ra(m(7.2, 12.5)[0], m(7.2, 12.5)[1], "Ra 3,2", bar=9)
 
 # ---------------------------------------------------------------- vista desde la izquierda
@@ -67,11 +72,19 @@ sh.section_arrows(e(0, -29), (0, -1), (-1, 0), "A")
 # chavetero de cubo: b = 4 JS9 y d + t2 = 13,8 (+0,1 / 0)
 sh.hdim(e(-2, 0)[0], e(2, 0)[0], e(-2, RK)[1], e(2, RK)[1], e(0, RK)[1] + 10, "4 JS9", inside=False,
         tx=e(0, 0)[0] - 13)
-sh.vdim(e(0, -6)[1], e(0, RK)[1], e(0, -6)[0], e(2, RK)[0], EX + S * 6 + 10,
-        r"$13{,}8^{+0{,}1}_{\,0}$")
-p = e(6 * math.cos(math.radians(225)), 6 * math.sin(math.radians(225)))
-sh.leader(p, (EX - 24, EY - 38), "Ø12 H7", shelf=42)
-sh.ra(EX - 42.5, EY - 38, "Ra 1,6", h=2.5)
+sh.vdim(e(0, -6)[1], e(0, RK)[1], e(0, -6)[0], e(2, RK)[0], EX + 32,
+        r"$13{,}8^{+0{,}1}_{\,0}$", ty=EY + 10)
+# Ø12 H7 con linea de cota diametral; la referencia A reemplaza una flecha, alineada con la cota (clase 5)
+ga = math.radians(-20)                                             # direccion libre de otras cotas
+p225 = e(-6 * math.cos(ga), -6 * math.sin(ga))
+p45 = e(6 * math.cos(ga), 6 * math.sin(ga))
+knee = (EX - 40 * math.cos(ga), EY - 40 * math.sin(ga))
+sh.line([p45, knee], THIN)
+sh.arrow(p225, (-math.cos(ga), -math.sin(ga)))
+sh.line([knee, (knee[0] - 42, knee[1])], THIN)
+sh.text(knee[0] - 41.5, knee[1] + 0.8, "Ø12 H7", 3.5, ha="left")
+sh.ra(knee[0] - 18.5, knee[1], "Ra 1,6", h=2.5)
+sh.datum(p45, (math.cos(ga), math.sin(ga)), "A")
 a = math.radians(35)
 sh.leader(e(20 * math.cos(a), 20 * math.sin(a)), (372, 250), "Ø40", ha="left", shelf=14)
 c = e(0, -20)
@@ -88,7 +101,7 @@ sh.notes([
     "4. Chavetero de cubo DIN 6885-1, chaveta A 4 × 4 × 16: t2 = 1,8 (+0,1);",
     "    4 JS9 = ±0,015; radio de fondo r2 = 0,08–0,16; pasante.",
     "5. Ø4,5 (4×) pasantes a 90°: tornillos M4 al núcleo de la rueda.",
-    "6. Aristas sin cota: matar filo 0,3 × 45°.",
+    "6. Chaflanes no indicados: 0,3 × 45°.",
 ], y=72)
 sh.title_block("BRIDA DE ARRASTRE TRASERA", "Al 6061-T6", "T3", "2:1", "Ra 6,3")
 sh.save(Path(__file__).resolve().parent / "T3_brida_arrastre_A3")

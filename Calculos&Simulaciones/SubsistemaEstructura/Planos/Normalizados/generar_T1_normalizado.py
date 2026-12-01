@@ -46,24 +46,36 @@ sh.hdim(m(102, 0)[0], m(112, 0)[0], m(102, 61)[1], m(112, 61)[1], m(0, 61)[1] + 
         tx=m(102, 0)[0] - 6)
 sh.hdim(m(138, 0)[0], m(148, 0)[0], m(138, 61)[1], m(148, 61)[1], m(0, 61)[1] + 3, "10", inside=False,
         tx=m(148, 0)[0] + 6)
-sh.hdim(m(112, 0)[0], m(138, 0)[0], m(0, 6)[1], m(0, 6)[1], m(0, 14)[1], "(26)")
-sh.vdim(m(0, -6)[1], m(0, 61)[1], m(148, -6)[0], m(148, 61)[0], m(148, 0)[0] + 18, "67")
-sh.vdim(m(0, 0)[1], m(0, 41)[1], m(102, 0)[0], m(152, 0)[0], m(148, 0)[0] + 9, "41")
+sh.hdim(m(112, 0)[0], m(138, 0)[0], m(112, 61)[1], m(138, 61)[1], m(0, 61)[1] + 3, "(26)")  # cota auxiliar (clase 3)
+sh.vdim(m(0, -6)[1], m(0, 61)[1], m(148, -6)[0], m(148, 61)[0], m(148, 0)[0] + 30, "67")
+sh.vdim(m(0, 0)[1], m(0, 41)[1], m(102, 0)[0], m(152, 0)[0], m(148, 0)[0] + 21, "41")
 sh.vdim(m(0, -6)[1], m(0, 0)[1], m(0, -6)[0], m(0, 0)[0], m(0, 0)[0] - 8, "6", inside=False)
-sh.vdim(m(0, 0)[1], m(0, 6)[1], m(112, 0)[0] + 2, m(112, 6)[0], m(125, 0)[0], "6*", inside=False,
-        ty=m(0, -13)[1])
+# profundidad de la U (fija el piso a 6 sobre la placa) dentro de la luz, sin cruzar el achurado
+sh.vdim(m(0, 6)[1], m(0, 61)[1], m(120, 0)[0], m(138, 0)[0], m(120, 0)[0], "55*")
 sh.hdim(m(0, 0)[0], m(10, 0)[0], m(0, -6)[1], m(10, -9)[1], m(0, -6)[1] - 9, "10")
 sh.hdim(m(10, 0)[0], m(70, 0)[0], m(10, -9)[1], m(70, -9)[1], m(0, -6)[1] - 9, "2×30 (=60)")
-# Ø28 H7 (2×) acotado en la luz de la U
-xd = m(126, 0)[0]
+# Ø28 H7 de cada pared, acotado fuera de la pieza (clase 3) para poder referir la coaxialidad (clase 5):
+# pared exterior (rodamiento fijo) = referencia A, alineada con la linea de cota (eje como referencia);
+# pared interior: ◎ Ø0,02 respecto de A, marco unido a la prolongacion de su linea de cota.
+xo = m(156, 0)[0]
 for z in (27.0, 55.0):
-    sh.line([(m(112, 0)[0] + 1, m(0, z)[1]), (xd + 2, m(0, z)[1])], THIN)
-sh.line([(xd, m(0, 27)[1]), (xd, m(0, 55)[1])], THIN)
-sh.arrow((xd, m(0, 27)[1]), (0, -1))
-sh.arrow((xd, m(0, 55)[1]), (0, 1))
-sh.text(xd - 0.8, m(0, 33)[1], "Ø28 H7 (2×)", rot=90, ha="right", va="center")
-sh.circle(m(146, 41), 2 * 17, THIN)
-sh.text(m(146, 0)[0] - 16, m(0, 41)[1] + 16, "B", 5, ha="right")
+    sh.line([(m(148, 0)[0] + 1, m(0, z)[1]), (xo + 2, m(0, z)[1])], THIN)
+sh.line([(xo, m(0, 27)[1]), (xo, m(0, 55)[1])], THIN)
+sh.arrow((xo, m(0, 55)[1]), (0, 1))
+sh.text(xo - 0.8, m(0, 41)[1], "Ø28 H7", rot=90, ha="right", va="center")
+sh.datum((xo, m(0, 27)[1]), (0, -1), "A")
+xi = m(95, 0)[0]
+for z in (27.0, 55.0):
+    sh.line([(m(102, 0)[0] - 1, m(0, z)[1]), (xi - 2, m(0, z)[1])], THIN)
+sh.line([(xi, m(0, 27)[1]), (xi, m(0, 55)[1])], THIN)
+sh.arrow((xi, m(0, 27)[1]), (0, -1))
+sh.arrow((xi, m(0, 55)[1]), (0, 1))
+sh.text(xi - 0.8, m(0, 41)[1], "Ø28 H7", rot=90, ha="right", va="center")
+fy = m(0, 8)[1]
+sh.line([(xi, m(0, 27)[1]), (xi, fy + 7)], THIN)
+sh.frame_gdt(xi + 4 - 27.85, fy, ["◎", "Ø0,02", "A"])
+sh.circle(m(143, 58), 2 * 8, THIN)
+sh.text(m(134, 0)[0], m(0, 47)[1], "B", 5, ha="right")
 
 # ---------------------------------------------------------------- vista superior (debajo del corte)
 TY = 100.0
@@ -75,7 +87,10 @@ for h in HOLES:
     sh.circle(t(h, 20), 5.5)
     sh.centerline(t(h, 15), t(h, 25))
 sh.centerline(t(-3, 20), t(151, 20))
-sh.vdim(t(0, 0)[1], t(0, 40)[1], t(148, 0)[0], t(148, 40)[0], t(148, 0)[0] + 9, "40")
+sh.vdim(t(0, 0)[1], t(0, 40)[1], t(148, 0)[0], t(148, 40)[0], t(148, 0)[0] + 28, "40")
+# plano de corte A-A (plano medio x = 20): extremos 04.2, flechas hacia el observador de la vista frontal (clase 2)
+sh.section_arrows(t(-4, 20), (-1, 0), (0, 1), "A")
+sh.section_arrows(t(152, 20), (1, 0), (0, 1), "A")
 pq = t(HOLES[0] + 2.75 * 0.7, 20 - 2.75 * 0.7)
 sh.leader(pq, (MX - 4, TY - 14), "Ø5,5 (3×)", shelf=26)
 
@@ -92,7 +107,6 @@ sh.text(d(143, 0)[0], d(0, 62.5)[1] + 15, "B (5:1)", 5)
 sh.hdim(d(138, 0)[0], d(146, 0)[0], d(138, 62.5)[1], d(146, 55)[1], d(0, 62.5)[1] + 6, "8*")
 sh.hdim(d(146, 0)[0], d(148, 0)[0], d(146, 55)[1], d(148, 62.5)[1], d(0, 62.5)[1] + 6, "2*", inside=False,
         tx=d(148, 0)[0] + 7)
-sh.half_vdim(d(141, 0)[0], d(0, 55)[1], d(0, 41)[1], "Ø28 H7", ty=d(0, 48)[1])
 sh.half_vdim(d(147, 0)[0], d(0, 53.5)[1], d(0, 41)[1], "Ø25", ty=d(0, 47)[1])
 pr_ = d(143.5, 55)
 knee = (pr_[0] - 18, pr_[1] - 30)
@@ -105,11 +119,11 @@ sh.draft_mark()
 sh.notes([
     "NOTAS:",
     "1. Pieza mecanizada en una sola pieza de Al 6061-T6. Cantidad: 2.",
-    "2. ISO 2768-mK; Ø28 H7 = +0,021 / 0; mecanizar ambos Ø28 H7 en una sujeción.",
+    "2. ISO 2768-mK; Ø28 H7 = +0,021 / 0. Mecanizar ambos Ø28 H7 en una sola sujeción.",
     "3. Pared exterior: rodamiento fijo (SKF 6001-2RS); pared interior: libre.",
     "4. * Medida de referencia, no figura en el plano original; confirmar.",
     "5. PENDIENTE: el anillo DIN 472-28 no cabe (pared 10 = asiento 8 + hombro 2).",
-    "6. Aristas sin cota: matar filo 0,3 × 45°.",
+    "6. Chaflanes no indicados: 0,3 × 45°.",
 ], y=72)
 sh.title_block("SOPORTE MONOLÍTICO TRASERO", "Al 6061-T6", "T1", "1:1", "Ra 6,3")
 sh.save(Path(__file__).resolve().parent / "T1_soporte_rodamientos_A3")

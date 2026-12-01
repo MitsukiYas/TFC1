@@ -309,7 +309,7 @@ notas = [
     "NOTAS:",
     "1. Pieza mecanizada (fresado CNC) en placa de Al 6061-T6 de 4 mm.",
     "2. Tolerancias generales ISO 2768-mK, salvo indicación.",
-    "3. Aristas vivas sin cota: matar filo 0,3 × 45°.",
+    "3. Chaflanes no indicados: 0,3 × 45°.",
     "4. Ø4,5 (4×) pasantes: tornillos M4 de la brida del motorreductor.",
     "5. Ø5,5 (3×) pasantes: M5 ISO 4762 con tuerca en T al larguero.",
     "6. F1-D: pieza simétrica de F1-I respecto al plano YZ.",

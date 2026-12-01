@@ -35,7 +35,7 @@ for num, L, nombre, uso in (("T4", 26.0, "CASQUILLO INTERIOR DEL SEMIEJE",
         "1. Casquillo torneado en tubo de acero o de Al 6061-T6. Cantidad: 2.",
         "2. Tolerancias generales ISO 2768-mK, salvo indicación.",
         f"3. Montaje: {uso}.",
-        "4. Aristas sin cota: matar filo 0,3 × 45°.",
+        "4. Chaflanes no indicados: 0,3 × 45°.",
     ], y=72)
     sh.title_block(nombre, "VER NOTA 1", num, "5:1", "Ra 3,2", excepciones=False)
     sh.save(Path(__file__).resolve().parent / f"{num}_casquillo_{int(L)}_A3")

@@ -106,7 +106,7 @@ sh.text(c(17.45, 0)[0], c(0, 6)[1] + 26, "C (10:1)", 5)
 sh.hdim(c(16.9, 0)[0], c(18, 0)[0], c(16.9, 6)[1], c(18, 6)[1], c(0, 6)[1] + 10, "1,1*", inside=False,
         tx=c(16.9, 0)[0] - 14)
 sh.vdim(c(0, 5.75)[1], c(0, 6)[1], c(18, 5.75)[0], c(20.5, 6)[0], c(20.5, 0)[0] + 10, "0,25*", inside=False)
-sh.text(c(17.45, 0)[0], c(0, 2.6)[1], "Ø11,5* (fondo)", 3.0)
+sh.leader(c(17.45, 5.75), (c(21.5, 0)[0], c(0, 3.2)[1]), "Ø11,5* (fondo)", ha="left")
 
 sh.draft_mark()
 sh.notes([
@@ -116,7 +116,7 @@ sh.notes([
     "3. Chavetero DIN 6885-1 para chaveta A 4 × 4 × 16: t1 = 2,5 (+0,1), long. 16 (+0,2).",
     "4. Ranura para anillo DIN 471-12 (valores * de la norma: verificar).",
     "5. * Medida de referencia, no figura en el plano original; confirmar.",
-    "6. Aristas sin cota: matar filo 0,3 × 45°.",
+    "6. Chaflanes no indicados: 0,3 × 45°.",
 ], y=72)
 sh.title_block("SEMIEJE TRASERO", "AISI 1045", "T2", "2:1", "Ra 3,2")
 sh.save(Path(__file__).resolve().parent / "T2_semieje_A3")
