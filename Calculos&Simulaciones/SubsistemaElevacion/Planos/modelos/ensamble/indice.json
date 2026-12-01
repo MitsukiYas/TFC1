@@ -1,0 +1,1172 @@
+[
+{
+"file": "p001.brep",
+"name": "V2020 - 246:1",
+"path": ""
+},
+{
+"file": "p002.brep",
+"name": "PLACA BASE ELEVACIÓN:1",
+"path": ""
+},
+{
+"file": "p003.brep",
+"name": "PASADOR LIBRE:1",
+"path": "PAR BRAZOS MOTOR:1"
+},
+{
+"file": "p004.brep",
+"name": "PASADOR MOTOR:1",
+"path": "PAR BRAZOS MOTOR:1"
+},
+{
+"file": "p005.brep",
+"name": "BRAZO LIBRE INFERIOR:1",
+"path": "PAR BRAZOS MOTOR:1"
+},
+{
+"file": "p006.brep",
+"name": "BRAZO MOTOR INFERIOR:1",
+"path": "PAR BRAZOS MOTOR:1"
+},
+{
+"file": "p007.brep",
+"name": "BARRA CONEXION BRAZOS:1",
+"path": "PAR BRAZOS MOTOR:1"
+},
+{
+"file": "p008.brep",
+"name": "CARTELA T:1",
+"path": "PAR BRAZOS MOTOR:1"
+},
+{
+"file": "p009.brep",
+"name": "CARTELA T:2",
+"path": "PAR BRAZOS MOTOR:1"
+},
+{
+"file": "p010.brep",
+"name": "CARTELA T:3",
+"path": "PAR BRAZOS MOTOR:1"
+},
+{
+"file": "p011.brep",
+"name": "CARTELA T:4",
+"path": "PAR BRAZOS MOTOR:1"
+},
+{
+"file": "p012.brep",
+"name": "CHUMACERA KFL08:1",
+"path": "PAR BRAZOS MOTOR:1"
+},
+{
+"file": "p013.brep",
+"name": "CHUMACERA KFL08:2",
+"path": "PAR BRAZOS MOTOR:1"
+},
+{
+"file": "p014.brep",
+"name": "CHUMACERA KFL08:3",
+"path": "PAR BRAZOS MOTOR:1"
+},
+{
+"file": "p015.brep",
+"name": "CHUMACERA KFL08:4",
+"path": "PAR BRAZOS MOTOR:1"
+},
+{
+"file": "p016.brep",
+"name": "SEPARADOR 27.75:1",
+"path": "PAR BRAZOS MOTOR:1"
+},
+{
+"file": "p017.brep",
+"name": "SEPARADOR 27.75:2",
+"path": "PAR BRAZOS MOTOR:1"
+},
+{
+"file": "p018.brep",
+"name": "SEPARADOR 27.75:3",
+"path": "PAR BRAZOS MOTOR:1"
+},
+{
+"file": "p019.brep",
+"name": "SEPARADOR 27.75:4",
+"path": "PAR BRAZOS MOTOR:1"
+},
+{
+"file": "p020.brep",
+"name": "SEPARADOR 27.75:5",
+"path": "PAR BRAZOS MOTOR:1"
+},
+{
+"file": "p021.brep",
+"name": "SEPARADOR 27.75:6",
+"path": "PAR BRAZOS MOTOR:1"
+},
+{
+"file": "p022.brep",
+"name": "SEPARADOR 27.75:7",
+"path": "PAR BRAZOS MOTOR:1"
+},
+{
+"file": "p023.brep",
+"name": "SEPARADOR 27.75:8",
+"path": "PAR BRAZOS MOTOR:1"
+},
+{
+"file": "p024.brep",
+"name": "ALLEN BOLT M5X45:1",
+"path": "PAR BRAZOS MOTOR:1"
+},
+{
+"file": "p025.brep",
+"name": "ALLEN BOLT M5X45:2",
+"path": "PAR BRAZOS MOTOR:1"
+},
+{
+"file": "p026.brep",
+"name": "ALLEN BOLT M5X45:3",
+"path": "PAR BRAZOS MOTOR:1"
+},
+{
+"file": "p027.brep",
+"name": "ALLEN BOLT M5X45:4",
+"path": "PAR BRAZOS MOTOR:1"
+},
+{
+"file": "p028.brep",
+"name": "ALLEN BOLT M5X45:5",
+"path": "PAR BRAZOS MOTOR:1"
+},
+{
+"file": "p029.brep",
+"name": "ALLEN BOLT M5X45:6",
+"path": "PAR BRAZOS MOTOR:1"
+},
+{
+"file": "p030.brep",
+"name": "ALLEN BOLT M5X45:7",
+"path": "PAR BRAZOS MOTOR:1"
+},
+{
+"file": "p031.brep",
+"name": "ALLEN BOLT M5X45:8",
+"path": "PAR BRAZOS MOTOR:1"
+},
+{
+"file": "p032.brep",
+"name": "ARANDELA M5 DIN 125A:1",
+"path": "PAR BRAZOS MOTOR:1"
+},
+{
+"file": "p033.brep",
+"name": "ARANDELA M5 DIN 125A:2",
+"path": "PAR BRAZOS MOTOR:1"
+},
+{
+"file": "p034.brep",
+"name": "ARANDELA M5 DIN 125A:3",
+"path": "PAR BRAZOS MOTOR:1"
+},
+{
+"file": "p035.brep",
+"name": "ARANDELA M5 DIN 125A:4",
+"path": "PAR BRAZOS MOTOR:1"
+},
+{
+"file": "p036.brep",
+"name": "ARANDELA M5 DIN 125A:5",
+"path": "PAR BRAZOS MOTOR:1"
+},
+{
+"file": "p037.brep",
+"name": "ARANDELA M5 DIN 125A:6",
+"path": "PAR BRAZOS MOTOR:1"
+},
+{
+"file": "p038.brep",
+"name": "ARANDELA M5 DIN 125A:7",
+"path": "PAR BRAZOS MOTOR:1"
+},
+{
+"file": "p039.brep",
+"name": "ARANDELA M5 DIN 125A:8",
+"path": "PAR BRAZOS MOTOR:1"
+},
+{
+"file": "p040.brep",
+"name": "ARANDELA M5 DIN 125A:9",
+"path": "PAR BRAZOS MOTOR:1"
+},
+{
+"file": "p041.brep",
+"name": "ARANDELA M5 DIN 125A:10",
+"path": "PAR BRAZOS MOTOR:1"
+},
+{
+"file": "p042.brep",
+"name": "ARANDELA M5 DIN 125A:11",
+"path": "PAR BRAZOS MOTOR:1"
+},
+{
+"file": "p043.brep",
+"name": "ARANDELA M5 DIN 125A:12",
+"path": "PAR BRAZOS MOTOR:1"
+},
+{
+"file": "p044.brep",
+"name": "ARANDELA M5 DIN 125A:13",
+"path": "PAR BRAZOS MOTOR:1"
+},
+{
+"file": "p045.brep",
+"name": "ARANDELA M5 DIN 125A:14",
+"path": "PAR BRAZOS MOTOR:1"
+},
+{
+"file": "p046.brep",
+"name": "ARANDELA M5 DIN 125A:15",
+"path": "PAR BRAZOS MOTOR:1"
+},
+{
+"file": "p047.brep",
+"name": "ARANDELA M5 DIN 125A:16",
+"path": "PAR BRAZOS MOTOR:1"
+},
+{
+"file": "p048.brep",
+"name": "LOCK NUT M5:1",
+"path": "PAR BRAZOS MOTOR:1"
+},
+{
+"file": "p049.brep",
+"name": "LOCK NUT M5:2",
+"path": "PAR BRAZOS MOTOR:1"
+},
+{
+"file": "p050.brep",
+"name": "LOCK NUT M5:3",
+"path": "PAR BRAZOS MOTOR:1"
+},
+{
+"file": "p051.brep",
+"name": "LOCK NUT M5:4",
+"path": "PAR BRAZOS MOTOR:1"
+},
+{
+"file": "p052.brep",
+"name": "LOCK NUT M5:5",
+"path": "PAR BRAZOS MOTOR:1"
+},
+{
+"file": "p053.brep",
+"name": "LOCK NUT M5:6",
+"path": "PAR BRAZOS MOTOR:1"
+},
+{
+"file": "p054.brep",
+"name": "LOCK NUT M5:7",
+"path": "PAR BRAZOS MOTOR:1"
+},
+{
+"file": "p055.brep",
+"name": "LOCK NUT M5:8",
+"path": "PAR BRAZOS MOTOR:1"
+},
+{
+"file": "p056.brep",
+"name": "GRUB SCREW M2X2:1",
+"path": "PAR BRAZOS MOTOR:1"
+},
+{
+"file": "p057.brep",
+"name": "GRUB SCREW M2X2:2",
+"path": "PAR BRAZOS MOTOR:1"
+},
+{
+"file": "p058.brep",
+"name": "GRUB SCREW M2X2:3",
+"path": "PAR BRAZOS MOTOR:1"
+},
+{
+"file": "p059.brep",
+"name": "GRUB SCREW M2X2:4",
+"path": "PAR BRAZOS MOTOR:1"
+},
+{
+"file": "p060.brep",
+"name": "GRUB SCREW M2X2:5",
+"path": "PAR BRAZOS MOTOR:1"
+},
+{
+"file": "p061.brep",
+"name": "GRUB SCREW M2X2:6",
+"path": "PAR BRAZOS MOTOR:1"
+},
+{
+"file": "p062.brep",
+"name": "GRUB SCREW M2X2:7",
+"path": "PAR BRAZOS MOTOR:1"
+},
+{
+"file": "p063.brep",
+"name": "GRUB SCREW M2X2:8",
+"path": "PAR BRAZOS MOTOR:1"
+},
+{
+"file": "p064.brep",
+"name": "HANDLE NUT M6:1",
+"path": "PAR BRAZOS MOTOR:1"
+},
+{
+"file": "p065.brep",
+"name": "HANDLE NUT M6:2",
+"path": "PAR BRAZOS MOTOR:1"
+},
+{
+"file": "p066.brep",
+"name": "HANDLE NUT M6:3",
+"path": "PAR BRAZOS MOTOR:1"
+},
+{
+"file": "p067.brep",
+"name": "ARANDELA M8 DIN 125 A:1",
+"path": "PAR BRAZOS MOTOR:1"
+},
+{
+"file": "p068.brep",
+"name": "ARANDELA M8 DIN 125 A:3",
+"path": "PAR BRAZOS MOTOR:1"
+},
+{
+"file": "p069.brep",
+"name": "ARANDELA M8 DIN 125 A:4",
+"path": "PAR BRAZOS MOTOR:1"
+},
+{
+"file": "p070.brep",
+"name": "NUT M8:1",
+"path": "PAR BRAZOS MOTOR:1"
+},
+{
+"file": "p071.brep",
+"name": "NUT M8:2",
+"path": "PAR BRAZOS MOTOR:1"
+},
+{
+"file": "p072.brep",
+"name": "NUT M8:3",
+"path": "PAR BRAZOS MOTOR:1"
+},
+{
+"file": "p073.brep",
+"name": "NUT M5:1",
+"path": "PAR BRAZOS MOTOR:1"
+},
+{
+"file": "p074.brep",
+"name": "ALLEN BOLT M5X10:1",
+"path": "PAR BRAZOS MOTOR:1"
+},
+{
+"file": "p075.brep",
+"name": "ALLEN BOLT M5X10:2",
+"path": "PAR BRAZOS MOTOR:1"
+},
+{
+"file": "p076.brep",
+"name": "NUT M5:2",
+"path": "PAR BRAZOS MOTOR:1"
+},
+{
+"file": "p077.brep",
+"name": "ALLEN BOLT M5X10:3",
+"path": "PAR BRAZOS MOTOR:1"
+},
+{
+"file": "p078.brep",
+"name": "NUT M5:3",
+"path": "PAR BRAZOS MOTOR:1"
+},
+{
+"file": "p079.brep",
+"name": "ALLEN BOLT M5X10:4",
+"path": "PAR BRAZOS MOTOR:1"
+},
+{
+"file": "p080.brep",
+"name": "NUT M5:4",
+"path": "PAR BRAZOS MOTOR:1"
+},
+{
+"file": "p081.brep",
+"name": "NUT M5:5",
+"path": "PAR BRAZOS MOTOR:1"
+},
+{
+"file": "p082.brep",
+"name": "NUT M5:6",
+"path": "PAR BRAZOS MOTOR:1"
+},
+{
+"file": "p083.brep",
+"name": "ALLEN BOLT M5X10:5",
+"path": "PAR BRAZOS MOTOR:1"
+},
+{
+"file": "p084.brep",
+"name": "NUT M5:7",
+"path": "PAR BRAZOS MOTOR:1"
+},
+{
+"file": "p085.brep",
+"name": "ALLEN BOLT M5X10:6",
+"path": "PAR BRAZOS MOTOR:1"
+},
+{
+"file": "p086.brep",
+"name": "NUT M5:8",
+"path": "PAR BRAZOS MOTOR:1"
+},
+{
+"file": "p087.brep",
+"name": "ALLEN BOLT M5X10:7",
+"path": "PAR BRAZOS MOTOR:1"
+},
+{
+"file": "p088.brep",
+"name": "ALLEN BOLT M5X10:8",
+"path": "PAR BRAZOS MOTOR:1"
+},
+{
+"file": "p089.brep",
+"name": "FLANGED HUB 14MM:1",
+"path": "PAR BRAZOS MOTOR:1"
+},
+{
+"file": "p090.brep",
+"name": "ALLEN BOLT M3X8:1",
+"path": "PAR BRAZOS MOTOR:1"
+},
+{
+"file": "p091.brep",
+"name": "NUT M3:1",
+"path": "PAR BRAZOS MOTOR:1"
+},
+{
+"file": "p092.brep",
+"name": "NUT M3:2",
+"path": "PAR BRAZOS MOTOR:1"
+},
+{
+"file": "p093.brep",
+"name": "ALLEN BOLT M3X8:2",
+"path": "PAR BRAZOS MOTOR:1"
+},
+{
+"file": "p094.brep",
+"name": "NUT M3:3",
+"path": "PAR BRAZOS MOTOR:1"
+},
+{
+"file": "p095.brep",
+"name": "ALLEN BOLT M3X8:3",
+"path": "PAR BRAZOS MOTOR:1"
+},
+{
+"file": "p096.brep",
+"name": "NUT M3:4",
+"path": "PAR BRAZOS MOTOR:1"
+},
+{
+"file": "p097.brep",
+"name": "ALLEN BOLT M3X8:4",
+"path": "PAR BRAZOS MOTOR:1"
+},
+{
+"file": "p098.brep",
+"name": "CASQUILLO RESORTES:1",
+"path": "PAR BRAZOS MOTOR:1"
+},
+{
+"file": "p099.brep",
+"name": "L SOPORTE BRAZO RESORTE:1",
+"path": "PAR BRAZOS MOTOR:1"
+},
+{
+"file": "p100.brep",
+"name": "L SOPORTE BRAZO RESORTE:2",
+"path": "PAR BRAZOS MOTOR:1"
+},
+{
+"file": "p101.brep",
+"name": "VARILLA TRANSVERSAL:1",
+"path": "PAR BRAZOS MOTOR:1"
+},
+{
+"file": "p102.brep",
+"name": "ARANDELA M5 DIN 125A:17",
+"path": "PAR BRAZOS MOTOR:1"
+},
+{
+"file": "p103.brep",
+"name": "NUT M5:9",
+"path": "PAR BRAZOS MOTOR:1"
+},
+{
+"file": "p104.brep",
+"name": "NUT M5:10",
+"path": "PAR BRAZOS MOTOR:1"
+},
+{
+"file": "p105.brep",
+"name": "ARANDELA M5 DIN 125A:18",
+"path": "PAR BRAZOS MOTOR:1"
+},
+{
+"file": "p106.brep",
+"name": "ALLEN BOLT M5X12:1",
+"path": "PAR BRAZOS MOTOR:1"
+},
+{
+"file": "p107.brep",
+"name": "ALLEN BOLT M5X12:2",
+"path": "PAR BRAZOS MOTOR:1"
+},
+{
+"file": "p108.brep",
+"name": "BRAZO LIBRE SUPERIOR:1",
+"path": "PAR BRAZOS LIBRES:1"
+},
+{
+"file": "p109.brep",
+"name": "BRAZO LIBRE SUPERIOR:2",
+"path": "PAR BRAZOS LIBRES:1"
+},
+{
+"file": "p110.brep",
+"name": "PASADOR LIBRE:2",
+"path": "PAR BRAZOS LIBRES:1"
+},
+{
+"file": "p111.brep",
+"name": "PASADOR BASE:1",
+"path": "PAR BRAZOS LIBRES:1"
+},
+{
+"file": "p112.brep",
+"name": "HANDLE NUT M6:1",
+"path": "PAR BRAZOS LIBRES:1"
+},
+{
+"file": "p113.brep",
+"name": "NUT M8:1",
+"path": "PAR BRAZOS LIBRES:1"
+},
+{
+"file": "p114.brep",
+"name": "ARANDELA M8 DIN 125 A:1",
+"path": "PAR BRAZOS LIBRES:1"
+},
+{
+"file": "p115.brep",
+"name": "ARANDELA M8 DIN 125 A:2",
+"path": "PAR BRAZOS LIBRES:1"
+},
+{
+"file": "p116.brep",
+"name": "HANDLE NUT M6:2",
+"path": "PAR BRAZOS LIBRES:1"
+},
+{
+"file": "p117.brep",
+"name": "NUT M8:2",
+"path": "PAR BRAZOS LIBRES:1"
+},
+{
+"file": "p118.brep",
+"name": "ARANDELA M8 DIN 125 A:3",
+"path": "PAR BRAZOS LIBRES:1"
+},
+{
+"file": "p119.brep",
+"name": "HANDLE NUT M6:3",
+"path": "PAR BRAZOS LIBRES:1"
+},
+{
+"file": "p120.brep",
+"name": "NUT M8:3",
+"path": "PAR BRAZOS LIBRES:1"
+},
+{
+"file": "p121.brep",
+"name": "ARANDELA M8 DIN 125 A:4",
+"path": "PAR BRAZOS LIBRES:1"
+},
+{
+"file": "p122.brep",
+"name": "HANDLE NUT M6:4",
+"path": "PAR BRAZOS LIBRES:1"
+},
+{
+"file": "p123.brep",
+"name": "NUT M8:4",
+"path": "PAR BRAZOS LIBRES:1"
+},
+{
+"file": "p124.brep",
+"name": "CHUMACERA KFL08:1",
+"path": "PAR BRAZOS LIBRES:1"
+},
+{
+"file": "p125.brep",
+"name": "CHUMACERA KFL08:2",
+"path": "PAR BRAZOS LIBRES:1"
+},
+{
+"file": "p126.brep",
+"name": "CHUMACERA KFL08:3",
+"path": "PAR BRAZOS LIBRES:1"
+},
+{
+"file": "p127.brep",
+"name": "CHUMACERA KFL08:4",
+"path": "PAR BRAZOS LIBRES:1"
+},
+{
+"file": "p128.brep",
+"name": "GRUB SCREW M2X2:1",
+"path": "PAR BRAZOS LIBRES:1"
+},
+{
+"file": "p129.brep",
+"name": "GRUB SCREW M2X2:2",
+"path": "PAR BRAZOS LIBRES:1"
+},
+{
+"file": "p130.brep",
+"name": "GRUB SCREW M2X2:3",
+"path": "PAR BRAZOS LIBRES:1"
+},
+{
+"file": "p131.brep",
+"name": "GRUB SCREW M2X2:4",
+"path": "PAR BRAZOS LIBRES:1"
+},
+{
+"file": "p132.brep",
+"name": "GRUB SCREW M2X2:5",
+"path": "PAR BRAZOS LIBRES:1"
+},
+{
+"file": "p133.brep",
+"name": "GRUB SCREW M2X2:6",
+"path": "PAR BRAZOS LIBRES:1"
+},
+{
+"file": "p134.brep",
+"name": "GRUB SCREW M2X2:7",
+"path": "PAR BRAZOS LIBRES:1"
+},
+{
+"file": "p135.brep",
+"name": "GRUB SCREW M2X2:8",
+"path": "PAR BRAZOS LIBRES:1"
+},
+{
+"file": "p136.brep",
+"name": "NUT M5:1",
+"path": "PAR BRAZOS LIBRES:1"
+},
+{
+"file": "p137.brep",
+"name": "ALLEN BOLT M5X10:1",
+"path": "PAR BRAZOS LIBRES:1"
+},
+{
+"file": "p138.brep",
+"name": "ALLEN BOLT M5X10:2",
+"path": "PAR BRAZOS LIBRES:1"
+},
+{
+"file": "p139.brep",
+"name": "NUT M5:2",
+"path": "PAR BRAZOS LIBRES:1"
+},
+{
+"file": "p140.brep",
+"name": "ALLEN BOLT M5X10:3",
+"path": "PAR BRAZOS LIBRES:1"
+},
+{
+"file": "p141.brep",
+"name": "NUT M5:3",
+"path": "PAR BRAZOS LIBRES:1"
+},
+{
+"file": "p142.brep",
+"name": "ALLEN BOLT M5X10:4",
+"path": "PAR BRAZOS LIBRES:1"
+},
+{
+"file": "p143.brep",
+"name": "NUT M5:4",
+"path": "PAR BRAZOS LIBRES:1"
+},
+{
+"file": "p144.brep",
+"name": "NUT M5:5",
+"path": "PAR BRAZOS LIBRES:1"
+},
+{
+"file": "p145.brep",
+"name": "ALLEN BOLT M5X10:5",
+"path": "PAR BRAZOS LIBRES:1"
+},
+{
+"file": "p146.brep",
+"name": "ALLEN BOLT M5X10:6",
+"path": "PAR BRAZOS LIBRES:1"
+},
+{
+"file": "p147.brep",
+"name": "NUT M5:6",
+"path": "PAR BRAZOS LIBRES:1"
+},
+{
+"file": "p148.brep",
+"name": "NUT M5:7",
+"path": "PAR BRAZOS LIBRES:1"
+},
+{
+"file": "p149.brep",
+"name": "ALLEN BOLT M5X10:7",
+"path": "PAR BRAZOS LIBRES:1"
+},
+{
+"file": "p150.brep",
+"name": "ALLEN BOLT M5X10:8",
+"path": "PAR BRAZOS LIBRES:1"
+},
+{
+"file": "p151.brep",
+"name": "NUT M5:8",
+"path": "PAR BRAZOS LIBRES:1"
+},
+{
+"file": "p152.brep",
+"name": "PLACA MOTOR ELEVACIÓN:1",
+"path": ""
+},
+{
+"file": "p153.brep",
+"name": "NMRVS40-G50-D14:1",
+"path": "GEAR BOX ELEVACIÓN:1"
+},
+{
+"file": "p154.brep",
+"name": "34HS31-6004S:1",
+"path": "GEAR BOX ELEVACIÓN:1"
+},
+{
+"file": "p155.brep",
+"name": "NUT M6:1",
+"path": "GEAR BOX ELEVACIÓN:1"
+},
+{
+"file": "p156.brep",
+"name": "ALLEN BOLT M6X25:1",
+"path": "GEAR BOX ELEVACIÓN:1"
+},
+{
+"file": "p157.brep",
+"name": "NUT M6:2",
+"path": "GEAR BOX ELEVACIÓN:1"
+},
+{
+"file": "p158.brep",
+"name": "NUT M6:3",
+"path": "GEAR BOX ELEVACIÓN:1"
+},
+{
+"file": "p159.brep",
+"name": "NUT M6:4",
+"path": "GEAR BOX ELEVACIÓN:1"
+},
+{
+"file": "p160.brep",
+"name": "ALLEN BOLT M6X25:2",
+"path": "GEAR BOX ELEVACIÓN:1"
+},
+{
+"file": "p161.brep",
+"name": "ALLEN BOLT M6X25:3",
+"path": "GEAR BOX ELEVACIÓN:1"
+},
+{
+"file": "p162.brep",
+"name": "ALLEN BOLT M6X25:4",
+"path": "GEAR BOX ELEVACIÓN:1"
+},
+{
+"file": "p163.brep",
+"name": "CHAVETA 5X5X20:1",
+"path": "GEAR BOX ELEVACIÓN:1"
+},
+{
+"file": "p164.brep",
+"name": "CHAVETA 6X6X40:1",
+"path": "GEAR BOX ELEVACIÓN:1"
+},
+{
+"file": "p165.brep",
+"name": "EJE CONECTOR:1",
+"path": "GEAR BOX ELEVACIÓN:1"
+},
+{
+"file": "p166.brep",
+"name": "DIN471 D18:1",
+"path": "GEAR BOX ELEVACIÓN:1"
+},
+{
+"file": "p167.brep",
+"name": "ACOPLADOR BLOQUE ORIENTACION:1",
+"path": ""
+},
+{
+"file": "p168.brep",
+"name": "SEPARADOR M8X26:1",
+"path": ""
+},
+{
+"file": "p169.brep",
+"name": "V2020 - 246:2",
+"path": ""
+},
+{
+"file": "p170.brep",
+"name": "V2020 - 218.9:1",
+"path": ""
+},
+{
+"file": "p171.brep",
+"name": "VIGA V-SLOT 2040 181:1",
+"path": "MECANISMO ORIENTACION:1"
+},
+{
+"file": "p172.brep",
+"name": "VARILLA DE ANCLAJE:1",
+"path": ""
+},
+{
+"file": "p173.brep",
+"name": "SPRING LTL135T 03:1",
+"path": ""
+},
+{
+"file": "p174.brep",
+"name": "SPRING LTR135T 03:1",
+"path": ""
+},
+{
+"file": "p175.brep",
+"name": "BRACKET ESQUINA 20X20X17:1",
+"path": ""
+},
+{
+"file": "p176.brep",
+"name": "BRACKET ESQUINA 20X20X17:2",
+"path": ""
+},
+{
+"file": "p177.brep",
+"name": "BRACKET ESQUINA 20X20X17:3",
+"path": ""
+},
+{
+"file": "p178.brep",
+"name": "BRACKET ESQUINA 20X20X17:4",
+"path": ""
+},
+{
+"file": "p179.brep",
+"name": "T-NUT S20 M5:1",
+"path": ""
+},
+{
+"file": "p180.brep",
+"name": "T-NUT S20 M5:2",
+"path": ""
+},
+{
+"file": "p181.brep",
+"name": "T-NUT S20 M5:3",
+"path": ""
+},
+{
+"file": "p182.brep",
+"name": "T-NUT S20 M5:4",
+"path": ""
+},
+{
+"file": "p183.brep",
+"name": "LOW PROFILE BOLT M5X10:1",
+"path": ""
+},
+{
+"file": "p184.brep",
+"name": "LOW PROFILE BOLT M5X10:2",
+"path": ""
+},
+{
+"file": "p185.brep",
+"name": "LOW PROFILE BOLT M5X10:3",
+"path": ""
+},
+{
+"file": "p186.brep",
+"name": "LOW PROFILE BOLT M5X10:4",
+"path": ""
+},
+{
+"file": "p187.brep",
+"name": "LOW PROFILE BOLT M5X10:5",
+"path": ""
+},
+{
+"file": "p188.brep",
+"name": "LOW PROFILE BOLT M5X10:6",
+"path": ""
+},
+{
+"file": "p189.brep",
+"name": "LOW PROFILE BOLT M5X10:7",
+"path": ""
+},
+{
+"file": "p190.brep",
+"name": "T-NUT S20 M5:5",
+"path": ""
+},
+{
+"file": "p191.brep",
+"name": "T-NUT S20 M5:6",
+"path": ""
+},
+{
+"file": "p192.brep",
+"name": "T-NUT S20 M5:7",
+"path": ""
+},
+{
+"file": "p193.brep",
+"name": "LOW PROFILE BOLT M5X12:1",
+"path": ""
+},
+{
+"file": "p194.brep",
+"name": "LOW PROFILE BOLT M5X12:2",
+"path": ""
+},
+{
+"file": "p195.brep",
+"name": "LOW PROFILE BOLT M5X12:3",
+"path": ""
+},
+{
+"file": "p196.brep",
+"name": "LOW PROFILE BOLT M5X12:4",
+"path": ""
+},
+{
+"file": "p197.brep",
+"name": "T-NUT S20 M5:8",
+"path": ""
+},
+{
+"file": "p198.brep",
+"name": "T-NUT S20 M5:9",
+"path": ""
+},
+{
+"file": "p199.brep",
+"name": "T-NUT S20 M5:10",
+"path": ""
+},
+{
+"file": "p200.brep",
+"name": "T-NUT S20 M5:11",
+"path": ""
+},
+{
+"file": "p201.brep",
+"name": "LOW PROFILE BOLT M5X8:1",
+"path": ""
+},
+{
+"file": "p202.brep",
+"name": "LOW PROFILE BOLT M5X8:2",
+"path": ""
+},
+{
+"file": "p203.brep",
+"name": "LOW PROFILE BOLT M5X8:3",
+"path": ""
+},
+{
+"file": "p204.brep",
+"name": "LOW PROFILE BOLT M5X8:4",
+"path": ""
+},
+{
+"file": "p205.brep",
+"name": "T-NUT S20 M5:12",
+"path": ""
+},
+{
+"file": "p206.brep",
+"name": "T-NUT S20 M5:13",
+"path": ""
+},
+{
+"file": "p207.brep",
+"name": "T-NUT S20 M5:14",
+"path": ""
+},
+{
+"file": "p208.brep",
+"name": "T-NUT S20 M5:15",
+"path": ""
+},
+{
+"file": "p209.brep",
+"name": "CORNER FLAT FITTING:1",
+"path": ""
+},
+{
+"file": "p210.brep",
+"name": "CORNER FLAT FITTING:2",
+"path": ""
+},
+{
+"file": "p211.brep",
+"name": "LOW PROFILE BOLT M5X8:5",
+"path": ""
+},
+{
+"file": "p212.brep",
+"name": "LOW PROFILE BOLT M5X8:6",
+"path": ""
+},
+{
+"file": "p213.brep",
+"name": "LOW PROFILE BOLT M5X8:7",
+"path": ""
+},
+{
+"file": "p214.brep",
+"name": "LOW PROFILE BOLT M5X8:8",
+"path": ""
+},
+{
+"file": "p215.brep",
+"name": "LOW PROFILE BOLT M5X8:9",
+"path": ""
+},
+{
+"file": "p216.brep",
+"name": "LOW PROFILE BOLT M5X8:10",
+"path": ""
+},
+{
+"file": "p217.brep",
+"name": "LOW PROFILE BOLT M5X8:11",
+"path": ""
+},
+{
+"file": "p218.brep",
+"name": "LOW PROFILE BOLT M5X8:12",
+"path": ""
+},
+{
+"file": "p219.brep",
+"name": "T-NUT S20 M5:16",
+"path": ""
+},
+{
+"file": "p220.brep",
+"name": "T-NUT S20 M5:17",
+"path": ""
+},
+{
+"file": "p221.brep",
+"name": "T-NUT S20 M5:18",
+"path": ""
+},
+{
+"file": "p222.brep",
+"name": "T-NUT S20 M5:19",
+"path": ""
+},
+{
+"file": "p223.brep",
+"name": "T-NUT S20 M5:20",
+"path": ""
+},
+{
+"file": "p224.brep",
+"name": "T-NUT S20 M5:21",
+"path": ""
+},
+{
+"file": "p225.brep",
+"name": "T-NUT S20 M5:22",
+"path": ""
+},
+{
+"file": "p226.brep",
+"name": "T-NUT S20 M5:23",
+"path": ""
+},
+{
+"file": "p227.brep",
+"name": "LOW PROFILE BOLT M5X8:13",
+"path": ""
+},
+{
+"file": "p228.brep",
+"name": "T-NUT S20 M5:24",
+"path": ""
+},
+{
+"file": "p229.brep",
+"name": "T-NUT S20 M5:25",
+"path": ""
+},
+{
+"file": "p230.brep",
+"name": "LOW PROFILE BOLT M5X8:14",
+"path": ""
+},
+{
+"file": "p231.brep",
+"name": "T-NUT S20 M5:26",
+"path": ""
+},
+{
+"file": "p232.brep",
+"name": "LOW PROFILE BOLT M5X8:15",
+"path": ""
+},
+{
+"file": "p233.brep",
+"name": "T-NUT S20 M5:27",
+"path": ""
+},
+{
+"file": "p234.brep",
+"name": "LOW PROFILE BOLT M5X8:16",
+"path": ""
+}
+]
