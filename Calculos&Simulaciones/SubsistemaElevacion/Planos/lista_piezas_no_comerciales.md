@@ -12,7 +12,7 @@ Estado: ✔ plano normalizado hecho (borrador) · ☐ pendiente.
 | L5 | PASADOR MOTOR | 1 | AISI 4140 ✔ | Ø7,87 × 196,5; M8 en el extremo de la base | ✔ `L5_pasador_motor_A3` |
 | L6 | PASADOR LIBRE | 2 | AISI 4140 ✔ | Ø7,87 × 239,8; M8 en ambos extremos | ✔ `L6_pasador_libre_A3` |
 | L7 | EJE CONECTOR | 1 | AISI 1045 * | Ø22/18/17/14 × 108; 2 chaveteros; DIN 471-18 | ✔ `L7_eje_conector_A3` |
-| L8 | ACOPLADOR BLOQUE ORIENTACIÓN | 1 | Al 5052-H32 ✔ (chapa en U) | 222 × 213 × 34 | ☐ |
+| L8 | ACOPLADOR BLOQUE ORIENTACIÓN | 1 | Al 5052-H32 ✔ (chapa en U) | 222 × 213 × 34; t = 3, R3 int. | ✔ `L8_acoplador_U_A3` |
 | L9 | BARRA CONEXIÓN BRAZOS | 1 | Al 6061-T6 ✔ | 40 × 40 × 147 | ☐ |
 | L10 | CARTELA T | 4 | Al 6061-T6 ✔ | 46 × 43 × 45 | ☐ |
 | L11 | PLACA BASE ELEVACIÓN | 1 | Al 6061-T6 ✔ | 90 × 229,8 × 5 | ☐ |
