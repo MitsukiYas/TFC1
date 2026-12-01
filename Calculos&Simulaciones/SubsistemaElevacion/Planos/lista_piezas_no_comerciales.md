@@ -15,8 +15,8 @@ Estado: ✔ plano normalizado hecho (borrador) · ☐ pendiente.
 | L8 | ACOPLADOR BLOQUE ORIENTACIÓN | 1 | Al 5052-H32 ✔ (chapa en U) | 222 × 213 × 34; t = 3, R3 int. | ✔ `L8_acoplador_U_A3` |
 | L9 | BARRA CONEXIÓN BRAZOS | 1 | Al 6061-T6 ✔ | tubo 31,75 × 25,4 × 2, L 147 | ✔ `L9_travesano_A3` |
 | L10 | CARTELA T | 4 | Al 6061-T6 ✔ | chapa 3, T de 60 × 45,4 | ✔ `L10_cartela_T_A3` |
-| L11 | PLACA BASE ELEVACIÓN | 1 | Al 6061-T6 ✔ | 90 × 229,8 × 5 | ☐ |
-| L12 | PLACA MOTOR ELEVACIÓN | 1 | Al 6061-T6 ✔ | 90 × 229,8 × 5; Ø60 | ☐ |
+| L11 | PLACA BASE ELEVACIÓN | 1 | Al 6061-T6 ✔ | 90 × 229,8 × 5 | ✔ `L11_placa_base_elevación_A3` |
+| L12 | PLACA MOTOR ELEVACIÓN | 1 | Al 6061-T6 ✔ | 90 × 229,8 × 5; Ø60 | ✔ `L12_placa_motor_elevación_A3` |
 | L13 | CASQUILLO RESORTES | 1 | POM-C * | Ø22 × 120,5, agujero Ø8,1 | ☐ |
 | L14 | L SOPORTE BRAZO RESORTE | 2 | Al 6061-T6 * (angular comercial 1" × 1") | 25,4 × 25,4 × 34,4 | ☐ |
 | L15 | VARILLA TRANSVERSAL | 1 | AISI 1045 calibrado, zincado * | Ø8 × 146, extremos Ø6 lisos (ajuste) | ☐ |
