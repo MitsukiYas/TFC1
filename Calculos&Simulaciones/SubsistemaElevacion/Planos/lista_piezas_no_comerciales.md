@@ -8,10 +8,10 @@ Estado: ✔ plano normalizado hecho (borrador) · ☐ pendiente.
 | L1 | BRAZO MOTOR INFERIOR | 1 | Al 6061-T6 ✔ (tubo 31,75 × 25,4 × 2) | L 650; pivotes a 600 | ✔ `L1_brazo_motor_inferior_A3` |
 | L2 | BRAZO LIBRE INFERIOR | 1 | Al 6061-T6 ✔ | ídem, con agujeros de cartelas | ✔ `L2_brazo_libre_inferior_A3` |
 | L3 | BRAZO LIBRE SUPERIOR | 2 | Al 6061-T6 ✔ | ídem, sin cartelas | ✔ `L3_brazo_libre_superior_A3` |
-| L4 | PASADOR BASE | 1 | AISI 4140 ✔ | Ø7,87 × 267,8 | ☐ |
-| L5 | PASADOR MOTOR | 1 | AISI 4140 ✔ | Ø7,87 × 196,5 | ☐ |
-| L6 | PASADOR LIBRE | 2 | AISI 4140 ✔ | Ø7,87 × 239,8 | ☐ |
-| L7 | EJE CONECTOR | 1 | AISI 1045 * | Ø22/18/17/14 × 108; 2 chaveteros; DIN 471-18 | ☐ |
+| L4 | PASADOR BASE | 1 | AISI 4140 ✔ | Ø7,87 × 267,8; M8 en ambos extremos | ✔ `L4_pasador_base_A3` |
+| L5 | PASADOR MOTOR | 1 | AISI 4140 ✔ | Ø7,87 × 196,5; M8 en el extremo de la base | ✔ `L5_pasador_motor_A3` |
+| L6 | PASADOR LIBRE | 2 | AISI 4140 ✔ | Ø7,87 × 239,8; M8 en ambos extremos | ✔ `L6_pasador_libre_A3` |
+| L7 | EJE CONECTOR | 1 | AISI 1045 * | Ø22/18/17/14 × 108; 2 chaveteros; DIN 471-18 | ✔ `L7_eje_conector_A3` |
 | L8 | ACOPLADOR BLOQUE ORIENTACIÓN | 1 | Al 5052-H32 ✔ (chapa en U) | 222 × 213 × 34 | ☐ |
 | L9 | BARRA CONEXIÓN BRAZOS | 1 | Al 6061-T6 ✔ | 40 × 40 × 147 | ☐ |
 | L10 | CARTELA T | 4 | Al 6061-T6 ✔ | 46 × 43 × 45 | ☐ |
