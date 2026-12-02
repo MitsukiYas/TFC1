@@ -2,9 +2,9 @@
 \begin{document}
 
 
-\section{Módulo de actuadores y controladores de potencia}
+\section{Diseño del subsistema de actuadores y potencia}
 
-\subsection{Identificación y especificaciones nominales de los actuadores}
+\subsection{Planteamiento inicial y parámetros de diseño}
 
 El sistema mecatrónico incorpora seis actuadores dedicados a los diferentes grados de libertad del vehículo, cuyas especificaciones de placa determinan las exigencias de potencia para los circuitos de conmutación.
 
@@ -16,7 +16,9 @@ Los actuadores M3 y M4, encargados del mecanismo de viraje tipo Ackermann en las
 
 Los actuadores M5 y M6, responsables de la tracción en el eje posterior, son dos motorreductores de corriente directa 42PG-775-67 de $24\text{ V}$ con reductor planetario de relación $67:1$, uno por rueda y acoplados directamente a ella. El acople directo evita las pérdidas de una transmisión por correa, reduce el número de piezas y, como cada rueda tiene su propio motor, permite aplicar un diferencial electrónico en los giros. Según el fabricante, cada motorreductor gira a $120\text{ rpm}$ en vacío con menos de $0.7\text{ A}$, y en su punto nominal entrega $50\text{ kg}\cdot\text{cm}$ ($4.90\text{ N}\cdot\text{m}$) a $105\text{ rpm}$ con menos de $6\text{ A}$, es decir, $53.9\text{ W}$ en el eje; la corriente de bloqueo es de $24.5\text{ A}$. Con la masa de diseño de $29.0\text{ kg}$ y un coeficiente de rodadura de $0.05$ para un camino natural en buen estado, cada rueda requiere $4.60\text{ N}\cdot\text{m}$ a $95.5\text{ rpm}$ ($46.0\text{ W}$) para subir una pendiente de $16^\circ$ a $1\text{ m/s}$, y $6.60\text{ N}\cdot\text{m}$ en el arranque en esa pendiente con una aceleración de $0.30\text{ m/s}^2$ y el factor de seguridad de $1.30$ (Sección \ref{sec:subsistema_traccion}). Con una relación lineal entre corriente y torque a partir de los datos del fabricante, la corriente por motor en la pendiente de $16^\circ$ es de unos $5.7\text{ A}$ y la velocidad de $105.9\text{ rpm}$, y en el arranque, de unos $7.8\text{ A}$. El fabricante no publica el torque de bloqueo, la carga radial admisible del eje ni el grado de protección, por lo que cada rueda se apoya en sus propios rodamientos, unida al motor mediante un acople, y el motor se protege del polvo.
 
-\subsection{Controlador para el mecanismo de orientación de la plataforma}
+\subsection{Selección y diseño de circuitos}
+
+\subsubsection{Controlador del subsistema de orientación (M1)}
 
 El controlador del actuador M1 debe operar con la barra de actuadores, que varía entre $21.0\text{ V}$ y $29.4\text{ V}$ con la batería 7S, y entregar al menos los $1.40\text{ A}$ de diseño (ajustados a $1.46\text{ A}$ de pico en el driver seleccionado). Se evalúan tres controladores de micropasos, cuyas características se contrastan en la Tabla \ref{tab:comp_driver_tilt}.
 
@@ -68,7 +70,7 @@ C \geq \frac{2E}{V_{BR,\min}^2 - V_{\text{bat},\max}^2}
 \end{equation}
 En el subsistema de orientación, la transmisión de tornillo sin fin no admite el accionamiento inverso, de modo que solo regresa la energía del rotor: con una inercia de $54\text{ g}\cdot\text{cm}^2$ a $80\text{ rpm}$, la energía es de $0.19\text{ mJ}$ y basta con $1.6\text{ }\mu\text{F}$. En el subsistema de elevación, el reductor NMRVS40 es irreversible en reposo pero no en movimiento (Sección \ref{sec:subsistema_elevacion}), de modo que también regresa la energía del mecanismo: con una inercia de $1.0778\text{ kg}\cdot\text{m}^2$ respecto al pivote a $0.129\text{ rad/s}$, la energía es de $8.9\text{ mJ}$ y se requieren $73\text{ }\mu\text{F}$, más el aporte del rotor. La hoja de datos del 34HS31-6004S no publica la inercia del rotor; se toma la del modelo hermano 34HS31-5504S, del mismo cuerpo de $80\text{ mm}$, que es de $1400\text{ g}\cdot\text{cm}^2$ \citep{oyostepper_34hs31_5504s}. A $61.5\text{ rpm}$, el rotor aporta $2.9\text{ mJ}$, y la energía total de $11.8\text{ mJ}$ requiere $97\text{ }\mu\text{F}$. Un condensador de $470\text{ }\mu\text{F}$ absorbe $57.5\text{ mJ}$, casi cinco veces esa energía. El segundo criterio es la corriente de rizado: el condensador suministra la componente alterna de la corriente de entrada del puente, cuyo valor eficaz es como máximo la mitad de la corriente de fase, $I_{\text{pico}} \sqrt{D(1-D)} \leq I_{\text{pico}}/2$, es decir, $2.1\text{ A}$ en el driver de elevación y $0.73\text{ A}$ en el de orientación. El fabricante no publica la frecuencia de troceado, por lo que no se calcula el rizado de tensión. Se adopta en ambos drivers, y en los controladores de tracción, un condensador electrolítico SAMXON de la serie GT, de $470\text{ }\mu\text{F}$ y $50\text{ V}$, especificado de $-40$ a $105^\circ\text{C}$. En esta serie, ese valor tiene una impedancia máxima de $0.043\text{ }\Omega$ a $100\text{ kHz}$ y una corriente de rizado admisible de $1.69\text{ A}$ a $105^\circ\text{C}$ y $100\text{ kHz}$ en la caja de $10 \times 30\text{ mm}$ \citep{samxon_gt}; con el factor de $2.23$ para temperaturas de hasta $55^\circ\text{C}$, la corriente admisible a la temperatura interna de diseño de $50^\circ\text{C}$ es de $3.77\text{ A}$, mayor que los $2.1\text{ A}$ requeridos.
 
-\subsection{Controlador para el mecanismo de elevación del cuadrilátero}
+\subsubsection{Controlador del subsistema de elevación (M2)}
 
 El mecanismo articulado de elevación demanda sostener y desplazar la masa de la plataforma de instrumentación de forma estable. Se analizan tres dispositivos de potencia comerciales para el actuador M2, detallados en la Tabla \ref{tab:comp_driver_elevacion}.
 
@@ -130,7 +132,7 @@ La parametrización física se realiza mediante el bloque de interruptores DIP i
 	\label{fig:MotorLiftTilt}
 \end{figure}
 
-\subsection{Controladores de los motorreductores de tracción}
+\subsubsection{Controladores de tracción posterior (M5 y M6)}
 
 Cada motorreductor de tracción tiene su propio controlador de puente H, que debe operar con la barra de actuadores de $21.0$ a $29.4\text{ V}$, conmutar a $20\text{ kHz}$ o más para quedar fuera del rango audible y soportar la corriente de cada motor. En la Tabla \ref{tab:comp_driver_traccion} se comparan tres controladores.
 
@@ -200,7 +202,7 @@ La conexión de los dos controladores de tracción con el microcontrolador se mu
 	\label{fig:Traccion}
 \end{figure}
 
-\subsection{Accionamiento y filtrado para los servomotores de dirección}
+\subsubsection{Accionamiento de los servomotores de dirección (M3 y M4)}
 
 La orientación de las ruedas directrices frontales se ejecuta mediante los dos servomotores M3 y M4, cada uno acoplado directamente al pivote de su mangueta (Sección \ref{sec:subsistema_traccion}). Al integrar cada unidad su propio microcontrolador interno, potenciómetro de retroalimentación y puente de transistores (puente H), no se requiere un controlador de potencia externo adicional.
 
@@ -209,7 +211,7 @@ Las líneas de comando de ambos servomotores se enlazan de forma directa con dos
 
 
 
-\subsection{Parada de emergencia}\label{subsec:parada_emergencia}
+\subsubsection{Circuito de parada de emergencia}\label{subsec:parada_emergencia}
 
 El requerimiento 11 exige interrumpir la tracción en menos de $0.1\text{ s}$ (Tabla \ref{tab:lista_requerimientos}). La parada de emergencia corta la alimentación de todo el sistema. Se monta en el gabinete de potencia un pulsador RY-ELE RY22SA3M1-M11Z/R9-24V/PC, con un contacto normalmente abierto y otro normalmente cerrado, enclavamiento al pulsar y rearme por giro, grado de protección IP65 e IK10, luz incorporada de $24\text{ V}$, que no se conecta en este diseño, y montaje en un agujero de $22\text{ mm}$ \citep{ry_estop}. Sus contactos están especificados para $15\text{ A}$ en $250\text{ V}$ de corriente alterna, sin capacidad declarada en corriente continua, por lo que no interrumpen directamente la corriente del sistema, de hasta $19.6\text{ A}$ en corriente continua, sino que accionan un interruptor de estado sólido. Frente a un contactor, este no consume corriente de bobina durante toda la misión ni forma arcos al abrir con carga.
 
@@ -265,7 +267,7 @@ El interruptor principal de encendido se conecta en serie con el contacto normal
 Al rearmar el pulsador, el sistema vuelve a energizarse y arranca desde cero: las entradas PWM de los controladores de tracción están en nivel bajo por defecto, y el firmware no mueve los actuadores hasta recibir una nueva orden. Durante la parada, los subsistemas de orientación y de elevación quedan sin corriente de retención; ambos son irreversibles en reposo, pero el reductor de elevación no lo es en movimiento (Sección \ref{sec:subsistema_elevacion}), por lo que, si la parada ocurre durante un ajuste de altura, el brazo puede desplazarse brevemente antes de detenerse.
 La parada y el interruptor principal cortan también la alimentación de la computadora de placa única, por lo que un corte durante una escritura puede dañar el sistema de archivos de su tarjeta microSD. Se acepta este riesgo, ya que la parada de emergencia es una condición excepcional.
 
-\subsection{Análisis de demanda de corriente y regímenes transitorios en el bus de actuadores}\label{subsec:demanda_corriente}
+\subsection{Análisis de demanda de corriente}\label{subsec:demanda_corriente}
 
 La barra de actuadores alimenta los dos drivers DM542, los dos controladores de tracción y, a través del convertidor de $6.5\text{ V}$, los servomotores. Las corrientes se estiman a la tensión nominal de $25.2\text{ V}$ de la batería. Para los motores de tracción se usa la relación lineal entre corriente y torque del 42PG-775-67 a partir de su punto en vacío y su punto nominal; para los motores paso a paso, las pérdidas en el cobre con micropasos senoidales ($I_{\text{pico}}^2 R$) más la potencia en el eje, con una eficiencia supuesta de $0.90$ en los drivers y en el convertidor de los servomotores.
 

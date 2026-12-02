@@ -3,15 +3,17 @@
 
 
 
-\section{Sistema de procesamiento y control embebido}
+\section{Diseño del subsistema de procesamiento y control}
 
-\subsection{Arquitectura de control distribuido en dos niveles computacionales}
+\subsection{Descripción general del subsistema}
 
 Para separar las tareas que requieren tiempo real de las que no lo requieren, el procesamiento se divide en dos capas independientes.
 
 La capa de alto nivel ejecuta las tareas de mayor carga computacional y sin requisitos de tiempo real: el sistema operativo embebido, la planificación de trayectorias, la telemetría y la base de datos de mediciones. La capa de bajo nivel opera en tiempo real y se encarga de los lazos de velocidad de los motorreductores de tracción, los pulsos de los motores paso a paso, la lectura de los encoders por interrupciones y las señales de falla.
 
-\subsection{Análisis y selección del procesador maestro de alto nivel}
+\subsection{Selección de componentes}
+
+\subsubsection{Computadora de placa única (alto nivel)}
 
 La computadora de alto nivel debe ejecutar una distribución de Linux embebido y las bibliotecas de navegación y comunicación del robot, con un procesador de 64 bits y al menos 4 GB de memoria RAM. En la Tabla \ref{tab:comp_sbc} se comparan tres computadoras de placa única.
 
@@ -80,7 +82,7 @@ La computadora recibe los $5.0\text{ V}$ por las terminales 2 y 4 de su conector
     \end{xltabular}
 \end{center}
 
-\subsection{Análisis y selección del microcontrolador en tiempo real}
+\subsubsection{Microcontrolador en tiempo real (bajo nivel)}
 
 El microcontrolador debe generar las señales de conmutación de los controladores de potencia, leer por interrupciones los encoders de las ruedas, comunicarse con los sensores inerciales y recibir las señales de falla. En la Tabla \ref{tab:comp_mcu} se comparan tres alternativas.
 
@@ -120,7 +122,9 @@ El microcontrolador debe generar las señales de conmutación de los controlador
 
 Se selecciona la placa Arduino Mega 2560 Pro, versión compacta basada en el mismo microcontrolador ATmega2560. Tiene terminales suficientes para dedicar uno a cada señal de paso, dirección y habilitación, sin multiplexores ni expansores de puerto, y sus salidas de $5.0\text{ V}$ entregan la corriente que necesitan los optoacopladores de los controladores de potencia sin etapas intermedias.
 
-\subsection{Asignación de terminales del microcontrolador}
+\subsection{Asignación de terminales e interfaces de comunicación}
+
+\subsubsection{Asignación de terminales del microcontrolador}
 
 La Tabla \ref{tab:pines_mega} resume la asignación de terminales de la placa Arduino Mega 2560 Pro. Las salidas de pulsos de los motores paso a paso y las salidas PWM de tracción usan los comparadores de salida de temporizadores de 16 bits distintos, de modo que cada frecuencia se genera por hardware sin depender del programa principal. El temporizador 0 queda reservado para las funciones de tiempo de Arduino, la biblioteca de servomotores usa el temporizador 5, y el temporizador 2 genera la cuarta salida PWM de tracción a $20\text{ kHz}$ en modo PWM rápido con un período de $100$ cuentas. Las funciones de cada terminal se toman del diagrama de pines de la placa \citep{handsontec_mega2560pro}.
 
@@ -162,13 +166,13 @@ La Tabla \ref{tab:pines_mega} resume la asignación de terminales de la placa Ar
 
 La salida ALCC del monitor de batería se conecta a la línea de $5.0\text{ V}$ con una resistencia pull-up de $10\text{ k}\Omega$. Con ella, el LTC2944 absorbe $0.51\text{ mA}$ en nivel bajo, por debajo de los $3\text{ mA}$ con que se especifica su tensión de salida de $0.4\text{ V}$, y su fuga máxima de $1\text{ }\mu\text{A}$ produce una caída de $10\text{ mV}$ en nivel alto.
 
-\subsection{Arquitectura de interconexión serial}\label{subsec:interconexion_serial}
+\subsubsection{Interconexión serial maestro-esclavo}\label{subsec:interconexion_serial}
 
 La computadora y el microcontrolador se comunican por USB, a través del convertidor USB-serie de la placa del microcontrolador, que Linux reconoce como un puerto serie. Frente a un cableado directo entre terminales GPIO, el USB evita adaptar los niveles lógicos entre los $3.3\text{ V}$ de la computadora y los $5.0\text{ V}$ del microcontrolador, y el cable blindado con malla trenzada protege la señal de las interferencias de los controladores de potencia.
 
 A nivel de enlace de datos, el flujo de información se estructura mediante tramas binarias de longitud fija transmitidas a una velocidad de $115200\text{ baudios}$. La cabecera de cada paquete incluye dos bytes de sincronismo con valores hexadecimales \texttt{0xAA} y \texttt{0x55}, seguidos por un identificador de mensaje y un campo de carga útil de $56\text{ bytes}$ que empaqueta las lecturas inerciales, los pulsos acumulados de posición angular, las variables del monitor de batería y la temperatura del chasis. La trama concluye con una suma de comprobación por redundancia cíclica de 16 bits (CRC-16) y delimitadores de fin de línea. Este formato permite una tasa de actualización continua de $50\text{ tramas/s}$, lo que demanda un ancho de banda efectivo de $32\text{ kbps}$, muy por debajo de los $115.2\text{ kbps}$ del enlace.
 
-\subsection{Puertos de instrumentación meteorológica}\label{subsec:puertos_meteo}
+\subsubsection{Puertos de instrumentación meteorológica}\label{subsec:puertos_meteo}
 
 Los sensores meteorológicos del mástil y de la plataforma de medición se conectan por dos buses RS-485, con conectores circulares de 8 pines. El enlace de estos buses con la computadora de a bordo se realiza a través de dos conversores de USB a RS-485 de dos hilos Uvitron UV3383 (USB-485-1), los cuales asignan puertos seriales independientes en el sistema operativo. Cada conversor se alimenta desde el puerto USB, opera de $300\text{ baud}$ a $3\text{ Mbaud}$ con cambio automático de sentido, sin control de flujo, y tiene protección contra descargas electrostáticas de $15\text{ kV}$ y una terminación de $120\text{ }\Omega$ seleccionable \citep{uvitron_uv3383}.
 El piranómetro ocupa uno de los buses, y el sensor de viento y la sonda de temperatura y humedad relativa comparten el otro. El cableado entre los puertos USB de la computadora y los instrumentos, la asignación de terminales de los conectores y la terminación de cada bus quedan fuera del alcance de este trabajo.

@@ -1,9 +1,11 @@
 \documentclass[../../General.tex]{subfiles}
 \begin{document}
 
-\section{Subsistema de energía}
+\section{Diseño del subsistema de energía}
 
-\subsection{Protección de entrada, monitoreo y desacoplamiento en recarga}
+\subsection{Módulo de entrada, protección y filtrado}
+
+\subsubsection{Protección de entrada, monitoreo y desacoplamiento en recarga}
 
 El suministro de energía para la totalidad del sistema se sustenta en una batería de iones de litio de 7 celdas en serie (7S), cuya tensión varía desde $21.0\text{ V}$ en condición de agotamiento seguro hasta $29.4\text{ V}$ con carga completa ($4.2\text{ V}$ por celda), con una tensión nominal de $25.2\text{ V}$. La tensión nominal de $3.6\text{ V}$ y la de carga de $4.20\text{ V}$ por celda corresponden a las celdas Samsung INR18650-30Q, cuya tensión de corte de descarga es de $2.5\text{ V}$ \citep{samsung_30q}; el agotamiento seguro de $21.0\text{ V}$, es decir, $3.0\text{ V}$ por celda, es un límite de diseño más conservador. Para proteger el sistema ante una eventual conexión con polaridad invertida en las terminales de alimentación, se implementan en el riel positivo dos transistores de efecto de campo de canal P en paralelo, modelo DMP4015SPS, de $-40\text{ V}$ entre drenador y fuente y $\pm 25\text{ V}$ entre compuerta y fuente \citep{diodes_dmp4015sps}. Sus compuertas se referencian al potencial de tierra mediante un resistor de $10\text{ k}\Omega$ y se protegen con un diodo Zener MMSZ4702 de $15\text{ V}$, cuya tensión Zener va de $14.25$ a $15.75\text{ V}$, por debajo de los $\pm 25\text{ V}$ de la compuerta, y que disipa hasta $500\text{ mW}$; con la batería cargada conduce unos $1.4\text{ mA}$, es decir, unos $22\text{ mW}$, de modo que al conectarse la batería de forma correcta, la unión compuerta-fuente alcanza una polarización negativa que satura el canal. Por el contrario, ante una inversión accidental de los polos, la polarización resulta positiva e impide la conducción de corriente hacia el interior del equipo. Con el canal plenamente formado, los transistores en paralelo se reparten la corriente por igual \citep{ti_slva673a}. Cada uno tiene una resistencia de conducción máxima de $11\text{ m}\Omega$ a $25^\circ\text{C}$, que a $150^\circ\text{C}$ es $1.42$ veces mayor, y una resistencia térmica entre la unión y el ambiente de $49^\circ\text{C/W}$ sobre una superficie de cobre de $2\text{ oz}$ de una pulgada cuadrada, o de $24^\circ\text{C/W}$ durante menos de $10\text{ s}$. En el ascenso de la pendiente de $16^\circ$, con $12.83\text{ A}$, cada transistor disipa $0.64\text{ W}$ y su unión alcanza unos $81^\circ\text{C}$; con la demanda máxima de $19.6\text{ A}$, que es transitoria, disipa $1.51\text{ W}$ y alcanza unos $86^\circ\text{C}$, frente a los $150^\circ\text{C}$ admisibles. Un solo transistor llegaría a unos $176^\circ\text{C}$ en la pendiente.
 La etapa de entrada se ordena así: batería, fusible principal, MOSFET de protección de polaridad, resistencia de derivación del monitor de batería, punto de conexión del cargador, interruptor de parada de emergencia (Sección \ref{subsec:parada_emergencia}) y, por último, las barras de actuadores y de control. El MOSFET de protección de polaridad antecede al monitor de batería, cuya terminal de alimentación no admite tensiones inferiores a $-0.3\text{ V}$, de modo que una batería conectada con la polaridad invertida no lo alcanza. El cargador se conecta antes del interruptor de parada, de modo que la recarga no depende de este y el monitor registra también la corriente de carga. La protección de polaridad cubre la conexión invertida de la batería con el cargador desconectado; el diseño no contempla la conexión simultánea de la batería invertida y del cargador, caso en el que el MOSFET de protección de polaridad quedaría sometido a unos $59\text{ V}$, la suma de las tensiones de la batería y del cargador.
@@ -41,7 +43,7 @@ Con $29.4\text{ V}$ en el conector del cargador, la diferencia entre entrada y s
 	\label{fig:EntradaProteccion}
 \end{figure}
 
-\subsection{Supresión de sobretensiones y filtrado pasivo contra interferencias}
+\subsubsection{Supresión de sobretensiones y filtro pasa bajas en \texorpdfstring{$\pi$}{pi}}
 
 La línea de alimentación de los circuitos de control y de la instrumentación se protege mediante un LTC4364-2, que controla dos transistores MOSFET de canal N en serie: el primero funciona como un diodo ideal que bloquea el retorno de corriente hacia la batería, y el segundo regula el paso de energía para limitar la tensión de salida y la corriente. Se elige la versión LTC4364-2, que reintenta la conexión de forma automática tras una falla, en lugar de la LTC4364-1, que permanece desconectada hasta un reinicio \citep{adi_ltc4364}, de modo que una falla transitoria no deje sin alimentación al robot en campo.
 
@@ -107,7 +109,7 @@ En cada nodo del filtro se coloca un condensador cerámico X7R de $22\text{ }\mu
 %%%--------------------------------------------------------------------------------------------%%%
 %%%--------------------------------------------------------------------------------------------%%%
 
-\subsection{Arranque suave y limitación de corriente de la barra de actuadores}\label{subsec:arranque_barra}
+\subsubsection{Arranque suave y limitación de corriente de la barra de actuadores}\label{subsec:arranque_barra}
 
 La barra de actuadores tiene unos $1890\text{ }\mu\text{F}$: los condensadores de $470\text{ }\mu\text{F}$ de los dos drivers DM542 y de los dos controladores de tracción, y los condensadores de entrada del convertidor de los servomotores. Si el interruptor de parada o el relé de recarga los conectaran descargados a la batería, la corriente de conexión solo quedaría limitada por las resistencias del circuito. La impedancia interna de las celdas, de hasta $26\text{ m}\Omega$ cada una, las resistencias de conducción de los transistores de entrada, la resistencia de derivación y la resistencia serie de los condensadores suman unos $122\text{ m}\Omega$, que con $29.4\text{ V}$ dan unos $240\text{ A}$, frente a los $25\text{ A}$ de pico del BMS y los $40\text{ A}$ pulsados del transistor de parada. Por ello, entre el relé de recarga y la barra se intercala un segundo LTC4364-2 con un transistor de paso PSMN4R8-100BSE, que carga los condensadores con una rampa de tensión y limita la corriente de la barra. La parada de emergencia y el relé no cambian: conectan la batería a la entrada de esta etapa, y no directamente a los condensadores descargados.
 
@@ -136,7 +138,9 @@ El circuito de arranque suave de la barra, con sus cuatro bornes, se muestra en 
 	\label{fig:ArranqueBarra}
 \end{figure}
 
-\subsection{Conversión reductora y distribución de rieles lógicos}
+\subsection{Módulos de conversión y regulación}
+
+\subsubsection{Conversión reductora y distribución de rieles lógicos (5,0 V y 3,3 V)}
 
 La línea de $5.0\text{ V}$ se obtiene directamente de la línea protegida con un convertidor reductor TPS54540, que opera con entradas de $4.5$ a $42\text{ V}$, entrega hasta $5\text{ A}$ y requiere un diodo Schottky externo entre su terminal SW y tierra.
 Esta línea alimenta la computadora de placa única, el microcontrolador, los sensores inerciales, los encoders, el receptor GNSS y el transceptor LoRa, con una demanda media de $13.9\text{ W}$ ($2.78\text{ A}$) según la Sección \ref{subsec:balance_energia}. Un regulador lineal entre una tensión intermedia y los $5.0\text{ V}$ disiparía unos $5\text{ W}$ con esa corriente, por lo que la conversión se hace en una sola etapa conmutada. Con una resistencia de $200\text{ k}\Omega$ en la entrada RT, la frecuencia de conmutación es de $500\text{ kHz}$ (de $450$ a $550\text{ kHz}$), y la tensión de salida se fija con una red de retroalimentación de $10.5\text{ k}\Omega$ y $2\text{ k}\Omega$ y la referencia interna de $0.8\text{ V}$ ($\pm 1\%$):
@@ -189,7 +193,7 @@ Se supone que los gabinetes están protegidos de la radiación solar directa y s
 %%%--------------------------------------------------------------------------------------------%%%
 %%%--------------------------------------------------------------------------------------------%%%
 
-\subsection{Etapa conmutada de potencia dedicada para servomotores de dirección}
+\subsubsection{Etapa conmutada dedicada para servomotores de dirección (6,5 V)}
 
 Los servomotores de dirección demandan hasta $2.3\text{ A}$ cada uno en bloqueo, es decir, $4.6\text{ A}$ entre ambos. La conexión de estas cargas en la línea de los circuitos de procesamiento provocaría caídas de tensión capaces de reiniciar la computadora de control. Por este motivo, se implementa una etapa de potencia independiente conectada directamente a la barra de actuadores, constituida por un convertidor reductor TPS54560, que opera con entradas de $4.5$ a $60\text{ V}$, entrega hasta $5\text{ A}$ y, como el TPS54540, requiere un diodo Schottky externo, para el que se emplea el mismo PDS760, de $60\text{ V}$ y $7\text{ A}$. En la barra de actuadores, los diodos TVS SMBJ30A limitan los transitorios a $48.4\text{ V}$ como máximo, valor que supera los $42\text{ V}$ de entrada del TPS54540 y queda por debajo de los $60\text{ V}$ del TPS54560.
 
@@ -228,7 +232,7 @@ Con los dos servomotores en bloqueo y $29.4\text{ V}$ de entrada, el diodo condu
 %%%--------------------------------------------------------------------------------------------%%%
 
 
-\subsection{Fuente variable de instrumentación meteorológica con lazo de seguimiento activo}
+\subsubsection{Fuente regulable de instrumentación meteorológica}
 
 La instrumentación exterior abarca transductores que pueden operar con $3.3\text{ V}$, $5.0\text{ V}$ o $12.0\text{ V}$. Para energizarlos con bajo ruido y sin una disipación excesiva en el regulador lineal final, se implementa una topología de seguimiento activo.
 
@@ -272,10 +276,12 @@ La resistencia superior es de $120\text{ }\Omega$. Con la referencia de $1.225$ 
 %%%--------------------------------------------------------------------------------------------%%%
 %%%--------------------------------------------------------------------------------------------%%%
 
+\subsubsection{Indicadores LED de estado y falla}
+
 La placa de potencia lleva siete indicadores LED. Cinco señalan la presencia de tensión: en verde, la salida de la parada de emergencia, la barra de actuadores, la salida de $6.5\text{ V}$ y la de $5.0\text{ V}$, y en amarillo, la bobina del relé, encendida solo durante la carga. Los dos rojos señalan una falla en cada LTC4364, conectados al terminal FLT, una salida de drenador abierto que pasa a nivel bajo cuando el temporizador de falla alcanza su umbral de aviso y que absorbe hasta $2\text{ mA}$ y soporta $80\text{ V}$; se alimentan desde la entrada de cada controlador, que conserva la tensión cuando su transistor de paso se abre. Los indicadores verdes son LED Bivar SM0805GCL, en encapsulado 0805, con una corriente recomendada de $2\text{ mA}$ y, con ella, una tensión directa de $1.9\text{ V}$ típica y $2.3\text{ V}$ máxima \citep{bivar_sm0805gcl}. Las resistencias se dimensionan para unos $2\text{ mA}$ con una tensión directa de $2\text{ V}$, cercana a la típica del verde: $12\text{ k}\Omega$ en las líneas de la batería, $4.7\text{ k}\Omega$ en la de $12\text{ V}$, $2.2\text{ k}\Omega$ en la de $6.5\text{ V}$, $1.5\text{ k}\Omega$ en la de $5.0\text{ V}$ y $15\text{ k}\Omega$ en los indicadores de falla, que limitan la corriente de FLT a $1.8\text{ mA}$ con $29.4\text{ V}$. Todos quedan después del interruptor principal o del lado del cargador, por lo que no descargan la batería con el robot apagado.
 % PENDIENTE: elegir los LED amarillo (D108) y rojos (D205, D306) y comprobar su tensión directa con unos 2 mA; la hoja de datos del SM0805GCL no da sus valores máximos absolutos de corriente.
 
-\subsection{Consumo energético consolidado y dimensionamiento de la batería de alimentación}\label{subsec:balance_energia}
+\subsection{Balance energético y selección de la batería}\label{subsec:balance_energia}
 
 La capacidad de la batería se determina para el requerimiento de autonomía de $1\text{ h}$ (Tabla \ref{tab:lista_requerimientos}), con el robot en movimiento durante toda la hora. Como caso de diseño, el robot recorre el $75\%$ del tiempo terreno plano y el $25\%$ una pendiente de $16^\circ$, ambos a $1\text{ m/s}$, sobre un camino natural en buen estado con un coeficiente de rodadura de $0.05$ y la masa de diseño de $29.0\text{ kg}$ (Sección \ref{sec:subsistema_traccion}). Las cargas se agrupan en cuatro dominios.
 

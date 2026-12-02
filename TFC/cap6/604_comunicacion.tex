@@ -2,7 +2,11 @@
 \begin{document}
 
 
-\section{Módulo de comunicaciones}
+\section{Diseño del subsistema de comunicaciones}
+
+\subsection{Descripción general y selección de hardware}
+
+\subsubsection{Topología de red y transceptor de radiofrecuencia (LoRa)}
 
 El subsistema de radiocomunicación enlaza el robot con el centro de control del parque fotovoltaico y le transmite los parámetros meteorológicos y los indicadores de operación. La Figura \ref{fig:TopologiaRed} muestra la topología de red.
 
@@ -52,7 +56,9 @@ Las terminales de la computadora asignadas al transceptor se indican en la Tabla
     \end{xltabular}
 \end{center}
 
-\subsection{Análisis de enlace de radiofrecuencia y balance de pérdidas en espacio libre}
+\subsection{Análisis de enlace y trama de telemetría}
+
+\subsubsection{Presupuesto de enlace en espacio libre}
 
 La viabilidad del enlace inalámbrico en las extensiones del parque solar se evalúa mediante el presupuesto de potencia de radiofrecuencia. El transceptor entrega una potencia de transmisión de $30\text{ dBm}$ y su sensibilidad de recepción típica es de $-147\text{ dBm}$ con la tasa en el aire de $2.4\text{ kbps}$. Se considera en la estación base un transceptor del mismo modelo. La antena del vehículo es omnidireccional de media onda, con una ganancia de $2.15\text{ dBi}$, y la de la estación base tiene una ganancia de $3\text{ dBi}$. A partir de estos valores, el margen total de ganancia admisible por el hardware se calcula como:
 
@@ -85,7 +91,7 @@ La estación base queda fuera del alcance de este trabajo y la provee el operado
     \item interpretar la trama de la Tabla \ref{tab:payload_mapping}.
 \end{itemize}
 
-\subsection{Dimensionamiento de la trama de transmisión e integración con plataformas supervisoras}
+\subsubsection{Estructura de la trama de telemetría}
 
 La trama de telemetría tiene $21$ bytes en formato binario, basado en el estándar Cayenne Low Power Payload, más compacto que un formato de texto. La Tabla \ref{tab:payload_mapping} detalla sus campos.
 
@@ -129,7 +135,7 @@ El byte 19 (\textit{Banderas de Falla}) codifica mediante una máscara de ocho b
 
 A la tasa en el aire de $2.4\text{ kbps}$, los $168$ bits de la trama de $21\text{ bytes}$ ocupan $70\text{ ms}$, sin contar el preámbulo y el encabezado que añade el módulo, cuya duración el fabricante no indica, lo que permite enviar actualizaciones frecuentes sin saturar el canal de radiofrecuencia.
 
-\subsection{Receptor satelital multiconstelación y sincronización temporal con respaldo de energía}
+\subsection{Receptor satelital GNSS}
 
 La georreferenciación del vehículo y la sincronización horaria de los registros meteorológicos se resuelven mediante el módulo de navegación u-blox SAM-M8Q. Este receptor procesa concurrentemente señales procedentes de las constelaciones GPS, GLONASS y Galileo junto a sistemas de aumento basados en satélites, alcanzando una sensibilidad de navegación de $-165\text{ dBm}$. El circuito incorpora en su cara superior una antena cerámica pasiva de polarización circular derecha de $15\text{ mm}$ de lado, complementada por un amplificador de bajo ruido y un filtro de ondas acústicas superficiales para rechazar emisiones fuera de banda.
 

@@ -2,9 +2,11 @@
 \begin{document}
 
 
-\section{Módulo de sensores e instrumentación meteorológica}
+\section{Diseño del subsistema de sensores e instrumentación}
 
-\subsection{Selección del sensor de orientación absoluta primaria mediante unidad inercial integrada}
+\subsection{Selección de componentes}
+
+\subsubsection{Unidad inercial primaria (BNO055)}
 
 El control de tracción y dirección requiere conocer la orientación del chasis (rumbo, cabeceo y alabeo) durante la marcha. Para evitar el error producido por vibraciones mecánicas de rodadura, se demanda un sensor capaz de ejecutar internamente algoritmos de fusión y entregar cuaterniones o ángulos de Euler directamente por bus digital. En la Tabla \ref{tab:comp_imus} se confrontan tres módulos comerciales con nueve grados de libertad. La orientación de la plataforma del piranómetro no depende de esta unidad: el lazo de alabeo y la verificación del cabeceo usan el MPU-6050 del eje basculante.
 
@@ -42,7 +44,9 @@ El control de tracción y dirección requiere conocer la orientación del chasis
 \end{center}
 
 Se selecciona el módulo Bosch BNO055. Integra un procesador ARM Cortex-M0 que ejecuta la fusión sensorial y entrega los ángulos de inclinación, balanceo y guiñada con una precisión de $0.5^\circ$, de modo que los controladores del robot no tienen que calcularlos. El dispositivo se conecta a la línea de $5.0\text{ V}$ del bus I$^2$C en la dirección hexadecimal \texttt{0x28}. Se emplea el sensor montado en la placa de conexión DFRobot Fermion SEN0374, de $19 \times 21\text{ mm}$, que se alimenta con $3.3$ a $5.5\text{ V}$ y cuya interfaz I$^2$C admite niveles de $5\text{ V}$; sus demás terminales solo admiten $3.3\text{ V}$ y no se utilizan \citep{dfrobot_sen0374}. La placa se alimenta desde la línea de $5.0\text{ V}$, con un cable de $300\text{ mm}$ hasta la placa de control.
-\subsection{Arreglo de IMUs y traslación de niveles de voltaje}
+\subsection{Dimensionamiento y diseño de circuitos}
+
+\subsubsection{Arreglo de unidades inerciales y bus \texorpdfstring{I$^2$C}{I2C}}
 
 Con el objeto de obtener retroalimentación de la posición de los subsistemas de elevación y orientación, se incorporan dos módulos basados en el transductor MPU-6050, integrando cada uno un acelerómetro y un giroscopio triaxiales de $16\text{ bits}$. El primero se monta en una chapa solidaria al eje basculante del subsistema de orientación, donde mide el alabeo de la plataforma para cerrar el lazo de posición y el cabeceo para verificar que el tramo de medición es casi plano; el segundo se monta en un brazo inferior del subsistema de elevación, donde mide el ángulo de los brazos para el control de altura y la detección de atascos. Cada transductor se emplea montado en una placa de conexión GY-521 \citep{gy521_mpu6050}, alimentada desde la línea de $5.0\text{ V}$. El cable entre el módulo de orientación y la placa de control es de $1\text{ m}$, y el del módulo de elevación, de $300\text{ mm}$.
 
@@ -80,7 +84,7 @@ donde $V_{OL} = 0.4\text{ V}$ es la tensión máxima en nivel bajo con $I_{OL} =
 %%%--------------------------------------------------------------------------------------------%%%
 %%%--------------------------------------------------------------------------------------------%%%
 
-\subsection{Adquisición odométrica mediante encoder rotativo incremental}\label{subsec:encoder}
+\subsubsection{Adquisición odométrica mediante encoders incrementales}\label{subsec:encoder}
 
 La retroalimentación de la velocidad y la posición de cada rueda motriz se obtiene del encoder integrado en cada motorreductor de tracción (Sección \ref{sec:subsistema_traccion}). Es un encoder incremental magnético de efecto Hall, con un anillo de $34$ polos que da $17$ pulsos por revolución del eje del motor, y entrega dos señales de onda cuadrada en cuadratura, A y B \citep{motor_42pg775}. Con la reducción de $67:1$, cada canal da $1139$ pulsos por revolución de la rueda. Con dos encoders, el control de bajo nivel regula por separado la velocidad de cada rueda, lo que permite aplicar el diferencial electrónico en los giros de la dirección Ackermann y detectar el deslizamiento de una rueda comparando ambas lecturas.
 
@@ -112,7 +116,7 @@ Las cuatro señales se cablean a terminales con interrupción externa por hardwa
 %%%--------------------------------------------------------------------------------------------%%%
 %%%--------------------------------------------------------------------------------------------%%%
 
-\subsection{Monitoreo de temperatura con termistor NTC}
+\subsubsection{Monitoreo de temperatura con termistor NTC}
 
 El monitoreo térmico del gabinete electrónico y del chasis metálico se efectúa mediante un termistor NTC de contacto con terminal de arandela roscada (modelo NTCALUG02A), el cual presenta una resistencia nominal de $10\text{ k}\Omega$ a $25^\circ\text{C}$ y un coeficiente paramétrico ($\beta$) de $3984\text{ K}$.
 
