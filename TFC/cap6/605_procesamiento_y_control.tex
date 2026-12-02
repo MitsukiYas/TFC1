@@ -50,7 +50,7 @@ La computadora de alto nivel debe ejecutar una distribución de Linux embebido y
 
 Se selecciona la Raspberry Pi 4 Modelo B, que tiene el menor consumo de las tres opciones, de 3.0 a 8.0 W, soporte oficial de software y disponibilidad inmediata en el mercado local. La Jetson Nano se descarta por costo y consumo, y la Orange Pi 5, por su soporte de software.
 
-La computadora recibe los $5.0\text{ V}$ por las terminales 2 y 4 de su conector de $40$ terminales, unidas a su barra de $5\text{ V}$; el fabricante pide una fuente de $5\text{ V}$ y $3\text{ A}$ y fija en $6.0\text{ V}$ la tensión de entrada máxima absoluta \citep{rpi4_datasheet}. Sus terminales de propósito general operan a $3.3\text{ V}$ y pueden asignarse a hasta seis puertos UART \citep{rpi4_datasheet}. El transceptor LoRa y el receptor GNSS usan los puertos UART3 y UART5, de modo que el puerto UART0 y el bus I$^2$C de la computadora quedan libres, y no se usan las terminales 27 y 28, reservadas para la memoria de identificación de placas de expansión \citep{rpi4_datasheet}. La Tabla \ref{tab:pines_rpi} resume la asignación.
+La computadora recibe los $5.0\text{ V}$ por las terminales 2 y 4 de su conector de $40$ terminales, unidas a su barra de $5\text{ V}$; el fabricante pide una fuente de $5\text{ V}$ y $3\text{ A}$ y fija en $6.0\text{ V}$ la tensión de entrada máxima absoluta \citep{rpi4_datasheet}. Sus terminales de propósito general operan a $3.3\text{ V}$ y pueden asignarse a hasta seis puertos UART. El transceptor LoRa y el receptor GNSS usan los puertos UART3 y UART5, de modo que el puerto UART0 y el bus I$^2$C de la computadora quedan libres, y no se usan las terminales 27 y 28, reservadas para la memoria de identificación de placas de expansión. La Tabla \ref{tab:pines_rpi} resume la asignación.
 
 \begin{center}
     \footnotesize
@@ -160,7 +160,7 @@ La Tabla \ref{tab:pines_mega} resume la asignación de terminales de la placa Ar
     \end{xltabular}
 \end{center}
 
-La salida ALCC del monitor de batería se conecta a la línea de $5.0\text{ V}$ con una resistencia pull-up de $10\text{ k}\Omega$. Con ella, el LTC2944 absorbe $0.51\text{ mA}$ en nivel bajo, por debajo de los $3\text{ mA}$ con que se especifica su tensión de salida de $0.4\text{ V}$, y su fuga máxima de $1\text{ }\mu\text{A}$ produce una caída de $10\text{ mV}$ en nivel alto \citep{adi_ltc2944}.
+La salida ALCC del monitor de batería se conecta a la línea de $5.0\text{ V}$ con una resistencia pull-up de $10\text{ k}\Omega$. Con ella, el LTC2944 absorbe $0.51\text{ mA}$ en nivel bajo, por debajo de los $3\text{ mA}$ con que se especifica su tensión de salida de $0.4\text{ V}$, y su fuga máxima de $1\text{ }\mu\text{A}$ produce una caída de $10\text{ mV}$ en nivel alto.
 
 \subsection{Arquitectura de interconexión serial}\label{subsec:interconexion_serial}
 

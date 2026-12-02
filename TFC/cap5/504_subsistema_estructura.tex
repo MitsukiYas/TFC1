@@ -68,14 +68,14 @@ El perfil se verifica de forma conservadora como aluminio 6063-T5, aunque el fab
         Perfil V-slot 2020: área, inercia y módulo resistente & $162.10\text{ mm}^2$, $6531\text{ mm}^4$, $668.8\text{ mm}^3$ & Ficha del fabricante \\ \hline
         Perfil V-slot 2020: constante de torsión y módulo torsional & $896.3\text{ mm}^4$, $81.7\text{ mm}^3$ & Calculados de la sección \\ \hline
         Masa lineal del perfil & $0.429\text{ kg/m}$ & Ficha del fabricante \\ \hline
-        Aluminio 6063-T5 (bastidor) & $F_{ty} = 110\text{ MPa}$, $E = 69.6\text{ GPa}$, $G = 26.2\text{ GPa}$; admisible $66.7\text{ MPa}$ & \citep{aluminum2005manual} \\ \hline
-        Aluminio 6061-T6 (soportes mecanizados) & $F_{ty} = 240\text{ MPa}$; admisible $145.5\text{ MPa}$ & \citep{aluminum2005manual} \\ \hline
-        Acero AISI 1018 laminado en caliente (soportes soldados) & $S_y = 220\text{ MPa}$, $S_{ut} = 400\text{ MPa}$ & \citep{Shigley11th} \\ \hline
-        Soldadura de filete E70XX, $h = 3\text{ mm}$ & Admisible en la garganta $88.0\text{ MPa}$ & \citep{Shigley11th} \\ \hline
-        Tuerca en T M5 & $684\text{ N}$ de extracción; admisible $350.8\text{ N}$ & \citep{ooznest_tnut} \\ \hline
+        Aluminio 6063-T5 (bastidor) & $F_{ty} = 110\text{ MPa}$, $E = 69.6\text{ GPa}$, $G = 26.2\text{ GPa}$; admisible $66.7\text{ MPa}$ & Propiedades mínimas (véase texto) \\ \hline
+        Aluminio 6061-T6 (soportes mecanizados) & $F_{ty} = 240\text{ MPa}$; admisible $145.5\text{ MPa}$ & Propiedades mínimas (véase texto) \\ \hline
+        Acero AISI 1018 laminado en caliente (soportes soldados) & $S_y = 220\text{ MPa}$, $S_{ut} = 400\text{ MPa}$ & Propiedades nominales (laminado en caliente) \\ \hline
+        Soldadura de filete E70XX, $h = 3\text{ mm}$ & Admisible en la garganta $88.0\text{ MPa}$ & Criterio de soldadura (véase texto) \\ \hline
+        Tuerca en T M5 & $684\text{ N}$ de extracción; admisible $350.8\text{ N}$ & Ficha del fabricante (Sección \ref{subsec:dimensionamiento_elev}) \\ \hline
         Factor dinámico vertical & $k_d = 2.0$ & Carga aplicada de forma repentina \citep{Shigley11th} \\ \hline
         Obstáculo bajo una rueda & $20\text{ mm}$ & Requerimiento 14 (Tabla \ref{tab:lista_requerimientos}) \\ \hline
-        Cargas de la elevación por viento lateral & $\pm 139.2\text{ N}$ verticales por larguero y $50.5\text{ N}$ laterales & Sección \ref{sec:subsistema_elevacion}, viento de $75\text{ km/h}$ \citep{nte_e020}, con el brazo adicional de $40\text{ mm}$ de la base \\ \hline
+        Cargas de la elevación por viento lateral & $\pm 139.2\text{ N}$ verticales por larguero y $50.5\text{ N}$ laterales & Sección \ref{sec:subsistema_elevacion}, viento de $75\text{ km/h}$, con el brazo adicional de $40\text{ mm}$ de la base \\ \hline
         Masa de la base, la elevación y la orientación & $11.32\text{ kg}$ & Sección \ref{sec:subsistema_elevacion} más la base de $40\text{ mm}$ \\ \hline
         Centro de masa de ese conjunto sobre la cara superior del bastidor & $181.0\text{ mm}$ ($\theta = 15^\circ$) y $272.6\text{ mm}$ ($\theta = 70^\circ$) & Modelo del mecanismo \\ \hline
     \end{xltabular}
@@ -96,7 +96,7 @@ El esfuerzo en cada elemento combina la carga axial, la flexión en los dos plan
 Se evalúan seis casos de carga:
 \begin{enumerate}
     \item LC1: el robot detenido en terreno plano.
-    \item LC2: el caso anterior multiplicado por el factor dinámico $k_d = 2$, que representa una carga aplicada de forma repentina \citep{Shigley11th}.
+    \item LC2: el caso anterior multiplicado por el factor dinámico $k_d = 2$, que representa una carga aplicada de forma repentina.
     \item LC3: el arranque en la pendiente máxima de $16^\circ$ con la aceleración de $0.30\text{ m/s}^2$.
     \item LC4: una rueda delantera sobre un obstáculo de $20\text{ mm}$; como el robot no tiene suspensión, el bastidor se tuerce hasta que la rueda delantera opuesta se descarga y el robot queda apoyado en tres ruedas.
     \item LC5: el robot detenido en terreno plano con el viento lateral sobre la elevación.
@@ -199,7 +199,7 @@ En todos los casos el elemento más cargado es el tramo del larguero inferior tr
 
 En LC4, la rueda delantera opuesta al obstáculo se descarga cuando la de su diagonal sube $1.66\text{ mm}$; a partir de ese punto el robot se apoya en tres ruedas. Algo parecido ocurre en LC6 con la elevación alta: subiendo la pendiente máxima con el viento lateral de diseño, la rueda delantera de sotavento queda con una reacción de $-8.3\text{ N}$, es decir, se levanta. Como las cargas de viento crecen con el cuadrado de la velocidad, con la elevación alta y en la pendiente de $16^\circ$ esa rueda pierde contacto a partir de unos $46\text{ km/h}$ de viento lateral; en terreno plano no se levanta con el viento de diseño, y con la elevación baja todas las reacciones son positivas. En ambos casos el robot no vuelca, porque las otras tres ruedas siguen apoyadas, pero pierde temporalmente una de las ruedas directrices. Como el robot no tiene suspensión, el apoyo en tres ruedas se acepta como una limitación del diseño.
 
-Los postes de $220\text{ mm}$ trabajan a compresión con a lo sumo $167\text{ N}$, frente a una carga admisible por pandeo de $10\,169\text{ N}$ según el Aluminum Design Manual \citep{aluminum2005manual}, de modo que el pandeo no gobierna el diseño.
+Los postes de $220\text{ mm}$ trabajan a compresión con a lo sumo $167\text{ N}$, frente a una carga admisible por pandeo de $10\,169\text{ N}$ según el Aluminum Design Manual, de modo que el pandeo no gobierna el diseño.
 
 \subsubsection{Soportes de los motorreductores}
 
@@ -219,7 +219,7 @@ En el soporte monolítico trasero, la placa puente de $40 \times 6\text{ mm}$ tr
 
 \subsubsection{Soportes de los gabinetes y de la batería}
 
-Los dos gabinetes de electrónica se fijan a la pared vertical de soportes en L de chapa 5052-H32 de $3\text{ mm}$, con cuatro tornillos M4 y tuercas según la plantilla de agujeros del fabricante, de $235 \times 160\text{ mm}$ \citep{ensto_catalog}. El gabinete se monta $6\text{ mm}$ por encima de la base del soporte, de modo que los agujeros inferiores de la plantilla quedan fuera de la zona del doblez; por ello la pared mide $186\text{ mm}$. El gabinete de la batería se fija a la placa base de $4\text{ mm}$ con cuatro tornillos M4 roscados en la placa, según su plantilla de $188 \times 90\text{ mm}$ \citep{ensto_catalog}; como esos agujeros caen sobre los travesaños inferiores, no cabe una tuerca bajo la placa. La placa se fija a los travesaños con cuatro tornillos M5 avellanados en $y = 45$ y $95\text{ mm}$, donde no interfieren con la plantilla.
+Los dos gabinetes de electrónica se fijan a la pared vertical de soportes en L de chapa 5052-H32 de $3\text{ mm}$, con cuatro tornillos M4 y tuercas según la plantilla de agujeros del fabricante, de $235 \times 160\text{ mm}$ \citep{ensto_catalog}. El gabinete se monta $6\text{ mm}$ por encima de la base del soporte, de modo que los agujeros inferiores de la plantilla quedan fuera de la zona del doblez; por ello la pared mide $186\text{ mm}$. El gabinete de la batería se fija a la placa base de $4\text{ mm}$ con cuatro tornillos M4 roscados en la placa, según su plantilla de $188 \times 90\text{ mm}$; como esos agujeros caen sobre los travesaños inferiores, no cabe una tuerca bajo la placa. La placa se fija a los travesaños con cuatro tornillos M5 avellanados en $y = 45$ y $95\text{ mm}$, donde no interfieren con la plantilla.
 
 \subsection{Selección de componentes}
 
@@ -265,7 +265,7 @@ Se evalúan tres alternativas. La Opción A es el perfil V-slot de $20 \times 20
 Se selecciona la Opción A. Con $6.32\text{ m}$ de perfil, el bastidor pesa $2.71\text{ kg}$, frente a unos $5.4\text{ kg}$ con el perfil de la Opción B. Su menor inercia es suficiente: el bastidor cumple el esfuerzo admisible en todos los casos de carga evaluados, con una deflexión máxima de $0.55\text{ mm}$ en reposo. Además, comparte el perfil y las tuercas en T con el mecanismo de elevación. La Opción C exige soldar el bastidor completo, lo que impide reubicar soportes durante la integración.
 
 \subsubsection{Elementos de unión, escuadras y pernería estructural}
-Cada esquina del bastidor se une con tres escuadras internas en L de $20 \times 20\text{ mm}$ y $3\text{ mm}$ de espesor \citep{naylamp_2020} y, en las caras delantera y trasera, con una placa externa en L de cuatro agujeros de $60 \times 60 \times 2\text{ mm}$. Los travesaños interiores y los largueros de la elevación se unen con dos escuadras en cada extremo, y cada uno de los dos postes verticales del mecanismo de elevación se fija a la base de $40\text{ mm}$ con tres escuadras; en total se emplean $50$ escuadras. Todas las uniones usan tornillos M5 de cabeza cilíndrica según la norma ISO 4762 \citep{iso4762_2004}, de acero inoxidable A2-70 \citep{iso3506_1_2020}, con tuercas en T de inserción en la ranura del perfil \citep{ooznest_tnut}. El motorreductor de la elevación se fija a los perfiles de $20 \times 40\text{ mm}$ de la base con cuatro tornillos M6 y tuercas en T M6, que tienen las mismas propiedades y el mismo material que las M5.
+Cada esquina del bastidor se une con tres escuadras internas en L de $20 \times 20\text{ mm}$ y $3\text{ mm}$ de espesor y, en las caras delantera y trasera, con una placa externa en L de cuatro agujeros de $60 \times 60 \times 2\text{ mm}$. Los travesaños interiores y los largueros de la elevación se unen con dos escuadras en cada extremo, y cada uno de los dos postes verticales del mecanismo de elevación se fija a la base de $40\text{ mm}$ con tres escuadras; en total se emplean $50$ escuadras. Todas las uniones usan tornillos M5 de cabeza cilíndrica según la norma ISO 4762 \citep{iso4762_2004}, de acero inoxidable A2-70, con tuercas en T de inserción en la ranura del perfil. El motorreductor de la elevación se fija a los perfiles de $20 \times 40\text{ mm}$ de la base con cuatro tornillos M6 y tuercas en T M6, que tienen las mismas propiedades y el mismo material que las M5.
 % PENDIENTE: añadir la referencia de la placa externa en L de 60 x 60 x 2 mm (\citep).
 % PENDIENTE: añadir la ficha de la tuerca en T M6 (\citep).
 

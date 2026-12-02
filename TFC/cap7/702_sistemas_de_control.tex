@@ -50,7 +50,7 @@ donde $R_a = 0.557\text{ }\Omega$ y $k_e = 1.879\text{ V}\cdot\text{s/rad}$ son 
 
 \subsubsection{Dirección}
 
-El microcontrolador convierte el ángulo $\delta$ en los ángulos de la rueda interior y exterior con la condición de Ackermann \citep{siegwart2004mobile, jazar2017vehicle}:
+El microcontrolador convierte el ángulo $\delta$ en los ángulos de la rueda interior y exterior con la condición de Ackermann:
 
 \begin{equation}\label{eq:ackermann_control}
     \delta_i = \arctan \left[ \frac{L}{R - \frac{b}{2}} \right], \qquad \delta_o = \arctan \left[ \frac{L}{R + \frac{b}{2}} \right]
@@ -61,7 +61,7 @@ donde $b = 546\text{ mm}$ es la separación entre los pivotes. Cada ángulo se e
 
 \subsubsection{Velocidad de las ruedas posteriores}
 
-Para que las ruedas posteriores no se arrastren en los virajes, el diferencial electrónico fija una consigna de velocidad angular para cada rueda a partir de la velocidad de avance $v^{*}$, del radio de la rueda $r$, del ancho de vía $b_w$ y del radio de giro $R$ \citep{siegwart2004mobile, jazar2017vehicle}:
+Para que las ruedas posteriores no se arrastren en los virajes, el diferencial electrónico fija una consigna de velocidad angular para cada rueda a partir de la velocidad de avance $v^{*}$, del radio de la rueda $r$, del ancho de vía $b_w$ y del radio de giro $R$:
 
 \begin{equation}\label{eq:diferencial_control}
     \omega_{r,i}^{*} = \frac{v^{*}}{r} \left[ 1 - \frac{b_w}{2R} \right], \qquad \omega_{r,o}^{*} = \frac{v^{*}}{r} \left[ 1 + \frac{b_w}{2R} \right]
