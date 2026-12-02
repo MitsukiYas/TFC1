@@ -1,6 +1,6 @@
 %% MEMORIA 10 - PIVOTE Y MANGUETA SOLDADA K1 EN ACERO AISI 1018 HR + BUJES GGB DP4 (v3 CONSOLIDADA)
 % Actualizaciones de la propuesta consolidada (P1, P2, P3/E2, P4/E1, P6, P7):
-%   - Cargas unificadas a masa de diseño 29.0 kg (P1): R_din = 102.4 N, N_w = 82.5 N, F_lat = 49.5 N, T = 2.35 N·m.
+%   - Cargas unificadas a masa de diseño 28.14 kg (memoria_14, 2026-12-02): R_din = 105.3 N, N_w = 81.7 N, F_lat = 49.0 N, T = 2.35 N·m.
 %   - Bujes con brida GGB DP4 [Catálogo GGB p. 14, aptos movimiento oscilatorio en seco/dirección]:
 %       * Inferior (en K1 Ø16xØ10 H7x10): BB0810DP4 (Di=8, Do=10, Dfl=15, Sfl=0.925 [max 1.0], B=9.5, Leff=8.5 mm).
 %       * Superior (en F2 Ø18xØ12 H7x12): BB1012DP4 (Di=10, Do=12, Dfl=18, Sfl=0.925 [max 1.0], B=12.0, Leff=11.0 mm).
@@ -11,11 +11,11 @@
 %   - Cadena de tolerancias axial (P6): F2 40.20±0.05, K1 38.00±0.05, 2x DP4 0.925±0.075 -> holgura 0.35 mm nom.
 clear; clc;
 
-% Cargas unificadas a 29.0 kg (P1)
-R_din = 102.4;                     % N, carga vertical dinámica por rueda delantera (memoria_08, LC2/LC4 a masa de diseño)
-N_w   = 82.5;                      % N, carga vertical estática bajando 16° (propagacion_505, 29.0 kg, elevación baja con la base de 40 mm; 2026-11-23)
+% Cargas unificadas a 28.14 kg (memoria_14)
+R_din = 105.3;                     % N, carga vertical dinámica por rueda delantera (memoria_08, LC2/LC4 a masa de diseño)
+N_w   = 81.7;                      % N, carga vertical estática bajando 16° (propagacion_505, 29.0 kg, elevación baja con la base de 40 mm; 2026-11-23)
 mu    = 0.60;                      % adherencia caucho-suelo
-F_lat = mu * N_w;                  % 49.50 N, fuerza lateral en el suelo
+F_lat = mu * N_w;                  % 49.0 N, fuerza lateral en el suelo
 T     = 2.35;                      % N·m, par de bloqueo del servo RDS3225 a 6.5 V
 kpi   = 15.1; zg = -59; yw = -100;
 u_lo_b = 11.25; u_hi_b = 51.70; sep_b = u_hi_b - u_lo_b;   % 40.45 mm
@@ -36,7 +36,7 @@ Fh_v  = M_v / (sep_b/1e3);
 M_c   = (N_w * (z_li - zg) * tand(kpi) + F_lat * (z_li - zg)) / 1e3;
 Fh_c  = M_c / (sep_b/1e3);
 
-fprintf('=== 1. REACCIONES EN EL PIVOTE (29.0 kg, KPI = %.1f°, sep. = %.2f mm) ===\n', kpi, sep_b);
+fprintf('=== 1. REACCIONES EN EL PIVOTE (28.14 kg, KPI = %.1f°, sep. = %.2f mm) ===\n', kpi, sep_b);
 fprintf('  Vertical dinámico (R=%.1f N):               M = %.2f N·m -> Fh = %.1f N\n', R_din, M_v, Fh_v);
 fprintf('  Combinado + lateral (N=%.1f, Flat=%.1f N):  M = %.2f N·m -> Fh = %.1f N\n', N_w, F_lat, M_c, Fh_c);
 

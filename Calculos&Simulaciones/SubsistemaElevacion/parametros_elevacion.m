@@ -21,7 +21,7 @@ P.holgura   = P.th_choque - P.th_max;   % grados, holgura antes del choque (7.47
 P.th_min   = 15;       % grados, posición baja
 P.H_req    = 1300;     % mm, Tabla de requerimientos
 P.voladizo_brazo = 25; % mm, tubo más allá de cada pivote
-P.x_pivote_frente = 500 - 54;  % mm, pivote actuado a cara frontal del chasis
+P.x_pivote_frente = 500 - 45;  % mm, pivote actuado a cara frontal del chasis
 % Viga 2040 en el CAD actual (usuario): 94 mm detrás y 87 mm delante de la línea de pivotes del acoplador.
 % SUPOSICIÓN: el CM del bloque queda sobre la línea de pivotes (+/-5 mm); verificar con el CM del CAD.
 P.x_bloque = 87 + 20;          % mm, línea de pivotes del acoplador a extremo frontal del bloque
@@ -125,7 +125,7 @@ P.KFL.C0 = 1600; P.KFL.C = 4200;  % N, Mädler 62660800 (rodamiento; carcasa de 
 P.U.w = ceil(2*(P.nodo.t_arandela + P.nodo.t_tuerca + P.tubo_b + P.nodo.t_KFL) + P.nodo.g);
 
 %% ---------------- Subsistema de orientación (bloque sobre el alma) ----------------
-P.blk.m       = 1.89;   % kg, masa total (CAD)
+P.blk.m       = 1.254;  % kg, masa total (ensamble del robot 2026-12-02: volumen x densidad, 17HS16 0.31 kg, MS-80 0.35 kg)
 P.blk.z_cm    = 62.6;   % mm, CM sobre la cara inferior de la 2040 (= cara superior del alma)
 P.blk.y_cm    = 10.3;   % mm, desfase lateral del CM respecto a la viga (se compensa desplazando la viga)
 P.blk.z_eje   = 43;     % mm, eje basculante sobre la cara inferior de la 2040
@@ -213,6 +213,6 @@ P.trav.holgura = 0.5;       % mm por lado entre travesaño y brazo
 % Base de 40 mm sobre el chasis (usuario, 2026-11-23): 2 x 2040 x 340 mm + 2 x 2020 x 50 mm, 0.45 kg.
 % Altura del pivote actuado sobre el suelo: 59 (despeje) + 260 (chasis) + 40 (base) + 49.8 (pivote sobre la base) = 408.8 mm.
 % Las alturas de cúpula se recalculan desde z_p (antes se tomaban de la medición del modelo con el chasis anterior, z_p = 419.7 mm).
-P.m_base = 0.45;            % kg, base de 40 mm (2 x 2040 + 2 x 2020)
+P.m_base = 0.596;           % kg, base de 40 mm (2 x 2040 + 2 x 2020), volumen del ensamble x 2700 kg/m^3
 P.z_p    = 59 + 260 + 40 + 49.8;                                                      % mm
 P.H15_0  = P.z_p + P.blk.H_cupula_sobre_viga + P.U.z_piv_sup + P.A0 + P.L0*sind(15); % mm

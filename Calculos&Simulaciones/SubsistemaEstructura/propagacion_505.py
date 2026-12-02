@@ -28,7 +28,7 @@ J_ruedas = m_w*0.100**2 + 1.0e-5
 #   T_s,t: dos SKF 6001-2RS con 0.01 N·m de sellos c/u, mismo valor estimado que en 502 (MC01). SUPOSICIÓN, % PENDIENTE fuente.
 T_st = 2*0.010
 dd = 10.5                 # rad/s^2, aceleración angular de viraje
-Tss = 0.248               # N·m, fricción de los bujes DP4 en operación (memoria_10, brida BB1012DP4, N_w = 82.5 N); el valor de derrape (1.019) no se suma: no concurre con el giro en parado
+Tss = 0.246               # N·m, fricción de los bujes DP4 en operación (memoria_10, brida BB1012DP4, N_w = 81.7 N); el valor de derrape (1.019) no se suma: no concurre con el giro en parado
 KPI_deg = 15.1            # °, inclinación transversal del pivote (e = 0 en el suelo)
 T_rds_stall = 2.35        # N·m, par de bloqueo RDS3225 interpolado a 6.5 V
 T_mot_nom = 4.90          # N·m, par nominal 24 V 67:1 (50 kg·cm, ficha 42PG-775-67encoder.pdf)
@@ -46,45 +46,31 @@ T_lim = T_mot_nom * (I_lim - I_0) / (I_nom - I_0)   # 6.75 N·m
 h0 = 0.059
 H_bast = 0.260            # m, altura del bastidor (cara inferior a cara superior)
 z_sup = h0 + H_bast       # m, cara superior del bastidor sobre el suelo (0.319)
-x_piv = 0.054; Lbr = 0.600
-m_mov = 2.4224 + 1.9055; m_fij = 10.874 - m_mov
-# CM de elevación + orientación sobre la cara superior del bastidor (dato del usuario, 2026-11-22):
-# 142.4 mm en la posición más baja (theta = 15°) y 243.0 mm en la más alta (theta = 70.31°).
-POS = {'baja': (15.0, 0.181), 'alta': (70.0, 0.272643)}   # base + elevación + orientación (usuario, 2026-11-23)
-m_base_el = 0.45   # kg, masa de la base (usuario, 2026-11-23)
-x_base_el = 0.082
-def x_elev(th_deg):
-    th = radians(th_deg)
-    x_cg_mov = (2.4224 * Lbr * cos(th) + 1.9055 * (Lbr / 2) * cos(th)) / m_mov
-    return (m_fij * x_piv + m_mov * (x_piv + x_cg_mov) + m_base_el * x_base_el) / (10.874 + m_base_el)
-m_bast = 0.429 * 6.32
+# Masas y posiciones del ENSAMBLE COMPLETO.step (memoria_14_bastidor_step.m, 2026-12-02): volumen x densidad o ficha.
+# Masa de diseño = masa real (decisión del usuario). Ejes en x = 76 y 486 mm (L = 410 mm).
+x_rr, x_ft = 0.076, 0.486
+POS = {'baja': (15.0, 0.2221, 0.1983), 'alta': (70.0, 0.1197, 0.3015)}   # base + elevación + orientación: x y CM sobre la cara superior
 pos_sel = __import__('os').environ.get('POS_ELEV', 'alta')
-th_el, dz_el = POS[pos_sel]
-x_el = x_elev(th_el)
+th_el, x_el, dz_el = POS[pos_sel]
 print(f'Posición de la elevación: {pos_sel} (theta = {th_el}°), CM a {dz_el*1e3:.1f} mm sobre el bastidor = {(z_sup+dz_el)*1e3:.1f} mm del suelo')
 
 comp = [
-    ('Base + elevación + orientación', 10.874 + m_base_el, x_el,  z_sup + dz_el),
-    ('Bastidor V-slot 2020 (Alux)',         m_bast, 0.250, h0 + 0.130),
-    ('Placas de unión L (8 x 40 g)',        0.320,  0.250, h0 + 0.130),
-    ('Soportes gabinetes + placa batería',  0.450,  0.230, h0 + 0.080),
-    ('Escuadras + tornillería + tuercas T', 0.650,  0.250, h0 + 0.130),
-    ('Gabinete potencia Cubo S',            1.500,  0.215, h0 + 0.1165),
-    ('Gabinete control Cubo S',             1.500,  0.215, h0 + 0.1165),
-    ('Batería 7S3P + Cubo D DABP122009G',   1.904,  0.250, h0 + 0.063),
-    ('Motores CHP-42GP-775-02 (2x0.8)',     1.600,  0.050, h0 + 0.041),
-    ('Soportes monolíticos tras. + motor',  0.824,  0.050, h0 + 0.032),
-    ('Semiejes, acoples, bridas + 4x6001',  0.552,  0.050, 0.100),
-    ('Servos RDS3225 (2x60 g)',             0.120,  0.490, h0 + 0.250),
-    ('Soportes pivote, manguetas (AISI 1018)', 1.498, 0.490, h0 + 0.135),
-    ('Cubos-brida del. + 4xNTN 6800',       0.118,  0.490, 0.100),
-    ('Ruedas traseras Ø200x40 (2x0.75)',    1.500,  0.050, 0.100),
-    ('Ruedas delanteras Ø200x40 (2x0.75)',  1.500,  0.490, 0.100),
+    ('Base + elevación + orientación (ensamble)', 9.715, x_el, z_sup + dz_el),
+    ('Perfil 2020 (8.29 m x 0.429 kg/m)',      0.429*8.292, 0.2465, h0 + 0.1163),
+    ('Escuadras, placas L, tornillería',      1.118, 0.2119, h0 + 0.1273),
+    ('Soportes de gabinete F3',               1.196, 0.300, h0 + 0.0738),
+    ('Placa base de batería F4',              0.343, 0.290, h0 + 0.022),
+    ('Gabinetes SABP + SPCP con contenido',   3.000, 0.300, h0 + 0.1105),
+    ('Batería 7S3P + Cubo D DABP122009G',     1.904, 0.290, h0 + 0.066),
+    ('Tracción sin ruedas (motores, T1, F1, ejes)', 2.621, x_rr, h0 + 0.0362),
+    ('Dirección sin ruedas (servos, F2, K1, ejes)', 1.687, 0.484, h0 + 0.135),
+    ('Ruedas traseras Ø200x40 (2x0.75)',      1.500, x_rr, 0.100),
+    ('Ruedas delanteras Ø200x40 (2x0.75)',    1.500, x_ft, 0.100),
 ]
 m_tot = sum(c[1] for c in comp)
 x_cg = sum(c[1] * c[2] for c in comp) / m_tot
 h_cm = sum(c[1] * c[3] for c in comp) / m_tot
-L_cm = x_cg - 0.050
+L_cm = x_cg - x_rr
 print(f'J_mang (cota) = {Jm*1e3:.2f}e-3 kg·m², J_ruedas (cota) = {J_ruedas*1e3:.2f}e-3 kg·m², T_st = {T_st:.3f} N·m')
 print(f'Masa real sumada (con 4 ruedas y mecanizados): {m_tot:.2f} kg')
 print(f'CG global: x = {x_cg*1e3:.1f} mm -> L_cm = {L_cm*1e3:.1f} mm, h_cm = {h_cm*1e3:.1f} mm')
@@ -140,10 +126,10 @@ def calc(m_val, b_w, b_piv, L, Lcm, h, e, kpi_deg=0.0, rc=0.020):
 
 
 cases = [
-    ('Real, rc=20 mm (ancho 40)',  calc(m_tot, 0.600, 0.546, 0.440, L_cm, h_cm, 0.0, KPI_deg, 0.020)),
-    ('Real, rc=25 mm (conserv.)',  calc(m_tot, 0.600, 0.546, 0.440, L_cm, h_cm, 0.0, KPI_deg, 0.025)),
-    ('Diseño 29.0 kg, rc=20 mm (ancho 40)', calc(29.0,  0.600, 0.546, 0.440, L_cm, h_cm, 0.0, KPI_deg, 0.020)),
-    ('Diseño 29.0 kg, rc=25 mm (conserv.)', calc(29.0,  0.600, 0.546, 0.440, L_cm, h_cm, 0.0, KPI_deg, 0.025)),
+    ('Real, rc=20 mm (ancho 40)',  calc(m_tot, 0.600, 0.546, 0.410, L_cm, h_cm, 0.0, KPI_deg, 0.020)),
+    ('Real, rc=25 mm (conserv.)',  calc(m_tot, 0.600, 0.546, 0.410, L_cm, h_cm, 0.0, KPI_deg, 0.025)),
+    ('Diseño = real, rc=20 mm (ancho 40)', calc(m_tot, 0.600, 0.546, 0.410, L_cm, h_cm, 0.0, KPI_deg, 0.020)),
+    ('Diseño = real, rc=25 mm (conserv.)', calc(m_tot, 0.600, 0.546, 0.410, L_cm, h_cm, 0.0, KPI_deg, 0.025)),
 ]
 
 for title, d in cases:

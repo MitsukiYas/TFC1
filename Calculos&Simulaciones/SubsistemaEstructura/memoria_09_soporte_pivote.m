@@ -1,6 +1,6 @@
 %% MEMORIA 09 - SOPORTE DE PIVOTE DELANTERO SOLDADO EN ACERO AISI 1018 HR (v3 CONSOLIDADA)
 % Rediseño soldado esbelto (torno convencional + cortes planos + soldadura MIG/TIG AWS E70XX h = 3 mm):
-%   - Cargas unificadas a masa de diseño 29.0 kg (P1): R_din = 102.4 N, N_w = 82.5 N, F_lat = 49.5 N, Ts = 2.35 N·m.
+%   - Cargas unificadas a masa de diseño 28.14 kg (memoria_14, 2026-12-02): R_din = 105.3 N, N_w = 81.7 N, F_lat = 49.0 N, Ts = 2.35 N·m.
 %   - Cojinetes con brida GGB DP4 (pág. 14 catálogo GGB): BB0810DP4 (8x10x9.5) en K1 y BB1012DP4 (10x12x12) en F2.
 %   - Separación efectiva entre centros de bujes: sep_b = 40.45 mm (apilamiento con holgura axial P6 = 0.35 mm).
 %   - Mecanizado post-soldadura (P7): punteado con mandril guía; escariado Ø8 H7 / Ø12 H7, refrentado interior
@@ -15,10 +15,10 @@
 clear; clc;
 
 % 1. Cargas unificadas desde memoria_08 (29.0 kg equiv.) y propagacion_505 (29.0 kg, bajando 16°) [P1]
-R_din  = 102.4;        % N, reacción vertical dinámica por rueda delantera, LC2/LC4 de memoria_08 a masa de diseño (26.00 kg suspendidos)
-N_w    = 82.5;         % N, reacción vertical estática por rueda bajando 16° (propagacion_505, 29.0 kg, elevación baja con la base de 40 mm; 2026-11-23)
+R_din  = 105.3;        % N, reacción vertical dinámica por rueda delantera, LC2 de memoria_14 (28.14 kg)
+N_w    = 81.7;         % N, reacción vertical estática por rueda bajando 16° (propagacion_505, 29.0 kg, elevación baja con la base de 40 mm; 2026-11-23)
 mu     = 0.60;         % adherencia caucho-suelo (505)
-F_lat  = mu * N_w;     % 49.50 N, fuerza lateral en el suelo
+F_lat  = mu * N_w;     % 49.0 N, fuerza lateral en el suelo
 Ts     = 2.35;         % N·m, par de bloqueo del servo RDS3225 a 6.5 V
 kpi    = 15.1; zg = -59; yw = -100;
 yax    = @(z) yw + (z - zg)*tand(kpi);
@@ -48,7 +48,7 @@ M_c3_piv = N_w * (yax(z_b_lo) - yw) - F_lat * (z_b_lo - zg);
 Fh_hi_c3 = M_c3_piv / sep_b;
 Fh_lo_c3 = -(Fh_hi_c3 + F_lat);
 
-fprintf('=== 1. FUERZAS EN BRAZOS DIAGONALES DE F2 (29.0 kg unificado, sep. bujes = %.2f mm) ===\n', sep_b);
+fprintf('=== 1. FUERZAS EN BRAZOS DIAGONALES DE F2 (28.14 kg, sep. bujes = %.2f mm) ===\n', sep_b);
 fprintf('  LC-V  (Vert. din. R=%.1f N):          Fh_sup = %+.1f N (-y), Fh_inf = %+.1f N (+y)\n', R_din, Fh_v, Fh_v);
 fprintf('  LC-C2 (Comb. N=%.1f + Flat=+%.1f N):  Fh_sup = %+.1f N (-y), Fh_inf = %+.1f N (+y)\n', N_w, F_lat, Fh_hi_c, Fh_lo_c);
 
@@ -86,9 +86,9 @@ configs = {
     'ADOPTADA: Acero 24x6 mm, 5 tuercas (z=10,60,110,175,215; H=230)', [10 60 110 175 215], 230, 6;
 };
 load_cases = {
-    'LC-V  (Vert. din. R=102.4 N)',            R_din, Fh_v,     -Fh_v;
-    'LC-C2 (N=82.5 + Flat=+49.5 N hacia +y)',  N_w,   Fh_hi_c,  -Fh_lo_c;
-    'LC-C3 (N=82.5 + Flat=-49.5 N hacia -y)',  N_w,   Fh_hi_c3, +Fh_lo_c3;
+    'LC-V  (Vert. din. R=105.3 N)',            R_din, Fh_v,     -Fh_v;
+    'LC-C2 (N=81.7 + Flat=+49.0 N hacia +y)',  N_w,   Fh_hi_c,  -Fh_lo_c;
+    'LC-C3 (N=81.7 + Flat=-49.0 N hacia -y)',  N_w,   Fh_hi_c3, +Fh_lo_c3;
 };
 
 fprintf('\n=== 3. VERIFICACIÓN DE TUERCAS EN T M5 (F_adm = %.1f N, Ooznest 684/1.95) ===\n', Fnut);

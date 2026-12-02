@@ -13,7 +13,7 @@ cil = @(d, L) pi/4*d^2*L;                                                       
 it = {};
 add = @(it, gr, nom, n, m, src) [it; {gr, nom, n, m, src}];
 % 1. Acoplador y subsistema de orientación (memoria 02)
-it = add(it, 1, 'Subsistema de orientación', 1, P.blk.m, 'CAD (memoria 02)');
+it = add(it, 1, 'Subsistema de orientación', 1, P.blk.m, 'ensamble (2026-12-02)');
 it = add(it, 1, 'Acoplador en U (5052-H32)', 1, 0.174, 'memoria 01');
 it = add(it, 1, 'Herrajes del acoplador', 1, P.m_herrajes_acoplador, 'memoria 02');
 % 2. Brazos y marco inferior
@@ -40,7 +40,7 @@ Lw = pi*(P.res.OD - P.res.d)*P.res.espiras + 45 + 39;   % mm, alambre del cuerpo
 it = add(it, 3, 'Resorte LTL/LTR135T 03 S', 2, cil(P.res.d, Lw)*rIx, 'Lee p. 298');
 it = add(it, 3, 'Varilla de anclaje Ø8 x 242.4', 1, (cil(8, 233.4) + 2*cil(6, 4.5))*rAc, 'memoria 09');
 % 4. Transmisión
-it = add(it, 4, 'Motorreductor NMRVS40 + 34HS31', 1, 2.14 + 2.5, 'CAD (memoria 09)');
+it = add(it, 4, 'Motorreductor NMRVS40 + 34HS31', 1, 1.21 + 2.30, 'usuario + ficha 34HS31');
 it = add(it, 4, 'Eje escalonado (4140)', 1, (cil(18, 81) + cil(22, 2) + cil(14, 26))*rAc, 'memoria 07');
 it = add(it, 4, 'Chavetas 5x5x20 y 6x6x40', 1, (5*5*20 + 6*6*40)*rAc, 'memoria 07');
 it = add(it, 4, 'Brida (AISI 303) + 4 M3 con tuerca', 1, (9527 + 469 + 249)*rIx, 'STEP');
@@ -56,7 +56,7 @@ it = add(it, 5, 'Escuadra 20 x 20 x 38', 2, (20 + 17)*38*3*rAl, 'catálogo (apro
 % M6 como 1.5 veces un M5.
 it = add(it, 5, 'Tornillos M5 + tuerca en T (base y reductor)', 21, (436 + 138)*rIx, 'STEP (similar)');
 it = add(it, 5, 'Tornillos M6 placa-reductor', 4, 1.5*436*rIx, 'estimado');
-it = add(it, 5, 'Base 40 mm (2 x 2040 x 340 + 2 x 2020 x 50)', 1, P.m_base, 'usuario (2026-11-23)');
+it = add(it, 5, 'Base 40 mm (2 x 2040 x 340 + 2 x 2020 x 50)', 1, P.m_base, 'ensamble (2026-12-02)');
 % Largueros 2020 del reductor: largo según el chasis (no se incluyen).
 nomg = {'Acoplador y subsistema de orientación', 'Brazos y marco inferior', 'Nodos de la base y resortes', ...
         'Transmisión', 'Estructura de la base'};

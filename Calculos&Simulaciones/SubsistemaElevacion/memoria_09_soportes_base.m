@@ -38,7 +38,7 @@ n_esc = 2;                                         % tornillos por ala (escuadra
 z_escL = 79; z_escR = 99;                          % mm, centro de las escuadras izquierda y derecha
 % Reductor sobre los largueros
 xb = 35; yb = 30;                                  % mm, agujeros de la cara inferior a +/- 35 (x) y +/- 30 (y)
-W_mr = (2.14 + 2.5)*g;                             % N, reductor + motor (CAD)
+W_mr = (1.21 + 2.30)*g;                            % N, reductor NMRVS40 (usuario) + motor 34HS31 (ficha)
 n_pl = [4 3];                                      % tornillos placa-poste: izquierda, derecha
 fprintf('1. Tuerca en T: %.0f N / nu = %.0f N admisibles. M5 A2-70 al corte: %.0f N\n\n', P.tuercaT.F_extr, F_T_adm, V5_adm);
 

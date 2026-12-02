@@ -13,13 +13,13 @@
 %      Verificación de fatiga rotativa DE-Goodman (Shigley cap. 7, nf >= 1.5) y vida ISO 281 L10 (SKF 6001).
 clear; clc;
 
-% Cargas desde memoria_08 (masa de diseño: 26.00 kg suspendidos) y propagacion_505 (masa de diseño 29.0 kg; real 27.62 kg)
-R_din  = 180.8;                    % N, envolvente vertical por rueda trasera (memoria_08: LC2 con elevación alta y base = 180.8 N; LC6 baja = 167.6 N)
-N_stat = 126.2;                    % N, carga vertical por rueda trasera en subida 16° (29.0 kg, elevación alta)
+% Cargas desde memoria_14 y propagacion_505 (masa de diseño = masa real del ensamble = 28.14 kg; 2026-12-02)
+R_din  = 169.3;                    % N, envolvente vertical por rueda trasera (memoria_14: LC2 con elevación alta)
+N_stat = 119.5;                    % N, carga vertical por rueda trasera en subida 16° (28.14 kg, elevación alta)
 mu     = 0.60;                     % coeficiente de adherencia caucho-suelo (505)
 r_w    = 0.100;                    % m, radio de rueda Ø200
 T_lim  = 6.75;                     % N·m, par en el límite de corriente de 8 A del driver (pico de arranque)
-T_nom  = 4.60;                     % N·m, par continuo en subida 16° (29.0 kg)
+T_nom  = 4.47;                     % N·m, par continuo en subida 16° (28.14 kg)
 rpm_op = 95.5;                     % rpm, velocidad nominal a 1.0 m/s
 
 % Materiales (Shigley Tabla A-20 y ADM)

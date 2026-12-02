@@ -31,15 +31,15 @@ V_serv = 6.5;               % V, linea de servomotores
 % Motorreductor 42PG-775-67 (603): <0.7 A en vacio, <6 A a 4.90 N.m; se toman como valores.
 M.I0 = 0.7; M.In = 6.0; M.Tn = 4.90; M.I_lim = 8.0;   % A, A, N.m, A (limite del controlador)
 M.V = 24; M.n0 = 120; M.nn = 105;                      % V, rpm en vacio, rpm en el punto nominal
-% Torques por rueda de 505 (definitivo, masa de diseno 29.0 kg): 0.71 N.m en plano,
-% 4.60 N.m continuos en 16 grados y 6.60 N.m en el arranque (con S = 1.30).
-T.plano = 0.71; T.pend = 4.60; T.arr = 6.60;           % N.m por rueda (505)
+% Torques por rueda de 505 (masa de diseno 28.14 kg, 2026-12-02): 0.69 N.m en plano,
+% 4.47 N.m continuos en 16 grados y 6.41 N.m en el arranque (con S = 1.30).
+T.plano = 0.69; T.pend = 4.47; T.arr = 6.41;           % N.m por rueda (505)
 r_rueda = 0.10;                                        % m (505)
 v_robot = 1.0;                                         % m/s (606)
 % Fuerzas de traccion de 505 para el balance de energia de 606
-m_dis = 29.0; g = 9.81; f_r = 0.05;
-F_plano = f_r*m_dis*g;                                 % N, rodadura en plano (14.2 N)
-F_pend  = 92.1;                                        % N, continua en 16 grados (505)
+m_dis = 28.14; g = 9.81; f_r = 0.05;
+F_plano = f_r*m_dis*g;                                 % N, rodadura en plano (13.8 N)
+F_pend  = 89.4;                                        % N, continua en 16 grados (505)
 eta_mot = 4.90*(105*2*pi/60)/(24*6.0);                 % eficiencia nominal del motorreductor (0.374)
 Imot = @(T) M.I0 + (M.In - M.I0)/M.Tn*T;               % relacion lineal corriente-torque
 

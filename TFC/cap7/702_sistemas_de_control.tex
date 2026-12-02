@@ -7,6 +7,11 @@
 %----------------------------------------------------------------------------------------
 
 \section{Lazos de control}\label{sec:lazos_control}
+% PENDIENTE IMPORTANTE (2026-12-02): esta sección usa los valores anteriores del capítulo 5 y debe actualizarse con los vigentes de la Sección 505, incluidas las simulaciones de Simulink (SubsistemaControl):
+%   - distancia entre ejes L = 440 mm -> 410 mm; radio mínimo de giro 0.901 m -> 0.859 m; delta medio 26.0° -> 25.5°; rueda exterior 20.5° -> 19.9°;
+%   - masa de diseño 29.0 kg -> 28.14 kg (ganancias del PI de tracción con la mitad de la masa de diseño);
+%   - torque en plano 0.71 -> 0.69 N m por motor (I_plano); límite de velocidad en el radio mínimo 0.93 -> 0.92 m/s;
+%   - figura de corriente en el viraje de 0.901 m de radio (rehacer con 0.859 m).
 
 El robot regula cuatro magnitudes: la velocidad de cada rueda posterior, el ángulo de dirección de las ruedas frontales, la altura del plano óptico del piranómetro y la inclinación de la plataforma que lo porta. Los lazos se reparten entre los dos niveles de procesamiento definidos en la Sección \ref{subsec:interconexion_serial} y en la arquitectura del Capítulo 6. La Raspberry Pi 4 ejecuta el seguimiento de la ruta y fija las consignas de velocidad, de dirección, de altura y de inclinación. El Arduino Mega 2560 Pro cierra los lazos de velocidad de las ruedas, genera los pulsos de los motores paso a paso y de los servomotores, lee los sensores inerciales y aplica las protecciones de los actuadores. Todos los lazos del microcontrolador se ejecutan con un período de $20\text{ ms}$, el mismo de la trama de $50\text{ tramas/s}$ con que sus lecturas llegan a la computadora (Sección \ref{subsec:interconexion_serial}).
 % PENDIENTE: la Sección subsec:interconexion_serial describe solo la trama del microcontrolador hacia la computadora; falta definir la trama de consignas de la computadora hacia el microcontrolador (velocidad, dirección, altura, inclinación y habilitaciones).

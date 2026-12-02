@@ -1,14 +1,14 @@
 %% MEMORIA 13 - CUBO-BRIDA DELANTERO K6 (2 x NTN 6800-2RS), ESPIGA K5 Y ACCIONAMIENTO K7 (v3 CONSOLIDADA)
 % Actualizaciones de la propuesta consolidada:
-%   - Cargas unificadas a masa de diseño 29.0 kg (P1): R_din = 102.4 N, N_w = 82.5 N, F_lat = 49.5 N.
+%   - Cargas unificadas a masa de diseño 28.14 kg (memoria_14, 2026-12-02): R_din = 105.3 N, N_w = 81.7 N, F_lat = 49.0 N.
 %   - Espiga fija K5 (P8): ajuste Ø10 H7/j6 + Loctite 638 (antes H7/k6, Lamé FS 1.21 < 1.5) + tornillo trasero M5x10 ISO 4762 + arandela Ø16 en y = -53 mm.
 %   - Accionamiento del servo (P5/E3 + P9): 4 x M3x8 ISO 7380 desde ARRIBA por el horn a roscas ciegas en brida Ø24x7 de K3;
 %     2 x separadores M4x12 mm + 2 x pasadores guía DIN 6325 Ø3 h6 x 18 mm entre puente de F2 y placa K7.
 clear; clc;
 
-% Cargas unificadas a masa de diseño 29.0 kg (P1)
-R_din   = 102.4;                   % N, carga vertical dinámica por rueda delantera (memoria_08, LC2/LC4 a masa de diseño)
-N_w     = 82.5;                    % N, carga vertical estática bajando 16° (propagacion_505, 29.0 kg, elevación baja con la base de 40 mm; 2026-11-23)
+% Cargas unificadas a masa de diseño 28.14 kg (memoria_14)
+R_din   = 105.3;                   % N, carga vertical dinámica por rueda delantera (memoria_08, LC2/LC4 a masa de diseño)
+N_w     = 81.7;                    % N, carga vertical estática bajando 16° (propagacion_505, 29.0 kg, elevación baja con la base de 40 mm; 2026-11-23)
 mu      = 0.60;                    % adherencia caucho-suelo
 r_w     = 0.100;                   % m, radio rueda Ø200
 rpm_op  = 95.5;                    % rpm nominal a 1.0 m/s
@@ -38,7 +38,7 @@ L10_op_Mrev = (C_6800 / R2_op)^3;
 L10h_op     = L10_op_Mrev * 1e6 / (60 * rpm_op);
 L10h_din    = (C_6800 / max(R1_v, R2_v))^3 * 1e6 / (60 * rpm_op);
 
-fprintf('=== 1. CUBO-BRIDA K6 (2 x NTN 6800-2RS, 29.0 kg, a_f = %.1f mm) ===\n', a_f*1e3);
+fprintf('=== 1. CUBO-BRIDA K6 (2 x NTN 6800-2RS, 28.14 kg, a_f = %.1f mm) ===\n', a_f*1e3);
 fprintf('  Vertical dinámico (R=%.1f N): R_int=%.1f N, R_ext=%.1f N (s0_min = %.2f >= 2.0)\n', ...
     R_din, R1_v, R2_v, C0_6800/max(R1_v, R2_v));
 fprintf('  Combinado + lateral (N=%.1f, M_lat=%.2f N·m): R_max=%.1f N vs C0=%d N (s0 = %.2f >= 2.0)\n', ...
