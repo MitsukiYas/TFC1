@@ -115,18 +115,16 @@ Se selecciona el controlador industrial Leadshine DM542. El dispositivo cuenta c
 La parametrización física se realiza mediante el bloque de interruptores DIP integrados. La corriente de fase se calibra en $4.20\text{ A}$ de pico ($3.00\text{ A}_{\text{RMS}}$), el ajuste máximo del driver. El fabricante indica que el ajuste de pico es $1.4$ veces la corriente de fase del motor \citep{leadshine_dm542}, de modo que este ajuste equivale a la mitad de la corriente nominal de $6.0\text{ A}$ adoptada en la Sección \ref{subsec:actuador_elev}. El cuarto conmutador se configura en estado inactivo para habilitar la reducción automática de corriente al $50\%$ tras $1\text{ s}$ de inactividad motriz, lo que según el fabricante reduce el calentamiento del motor al $36\%$ del valor original \citep{leadshine_dm542}. Los conmutadores de resolución se ajustan a $1/8$ de paso ($1600\text{ pulsos/rev}$ en el eje del motor), lo que conjugado con la reducción de tornillo sin fin de $50:1$ entrega una resolución de $0.0045^\circ/\text{pulso}$ en el brazo accionado del cuadrilátero. A la velocidad máxima del motor ($61.5\text{ rpm}$), la frecuencia de pulsos es de $1640\text{ Hz}$. La alimentación se desacopla mediante un condensador electrolítico de $470\text{ }\mu\text{F}$ a $50\text{ V}$ ubicado en los bornes de potencia del módulo. La conexión de ambos controladores DM542 con el microcontrolador se muestra en la Figura \ref{fig:MotorLiftTilt}.
 
 \begin{figure}[H]
-
 	\captionsetup{justification=raggedright, singlelinecheck=false, labelsep=none}
-	
-	\caption[Esquemático de conexión de los drivers de los motores paso a paso de elevación y orientación.]{} 
-	
-	\textit{Esquemático de conexión de los drivers de los motores paso a paso de elevación y orientación.} \par\medskip
-	
+
+	\caption[Esquemático de conexión de los drivers de los motores paso a paso de elevación y orientación.]{}
+
+	\textit{Esquemático de conexión de los drivers de los motores paso a paso de elevación y orientación.}\par\medskip
+
 	\centering
-	% PENDIENTE: reemplazar por las capturas actualizadas de los drivers DM542 (Electronica/TFCControlBoard/modulo_actuadores.kicad_sch).
-	\includegraphics[width=0.75\textwidth]{Recursos/Imagenes/Placeholder.png}
+	\includegraphics[width=0.8\textwidth]{Recursos/Imagenes/ImagenesDisenoElectronico/Esquematicos/CB_DriversPasos.png}
 	\par\medskip
-	
+
 	\raggedright
 	\footnotesize \textit{Nota.} Elaboración propia.
 	\label{fig:MotorLiftTilt}
@@ -184,30 +182,32 @@ Se selecciona el Pololu H2 High-Power Motor Driver 36v11 CS, un puente H de tran
 
 El control por PWMA y PWMB requiere dos salidas PWM por motor: para avanzar se modula PWMA con PWMB en nivel bajo, y para retroceder, a la inversa \citep{pololu_h2_36v11}. Las cuatro salidas se generan a $20\text{ kHz}$ con los temporizadores 4 y 2 (Tabla \ref{tab:pines_mega}).
 
+La conexión de los dos controladores de tracción con el microcontrolador se muestra en la Figura \ref{fig:Traccion}.
+
+\begin{figure}[H]
+	\captionsetup{justification=raggedright, singlelinecheck=false, labelsep=none}
+
+	\caption[Esquemático de conexión de los controladores de tracción posterior.]{}
+
+	\textit{Esquemático de conexión de los controladores de tracción posterior.}\par\medskip
+
+	\centering
+	\includegraphics[width=0.8\textwidth]{Recursos/Imagenes/ImagenesDisenoElectronico/Esquematicos/CB_Traccion.png}
+	\par\medskip
+
+	\raggedright
+	\footnotesize \textit{Nota.} Elaboración propia.
+	\label{fig:Traccion}
+\end{figure}
+
 \subsection{Accionamiento y filtrado para los servomotores de dirección}
 
 La orientación de las ruedas directrices frontales se ejecuta mediante los dos servomotores M3 y M4, cada uno acoplado directamente al pivote de su mangueta (Sección \ref{sec:subsistema_traccion}). Al integrar cada unidad su propio microcontrolador interno, potenciómetro de retroalimentación y puente de transistores (puente H), no se requiere un controlador de potencia externo adicional.
 
-Las líneas de comando de ambos servomotores se enlazan de forma directa con dos salidas de temporizador (PWM por hardware) del microcontrolador Arduino Mega 2560 Pro, el cual suministra trenes de pulsos periódicos a una frecuencia base de $50\text{ Hz}$ ($T = 20\text{ ms}$). El ancho de los pulsos modula continuamente entre $500\mu\text{s}$ para el tope angular extremo izquierdo y $2500\mu\text{s}$ para el tope derecho, situándose la posición neutra de avance en línea recta en $1500\mu\text{s}$. La potencia eléctrica se recibe de manera exclusiva desde la barra dedicada de $6.5\text{ V}$ provista por el convertidor reductor conmutado, cuyo banco de filtrado local de $940\mu\text{F}$ absorbe las transiciones de corriente asociadas a la corrección de rumbo sobre irregularidades del terreno. La Figura \ref{fig:DCServoMotor} muestra la conexión de los controladores de tracción posterior y de los servomotores de dirección.
+Las líneas de comando de ambos servomotores se enlazan de forma directa con dos salidas de temporizador (PWM por hardware) del microcontrolador Arduino Mega 2560 Pro, el cual suministra trenes de pulsos periódicos a una frecuencia base de $50\text{ Hz}$ ($T = 20\text{ ms}$). El ancho de los pulsos modula continuamente entre $500\mu\text{s}$ para el tope angular extremo izquierdo y $2500\mu\text{s}$ para el tope derecho, situándose la posición neutra de avance en línea recta en $1500\mu\text{s}$. La potencia eléctrica se recibe de manera exclusiva desde la barra dedicada de $6.5\text{ V}$ provista por el convertidor reductor conmutado, cuyo banco de filtrado local de $940\mu\text{F}$ absorbe las transiciones de corriente asociadas a la corrección de rumbo sobre irregularidades del terreno. Los conectores de los servomotores están en la placa de potencia, junto al convertidor de $6.5\text{ V}$ que los alimenta (Figura \ref{fig:BuckServo}).
 
 
-\begin{figure}[H]
 
-	\captionsetup{justification=raggedright, singlelinecheck=false, labelsep=none}
-	
-	\caption[Esquemático de los controladores de tracción posterior y de los servomotores de dirección.]{} 
-	
-	\textit{Esquemático de los controladores de tracción posterior y de los servomotores de dirección.} \par\medskip
-	
-	\centering
-	% PENDIENTE: reemplazar por la captura actualizada de los puentes H Pololu H2 36v11 CS y conectores de servos (Electronica/TFCControlBoard/modulo_actuadores.kicad_sch y TFCEnergyBoard).
-	\includegraphics[width=0.75\textwidth]{Recursos/Imagenes/Placeholder.png}
-	\par\medskip
-	
-	\raggedright
-	\footnotesize \textit{Nota.} Elaboración propia.
-	\label{fig:DCServoMotor}
-\end{figure}
 
 \subsection{Parada de emergencia}\label{subsec:parada_emergencia}
 
@@ -218,6 +218,24 @@ El interruptor es un MOSFET de canal P en el riel positivo, después del punto d
     \item En operación normal, el contacto cerrado forma un divisor que aplica a la compuerta la mitad de la tensión de la batería, de $-8.75$ a $-14.7\text{ V}$ respecto a la fuente entre $17.5$ y $29.4\text{ V}$, y el MOSFET conduce. El divisor consume como máximo $1.5\text{ mA}$.
     \item Al pulsar la parada, o si se corta un cable del pulsador, la compuerta queda unida a la fuente a través de su resistencia, el MOSFET deja de conducir y todo el sistema queda sin alimentación, sin intervención del microcontrolador.
 \end{itemize}
+
+El circuito de la parada se muestra en la Figura \ref{fig:ParadaEmergencia}, junto con el relé de recarga que desconecta la barra de actuadores.
+
+\begin{figure}[H]
+	\captionsetup{justification=raggedright, singlelinecheck=false, labelsep=none}
+
+	\caption[Esquemático de la parada de emergencia y del relé de recarga.]{}
+
+	\textit{Esquemático de la parada de emergencia y del relé de recarga.}\par\medskip
+
+	\centering
+	\includegraphics[width=0.85\textwidth]{Recursos/Imagenes/ImagenesDisenoElectronico/Esquematicos/EB_ParadaRecarga.png}
+	\par\medskip
+
+	\raggedright
+	\footnotesize \textit{Nota.} Elaboración propia.
+	\label{fig:ParadaEmergencia}
+\end{figure}
 
 Al abrir el interruptor con el sistema en carga, la corriente del cableado no se anula de inmediato. Del lado de la batería, la inductancia del cable eleva la tensión del nodo de entrada del interruptor; del lado de las cargas, la inductancia del cableado lleva la salida por debajo de tierra. Se toma como corriente interrumpida $20\text{ A}$, por encima de la mayor corriente de la batería en operación, $19.6\text{ A}$ con la batería en $21.0\text{ V}$ (calculada más adelante), y una longitud de $300\text{ mm}$ para el cable de la batería y para el cableado hacia las cargas, con conductores AWG 12. La inductancia de una línea de dos conductores paralelos de radio $r$, separados una distancia $D$ entre centros y de longitud $l$, es
 \begin{equation}

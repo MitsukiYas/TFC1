@@ -408,7 +408,7 @@ badge(124.5, 7.1, "A2", C_PWR, r=1.35)
 ax.text(126.6, 7.1, "Servomotores (6.5 V)", fontsize=6.7, color=C_TXT, va="center")
 
 badge(92.0, 4.0, "B", C_PWR, r=1.35)
-ax.text(94.1, 4.0, "Fuente meteorológica (3.3–24 V)", fontsize=6.7, color=C_TXT, va="center")
+ax.text(94.1, 4.0, "Fuente meteorológica (3.3–29.4 V)", fontsize=6.7, color=C_TXT, va="center")
 badge(124.5, 4.0, "C1", C_PWR, r=1.35)
 ax.text(126.6, 4.0, "Lógica 5.0 V", fontsize=6.7, color=C_TXT, va="center")
 badge(141.5, 4.0, "C2", C_PWR, r=1.35)

@@ -13,7 +13,24 @@ Hacia la placa de control salen dos conectores: una bornera de dos vías con la 
 
 \subsection{Diseño de la placa de potencia}\label{subsec:diseno_placa_potencia}
 
-El esquemático se dibujó en KiCad 10 de forma jerárquica, en cuatro hojas: una hoja raíz, con el conector de señales hacia la placa de control, y una hoja para cada uno de los tres bloques de la placa. Las hojas se enlazan con etiquetas jerárquicas. La salida del MOSFET de parada pasa de la hoja de entrada al limitador de la línea de control, y la salida del contacto del relé pasa al arranque suave de la barra. El bus I$^2$C y la alerta ALCC del LTC2944 suben a la raíz, de donde bajan las señales de mando de los servomotores. La tierra es una red global común a las cuatro hojas. La centena de cada designador indica su hoja (1 para la entrada, 2 para los actuadores y 3 para los sensores), y el conector de la raíz es J01.
+El esquemático se dibujó en KiCad 10 de forma jerárquica, en cuatro hojas: una hoja raíz, con el conector de señales hacia la placa de control, y una hoja para cada uno de los tres bloques de la placa. Las hojas se enlazan con etiquetas jerárquicas. La salida del MOSFET de parada pasa de la hoja de entrada al limitador de la línea de control, y la salida del contacto del relé pasa al arranque suave de la barra. El bus I$^2$C y la alerta ALCC del LTC2944 suben a la raíz, de donde bajan las señales de mando de los servomotores. La tierra es una red global común a las cuatro hojas. La centena de cada designador indica su hoja (1 para la entrada, 2 para los actuadores y 3 para los sensores), y el conector de la raíz es J01. La Figura \ref{fig:RaizPotencia} muestra la hoja raíz.
+
+\begin{figure}[H]
+	\captionsetup{justification=raggedright, singlelinecheck=false, labelsep=none}
+
+	\caption[Hoja raíz del esquemático de la placa de potencia.]{}
+
+	\textit{Hoja raíz del esquemático de la placa de potencia.}\par\medskip
+
+	\centering
+	\includegraphics[width=0.8\textwidth]{Recursos/Imagenes/ImagenesDisenoElectronico/Esquematicos/EB_Raiz.png}
+	\par\medskip
+
+	\raggedright
+	\footnotesize \textit{Nota.} Elaboración propia.
+	\label{fig:RaizPotencia}
+\end{figure}
+
 
 Casi todos los integrados tienen símbolo en las bibliotecas de KiCad. El TPS54540 usa el del TPS54560, que tiene los mismos ocho terminales y la misma base térmica \citep{ti_tps54540,ti_tps54560}. Para el LTC2944, que no tiene símbolo, se dibujó uno en una biblioteca propia con el patillaje de su hoja de datos \citep{adi_ltc2944}. Los MOSFET usan los símbolos genéricos, copiados a esa biblioteca con los números de terminal de cada encapsulado para que coincidan con las almohadillas de la huella. Las tres resistencias de derivación tienen un símbolo de cuatro terminales, dos de corriente y dos de medición, que separa en el esquemático la conexión Kelvin que piden el LTC2944 y el LTC4364 \citep{adi_ltc2944,adi_ltc4364}. Las piezas de montaje superficial son mayoría; quedan de inserción las borneras, el conector de señales JST XH, las tiras de terminales de paso $2.54\text{ mm}$ de los servomotores, el MOSFET de parada y el diodo de bloqueo con sus disipadores, el relé, el fusible, los electrolíticos de $470\text{ }\mu\text{F}$, la bobina toroidal del filtro $\pi$ y el transistor 2N3906, en encapsulado TO-92. Las borneras del cargador, de los bornes de la barra y de la salida de $5.0\text{ V}$ son Phoenix Contact MKDS 3 de paso $5.08\text{ mm}$, con una corriente nominal de $24\text{ A}$ según IEC y de $15\text{ A}$ según cULus, para conductores de $0.2$ a $4\text{ mm}^2$ (AWG 24 a 12); con conductores de $2.5\text{ mm}^2$ mantienen los $24\text{ A}$ hasta unos $70^\circ\text{C}$ de ambiente \citep{phoenix_mkds3}. Cubren así los $9\text{ A}$ del cargador, unos $8\text{ A}$ en cada borne de tracción y los $3.44\text{ A}$ de la línea de $5.0\text{ V}$ con el gabinete a $50^\circ\text{C}$. El interruptor de la barra meteorológica y el conmutador de su tensión no van en la placa: se montan en el panel del gabinete y se unen a la placa con cables soldados directamente a sus almohadillas.
 
@@ -50,7 +67,7 @@ Las áreas de cobre respetan las condiciones en que las hojas de datos dan las r
 
 La verificación se hace en dos etapas. En el esquemático, la comprobación de reglas eléctricas revisa las conexiones de cada hoja. En la placa, la comprobación de reglas de diseño revisa anchos, separaciones y conexiones con las reglas de las clases de red, y su prueba de paridad confirma que la placa coincide con el esquemático. Las áreas de las zonas se comparan además con los valores del párrafo anterior. % PENDIENTE: corregir en la placa los errores encontrados el 2026-11-28: no hay contorno en Edge.Cuts (tamaño de la placa sin fijar); 18 conexiones sin trazar en BAT_F; una pista de N_IN a 0.0625 mm de la almohadilla 9 (GND) de U202; el valor de J01 no coincide con el símbolo; Q302.5 y R304.1 quedan en Net-(Q302-D-Pad5) en lugar de Net-(Q302-D).
 % PENDIENTE: la capa In1.Cu lleva pistas, aunque el texto la describe como plano de tierra continuo (corrección del autor).
-% PENDIENTE: figuras de la hoja raíz del esquemático y de la placa (capa superior y vista 3D).
+% PENDIENTE: figuras de la placa (capa superior y vista 3D).
 
 \subsection{Placa de control}
 
@@ -105,7 +122,42 @@ La placa tiene una sola tierra, que se une a la de la placa de potencia a travé
 
 \subsection{Diseño de la placa de control}\label{subsec:diseno_placa_control}
 
-La placa de control no tiene circuito impreso, pero su esquemático también se dibujó en KiCad 10, para fijar las redes, los conectores y la lista de materiales antes de soldar. Tiene la misma estructura jerárquica que la placa de potencia, y la centena de cada designador indica su hoja: 1 para la raíz, 2 para los sensores, 3 para los actuadores y 4 para las comunicaciones. La raíz contiene el Arduino Mega 2560 Pro, la computadora de placa única, la bornera de $5.0\text{ V}$, el conector de señales desde la placa de potencia y el regulador LM1084-3.3 con sus condensadores y su diodo 1N5817. Las otras tres hojas son las de los sensores (bus I$^2$C con sus resistencias pull-up y el traslador de nivel, BNO055, los dos MPU-6050, los encoders y el divisor del termistor), los actuadores (los dos DM542 y los dos controladores de tracción) y las comunicaciones (transceptor LoRa y receptor GNSS). Los servomotores no tienen hoja, porque sus conectores están en la placa de potencia: sus dos señales de mando van del Mega directamente al conector de señales.
+La placa de control no tiene circuito impreso, pero su esquemático también se dibujó en KiCad 10, para fijar las redes, los conectores y la lista de materiales antes de soldar. Tiene la misma estructura jerárquica que la placa de potencia, y la centena de cada designador indica su hoja: 1 para la raíz, 2 para los sensores, 3 para los actuadores y 4 para las comunicaciones. La raíz contiene el Arduino Mega 2560 Pro, la computadora de placa única, la bornera de $5.0\text{ V}$, el conector de señales desde la placa de potencia y el regulador LM1084-3.3 con sus condensadores y su diodo 1N5817. Las otras tres hojas son las de los sensores (bus I$^2$C con sus resistencias pull-up y el traslador de nivel, BNO055, los dos MPU-6050, los encoders y el divisor del termistor), los actuadores (los dos DM542 y los dos controladores de tracción) y las comunicaciones (transceptor LoRa y receptor GNSS). Los servomotores no tienen hoja, porque sus conectores están en la placa de potencia: sus dos señales de mando van del Mega directamente al conector de señales. Las Figuras \ref{fig:RaizControl} y \ref{fig:RaizControlPi} muestran la hoja raíz, y el regulador de $3.3\text{ V}$ aparece en la Figura \ref{fig:2x5V_3_3V}.
+
+\begin{figure}[H]
+	\captionsetup{justification=raggedright, singlelinecheck=false, labelsep=none}
+
+	\caption[Hoja raíz del esquemático de la placa de control: microcontrolador Arduino Mega 2560 Pro.]{}
+
+	\textit{Hoja raíz del esquemático de la placa de control: microcontrolador Arduino Mega 2560 Pro.}\par\medskip
+
+	\centering
+	\includegraphics[width=0.8\textwidth]{Recursos/Imagenes/ImagenesDisenoElectronico/Esquematicos/CB_Mega.png}
+	\par\medskip
+
+	\raggedright
+	\footnotesize \textit{Nota.} Elaboración propia.
+	\label{fig:RaizControl}
+\end{figure}
+
+\begin{figure}[H]
+	\captionsetup{justification=raggedright, singlelinecheck=false, labelsep=none}
+
+	\caption[Hoja raíz del esquemático de la placa de control: conectores desde la placa de potencia y computadora de placa única.]{}
+
+	\textit{Hoja raíz del esquemático de la placa de control: conectores desde la placa de potencia y computadora de placa única.}\par\medskip
+
+	\centering
+	\includegraphics[width=0.6\textwidth]{Recursos/Imagenes/ImagenesDisenoElectronico/Esquematicos/CB_Conectores.png}
+	\par\medskip
+	\includegraphics[width=0.8\textwidth]{Recursos/Imagenes/ImagenesDisenoElectronico/Esquematicos/CB_RPi.png}
+	\par\medskip
+
+	\raggedright
+	\footnotesize \textit{Nota.} Elaboración propia.
+	\label{fig:RaizControlPi}
+\end{figure}
+
 
 KiCad no incluye un símbolo del Mega 2560 Pro, de modo que se dibujó uno en la misma biblioteca propia del LTC2944, con los terminales del diagrama del fabricante \citep{handsontec_mega2560pro}, nombrados y numerados con su designación de Arduino, la de la Tabla \ref{tab:pines_mega}. La computadora de placa única usa el símbolo de la Raspberry Pi 4 de las bibliotecas de KiCad, numerado según los terminales físicos de su conector de 40 terminales (Tabla \ref{tab:pines_rpi}). El Mega se monta sobre tiras hembra completas para que quede firme, aunque solo se suelden las columnas usadas.
 

@@ -21,19 +21,19 @@ La bobina de $12\text{ V}$ tiene una resistencia de $160\text{ }\Omega$ y una po
 Como en el LM1085 ajustable de la barra meteorológica, la estabilidad requiere la resistencia serie de un condensador de tantalio o de aluminio a la salida, con $10\text{ }\mu\text{F}$ de tantalio recomendados, y $10\text{ }\mu\text{F}$ a la entrada \citep{ti_lm1085}; se emplean un condensador de tantalio de $10\text{ }\mu\text{F}$ y $16\text{ V}$ a la salida y uno de $10\text{ }\mu\text{F}$ y $50\text{ V}$ a la entrada.
 El diodo de libre circulación de la bobina es un rectificador S1B de montaje superficial, en encapsulado SMA, de $100\text{ V}$ y $1\text{ A}$ medios \citep{vishay_s1}, que cubre los $12\text{ V}$ y los $75\text{ mA}$ de la bobina.
 
-Con $29.4\text{ V}$ en el conector del cargador, la diferencia entre entrada y salida del LM1085-12 es de $17.4\text{ V}$, cerca de su máximo absoluto de $18\text{ V}$ \citep{ti_lm1085}, que se superaría si el conector llegara a más de $30\text{ V}$. Este caso solo se presenta al conectar el cargador con la batería en su carga completa, lo que no corresponde a la operación habitual; se recomienda conectar el cargador con la batería descargada y no aplicar en el conector tensiones mayores que la de fin de carga. El esquemático de la etapa de entrada, protección de polaridad, monitor de batería y desconexión en recarga se muestra en la Figura \ref{fig:EntradaProteccion}.
+Con $29.4\text{ V}$ en el conector del cargador, la diferencia entre entrada y salida del LM1085-12 es de $17.4\text{ V}$, cerca de su máximo absoluto de $18\text{ V}$ \citep{ti_lm1085}, que se superaría si el conector llegara a más de $30\text{ V}$. Este caso solo se presenta al conectar el cargador con la batería en su carga completa, lo que no corresponde a la operación habitual; se recomienda conectar el cargador con la batería descargada y no aplicar en el conector tensiones mayores que la de fin de carga. El esquemático de la protección de polaridad, el monitor de batería y la entrada del cargador se muestra en la Figura \ref{fig:EntradaProteccion}; el relé de recarga aparece junto a la parada de emergencia, en la Figura \ref{fig:ParadaEmergencia}.
 
 \begin{figure}[H]
-
 	\captionsetup{justification=raggedright, singlelinecheck=false, labelsep=none}
 
-	\caption[Esquemático de la etapa de entrada, protección de polaridad y monitor de batería.]{}
+	\caption[Esquemático de la protección de polaridad, del monitor de batería y de la entrada del cargador.]{}
 
-	\textit{Esquemático de la etapa de entrada, protección de polaridad y monitor de batería.} \par\medskip
+	\textit{Esquemático de la protección de polaridad, del monitor de batería y de la entrada del cargador.}\par\medskip
 
 	\centering
-	% PENDIENTE: reemplazar por la captura actualizada (Electronica/TFCEnergyBoard/modulo_entrada.kicad_sch).
-	\includegraphics[width=0.75\textwidth]{Recursos/Imagenes/Placeholder.png}
+	\includegraphics[width=0.95\textwidth]{Recursos/Imagenes/ImagenesDisenoElectronico/Esquematicos/EB_Polaridad_Monitor.png}
+	\par\medskip
+	\includegraphics[width=0.45\textwidth]{Recursos/Imagenes/ImagenesDisenoElectronico/Esquematicos/EB_Cargador.png}
 	\par\medskip
 
 	\raggedright
@@ -88,16 +88,15 @@ En cada nodo del filtro se coloca un condensador cerámico X7R de $22\text{ }\mu
 %%%--------------------------------------------------------------------------------------------%%%
 
 \begin{figure}[H]
-	% Fuerza la alineación izquierda y quita los ":" después del número
 	\captionsetup{justification=raggedright, singlelinecheck=false, labelsep=none}
 
 	\caption[Esquemático del limitador de sobretensiones y filtro pasa bajas en $\pi$.]{}
 
-	\textit{Esquemático del limitador de sobretensiones y filtro pasa bajas en $\pi$.} \par\medskip
+	\textit{Esquemático del limitador de sobretensiones y filtro pasa bajas en $\pi$.}\par\medskip
 
 	\centering
-	% PENDIENTE: reemplazar por la captura actualizada (Electronica/TFCEnergyBoard/modulo_energia_sensores.kicad_sch).
-	\includegraphics[width=0.75\textwidth]{Recursos/Imagenes/Placeholder.png} \par\medskip
+	\includegraphics[width=0.55\textwidth]{Recursos/Imagenes/ImagenesDisenoElectronico/Esquematicos/EB_FiltroLinea.png}
+	\par\medskip
 
 	\raggedright
 	\footnotesize \textit{Nota.} Elaboración propia.
@@ -118,6 +117,24 @@ Con una resistencia de detección de $2\text{ m}\Omega$, el límite de corriente
 
 En una falla, el transistor limita la corriente hasta que el temporizador lo apaga. Los casos son la sobrecarga con $2.5\text{ V}$ en la salida, con $26.9\text{ V}$ y $28.5\text{ A}$, es decir, $767\text{ W}$, y el cortocircuito franco de la barra, con $29.4\text{ V}$ y $16.0\text{ A}$, es decir, $470\text{ W}$.
 Se adopta $C_{TMR} = 33\text{ nF}$, el mayor valor normalizado con el que el transistor queda dentro de su área de operación segura con la duración duplicada: las fallas duran como máximo $0.56$ y $0.51\text{ ms}$, y con el doble de esa duración el transistor admite $29$ y $30\text{ A}$. Tras el apagado, el integrado espera $1.25\text{ s}$ antes de reintentar \citep{adi_ltc4364}. Como en la línea de control, entre la compuerta y la fuente del transistor se coloca un diodo Zener MMSZ4702 de $15\text{ V}$, y la tensión máxima de la barra, $48.4\text{ V}$, queda por debajo de los $80\text{ V}$ de operación del terminal VCC \citep{adi_ltc4364} y de los $100\text{ V}$ del transistor.
+
+El circuito de arranque suave de la barra, con sus cuatro bornes, se muestra en la Figura \ref{fig:ArranqueBarra}.
+
+\begin{figure}[H]
+	\captionsetup{justification=raggedright, singlelinecheck=false, labelsep=none}
+
+	\caption[Esquemático del arranque suave y de los bornes de la barra de actuadores.]{}
+
+	\textit{Esquemático del arranque suave y de los bornes de la barra de actuadores.}\par\medskip
+
+	\centering
+	\includegraphics[width=0.9\textwidth]{Recursos/Imagenes/ImagenesDisenoElectronico/Esquematicos/EB_ArranqueSuave.png}
+	\par\medskip
+
+	\raggedright
+	\footnotesize \textit{Nota.} Elaboración propia.
+	\label{fig:ArranqueBarra}
+\end{figure}
 
 \subsection{Conversión reductora y distribución de rieles lógicos}
 
@@ -144,7 +161,6 @@ El diodo debe soportar una tensión inversa mayor que la entrada máxima, prefer
 Un regulador lineal LM1084-3.3 se alimenta desde la línea de $5.0\text{ V}$ para los circuitos de $3.3\text{ V}$, con una caída nominal de $1.7\text{ V}$, mayor que la máxima de $1.5\text{ V}$ \citep{ti_lm1084}. Con las tolerancias, la entrada mínima, $4.87\text{ V}$, supera los $4.8\text{ V}$ con que el fabricante especifica la salida, de $3.235$ a $3.365\text{ V}$ \citep{ti_lm1084}, y la diferencia mínima entre entrada y salida, $1.50\text{ V}$, iguala la caída máxima, especificada a $5\text{ A}$, muy por encima de la carga de esta línea. Con una carga de unos $0.15\text{ A}$ y la corriente de reposo de hasta $10\text{ mA}$ \citep{ti_lm1084}, disipa como máximo $0.34\text{ W}$, que en encapsulado TO-220, con $22.7^\circ\text{C/W}$ \citep{ti_lm1084}, elevan la unión unos $8^\circ\text{C}$, sin necesidad de disipador.
 
 El lazo del regulador requiere la resistencia serie de un condensador de tantalio o de aluminio a la salida para su estabilidad, y el fabricante recomienda $10\text{ }\mu\text{F}$ de tantalio o $50\text{ }\mu\text{F}$ de aluminio a la salida y $10\text{ }\mu\text{F}$ a la entrada \citep{ti_lm1084}; se emplean un condensador de tantalio de $10\text{ }\mu\text{F}$ a la salida y uno de $10\text{ }\mu\text{F}$ a la entrada. Entre la salida y la entrada del regulador se coloca además un diodo Schottky 1N5817 en antiparalelo, de $20\text{ V}$, $1\text{ A}$ y $25\text{ A}$ de pico no repetitivo, con una caída máxima de $0.45\text{ V}$ con $1\text{ A}$ \citep{diodes_1n5817}, menor que la del diodo interno del regulador, que descarga los condensadores de salida si la entrada cae durante el apagado; el fabricante solo lo considera necesario con $1000\text{ }\mu\text{F}$ o más a la salida, ya que el diodo interno del regulador soporta los picos de descarga de condensadores menores \citep{ti_lm1084}.
-% PENDIENTE: actualizar la Figura del circuito: el TPS54540 entrega $5.0\text{ V}$ y se elimina el LM1084-5.0
 
 Se supone que los gabinetes están protegidos de la radiación solar directa y se adopta $50^\circ\text{C}$ como temperatura interna máxima de diseño, que coincide con el límite superior de operación de los drivers DM542 \citep{leadshine_dm542} y de la computadora de placa única \citep{rpi4_datasheet}. El análisis térmico detallado de los gabinetes queda fuera del alcance de este trabajo. La Figura \ref{fig:2x5V_3_3V} muestra el esquemático de conversión y regulación de los rieles lógicos de $5.0\text{ V}$ y $3.3\text{ V}$.
 
@@ -152,7 +168,6 @@ Se supone que los gabinetes están protegidos de la radiación solar directa y s
 %%%--------------------------------------------------------------------------------------------%%%
 
 \begin{figure}[H]
-	% Fuerza la alineación izquierda y quita los ":" después del número
 	\captionsetup{justification=raggedright, singlelinecheck=false, labelsep=none}
 
 	\caption[Esquemático de conversión y regulación de los rieles lógicos de 5,0 V y 3,3 V.]{}
@@ -160,8 +175,10 @@ Se supone que los gabinetes están protegidos de la radiación solar directa y s
 	\textit{Esquemático de conversión y regulación de los rieles lógicos de 5,0 V y 3,3 V.}\par\medskip
 
 	\centering
-	% PENDIENTE: reemplazar por la captura actualizada del TPS54540 (5.0 V) y LM1084-3.3 (Electronica/TFCEnergyBoard y TFCControlBoard).
-	\includegraphics[width=0.75\textwidth]{Recursos/Imagenes/Placeholder.png} \par\medskip
+	\includegraphics[width=0.95\textwidth]{Recursos/Imagenes/ImagenesDisenoElectronico/Esquematicos/EB_Regulacion5V.png}
+	\par\medskip
+	\includegraphics[width=0.4\textwidth]{Recursos/Imagenes/ImagenesDisenoElectronico/Esquematicos/CB_Regulador3V3.png}
+	\par\medskip
 
 	\raggedright
 	\footnotesize \textit{Nota.} Elaboración propia.
@@ -191,7 +208,6 @@ Con los dos servomotores en bloqueo y $29.4\text{ V}$ de entrada, el diodo condu
 %%%--------------------------------------------------------------------------------------------%%%
 
 \begin{figure}[H]
-	% Fuerza la alineación izquierda y quita los ":" después del número
 	\captionsetup{justification=raggedright, singlelinecheck=false, labelsep=none}
 
 	\caption[Esquemático del convertidor reductor de 6,5 V para los servomotores de dirección.]{}
@@ -199,8 +215,8 @@ Con los dos servomotores en bloqueo y $29.4\text{ V}$ de entrada, el diodo condu
 	\textit{Esquemático del convertidor reductor de 6,5 V para los servomotores de dirección.}\par\medskip
 
 	\centering
-	% PENDIENTE: reemplazar por la captura actualizada del TPS54560 (Electronica/TFCEnergyBoard/modulo_energia_actuadores.kicad_sch).
-	\includegraphics[width=0.75\textwidth]{Recursos/Imagenes/Placeholder.png} \par\medskip
+	\includegraphics[width=0.85\textwidth]{Recursos/Imagenes/ImagenesDisenoElectronico/Esquematicos/EB_BuckServo.png}
+	\par\medskip
 
 	\raggedright
 	\footnotesize \textit{Nota.} Elaboración propia.
@@ -237,7 +253,6 @@ La resistencia superior es de $120\text{ }\Omega$. Con la referencia de $1.225$ 
 %%%--------------------------------------------------------------------------------------------%%%
 
 \begin{figure}[H]
-	% Fuerza la alineación izquierda y quita los ":" después del número
 	\captionsetup{justification=raggedright, singlelinecheck=false, labelsep=none}
 
 	\caption[Esquemático de la fuente regulable de alimentación para la instrumentación meteorológica.]{}
@@ -245,8 +260,8 @@ La resistencia superior es de $120\text{ }\Omega$. Con la referencia de $1.225$ 
 	\textit{Esquemático de la fuente regulable de alimentación para la instrumentación meteorológica.}\par\medskip
 
 	\centering
-	% PENDIENTE: reemplazar por la captura actualizada del LMR33630 + LM1085 (Electronica/TFCEnergyBoard/modulo_energia_sensores.kicad_sch).
-	\includegraphics[width=0.75\textwidth]{Recursos/Imagenes/Placeholder.png} \par\medskip
+	\includegraphics[width=0.95\textwidth]{Recursos/Imagenes/ImagenesDisenoElectronico/Esquematicos/EB_FuenteMeteo.png}
+	\par\medskip
 
 	\raggedright
 	\footnotesize \textit{Nota.} Elaboración propia.

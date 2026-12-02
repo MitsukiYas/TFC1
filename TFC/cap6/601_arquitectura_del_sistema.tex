@@ -9,7 +9,6 @@ La computadora de placa única (SBC) es el nodo maestro del vehículo. Se conect
 
 El microcontrolador se encarga del bajo nivel. Lee por I$^2$C las unidades de medición inercial y el monitor de energía, recibe por interrupciones las señales de los dos encoders incrementales y mide con su ADC la temperatura del chasis y la corriente de los motores de tracción. Además, genera los pulsos de paso y dirección para los controladores de los motores de elevación y orientación, las señales PWM para los dos puentes H de tracción y los pulsos de los servomotores de dirección. La parada de emergencia corta la alimentación de todo el sistema mediante un interruptor de estado sólido accionado directamente por el pulsador, sin pasar por el microcontrolador (Sección \ref{subsec:parada_emergencia}).
 
-% PENDIENTE: las figuras de circuitos de las secciones siguientes (Recursos/Imagenes/ImagenesDisenoElectronico) son anteriores al texto actual; regenerarlas desde el esquemático nuevo.
 \begin{figure}[H]
     \captionsetup{justification=raggedright, singlelinecheck=false, labelsep=none}
     \caption[Diagrama de bloques representativo de la arquitectura eléctrica.]{}
