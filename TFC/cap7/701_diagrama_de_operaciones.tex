@@ -4,26 +4,24 @@
 
 \section{Diagrama de operaciones}
 
-    Para diferenciar las responsabilidades y los canales de interacción de cada actor identificado en el análisis de stakeholders, la descripción se divide en dos diagramas independientes: el Usuario Principal (Técnico de O\&M en campo) y el Usuario Directo (Gestor de Activos y Auditor O\&M remoto). En ambos esquemas, se utiliza la simbología estandarizada donde los símbolos circulares representan procedimientos o comandos ejecutados por el usuario, mientras que los rombos y rectángulos representan subrutinas, decisiones lógicas y respuestas automáticas ejecutadas por el robot.
+    Para diferenciar las responsabilidades y los canales de interacción de cada actor identificado en el análisis de stakeholders, la descripción se divide en dos diagramas independientes: el del usuario principal (técnico de O\&M en campo) y el del usuario directo (gestor de activos o auditor de O\&M remoto). En ambos diagramas, los círculos representan procedimientos o comandos del usuario, y los rombos y rectángulos, subrutinas, decisiones y respuestas automáticas del robot.
 
-    \subsection{Flujo de operación del Usuario Principal}
+    \subsection{Flujo de operación del usuario principal}
 
-    El flujo de trabajo, observado en la Figura \ref{fig:DiagramaOperaciones1}, en campo consta de cuatro fases secuenciales y paralelas: El procedimiento inicia en el taller o punto de alistamiento de la planta fotovoltaica. El técnico realiza la inspección óptica del domo del piranómetro Clase A y de la lente del módulo de cámara CMOS. A continuación, inserta en la ranura externa la tarjeta de memoria MicroSD con el archivo de coordenadas de los pasillos, y acciona el interruptor principal. La SBC arranca el sistema operativo, ejecuta el autodiagnóstico de buses y despliega la lectura de estado en la pantalla LCD local. A continuación, el técnico traslada el UGV a la cabecera del pasillo entre seguidores solares, selecciona la ruta navegando en la pantalla LCD local y presiona el botón de confirmación en la interfaz LCD para autorizar el inicio del ciclo autónomo. En la siguiente fase, la SBC ejecuta tres hilos concurrentes en tiempo real:
-    % PENDIENTE: el Capítulo 6 no incluye la cámara CMOS ni la pantalla LCD con botón de confirmación; definirlas en el Capítulo 6 o cambiar el procedimiento (por ejemplo, inicio por el comando LoRa del Usuario Directo).
+    La Figura \ref{fig:DiagramaOperaciones1} muestra el flujo de trabajo en campo, que tiene tres fases: alistamiento, recorrido autónomo y cierre. El procedimiento inicia en el taller o punto de alistamiento de la planta fotovoltaica. El técnico revisa que el domo del piranómetro Clase A esté limpio, inserta en la ranura externa la tarjeta microSD con el archivo de coordenadas de los pasillos y acciona el interruptor principal. La SBC arranca el sistema operativo, verifica los buses y muestra el estado en la pantalla LCD. Luego, el técnico lleva el robot a la cabecera del pasillo entre seguidores solares, selecciona la ruta en la pantalla LCD y pulsa el botón de confirmación para iniciar el ciclo autónomo. Durante el recorrido, la SBC ejecuta tres hilos concurrentes:
+    % PENDIENTE: el Capítulo 6 no incluye la pantalla LCD con botón de confirmación; definirla en el Capítulo 6 o cambiar el procedimiento (por ejemplo, inicio por el comando LoRa del usuario directo).
 
     \begin{itemize}
-        \item \textbf{Inspección Climática:} La tracción posterior, con dirección Ackermann, sigue la ruta con el algoritmo Pure Pursuit y se detiene en cada punto de medición. Con el robot detenido en un tramo casi plano, el motor paso a paso del cuadrilátero articulado lleva el plano óptico del piranómetro a una altura de al menos $1300\text{ mm}$ sobre el suelo, y el subsistema de orientación inclina la plataforma hasta el ángulo de los módulos de la fila (Sección \ref{sec:lazos_control}). Antes de los desplazamientos largos, el mecanismo de elevación baja a su posición inferior.
-        \item \textbf{Percepción y Evasión Local:} La cámara CMOS frontal monitorea un semicírculo de $1 \text{ m}$. Si se detecta un obstáculo (maleza, rocas o herramientas), la SBC calcula una desviación local, esquiva el obstáculo, se reincorpora al pasillo fotovoltaico y continúa la misión de medición sin interrumpir el recorrido.
-        % PENDIENTE: el requerimiento 8 exige detectar obstáculos en un semicírculo de 1 m en cada dirección de movimiento, pero el Capítulo 6 no incluye ningún sensor de obstáculos; definir el sensor y el algoritmo de evasión (Sección 704).
-        \item \textbf{Supervisión Energética:} El monitor de batería LTC2944 vigila la descarga de las celdas. Únicamente si el nivel cae por debajo del $15\%$, el sistema aborta la inspección, repliega los mecanismos articulados a posición de transporte y ejecuta la subrutina de Retorno Automático navegando de vuelta al punto inicial del pasillo.
+        \item El hilo de inspección climática recorre la ruta y realiza las mediciones. La tracción posterior, con dirección Ackermann, sigue la ruta con el algoritmo Pure Pursuit y se detiene en cada punto de medición. Con el robot detenido en un tramo casi plano, el motor paso a paso del cuadrilátero articulado lleva el plano óptico del piranómetro a una altura de al menos $1300\text{ mm}$ sobre el suelo, y el subsistema de orientación inclina la plataforma hasta el ángulo de los módulos de la fila (Sección \ref{sec:lazos_control}). Antes de los desplazamientos largos, el mecanismo de elevación baja a su posición inferior.
+        \item El hilo de telemetría y almacenamiento registra las mediciones. Guarda las variables en la tarjeta microSD y las envía por LoRa al centro de control con la trama de la Tabla \ref{tab:payload_mapping}.        \item El hilo de supervisión energética controla el estado de la batería. El monitor de batería LTC2944 vigila la descarga de las celdas. Si el nivel cae por debajo del $15\%$, el sistema aborta la inspección, repliega los mecanismos articulados a la posición de transporte y regresa automáticamente al punto inicial del pasillo.
         % PENDIENTE: el Capítulo 6 define para el LTC2944 la medición de tensión, corriente y temperatura y una alerta de tensión baja en 21.7 V, pero no la estimación del estado de carga; definir cómo se obtiene el 15 % o expresar el umbral de retorno en tensión.
     \end{itemize}
 
 
     \begin{figure}[H]
         \captionsetup{justification=raggedright, singlelinecheck=false, labelsep=none}
-        \caption[Flujo de operación del Usuario Principal.]{} 
-        \textit{Flujo de operación del Usuario Principal.} \par\medskip
+        \caption[Flujo de operación del usuario principal.]{}
+        \textit{Flujo de operación del usuario principal.} \par\medskip
         
         \centering
         % PENDIENTE: la figura dice «Retornar a base de carga» y el texto, «de vuelta al punto inicial del pasillo»; unificar. En la figura, «Accionar mecanismos» va antes de «Control de translación» (debe ser «traslación»), pero la medición se hace con el robot detenido entre tramos de traslación.
@@ -35,21 +33,22 @@
     \end{figure}
 
 
-    Finalmente, al llegar a la cabecera inicial (por ruta completada o retorno por batería baja), el robot notifica el mensaje en la pantalla LCD local. El técnico apaga el equipo desde el interruptor principal, extrae la tarjeta MicroSD para el respaldo no volátil de la base de datos climática, limpia el piranómetro y conecta la batería al cargador comercial.
+    Finalmente, al llegar a la cabecera inicial (por ruta completada o retorno por batería baja), el robot muestra un mensaje en la pantalla LCD. El técnico apaga el equipo desde el interruptor principal, extrae la tarjeta microSD para respaldar la base de datos de mediciones, limpia el piranómetro y conecta la batería al cargador comercial.
 
 
-    \subsection{Flujo de operación del Usuario Directo}
+    \subsection{Flujo de operación del usuario directo}
 
-    El siguiente flujo, observado en la Figura \ref{fig:DiagramaOperaciones2}, describe la operación del auditor o gestor de telemetría, el cual accede al Dashboard web del centro de control mediante credenciales encriptadas. La plataforma establece comunicación inalámbrica con el Gateway central del parque solar, verificando los indicadores de calidad de radiofrecuencia y desplegando la cartografía vectorial de los pasillos; a continuación, el usuario configura la frecuencia de transmisión telemétrica y emite la instrucción inalámbrica de inicio, el paquete se transmite por LoRa al robot. Durante el desplazamiento del UGV en el pasillo, el servidor decodifica continuamente las tramas de carga útil enviadas por el robot. Si se detecta una condición crítica, el Dashboard resalta la alerta en color rojo en el mapa GPS exacto, permitiendo al gestor pulsar el botón de Parada Remota de Emergencia vía LoRa. Al concluir el recorrido, el robot emite la trama de cierre de ruta. El auditor ejecuta el algoritmo de integración climática para calcular el PR definitivo de la planta corregido por temperatura, cuantifica las pérdidas asociadas al soiling y exporta el informe técnico-económico de auditoría en formato PDF/Excel para sustentar las garantías de generación ante los inversionistas u operadores de red.
-    % PENDIENTE: la parada de emergencia del Capítulo 6 es un pulsador que corta la alimentación sin pasar por el procesador; definir qué hace la Parada Remota vía LoRa (por ejemplo, detener la tracción y los mecanismos por software) y su tiempo de respuesta frente al requerimiento 11.
+    La Figura \ref{fig:DiagramaOperaciones2} muestra la operación del gestor o auditor desde el centro de control. Este usuario trabaja con la estación base y la plataforma de supervisión de la planta, que quedan fuera del alcance de este trabajo. Desde ellas verifica la calidad del enlace de radio, configura la frecuencia de transmisión y envía por LoRa la instrucción de inicio al robot. Durante el recorrido, la estación base decodifica las tramas de telemetría (Tabla \ref{tab:payload_mapping}). Si el byte de banderas indica una falla, la plataforma muestra la alerta en la posición GPS del robot, y el gestor puede enviar por LoRa una orden de parada remota. Al terminar el recorrido, el robot envía una trama de cierre de ruta. Con los datos recibidos, el auditor calcula el PR de la planta corregido por temperatura y las pérdidas por \textit{soiling}, y elabora el informe de auditoría.
+    % PENDIENTE: la parada de emergencia del Capítulo 6 es un pulsador que corta la alimentación sin pasar por el procesador; definir qué hace la parada remota vía LoRa (por ejemplo, detener la tracción y los mecanismos por software) y su tiempo de respuesta frente al requerimiento 11.
 
 
     \begin{figure}[H]
         \captionsetup{justification=raggedright, singlelinecheck=false, labelsep=none}
-        \caption[Flujo de operación del Usuario Directo.]{}
-        \textit{Flujo de operación del Usuario Directo.} \par\medskip
+        \caption[Flujo de operación del usuario directo.]{}
+        \textit{Flujo de operación del usuario directo.} \par\medskip
         
         \centering
+        % PENDIENTE: revisar que la figura no muestre el dashboard, el gateway ni la exportación PDF/Excel, que quedan fuera del alcance; regenerarla según el texto.
         \includegraphics[width=0.8\textwidth]{Recursos/Imagenes/ImagenesDisenoProgramacion/FlujoOperaciones2.png} \par\medskip
         
         \raggedright

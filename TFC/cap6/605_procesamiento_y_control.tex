@@ -7,13 +7,13 @@
 
 \subsection{Arquitectura de control distribuido en dos niveles computacionales}
 
-Con el fin de satisfacer los requerimientos de adquisición continua establecidos por el estándar internacional de monitoreo solar y garantizar la estabilidad cinemática del chasis sobre superficies irregulares, el procesamiento electrónico adopta una estructura jerárquica dividida en dos capas funcionales independientes.
+Para separar las tareas que requieren tiempo real de las que no lo requieren, el procesamiento se divide en dos capas independientes.
 
-La capa de alto nivel asume las tareas de mayor demanda computacional y no deterministas, entre las que destacan la ejecución del sistema operativo embebido, la planificación espacial de trayectorias, la interacción con la infraestructura de telemetría y la base de datos de mediciones ambientales. Por otro lado, la capa de bajo nivel opera de manera determinista y en tiempo real, responsabilizándose de los lazos de control de velocidad de los motorreductores de tracción, la generación de perfiles temporizados de impulsos para los actuadores paso a paso, la lectura continua de interrupciones de posición angular y la detección inmediata de señales de seguridad.
+La capa de alto nivel ejecuta las tareas de mayor carga computacional y sin requisitos de tiempo real: el sistema operativo embebido, la planificación de trayectorias, la telemetría y la base de datos de mediciones. La capa de bajo nivel opera en tiempo real y se encarga de los lazos de velocidad de los motorreductores de tracción, los pulsos de los motores paso a paso, la lectura de los encoders por interrupciones y las señales de falla.
 
 \subsection{Análisis y selección del procesador maestro de alto nivel}
 
-Para la capa superior, el procesador requiere capacidad para ejecutar una distribución de Linux embebido y compatibilidad nativa con herramientas de robótica avanzada. Se demanda una arquitectura de 64 bits con al menos 4 GB de memoria de acceso aleatorio para prevenir bloqueos durante la serialización de datos de navegación. Con este propósito, se evalúan tres alternativas de placa única disponibles en el entorno comercial, resumidas en la Tabla \ref{tab:comp_sbc}.
+La computadora de alto nivel debe ejecutar una distribución de Linux embebido y las bibliotecas de navegación y comunicación del robot, con un procesador de 64 bits y al menos 4 GB de memoria RAM. En la Tabla \ref{tab:comp_sbc} se comparan tres computadoras de placa única.
 
 \begin{center}
     \footnotesize
@@ -48,7 +48,7 @@ Para la capa superior, el procesador requiere capacidad para ejecutar una distri
     \end{xltabular}
 \end{center}
 
-A partir de la evaluación de requerimientos, se selecciona la Raspberry Pi 4 Modelo B. Esta opción ofrece el balance más favorable entre consumo eléctrico, costo accesible, estabilidad térmica y compatibilidad nativa con las librerías de control y comunicación del sistema.
+Se selecciona la Raspberry Pi 4 Modelo B, que tiene el menor consumo de las tres opciones, de 3.0 a 8.0 W, soporte oficial de software y disponibilidad inmediata en el mercado local. La Jetson Nano se descarta por costo y consumo, y la Orange Pi 5, por su soporte de software.
 
 La computadora recibe los $5.0\text{ V}$ por las terminales 2 y 4 de su conector de $40$ terminales, unidas a su barra de $5\text{ V}$; el fabricante pide una fuente de $5\text{ V}$ y $3\text{ A}$ y fija en $6.0\text{ V}$ la tensión de entrada máxima absoluta \citep{rpi4_datasheet}. Sus terminales de propósito general operan a $3.3\text{ V}$ y pueden asignarse a hasta seis puertos UART \citep{rpi4_datasheet}. El transceptor LoRa y el receptor GNSS usan los puertos UART3 y UART5, de modo que el puerto UART0 y el bus I$^2$C de la computadora quedan libres, y no se usan las terminales 27 y 28, reservadas para la memoria de identificación de placas de expansión \citep{rpi4_datasheet}. La Tabla \ref{tab:pines_rpi} resume la asignación.
 
@@ -82,7 +82,7 @@ La computadora recibe los $5.0\text{ V}$ por las terminales 2 y 4 de su conector
 
 \subsection{Análisis y selección del microcontrolador en tiempo real}
 
-Para el monitoreo en tiempo real, el circuito requiere integrar la generación de señales de conmutación rápida para los controladores de potencia, la lectura por interrupciones del transductor de posición de las ruedas, la decodificación de sensores inerciales y la recepción de señales de seguridad. Con base en estos factores, se analizan tres alternativas de microcontroladores bajo las condiciones de trabajo del robot, cuyos parámetros se sintetizan en la Tabla \ref{tab:comp_mcu}.
+El microcontrolador debe generar las señales de conmutación de los controladores de potencia, leer por interrupciones los encoders de las ruedas, comunicarse con los sensores inerciales y recibir las señales de falla. En la Tabla \ref{tab:comp_mcu} se comparan tres alternativas.
 
 \begin{center}
     \footnotesize
@@ -118,7 +118,7 @@ Para el monitoreo en tiempo real, el circuito requiere integrar la generación d
     \end{xltabular}
 \end{center}
 
-Se selecciona la placa Arduino Mega 2560 Pro, versión compacta basada en el mismo microcontrolador ATmega2560. Su principal ventaja radica en la alta densidad de terminales de entrada y salida, lo que permite cablear de forma exclusiva cada señal de paso, dirección, habilitación y demás componentes sin requerir integrados multiplexores o expansores de puerto. Asimismo, su operación con potencial lógico nativo de 5.0 V entrega la corriente suficiente para operar de manera directa los optoacopladores de los controladores de potencia.
+Se selecciona la placa Arduino Mega 2560 Pro, versión compacta basada en el mismo microcontrolador ATmega2560. Tiene terminales suficientes para dedicar uno a cada señal de paso, dirección y habilitación, sin multiplexores ni expansores de puerto, y sus salidas de $5.0\text{ V}$ entregan la corriente que necesitan los optoacopladores de los controladores de potencia sin etapas intermedias.
 
 \subsection{Asignación de terminales del microcontrolador}
 
@@ -164,18 +164,16 @@ La salida ALCC del monitor de batería se conecta a la línea de $5.0\text{ V}$ 
 
 \subsection{Arquitectura de interconexión serial}\label{subsec:interconexion_serial}
 
-El canal de comunicación bidireccional entre la computadora monoplaca y el microcontrolador se implementa a través de un enlace de bus USB. Esta topología aprovecha el convertidor integrado en la placa del microcontrolador, el cual se reconoce en el sistema operativo Linux como un puerto de comunicaciones.
+La computadora y el microcontrolador se comunican por USB, a través del convertidor USB-serie de la placa del microcontrolador, que Linux reconoce como un puerto serie. Frente a un cableado directo entre terminales GPIO, el USB evita adaptar los niveles lógicos entre los $3.3\text{ V}$ de la computadora y los $5.0\text{ V}$ del microcontrolador, y el cable blindado con malla trenzada protege la señal de las interferencias de los controladores de potencia.
 
-Esta configuración ofrece ventajas sustanciales respecto a un cableado directo entre pines de propósito general (GPIO). En primer lugar, el controlador del bus resuelve internamente el acoplamiento de niveles lógicos entre el dominio de $3.3\text{ V}$ del procesador principal y el dominio de $5.0\text{ V}$ del microcontrolador, eliminando la necesidad de incorporar circuitos adaptadores con transistores discretos. En segundo lugar, el uso de cables blindados con malla metálica trenzada protege la integridad de las señales frente a las interferencias electromagnéticas generadas por la conmutación de los controladores de potencia.
-
-A nivel de enlace de datos, el flujo de información se estructura mediante tramas binarias de longitud fija transmitidas a una velocidad de $115200\text{ baudios}$. La cabecera de cada paquete incluye dos bytes de sincronismo con valores hexadecimales \texttt{0xAA} y \texttt{0x55}, seguidos por un identificador de mensaje y un campo de carga útil de $56\text{ bytes}$ que empaqueta las lecturas inerciales, los pulsos acumulados de posición angular, las variables del monitor de batería y la temperatura del chasis. La trama concluye con una suma de comprobación por redundancia cíclica de 16 bits (CRC-16) y delimitadores de fin de línea. Este formato permite una tasa de actualización continua de $50\text{ tramas/s}$, lo que demanda un ancho de banda efectivo de $32\text{ kbps}$, valor ampliamente inferior a la capacidad nominal del bus serial.
+A nivel de enlace de datos, el flujo de información se estructura mediante tramas binarias de longitud fija transmitidas a una velocidad de $115200\text{ baudios}$. La cabecera de cada paquete incluye dos bytes de sincronismo con valores hexadecimales \texttt{0xAA} y \texttt{0x55}, seguidos por un identificador de mensaje y un campo de carga útil de $56\text{ bytes}$ que empaqueta las lecturas inerciales, los pulsos acumulados de posición angular, las variables del monitor de batería y la temperatura del chasis. La trama concluye con una suma de comprobación por redundancia cíclica de 16 bits (CRC-16) y delimitadores de fin de línea. Este formato permite una tasa de actualización continua de $50\text{ tramas/s}$, lo que demanda un ancho de banda efectivo de $32\text{ kbps}$, muy por debajo de los $115.2\text{ kbps}$ del enlace.
 
 \subsection{Puertos de instrumentación meteorológica}\label{subsec:puertos_meteo}
 
-La conexión de los sensores meteorológicos ubicados en el mástil y en la plataforma de medición se resuelve mediante dos buses diferenciales industriales bajo el estándar RS-485, acoplados a conectores circulares de 8 pines. El enlace de estos buses con la computadora de a bordo se realiza a través de dos conversores de USB a RS-485 de dos hilos Uvitron UV3383 (USB-485-1), los cuales asignan puertos seriales independientes en el sistema operativo. Cada conversor se alimenta desde el puerto USB, opera de $300\text{ baud}$ a $3\text{ Mbaud}$ con cambio automático de sentido, sin control de flujo, y tiene protección contra descargas electrostáticas de $15\text{ kV}$ y una terminación de $120\text{ }\Omega$ seleccionable \citep{uvitron_uv3383}.
+Los sensores meteorológicos del mástil y de la plataforma de medición se conectan por dos buses RS-485, con conectores circulares de 8 pines. El enlace de estos buses con la computadora de a bordo se realiza a través de dos conversores de USB a RS-485 de dos hilos Uvitron UV3383 (USB-485-1), los cuales asignan puertos seriales independientes en el sistema operativo. Cada conversor se alimenta desde el puerto USB, opera de $300\text{ baud}$ a $3\text{ Mbaud}$ con cambio automático de sentido, sin control de flujo, y tiene protección contra descargas electrostáticas de $15\text{ kV}$ y una terminación de $120\text{ }\Omega$ seleccionable \citep{uvitron_uv3383}.
 El piranómetro ocupa uno de los buses, y el sensor de viento y la sonda de temperatura y humedad relativa comparten el otro. El cableado entre los puertos USB de la computadora y los instrumentos, la asignación de terminales de los conectores y la terminación de cada bus quedan fuera del alcance de este trabajo.
 
-El software maestro interroga periódicamente a cada instrumento mediante el protocolo industrial Modbus RTU en topología de dos hilos (RS-485 2-wire). A intervalos de $1\text{ s}$, la computadora consulta los registros de almacenamiento del piranómetro para obtener la irradiancia solar en $\text{W/m}^2$, los registros del anemómetro para medir la velocidad y el ángulo del viento, y los registros de la sonda ambiental para obtener la temperatura y humedad relativa. La alimentación de estos instrumentos se realiza mediante tres borneras de conexión conectadas a la línea de voltaje de sensores meteorológicos, garantizando un suministro desacoplado y libre de ruido.
+El software maestro interroga periódicamente a cada instrumento mediante el protocolo industrial Modbus RTU en topología de dos hilos (RS-485 2-wire). A intervalos de $1\text{ s}$, la computadora consulta los registros de almacenamiento del piranómetro para obtener la irradiancia solar en $\text{W/m}^2$, los registros del anemómetro para medir la velocidad y el ángulo del viento, y los registros de la sonda ambiental para obtener la temperatura y humedad relativa. La alimentación de estos instrumentos se realiza mediante tres borneras de conexión conectadas a la línea de sensores meteorológicos.
 
 
 \end{document}
