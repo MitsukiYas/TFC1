@@ -203,7 +203,7 @@ Una vez completada la abstracción del sistema en la Estructura de Funciones, se
 \begin{itemize}
 	\item \textbf{Sensar temperatura del gestionador:} para esta función se evaluó el termistor NTC, con un bajo costo y una excelente sensibilidad para los rangos de temperatura de operación esperados en las baterías; el sensor RTD PT100, el cual brinda una alta precisión y estabilidad térmica a cambio de un mayor costo y un circuito de acondicionamiento más complejo; y el termopar tipo K, que es muy robusto y soporta rangos térmicos extremos, aunque puede presentar menor exactitud a temperatura ambiente.
 	
-	\item \textbf{Sensar nivel de energía del gestionador:} se consideró el sensor contador de Culombios, que permite una medición exacta del estado de carga al integrar la corriente en el tiempo; el detector de umbral de voltaje, una opción simple y económica pero cuya limitación generará lecturas falsas por las caídas de tensión al demandar alta corriente para escalar pendientes de hasta el 28\,\% \citep{Salinas2025};; y el sensor de impedancia interna, el cual es ideal para evaluar la salud y degradación de la celda a largo plazo, pero resulta complejo de implementar para mediciones continuas en operación.
+	\item \textbf{Sensar nivel de energía del gestionador:} se consideró el sensor contador de Culombios, que permite una medición exacta del estado de carga al integrar la corriente en el tiempo; el detector de umbral de voltaje, una opción simple y económica pero cuya limitación generará lecturas falsas por las caídas de tensión al demandar alta corriente para escalar pendientes de hasta el 28\,\% \citep{Salinas2025}; y el sensor de impedancia interna, el cual es ideal para evaluar la salud y degradación de la celda a largo plazo, pero resulta complejo de implementar para mediciones continuas en operación.
 	
 	\item \textbf{Sensar presencia de obstáculo:} las alternativas contemplan el sensor LiDAR 3D, que otorga alta precisión y un amplio rango para el mapeo espacial, pero exige un alto costo y capacidad de procesamiento; el módulo CMOS, muy útil para la clasificación visual de los obstáculos mediante algoritmos, aunque susceptible a los deslumbramientos y reflejos propios de los paneles solares; y el sensor 3D de tiempo de vuelo, que ofrece una buena percepción de profundidad a distancias cortas y medias con una menor carga computacional.
 	
@@ -213,7 +213,7 @@ Una vez completada la abstracción del sistema en la Estructura de Funciones, se
 	
 	\item \textbf{Sensar posición de plataforma:} se consideró el sensor de ultrasonido, una alternativa económica de medición de distancia sin contacto que, sin embargo, puede verse afectada por las corrientes de viento; el sensor de fin de carrera, que ofrece una detección de topes físicos muy robusta y simple, pero está restringida a estados discretos sin brindar una lectura continua; y el potenciómetro lineal, que entrega una retroalimentación analógica continua de la posición física, aunque sus partes móviles son vulnerables al desgaste por la suciedad del entorno.
 	
-	\item \textbf{Captar señal GPS:} las opciones para la recepción satelital incluyen la antena de parche cerámico, que es compacta, económica y estandarizada, pero exige una orientación estrictamente cenital y un buen plano de tierra; la antena \textit{GPS RTK} (Real-Time Kinematic), a menudo combinada con telemetría en vehículos de inspección \citep{CN116405876A}, que garantiza una exactitud indispensable para el mapeo de posición del robot en topografías complejas ; y la antena de circuito flexible, que se adapta fácilmente a la geometría interna del vehículo, pero sacrifica ganancia y eficiencia general de recepción.
+	\item \textbf{Captar señal GPS:} las opciones para la recepción satelital incluyen la antena de parche cerámico, que es compacta, económica y estandarizada, pero exige una orientación estrictamente cenital y un buen plano de tierra; la antena \textit{GPS RTK} (Real-Time Kinematic), a menudo combinada con telemetría en vehículos de inspección \citep{CN116405876A}, que garantiza una exactitud indispensable para el mapeo de posición del robot en topografías complejas; y la antena de circuito flexible, que se adapta fácilmente a la geometría interna del vehículo, pero sacrifica ganancia y eficiencia general de recepción.
 	
 \end{itemize}
 \pagebreak
@@ -337,7 +337,7 @@ Una vez completada la abstracción del sistema en la Estructura de Funciones, se
 		Acceso directo a sistemas de archivos embebidos \par\smallskip \includegraphics[width=\linewidth]{Recursos/Imagenes/ImagenesMatriz/FAT32.png} & 
 		Motores de data bases \par\smallskip \includegraphics[width=\linewidth]{Recursos/Imagenes/ImagenesMatriz/SQLite.png} \\ \hline
 		\textbf{15. Procesar rutas de inspección} \vspace{1.5cm} & 
-		\multirow{2}{=}{\centering A - Navigation por mapas de nodos \par\smallskip \includegraphics[width=\linewidth]{Recursos/Imagenes/ImagenesMatriz/RoadmapNodes.jpg}} & 
+		\multirow{2}{=}{\centering A - Navegación por mapas de nodos \par\smallskip \includegraphics[width=\linewidth]{Recursos/Imagenes/ImagenesMatriz/RoadmapNodes.jpg}} & 
 		\multirow{2}{=}{\centering B - Navegación por histograma de campo vectorial\par\smallskip \includegraphics[width=\linewidth]{Recursos/Imagenes/ImagenesMatriz/VectorFieldNav.png}} & 
 		\multirow{2}{=}{\centering C - Navegación por mapas de costo\par\smallskip \includegraphics[width=\linewidth]{Recursos/Imagenes/ImagenesMatriz/Costmap.png}} \\ \cline{1-1}
 		\textbf{16. Procesar posición del sistema} \vspace{1.5cm} & & & \\ \hline
@@ -347,7 +347,7 @@ Una vez completada la abstracción del sistema en la Estructura de Funciones, se
 \begin{itemize}
 	\item \textbf{Funciones de procesamiento lógico de señales y evaluación del estado general:} para el procesamiento lógico de las señales y la evaluación del estado general, se evaluó el algoritmo por ecuación, que ofrece una conversión matemática exacta pero puede demandar mayor tiempo de procesamiento en el microcontrolador; la look-up table (tabla de búsqueda), que garantiza una ejecución muy rápida al precalcular los valores a costa de ocupar mayor espacio en la memoria; y el algoritmo de promedio, una opción simple que ayuda a filtrar el ruido eléctrico de las lecturas continuas, aunque puede presentar cierto retraso temporal frente a cambios dinámicos rápidos.
 	
-	\item \textbf{Controlar movimiento de traslación, Controlar movimiento de orientación de plataforma y Controlar posicionamiento de plataforma :} para los lazos de control de los actuadores físicos, se consideró el control PID, que representa el estándar de la industria por su simplicidad y fiabilidad para mantener posiciones o velocidades estables; la lógica difusa, útil para manejar las no linealidades mecánicas mediante reglas lógicas sin requerir un modelo matemático exacto, pero cuya sintonización es compleja; y el control SMC, que destaca por su altísima robustez frente a perturbaciones externas o irregularidades del terreno, aunque puede generar un esfuerzo de control discontinuo y desgaste mecánico prematuro.
+	\item \textbf{Controlar movimiento de traslación, Controlar movimiento de orientación de plataforma y Controlar posicionamiento de plataforma:} para los lazos de control de los actuadores físicos, se consideró el control PID, que representa el estándar de la industria por su simplicidad y fiabilidad para mantener posiciones o velocidades estables; la lógica difusa, útil para manejar las no linealidades mecánicas mediante reglas lógicas sin requerir un modelo matemático exacto, pero cuya sintonización es compleja; y el control SMC, que destaca por su altísima robustez frente a perturbaciones externas o irregularidades del terreno, aunque puede generar un esfuerzo de control discontinuo y desgaste mecánico prematuro.
 	
 	\item \textbf{Procesar dirección de traslación:} para guiar el desplazamiento del vehículo, se analizó el algoritmo Pure Pursuit, un método geométrico de seguimiento de ruta sencillo y confiable, pero que tiende a recortar las curvas si la distancia de visión no se ajusta correctamente; el algoritmo Vector Pursuit, que mejora la precisión geométrica al considerar tanto la posición como la orientación del objetivo a alcanzar; y el controlador Stanley paralelo, el cual minimiza eficazmente el error lateral respecto a la trayectoria deseada y se adapta de forma óptima a las variaciones de velocidad del vehículo sobre el terreno.
 	
@@ -381,14 +381,14 @@ Una vez completada la abstracción del sistema en la Estructura de Funciones, se
 		\endlastfoot
 		% --- INICIO BLOQUE 1-2 ---
 		\textbf{1. Procesar señal GPS} \vspace{0.8cm} & 
-		\multirow{2}{=}{ Trilaterización \par\smallskip \includegraphics[width=0.7\linewidth]{Recursos/Imagenes/ImagenesMatriz/AntenaGNSS.jpg}} & 
-		\multirow{2}{=}{ Trilaterización con Dead Reckoning \par\smallskip \includegraphics[width=0.7\linewidth]{Recursos/Imagenes/ImagenesMatriz/ModuloGPSDeadReckoning.jpg}} & 
+		\multirow{2}{=}{ Trilateración \par\smallskip \includegraphics[width=0.7\linewidth]{Recursos/Imagenes/ImagenesMatriz/AntenaGNSS.jpg}} & 
+		\multirow{2}{=}{ Trilateración con Dead Reckoning \par\smallskip \includegraphics[width=0.7\linewidth]{Recursos/Imagenes/ImagenesMatriz/ModuloGPSDeadReckoning.jpg}} & 
 		\multirow{2}{=}{ Medición de fase de onda \par\smallskip \includegraphics[width=0.7\linewidth]{Recursos/Imagenes/ImagenesMatriz/ModuloFasePortadora.jpg}} \\ \cline{1-1}
 		\textbf{2. Procesar señal de mando} \vspace{0.8cm} & & & \\ \hline
 		% --- FIN BLOQUE 1-2 ---
 		% --- INICIO BLOQUE 3-4 ---
 		\textbf{3. Transmitir estado de telemetría} \vspace{0.8cm} & 
-		\multirow{2}{=}{Protocolo MQTT +Wi-Fi\par\smallskip \includegraphics[width=\linewidth]{Recursos/Imagenes/ImagenesMatriz/ProtocoloMQTT.png}} & 
+		\multirow{2}{=}{Protocolo MQTT + Wi-Fi\par\smallskip \includegraphics[width=\linewidth]{Recursos/Imagenes/ImagenesMatriz/ProtocoloMQTT.png}} & 
 		\multirow{2}{=}{Módulo LoRa \par\smallskip \includegraphics[width=0.7\linewidth]{Recursos/Imagenes/ImagenesMatriz/ModuloLoRa.jpg}} & 
 		\multirow{2}{=}{Celular LTE-M \par\smallskip \includegraphics[width=0.7\linewidth]{Recursos/Imagenes/ImagenesMatriz/CelularLTEM.jpg}} \\ \cline{1-1}
 		\textbf{4. Transmitir datos meteorológicos} \vspace{0.2cm}& & & \\ \hline
@@ -457,7 +457,7 @@ Una vez completada la abstracción del sistema en la Estructura de Funciones, se
 	
 	\item \textbf{Mostrar alerta obstáculo y Mostrar alerta energía:} para la emisión de advertencias críticas se consideró el buzzer, que proporciona una alarma sonora inmediata y efectiva con un consumo de energía mínimo para prevenir colisiones; la sirena LED, que entrega un aviso combinado de alta potencia pero resulta sobredimensionada y representa un gasto energético excesivo para el tamaño del vehículo; y la pantalla LCD, que si bien detalla el tipo de error, es ineficiente como mecanismo de alerta rápida ya que requiere que el personal se acerque al equipo para poder leerla.
 	
-	\item \textbf{Mostrar estado energía y Mostrar estado operativo:} para la supervisión local y directa del sistema se analizó la pantalla LCD, útil para mostrar valores exactos pero propensa a reflejos bajo la luz directa del sol; la pantalla HMI, que ofrece una interacción táctil avanzada a cambio de una mayor fragilidad ante impactos and un alto consumo de las baterías; y los LEDs indicadores, que representan la opción más robusta y eficiente al codificar los estados operativos mediante colores simples, lo que permite una lectura rápida a la distancia prescindiendo de pantallas de alto consumo.
+	\item \textbf{Mostrar estado energía y Mostrar estado operativo:} para la supervisión local y directa del sistema se analizó la pantalla LCD, útil para mostrar valores exactos pero propensa a reflejos bajo la luz directa del sol; la pantalla HMI, que ofrece una interacción táctil avanzada a cambio de una mayor fragilidad ante impactos y un alto consumo de las baterías; y los LEDs indicadores, que representan la opción más robusta y eficiente al codificar los estados operativos mediante colores simples, lo que permite una lectura rápida a la distancia prescindiendo de pantallas de alto consumo.
 \end{itemize}
 
 \subsection{Dominio de Actuadores}
@@ -539,12 +539,12 @@ Una vez completada la abstracción del sistema en la Estructura de Funciones, se
 		\textbf{4. Alojar gestionador} & & & \\ \cline{1-1}
 		\textbf{5. Alojar memoria externa} & & & \\ \hline
 		\textbf{6. Generar movimiento de traslación} & 
-		Ruedas onmidireccionales \par\smallskip \includegraphics[width=\linewidth]{Recursos/Imagenes/ImagenesMatriz/RuedaOnmidireccional.jpg} & 
+		Ruedas omnidireccionales \par\smallskip \includegraphics[width=\linewidth]{Recursos/Imagenes/ImagenesMatriz/RuedaOnmidireccional.jpg} & 
 		Tracción diferencial (4 ruedas) \par\smallskip \includegraphics[width=\linewidth]{Recursos/Imagenes/ImagenesMatriz/RuedasTraccionDiferencial.png} & 
 		Ruedas con tracción de oruga \par\smallskip \includegraphics[width=\linewidth]{Recursos/Imagenes/ImagenesMatriz/RuedasTraccionOruga.jpg} \\ \hline
 		\textbf{7. Orientar plataforma} & 
 		Eje acoplado a motor \par\smallskip \includegraphics[width=\linewidth]{Recursos/Imagenes/ImagenesMatriz/MotorEje.jpg}& 
-		Mecanismo tornillo sinfin-corona curva \par\smallskip \includegraphics[width=\linewidth]{Recursos/Imagenes/ImagenesMatriz/TornilloSinFinCorona.jpg}& 
+		Mecanismo tornillo sinfín-corona curva \par\smallskip \includegraphics[width=\linewidth]{Recursos/Imagenes/ImagenesMatriz/TornilloSinFinCorona.jpg}& 
 		Transmisión por correa dentada \par\smallskip \includegraphics[width=\linewidth]{Recursos/Imagenes/ImagenesMatriz/TransmisionCorreaDentada.jpg}\\ \hline
 		\textbf{8. Posicionar plataforma} & 
 		Guía vertical  \par\smallskip \includegraphics[width=\linewidth]{Recursos/Imagenes/ImagenesMatriz/SoporteVertical.jpg}& Palanca con engranaje helicoidal \par\smallskip \includegraphics[width=\linewidth]{Recursos/Imagenes/ImagenesMatriz/WormGearLever.jpg}& Plataforma elevadora de tijera\par\smallskip \includegraphics[width=\linewidth]{Recursos/Imagenes/ImagenesMatriz/TijeraElevacion.jpeg}\\ \hline
@@ -560,7 +560,7 @@ Una vez completada la abstracción del sistema en la Estructura de Funciones, se
 	
 	\item \textbf{Orientar plataforma:} para ajustar el ángulo de los instrumentos, se propuso el mecanismo de tornillo sinfín-corona curva, que destaca por su alta precisión y capacidad de retención estática (autobloqueo) para mantener la inclinación frente a las ráfagas de viento sin consumir energía continua; el eje acoplado a motor, que ofrece un diseño directo y simple pero exige torque constante del actuador para sostener la carga; y la transmisión por correa dentada, que permite movimientos rápidos pero es susceptible al desgaste, elongación y deslizamiento bajo condiciones de intemperie.
 	
-	 \item \textbf{Posicionar plataforma:} Se propuso una guía vertical, que complementa el movimiento del motor lineal, pero puede sacrificar los grados de libertad para ajustar la orientación de la plataform-a de medición; un mecanismo de palanca de tercer grado accionado por un engranaje helicoidal, lo cual permite reducir el torque requerido manteniendo estabilidad del movimiento; asimismo, se propuso una plataforma elevadora de tijera, con una gran capacidad de altura, pero con una elevada complejidad de fabricación y mantenimiento.
+	 \item \textbf{Posicionar plataforma:} Se propuso una guía vertical, que complementa el movimiento del motor lineal, pero puede sacrificar los grados de libertad para ajustar la orientación de la plataforma de medición; un mecanismo de palanca de tercer grado accionado por un engranaje helicoidal, lo cual permite reducir el torque requerido manteniendo estabilidad del movimiento; asimismo, se propuso una plataforma elevadora de tijera, con una gran capacidad de altura, pero con una elevada complejidad de fabricación y mantenimiento.
 
 \end{itemize}
 

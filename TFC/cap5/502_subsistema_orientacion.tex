@@ -190,7 +190,7 @@ Con $\mu_s = 0.15$, la eficiencia estática es $\eta_s = 0.330$ y la eficiencia 
 El margen de autobloqueo depende de la fricción real del contacto, que disminuye con la lubricación y la vibración de marcha. Con el valor dinámico de $0.087$ el margen baja a $1.16$, y por debajo de $\mu = 0.075$ el autobloqueo desaparece (ver la Tabla \ref{tab:sensibilidad_mu_tilt}). Por ello, la posición no se confía solo al autobloqueo: el driver mantiene una corriente de retención reducida en el motor y el lazo cerrado con el sensor inercial corrige cualquier deriva.
 
 Las fuerzas en el engrane se calculan con el torque de salida máximo afectado por el factor $S$ \citep{Shigley11th}. La fuerza tangencial en la corona, que es igual al empuje axial sobre el sin fin, es de $55.26\text{ N}$; la fuerza tangencial en el sin fin, igual a la fuerza axial sobre la corona, es de $13.41\text{ N}$; y la fuerza radial de separación es de $20.44\text{ N}$. Los apoyos del tornillo sin fin deben resistir el empuje axial de $55.26\text{ N}$.
-El eje del motor admite como máximo una carga axial dinámica de $10\text{ N}$ y una carga radial dinámica de $21\text{ N}$ a $20\text{ mm}$ de la cara de montaje \citep{stepperonline_17hs16}. El empuje axial del sin fin ($55.26\text{ N}$) y la resultante de sus fuerzas radial y tangencial ($\sqrt{20.44^2 + 13.41^2} = 24.4\text{ N}$) superan esos límites, por lo que el sin fin se apoya en dos rodamientos propios y se une al motor mediante un agujero en D deslizante, que transmite el torque por el plano del eje del motor sin transmitirle esfuerzos axiales ni radiales. El rodamiento del lado del motor es el fijo: un F688-2RS de $8\times16\times5\text{ mm}$ con pestaña \citep{smb_f688_2rs}, alojado fuera de la caja, en el soporte del motor, con la pestaña apretada entre el soporte y la pared de la carcasa por los cuatro tornillos del motor, y con el aro interior retenido entre un hombro del sin fin y un anillo DIN 471-8. El rodamiento del otro extremo, un MR125ZZ de $5\times12\times4\text{ mm}$ con escudos \citep{mr125zz_amazon}, se aloja en el fondo de la caja y es libre en dirección axial. Como cota superior, sin depender de la separación entre ellos, se supone que el rodamiento fijo recibe toda la carga radial y todo el empuje axial: $P_0 = 0.6 \times 24.4 + 0.5 \times 55.26 = 42.3\text{ N}$, mayor que la carga radial, de modo que, con la capacidad estática de $59\text{ kgf}$ ($578.6\text{ N}$) \citep{smb_f688_2rs}, el factor de seguridad estático es $S_0 = 13.7$, mayor que el mínimo de $3.0$. Además, SKF limita la carga axial de los rodamientos rígidos de bolas con agujero de hasta $12\text{ mm}$ a $0.25\,C_0$ \citep{skf_dgbb_loads}, es decir, a $144.6\text{ N}$ en el F688-2RS; el empuje de $55.26\text{ N}$ es el $38\,\%$ de ese límite. El MR125ZZ solo recibe carga radial; aun con toda ella ($24.4\text{ N}$), su factor estático es $540/24.4 = 22.1$ \citep{mr125zz_amazon}.
+El eje del motor admite como máximo una carga axial dinámica de $10\text{ N}$ y una carga radial dinámica de $21\text{ N}$ a $20\text{ mm}$ de la cara de montaje \citep{stepperonline_17hs16}. El empuje axial del sin fin ($55.26\text{ N}$) y la resultante de sus fuerzas radial y tangencial ($\sqrt{20.44^2 + 13.41^2} = 24.4\text{ N}$) superan esos límites, por lo que el sin fin se apoya en dos rodamientos propios y se une al motor mediante un agujero en D deslizante, que transmite el torque por el plano del eje del motor sin transmitirle esfuerzos axiales ni radiales. El rodamiento del lado del motor es el fijo: un F688-2RS de $8\times16\times5\text{ mm}$ con pestaña \citep{smb_f688_2rs}, alojado fuera de la caja, en el soporte del motor, con la pestaña apretada entre el soporte y la pared de la carcasa por los cuatro tornillos del motor, y con el aro interior retenido entre un hombro del sin fin y un anillo DIN 471-8. El rodamiento del otro extremo, un MR125ZZ de $5\times12\times4\text{ mm}$ con escudos \citep{mr125zz_amazon}, se aloja en el fondo de la caja y es libre en dirección axial. Como cota superior, sin depender de la separación entre ellos, se supone que el rodamiento fijo recibe toda la carga radial y todo el empuje axial: $P_0 = 0.6 \times 24.4 + 0.5 \times 55.26 = 42.3\text{ N}$, mayor que la carga radial, de modo que, con la capacidad estática de $59\text{ kgf}$ ($578.6\text{ N}$) \citep{smb_f688_2rs}, el factor de seguridad estático es $S_0 = 13.7$, mayor que el mínimo de $3.0$. Además, SKF limita la carga axial de los rodamientos rígidos de bolas con agujero de hasta $12\text{ mm}$ a $0.25\,C_0$ \citep{skf_dgbb_loads}, es decir, a $144.6\text{ N}$ en el F688-2RS; el empuje de $55.26\text{ N}$ es el $38\%$ de ese límite. El MR125ZZ solo recibe carga radial; aun con toda ella ($24.4\text{ N}$), su factor estático es $540/24.4 = 22.1$ \citep{mr125zz_amazon}.
 La unión en D no lleva prisioneros: el extremo del sin fin tiene un agujero de $5\text{ mm}$ con un plano que calza con el plano del eje del motor, con holgura, de modo que el eje del motor desliza axialmente y el empuje del sin fin lo toma su rodamiento fijo y no el motor. La holgura radial de la unión evita además que una desalineación entre el soporte del motor y la carcasa cargue el eje del motor; aun así, el soporte del motor debe centrarse en la carcasa para alinear los dos rodamientos del sin fin.
 % PENDIENTE: verificar la presión de contacto del plano en D frente al torque máximo del motor (0.0839 N m) y definir la holgura de la unión.
 La Figura \ref{fig:CorteSinFin} muestra el corte del tornillo sin fin con sus rodamientos y la unión con el motor.
@@ -201,8 +201,7 @@ La Figura \ref{fig:CorteSinFin} muestra el corte del tornillo sin fin con sus ro
 	\textit{Corte del tornillo sin fin, sus rodamientos y la unión con el motor.} \par\medskip
 
 	\centering
-	% PENDIENTE: crear la imagen Recursos/Imagenes/ImagenesDisenoMecanico/Tilt_SinFin_Corte.png a partir del corte A-A del plano de ensamble E6 (sin globos) y reemplazar el placeholder.
-	\includegraphics[width=0.85\linewidth]{Recursos/Imagenes/Placeholder.png}
+	\includegraphics[width=0.85\linewidth]{Recursos/Imagenes/ImagenesDisenoMecanico/CorteSinFin.png}
 	\par\medskip
 
 	\raggedright
@@ -263,8 +262,7 @@ La Figura \ref{fig:CorteEjeBasculante} muestra el corte del eje basculante con s
 	\textit{Corte del eje basculante.} \par\medskip
 
 	\centering
-	% PENDIENTE: crear la imagen Recursos/Imagenes/ImagenesDisenoMecanico/Tilt_Eje_Corte.png (corte del eje basculante) y reemplazar el placeholder.
-	\includegraphics[width=0.85\linewidth]{Recursos/Imagenes/Placeholder.png}
+	\includegraphics[width=0.85\linewidth]{Recursos/Imagenes/ImagenesDisenoMecanico/CorteEjeBasculante.png}
 	\par\medskip
 
 	\raggedright
@@ -305,7 +303,7 @@ El motor debe entregar el torque máximo de la Ecuación \ref{eq:Tmotor_tilt}, q
         \hline
         \endlastfoot
 
-        Disponibilidad o Origen & Importación & Importación & Importación & Local o Importación \\ \hline
+        Disponibilidad u Origen & Importación & Importación & Importación & Local o Importación \\ \hline
         Torque de Retención & $0.45\text{ N}\cdot\text{m}$ & $0.59\text{ N}\cdot\text{m}$ & $0.65\text{ N}\cdot\text{m}$ & $0.48\text{ N}\cdot\text{m}$ \\ \hline
         Ángulo de Paso & $1.8^\circ \pm 5\%$ & $1.8^\circ \pm 5\%$ & $1.8^\circ \pm 5\%$ & $1.8^\circ \pm 5\%$ \\ \hline
         Corriente Nominal por Fase & $2.0\text{ A}$ & $2.0\text{ A}$ & $2.1\text{ A}$ & $2.5\text{ A}$ \\ \hline
@@ -369,8 +367,7 @@ El torque máximo en el motor es de $0.0839\text{ N}\cdot\text{m}$ con la eficie
 	\textit{Torque en el eje de salida y en el motor a lo largo del barrido angular.} \par\medskip
 
 	\centering
-	% PENDIENTE: compilar y colocar la figura actualizada Tilt_Torques_MATLAB.png (generada por MC07) en Recursos/Imagenes/ImagenesDisenoMecanico/ y reemplazar el placeholder.
-	\includegraphics[width=0.85\linewidth]{Recursos/Imagenes/Placeholder.png}
+	\includegraphics[width=0.85\linewidth]{Recursos/Imagenes/ImagenesDisenoMecanico/Tilt_Torques_MATLAB.png}
 	\par\medskip
 
 	\raggedright
@@ -391,8 +388,7 @@ La Figura \ref{fig:Eje_Tilt} muestra los diagramas de momento flector y torsor d
 	\textit{Diagramas de momento flector y momento torsor en el eje basculante.} \par\medskip
 
 	\centering
-	% PENDIENTE: compilar y colocar la figura actualizada Tilt_Eje_MATLAB.png (generada por MC09) en Recursos/Imagenes/ImagenesDisenoMecanico/ y reemplazar el placeholder.
-	\includegraphics[width=0.85\linewidth]{Recursos/Imagenes/Placeholder.png}
+	\includegraphics[width=0.85\linewidth]{Recursos/Imagenes/ImagenesDisenoMecanico/Tilt_Eje_MATLAB.png}
 	\par\medskip
 
 	\raggedright
