@@ -4,6 +4,11 @@
 	(generator_version "10.0")
 	(uuid "52f240eb-5ac5-4c89-8a36-568f22273b47")
 	(paper "A4")
+	(title_block
+		(title "MÓDULO DE ENTRADA DEL SISTEMA DE ENERGÍA")
+		(date "2026-12-01")
+		(company "PUCP")
+	)
 	(lib_symbols
 		(symbol "Connector:Screw_Terminal_01x02"
 			(pin_names
@@ -3830,7 +3835,7 @@
 			(embedded_fonts no)
 		)
 	)
-	(text_box "PROTECCIÓN POLARIDAD"
+	(text_box "MONITOR DE BATERÍA"
 		(exclude_from_sim no)
 		(at 114.3 14.605 0)
 		(size 66.04 56.515)
@@ -6938,7 +6943,7 @@
 		(fields_autoplaced yes)
 		(uuid "933bb536-64d9-465a-b016-30a125962ff6")
 		(property "Reference" "D106"
-			(at 184.785 109.2199 90)
+			(at 185.42 109.2199 90)
 			(show_name no)
 			(do_not_autoplace no)
 			(effects
@@ -6948,8 +6953,8 @@
 				(justify left)
 			)
 		)
-		(property "Value" "1N4001"
-			(at 184.785 111.7599 90)
+		(property "Value" "S1B"
+			(at 185.42 111.7599 90)
 			(show_name no)
 			(do_not_autoplace no)
 			(effects

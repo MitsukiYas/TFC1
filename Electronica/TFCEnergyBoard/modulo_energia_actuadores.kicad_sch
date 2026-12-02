@@ -4,6 +4,11 @@
 	(generator_version "10.0")
 	(uuid "d29aaf52-a26d-42cc-b19d-7beb5eae7d44")
 	(paper "A4")
+	(title_block
+		(title "MÓDULO DE ACTUADORES DEL SISTEMA DE ENERGÍA")
+		(date "2026-12-01")
+		(company "PUCP")
+	)
 	(lib_symbols
 		(symbol "Connector:Screw_Terminal_01x02"
 			(pin_names
@@ -3157,7 +3162,7 @@
 			(embedded_fonts no)
 		)
 	)
-	(text_box "REGULACIÓN BUCK 24V A 6.5V"
+	(text_box "REGULACIÓN BUCK 6.5 V"
 		(exclude_from_sim no)
 		(at 13.97 94.615 0)
 		(size 144.78 100.965)
@@ -6286,7 +6291,7 @@
 				(justify left)
 			)
 		)
-		(property "Value" "47 nF"
+		(property "Value" "33 nF"
 			(at 109.855 65.4049 0)
 			(show_name no)
 			(do_not_autoplace no)

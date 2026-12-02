@@ -5,7 +5,7 @@
 	(uuid "10a18fce-d23c-4f00-be8a-4960106cc71b")
 	(paper "A5")
 	(title_block
-		(title "MÓDULO DE COMUNICACIÓN DE SISTEMA DE CONTROL")
+		(title "MÓDULO DE COMUNICACIÓN DEL SISTEMA DE CONTROL")
 		(date "2026-12-01")
 		(company "PUCP")
 	)
