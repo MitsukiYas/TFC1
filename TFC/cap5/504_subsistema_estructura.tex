@@ -20,7 +20,7 @@ Las ruedas quedan fuera del bastidor. En el eje posterior, cada rueda gira sobre
 	\textit{Ensamble de la estructura de soporte.} \par\medskip
 
 	\centering
-	\includegraphics[width=0.85\textwidth]{Recursos/Imagenes/ImagenesDisenoMecanico/Estr_Ensamble_ISO.png} \par\medskip
+	\includegraphics[width=0.85\textwidth]{Recursos/Imagenes/ImagenesDisenoMecanico/Ensamble_Traccion_Direccion.png} \par\medskip
 
 	\raggedright
 	\footnotesize \textit{Nota.} El origen de coordenadas está en la esquina trasera izquierda inferior del bastidor; $x$ apunta hacia adelante, $y$ hacia la derecha y $z$ hacia arriba. Elaboración propia.
@@ -28,7 +28,6 @@ Las ruedas quedan fuera del bastidor. En el eje posterior, cada rueda gira sobre
 \end{figure}
 
 \subsection{Planteamiento inicial y parámetros de diseño}
-% PENDIENTE: el obstáculo de 20 mm no tiene referencia; definirlo como requisito del terreno o añadir la fuente (\citep).
 % PENDIENTE: la masa de tornillería y herrajes (0.65 kg) y el contenido de cada gabinete (0.755 kg) no tienen referencia; añadir la fuente o declararlos como estimados.
 % PENDIENTE: el diámetro de los agujeros de las plantillas Ensto (M4) no está acotado en la plantilla; confirmarlo en el catálogo Ensto (\citep).
 % PENDIENTE: la cita de Shigley usa la clave Shigley11th (11.ª ed. en inglés), pero la copia consultada es la 11.ª ed. en español; definir qué edición va en la bibliografía.
@@ -75,7 +74,7 @@ El perfil se verifica de forma conservadora como aluminio 6063-T5, aunque el fab
         Soldadura de filete E70XX, $h = 3\text{ mm}$ & Admisible en la garganta $88.0\text{ MPa}$ & \citep{Shigley11th} \\ \hline
         Tuerca en T M5 & $684\text{ N}$ de extracción; admisible $350.8\text{ N}$ & \citep{ooznest_tnut} \\ \hline
         Factor dinámico vertical & $k_d = 2.0$ & Carga aplicada de forma repentina \citep{Shigley11th} \\ \hline
-        Obstáculo bajo una rueda & $20\text{ mm}$ & Requisito del terreno \\ \hline
+        Obstáculo bajo una rueda & $20\text{ mm}$ & Requerimiento 14 (Tabla \ref{tab:lista_requerimientos}) \\ \hline
         Cargas de la elevación por viento lateral & $\pm 139.2\text{ N}$ verticales por larguero y $50.5\text{ N}$ laterales & Sección \ref{sec:subsistema_elevacion}, viento de $75\text{ km/h}$ \citep{nte_e020}, con el brazo adicional de $40\text{ mm}$ de la base \\ \hline
         Masa de la base, la elevación y la orientación & $11.32\text{ kg}$ & Sección \ref{sec:subsistema_elevacion} más la base de $40\text{ mm}$ \\ \hline
         Centro de masa de ese conjunto sobre la cara superior del bastidor & $181.0\text{ mm}$ ($\theta = 15^\circ$) y $272.6\text{ mm}$ ($\theta = 70^\circ$) & Modelo del mecanismo \\ \hline
@@ -226,10 +225,8 @@ Los dos gabinetes de electrónica se fijan a la pared vertical de soportes en L 
 
 \subsubsection{Selección del perfil estructural principal}
 
-\paragraph{Criterios de selección y carga estructural}
 El bastidor necesita rigidez a flexión y a torsión con poca masa, montaje modular que permita reubicar soportes durante la integración, y la misma familia de perfiles y tuercas que el mecanismo de elevación, para emplear un solo tipo de unión en todo el robot.
 
-\paragraph{Evaluación de alternativas comerciales}
 Se evalúan tres alternativas. La Opción A es el perfil V-slot de $20 \times 20\text{ mm}$ de aluminio 6063. La Opción B es el perfil T-slot de $30 \times 30\text{ mm}$ del mismo material. La Opción C es el tubo cuadrado de acero estructural A36 de $20 \times 20 \times 1.5\text{ mm}$, unido por soldadura.
 % PENDIENTE: los datos de las opciones B y C no tienen referencia; añadir la fuente de cada una (\citep).
 
@@ -265,7 +262,6 @@ Se evalúan tres alternativas. La Opción A es el perfil V-slot de $20 \times 20
 \end{center}
 
 % PENDIENTE: la clave ensto_catalog está en TFC/cap6/referencias_nuevas_cap6.bib, que no se carga con ddbibresource; añadirla a la bibliografía.
-\paragraph{Discusión y selección}
 Se selecciona la Opción A. Con $6.32\text{ m}$ de perfil, el bastidor pesa $2.71\text{ kg}$, frente a unos $5.4\text{ kg}$ con el perfil de la Opción B. Su menor inercia es suficiente: el bastidor cumple el esfuerzo admisible en todos los casos de carga evaluados, con una deflexión máxima de $0.55\text{ mm}$ en reposo. Además, comparte el perfil y las tuercas en T con el mecanismo de elevación. La Opción C exige soldar el bastidor completo, lo que impide reubicar soportes durante la integración.
 
 \subsubsection{Elementos de unión, escuadras y pernería estructural}

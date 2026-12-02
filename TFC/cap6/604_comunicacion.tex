@@ -4,12 +4,12 @@
 
 \section{Módulo de comunicaciones}
 
-El subsistema de radiocomunicación establece el enlace de intercambio de datos entre el vehículo móvil y el centro de control del parque fotovoltaico, garantizando la transmisión continua de parámetros meteorológicos e indicadores energéticos a lo largo de extensiones de terreno de gran escala mediante una topología descentralizada, mostrada en la Figura \ref{fig:TopologiaRed}.
+El subsistema de radiocomunicación enlaza el robot con el centro de control del parque fotovoltaico y le transmite los parámetros meteorológicos y los indicadores de operación. La Figura \ref{fig:TopologiaRed} muestra la topología de red.
 
 \begin{figure}[H]
     \captionsetup{justification=raggedright, singlelinecheck=false, labelsep=none}
     \caption[Topología de red con el robot como nodo terminal.]{} 
-    \textit{Topología de red con los robots como nodos.} \par\medskip
+    \textit{Topología de red con el robot como nodo terminal.} \par\medskip
     \centering
     \includegraphics[width=\textwidth]{Recursos/Imagenes/ImagenesDisenoElectronico/TopologiaRedTFC1.png} \par\medskip
     \raggedright
@@ -17,9 +17,9 @@ El subsistema de radiocomunicación establece el enlace de intercambio de datos 
     \label{fig:TopologiaRed}
 \end{figure}
 
-El módulo transceptor de radiofrecuencia corresponde al modelo Ebyte E220-900T30D, sustentado en el circuito integrado Semtech LLCC68. Este dispositivo opera en la banda libre de 915 MHz bajo modulación por espectro ensanchado por chirp, entregando una potencia de transmisión de hasta $30\text{ dBm}$ (un vatio), con un consumo de $620\text{ mA}$ al transmitir y de $17.2\text{ mA}$ en recepción a $5\text{ V}$ \citep{ebyte_e220_900t30d}. Para alcanzar la saturación del amplificador interno sin caídas de tensión, el módulo se alimenta desde la barra limpia de 5.0 V mediante condensadores de tantalio de baja resistencia serie equivalente de cien microfaradios en paralelo con condensadores cerámicos de alta frecuencia.
+El módulo transceptor de radiofrecuencia corresponde al modelo Ebyte E220-900T30D, basado en el circuito integrado Semtech LLCC68. Este dispositivo opera en la banda libre de 915 MHz bajo modulación por espectro ensanchado por chirp, entregando una potencia de transmisión de hasta $30\text{ dBm}$ (un vatio), con un consumo de $620\text{ mA}$ al transmitir y de $17.2\text{ mA}$ en recepción a $5\text{ V}$ \citep{ebyte_e220_900t30d}. Para que los picos de corriente al transmitir no hagan caer la tensión, el módulo se alimenta desde la línea de $5.0\text{ V}$ con un condensador de tantalio de $100\text{ }\mu\text{F}$ y baja resistencia serie equivalente, en paralelo con un condensador cerámico de $100\text{ nF}$ para la alta frecuencia.
 
-La interfaz lógica opera de manera directa a 3.3 V comunicándose con los terminales de transmisión y recepción de la computadora monoplaca mediante resistores serie de amortiguación de $49\text{ }\Omega$ para mitigar reflexiones de alta frecuencia. La línea de estado de procesamiento incorpora un resistor de polarización a 3.3 V de diez kiloohmios para asegurar un nivel alto durante el arranque del sistema y evitar el ingreso involuntario a la rutina de actualización de firmware, en tanto que dos líneas digitales de la computadora controlan los modos de transmisión transparente, reposo profundo o configuración interna.
+La interfaz lógica opera a $3.3\text{ V}$ y se conecta directamente con los terminales de transmisión y recepción de la computadora, a través de resistores serie de $49\text{ }\Omega$ que amortiguan las reflexiones. La línea de estado lleva un resistor pull-up de $10\text{ k}\Omega$ a $3.3\text{ V}$, para que permanezca en nivel alto durante el arranque y el módulo no entre en la rutina de actualización de firmware. Dos líneas digitales de la computadora seleccionan los modos de transmisión transparente, reposo profundo y configuración.
 Las terminales de la computadora asignadas al transceptor se indican en la Tabla \ref{tab:pines_rpi}. El módulo se configura por su tasa de transmisión en el aire, entre $2.4$ y $62.5\text{ kbps}$; el fabricante no indica el factor de dispersión ni el ancho de banda que corresponden a cada tasa \citep{ebyte_e220_900t30d}. La configuración adoptada se detalla en la Tabla \ref{tab:capa_fisica_lora}.
 
 \begin{center}
@@ -60,7 +60,7 @@ La viabilidad del enlace inalámbrico en las extensiones del parque solar se eva
 M_{\text{enlace}} = P_{\text{tx}} - S_{\text{rx}} = 30.0\text{ dBm} - (-147.0\text{ dBm}) = 177.0\text{ dB}
 \end{equation}
 
- Considerando una distancia de enlace en línea de vista de diez kilómetros a la frecuencia central de 915 MHz, las pérdidas de propagación electromagnética en espacio libre se determinan mediante la relación:
+Para una distancia de $10\text{ km}$ en línea de vista y $915\text{ MHz}$, las pérdidas en espacio libre son:
 
 \begin{equation}
 \begin{split}
@@ -69,13 +69,13 @@ M_{\text{enlace}} = P_{\text{tx}} - S_{\text{rx}} = 30.0\text{ dBm} - (-147.0\te
 \end{split}
 \end{equation}
 
-Deduciendo las pérdidas por inserción de conectores coaxiales estimadas en medio decibelio e integrando las ganancias de ambas antenas, el margen de desvanecimiento resultante para la comunicación se expresa como:
+Con unas pérdidas de inserción de $0.5\text{ dB}$ en los conectores coaxiales y las ganancias de ambas antenas, el margen de desvanecimiento es:
 
 \begin{equation}
 M_{\text{desvanecimiento}} = 177.0\text{ dB} + 2.15\text{ dBi} + 3.00\text{ dBi} - 0.50\text{ dB} - 111.68\text{ dB} \approx 69.97\text{ dB}
 \end{equation}
 
-Como referencia, el fabricante indica un alcance de $10\text{ km}$ en campo abierto, con antenas de $5\text{ dBi}$ a $2.5\text{ m}$ de altura y esta misma tasa en el aire \citep{ebyte_e220_900t30d}. La obtención de un margen de unos $70\text{ dB}$ garantiza una elevada robustez operativa frente a obstáculos del terreno, atenuación atmosférica por precipitación y dispersiones provocadas por estructuras metálicas de los paneles solares.
+Como referencia, el fabricante indica un alcance de $10\text{ km}$ en campo abierto, con antenas de $5\text{ dBi}$ a $2.5\text{ m}$ de altura y esta misma tasa en el aire \citep{ebyte_e220_900t30d}. El margen de unos $70\text{ dB}$ deja reserva para las pérdidas que no considera el modelo de espacio libre, como la obstrucción del terreno, la atenuación por lluvia y la dispersión en las estructuras metálicas de los paneles.
 
 La estación base queda fuera del alcance de este trabajo y la provee el operador de la planta. Para enlazarse con el robot debe cumplir las siguientes condiciones:
 \begin{itemize}
@@ -87,12 +87,12 @@ La estación base queda fuera del alcance de este trabajo y la provee el operado
 
 \subsection{Dimensionamiento de la trama de transmisión e integración con plataformas supervisoras}
 
-La comunicación inalámbrica transfiere periódicamente los parámetros operativos hacia el centro de control mediante una estructura binaria optimizada de veintiún bytes basada en el estándar Cayenne Low Power Payload, evitando el desperdicio de ancho de banda derivado de formatos en texto plano. La distribución detallada de los campos de datos se expone en la Tabla \ref{tab:payload_mapping}.
+La trama de telemetría tiene $21$ bytes en formato binario, basado en el estándar Cayenne Low Power Payload, más compacto que un formato de texto. La Tabla \ref{tab:payload_mapping} detalla sus campos.
 
 \begin{center}
     \footnotesize
     \begin{xltabular}{\textwidth}{|c|>{\centering\arraybackslash}p{2.5cm}|>{\raggedright\arraybackslash}X|c|}
-    \caption{Estructura y mapeo de bytes de la trama de telemetría de veintiún bytes\label{tab:payload_mapping}} \\
+    \caption{Estructura y mapeo de bytes de la trama de telemetría de 21 bytes\label{tab:payload_mapping}} \\
     \hline
     \rowcolor[HTML]{D9E1F2} 
     \textbf{Bytes} & \textbf{Campo} & \textbf{Descripción y Escala} & \textbf{Tipo de Dato} \\ \hline
@@ -116,40 +116,43 @@ La comunicación inalámbrica transfiere periódicamente los parámetros operati
     2 al 3 & Irradiancia Solar & Lectura de radiación en vatios por metro cuadrado & Entero sin signo de 16 bits \\ \hline
     4 al 5 & Temperatura Ambiente & Registro térmico en centésimas de grado & Entero con signo de 16 bits \\ \hline
     6 al 7 & Humedad Relativa & Porcentaje de humedad en centésimas & Entero sin signo de 16 bits \\ \hline
-    8 al 9 & Celeridad del Viento & Magnitud de viento en décimas de metro por segundo & Entero sin signo de 16 bits \\ \hline
+    8 al 9 & Velocidad de Viento & Magnitud de viento en décimas de metro por segundo & Entero sin signo de 16 bits \\ \hline
     10 al 13 & Latitud Geográfica & Coordenada satelital escalada a siete decimales & Entero con signo de 32 bits \\ \hline
     14 al 17 & Longitud Geográfica & Coordenada satelital escalada a siete decimales & Entero con signo de 32 bits \\ \hline
-    18 al 19 & Banderas de Estado & Nivel de batería y alertas de seguridad & Entero sin signo de 16 bits \\ \hline
+    18 & Nivel de Batería & Estado de carga de la batería en porcentaje ($0$ a $100\%$) & Entero sin signo de 8 bits \\ \hline
+    19 & Banderas de Falla & Máscara de bits de fallas y alertas operativas del sistema & Entero sin signo de 8 bits \\ \hline
     20 & Verificación de Carga & Suma de redundancia para la capa de aplicación & Entero sin signo de 8 bits \\ \hline
 \end{xltabular}
 \end{center}
 
-A la tasa en el aire de $2.4\text{ kbps}$, los $168$ bits de la trama de $21\text{ bytes}$ ocupan $70\text{ ms}$, sin contar el preámbulo y el encabezado que añade el módulo, cuya duración el fabricante no indica \citep{ebyte_e220_900t30d}, lo que permite actualizaciones continuas sin saturar el canal de radiofrecuencia.
+El byte 19 (\textit{Banderas de Falla}) codifica mediante una máscara de ocho bits las condiciones anómalas supervisadas por el sistema: alerta de batería baja por la salida ALCC del LTC2944 por debajo de $21.7\text{ V}$ (bit 0), falla enclavada FLT del controlador de tracción izquierdo (bit 1) y derecho (bit 2), sobrecorriente o bloqueo de rueda en tracción (bit 3), atasco detectado en el mecanismo de elevación (bit 4), sobretemperatura en el chasis o gabinete por encima de $50^\circ\text{C}$ según el termistor NTC (bit 5), error de comunicación con los buses de sensores Modbus RTU o I$^2$C (bit 6) y pérdida de fijación satelital GNSS (bit 7). De este modo, el centro de control identifica cualquier falla sin incrementar la longitud de la trama.
+
+A la tasa en el aire de $2.4\text{ kbps}$, los $168$ bits de la trama de $21\text{ bytes}$ ocupan $70\text{ ms}$, sin contar el preámbulo y el encabezado que añade el módulo, cuya duración el fabricante no indica \citep{ebyte_e220_900t30d}, lo que permite enviar actualizaciones frecuentes sin saturar el canal de radiofrecuencia.
 
 \subsection{Receptor satelital multiconstelación y sincronización temporal con respaldo de energía}
 
 La georreferenciación del vehículo y la sincronización horaria de los registros meteorológicos se resuelven mediante el módulo de navegación u-blox SAM-M8Q. Este receptor procesa concurrentemente señales procedentes de las constelaciones GPS, GLONASS y Galileo junto a sistemas de aumento basados en satélites, alcanzando una sensibilidad de navegación de $-165\text{ dBm}$. El circuito incorpora en su cara superior una antena cerámica pasiva de polarización circular derecha de $15\text{ mm}$ de lado, complementada por un amplificador de bajo ruido y un filtro de ondas acústicas superficiales para rechazar emisiones fuera de banda.
 
-El dispositivo se comunica con la computadora de a bordo mediante un enlace serial asíncrono (UART) a $3.3\text{ V}$ en las terminales de transmisión y recepción, ejecutándose en el sistema operativo un servicio en segundo plano encargado de decodificar las sentencias estándar NMEA a una frecuencia de actualización de $1\text{ Hz}$. Se emplea el receptor montado en una placa de conexión, que se enlaza con la placa de control mediante un conector.
+El receptor se comunica con la computadora por UART a $3.3\text{ V}$, y un servicio del sistema operativo decodifica las sentencias NMEA, que el receptor actualiza a $1\text{ Hz}$.
 Las terminales de la computadora asignadas al receptor se indican en la Tabla \ref{tab:pines_rpi}.
-Se emplea la placa SparkFun GPS-15210, de $40.6 \times 40.6\text{ mm}$, que se alimenta con $3.3\text{ V}$, en este caso desde la línea del LM1084-3.3, y saca a terminales la UART, con una velocidad predeterminada de $9600\text{ baudios}$, y las señales de pulso por segundo, reinicio, arranque seguro e interrupción \citep{sparkfun_sam_m8q}. Su interfaz I$^2$C, con conectores Qwiic y resistencias pull-up de $2.2\text{ k}\Omega$ \citep{sparkfun_sam_m8q}, no se utiliza.
+Se emplea la placa SparkFun GPS-15210, que se enlaza con la placa de control mediante un conector, de $40.6 \times 40.6\text{ mm}$, que se alimenta con $3.3\text{ V}$, en este caso desde la línea del LM1084-3.3, y saca a terminales la UART, con una velocidad predeterminada de $9600\text{ baudios}$, y las señales de pulso por segundo, reinicio, arranque seguro e interrupción \citep{sparkfun_sam_m8q}. Su interfaz I$^2$C, con conectores Qwiic y resistencias pull-up de $2.2\text{ k}\Omega$ \citep{sparkfun_sam_m8q}, no se utiliza.
 
-Para evitar los cerca de $30\text{ s}$ que toma la adquisición de efemérides en un arranque en frío al encender el equipo en campo, la placa integra una pequeña batería de litio que se recarga mientras la placa está alimentada y mantiene energizados el reloj de tiempo real y la memoria de respaldo del receptor cuando se interrumpe la alimentación principal. Con ella, el receptor puede realizar un arranque en caliente, de alrededor de $1\text{ s}$, durante unas cuatro horas después del apagado \citep{sparkfun_sam_m8q}.
+Para evitar los cerca de $30\text{ s}$ que toma la adquisición de efemérides en un arranque en frío al encender el equipo en campo, la placa integra una pequeña batería de litio que se recarga mientras la placa está alimentada y mantiene energizados el reloj de tiempo real y la memoria de respaldo del receptor cuando se interrumpe la alimentación principal. Con ella, el receptor puede realizar un arranque en caliente, de alrededor de $1\text{ s}$, durante unas cuatro horas después del apagado \citep{sparkfun_sam_m8q}. La Figura \ref{fig:LoRaGPS} presenta el esquemático de interconexión del transceptor LoRa y del receptor GNSS.
 
 %%%--------------------------------------------------------------------------------------------%%%
 %%%--------------------------------------------------------------------------------------------%%%
 
 \begin{figure}[H]
-	% Fuerza la alineación izquierda y quita los ":" después del número
 	\captionsetup{justification=raggedright, singlelinecheck=false, labelsep=none}
-	
-	\caption[.]{}
-	
-	\textit{.}\par\medskip
-	
+
+	\caption[Esquemático de conexión del transceptor LoRa y del receptor GNSS.]{}
+
+	\textit{Esquemático de conexión del transceptor LoRa y del receptor GNSS.}\par\medskip
+
 	\centering
-	\includegraphics[width=\textwidth]{Recursos/Imagenes/ImagenesDisenoElectronico/LoRaGPS.png} \par\medskip
-	
+	\includegraphics[width=0.9\textwidth]{Recursos/Imagenes/ImagenesDisenoElectronico/Esquematicos/CB_Comunicacion.png}
+	\par\medskip
+
 	\raggedright
 	\footnotesize \textit{Nota.} Elaboración propia.
 	\label{fig:LoRaGPS}

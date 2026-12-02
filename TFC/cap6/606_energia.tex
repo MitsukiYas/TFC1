@@ -10,7 +10,7 @@ La etapa de entrada se ordena así: batería, fusible principal, MOSFET de prote
 
 El fusible principal es un Littelfuse ATOF de $25\text{ A}$ (0287025), de cuchilla y acción rápida, para $32\text{ V}$ de corriente continua, con una capacidad de ruptura de $1000\text{ A}$ a esa tensión y una resistencia típica en frío de $2.52\text{ m}\Omega$ \citep{littelfuse_atof}. Con el $110\%$ de su corriente nominal no se abre antes de $100\text{ h}$, con el $135\%$ se abre entre $0.75$ y $600\text{ s}$ y con el $200\%$, entre $0.15$ y $5\text{ s}$ \citep{littelfuse_atof}. La corriente de conexión de la barra de actuadores queda limitada a $1\text{ A}$ como máximo por su etapa de arranque suave (Sección \ref{subsec:arranque_barra}). La mayor demanda simultánea de la barra de actuadores es de unos $18\text{ A}$: los dos motores de tracción en su límite de corriente de $8\text{ A}$, el motor de elevación en movimiento y los servomotores en bloqueo (Sección \ref{subsec:demanda_corriente}). Con las líneas de control y la meteorológica, la corriente de la batería alcanza unos $19.1\text{ A}$ a la tensión nominal y $19.6\text{ A}$ con la batería en $21.0\text{ V}$. Según la reducción típica del fabricante, el fusible de $25\text{ A}$ admite de forma continua $23\text{ A}$ con $20^\circ\text{C}$ de ambiente y $19\text{ A}$ con $65^\circ\text{C}$ \citep{littelfuse_atof}, es decir, unos $20\text{ A}$ con los $50^\circ\text{C}$ del gabinete interpolando linealmente, por encima de los $19.6\text{ A}$ del caso más severo y de la mayor corriente sostenida, unos $12.8\text{ A}$ en el ascenso de la pendiente de $16^\circ$ con la batería en $21.4\text{ V}$. Un fusible de $20\text{ A}$ no bastaría: con la misma reducción admite unos $16\text{ A}$ a $50^\circ\text{C}$ \citep{littelfuse_atof}. El BMS de la batería admite $20\text{ A}$ continuos y $25\text{ A}$ de pico \citep{cmbatteries_7s3p}, de modo que ante una sobrecarga sostenida por encima de $20\text{ A}$ puede desconectar la batería antes de que actúe el fusible; esto no cambia el diseño, porque el caso más severo, $19.6\text{ A}$, queda por debajo de esa corriente continua. La batería se conecta a la placa de potencia mediante una bornera Würth WR-TBL 691218410002 de paso $7.62\text{ mm}$, con una corriente nominal de $30\text{ A}$ y una tensión de trabajo de $300\text{ V}$ (valores cULus), para conductores de AWG 24 a 10 y temperaturas de $-40$ a $105^\circ\text{C}$ \citep{wurth_691218410002}, que admite el cable AWG 12 y la corriente máxima de la batería. Se supone que el cable AWG 12 de la batería admite la corriente nominal del fusible, $25\text{ A}$, de modo que el fusible lo protege.
 
-Entre el MOSFET de protección de polaridad y el punto de conexión del cargador se dispone una resistencia de derivación de $2\text{ m}\Omega$, en cuyos terminales se conecta el monitor de batería LTC2944. Este circuito opera de $3.6$ a $60\text{ V}$, mide la tensión, la corriente y la temperatura con un convertidor de $14$ bits y admite una tensión diferencial de $\pm 50\text{ mV}$ en la resistencia de derivación \citep{adi_ltc2944}, lo que con $2\text{ m}\Omega$ equivale a corrientes de hasta $\pm 25\text{ A}$, por encima de la demanda máxima de $19.6\text{ A}$. La resistencia disipa $0.77\text{ W}$ con esa corriente y $0.33\text{ W}$ en el ascenso de la pendiente de $16^\circ$, por lo que se emplea una de al menos $2\text{ W}$: la Vishay WSL3637 de $2\text{ m}\Omega$, de $3\text{ W}$ a $70^\circ\text{C}$, $\pm 1\%$ y $\pm 75\text{ ppm/}^\circ\text{C}$, con cuatro terminales para la conexión Kelvin \citep{vishay_wsl3637} que pide el monitor \citep{adi_ltc2944}. Se emplea la versión de grado industrial, especificada de $-40$ a $85^\circ\text{C}$, en lugar de la comercial, especificada de $0$ a $70^\circ\text{C}$ \citep{adi_ltc2944}. El contador de carga usa un prescalador $M = 256$: el valor de un bit de carga es $q_{\text{LSB}} = 0.340\text{ mAh} \cdot (50\text{ m}\Omega / R_{\text{sense}}) \cdot (M/4096)$ \citep{adi_ltc2944}, es decir, $0.53\text{ mAh}$, y el registro de $16$ bits cubre $34.8\text{ Ah}$, más que la capacidad de la batería. El LTC2944 entrega sus lecturas al microcontrolador por el bus I$^2$C, y su salida de alerta ALCC se configura con un umbral de tensión mínima de $21.7\text{ V}$ y se conecta a la terminal 31 del microcontrolador. Al activarse, el firmware detiene los actuadores: la barra de actuadores no pasa por el limitador de la línea de control y los drivers DM542 requieren al menos $20\text{ V}$ \citep{leadshine_dm542}.
+Entre el MOSFET de protección de polaridad y el punto de conexión del cargador se dispone una resistencia de derivación de $2\text{ m}\Omega$, en cuyos terminales se conecta el monitor de batería LTC2944. Su entrada SENSE+, que también lo alimenta, se desacopla a tierra con un condensador de $1\text{ }\mu\text{F}$ colocado junto a sus terminales, como indica la hoja de datos \citep{adi_ltc2944}. Este circuito opera de $3.6$ a $60\text{ V}$, mide la tensión, la corriente y la temperatura con un convertidor de $14$ bits y admite una tensión diferencial de $\pm 50\text{ mV}$ en la resistencia de derivación \citep{adi_ltc2944}, lo que con $2\text{ m}\Omega$ equivale a corrientes de hasta $\pm 25\text{ A}$, por encima de la demanda máxima de $19.6\text{ A}$. La resistencia disipa $0.77\text{ W}$ con esa corriente y $0.33\text{ W}$ en el ascenso de la pendiente de $16^\circ$, por lo que se emplea una de al menos $2\text{ W}$: la Vishay WSL3637 de $2\text{ m}\Omega$, de $3\text{ W}$ a $70^\circ\text{C}$, $\pm 1\%$ y $\pm 75\text{ ppm/}^\circ\text{C}$, con cuatro terminales para la conexión Kelvin \citep{vishay_wsl3637} que pide el monitor \citep{adi_ltc2944}. Se emplea la versión de grado industrial, especificada de $-40$ a $85^\circ\text{C}$, en lugar de la comercial, especificada de $0$ a $70^\circ\text{C}$ \citep{adi_ltc2944}. El contador de carga usa un prescalador $M = 256$: el valor de un bit de carga es $q_{\text{LSB}} = 0.340\text{ mAh} \cdot (50\text{ m}\Omega / R_{\text{sense}}) \cdot (M/4096)$ \citep{adi_ltc2944}, es decir, $0.53\text{ mAh}$, y el registro de $16$ bits cubre $34.8\text{ Ah}$, más que la capacidad de la batería. El LTC2944 entrega sus lecturas al microcontrolador por el bus I$^2$C, y su salida de alerta ALCC se configura con un umbral de tensión mínima de $21.7\text{ V}$ y se conecta a la terminal 31 del microcontrolador. Al activarse, el firmware detiene los actuadores: la barra de actuadores no pasa por el limitador de la línea de control y los drivers DM542 requieren al menos $20\text{ V}$ \citep{leadshine_dm542}.
 
 Con el propósito de mitigar riesgos de movimiento accidental durante los períodos de carga, se incorpora un relé de potencia cuya bobina se activa con la entrada del cargador externo. Se emplea el relé TE Potter \& Brumfield T9GS2L14-12 (TE 1558667-3), de montaje en placa, con un contacto normalmente cerrado (1 Form B) de $20\text{ A}$ nominales, rango de operación de $-40$ a $105^\circ\text{C}$ y dimensiones de $29 \times 21.5 \times 15.7\text{ mm}$ \citep{te_t9gs2l14,te_t9g}. Su contacto conecta la batería con la barra de actuadores y conduce la demanda máxima de $18\text{ A}$, de manera que durante el funcionamiento ordinario el paso de energía hacia los actuadores permanece continuo. Al conectarse el cargador, la bobina se energiza y abre la barra de actuadores, de modo que ningún motor puede activarse mientras la batería recibe corriente de recarga. La hoja de datos solo da capacidades de conmutación en corriente alterna \citep{te_t9g}, por lo que el relé no se usa para interrumpir corriente: la recarga se realiza con el robot detenido, y el contacto se abre sin carga.
 
@@ -21,24 +21,19 @@ La bobina de $12\text{ V}$ tiene una resistencia de $160\text{ }\Omega$ y una po
 Como en el LM1085 ajustable de la barra meteorológica, la estabilidad requiere la resistencia serie de un condensador de tantalio o de aluminio a la salida, con $10\text{ }\mu\text{F}$ de tantalio recomendados, y $10\text{ }\mu\text{F}$ a la entrada \citep{ti_lm1085}; se emplean un condensador de tantalio de $10\text{ }\mu\text{F}$ y $16\text{ V}$ a la salida y uno de $10\text{ }\mu\text{F}$ y $50\text{ V}$ a la entrada.
 El diodo de libre circulación de la bobina es un rectificador S1B de montaje superficial, en encapsulado SMA, de $100\text{ V}$ y $1\text{ A}$ medios \citep{vishay_s1}, que cubre los $12\text{ V}$ y los $75\text{ mA}$ de la bobina.
 
-Con $29.4\text{ V}$ en el conector del cargador, la diferencia entre entrada y salida del LM1085-12 es de $17.4\text{ V}$, cerca de su máximo absoluto de $18\text{ V}$ \citep{ti_lm1085}, que se superaría si el conector llegara a más de $30\text{ V}$. Este caso solo se presenta al conectar el cargador con la batería en su carga completa, lo que no corresponde a la operación habitual; se recomienda conectar el cargador con la batería descargada y no aplicar en el conector tensiones mayores que la de fin de carga.
+Con $29.4\text{ V}$ en el conector del cargador, la diferencia entre entrada y salida del LM1085-12 es de $17.4\text{ V}$, cerca de su máximo absoluto de $18\text{ V}$ \citep{ti_lm1085}, que se superaría si el conector llegara a más de $30\text{ V}$. Este caso solo se presenta al conectar el cargador con la batería en su carga completa, lo que no corresponde a la operación habitual; se recomienda conectar el cargador con la batería descargada y no aplicar en el conector tensiones mayores que la de fin de carga. El esquemático de la protección de polaridad, el monitor de batería y la entrada del cargador se muestra en la Figura \ref{fig:EntradaProteccion}; el relé de recarga aparece junto a la parada de emergencia, en la Figura \ref{fig:ParadaEmergencia}.
 
 \begin{figure}[H]
-
 	\captionsetup{justification=raggedright, singlelinecheck=false, labelsep=none}
 
-	\caption[.]{}
+	\caption[Esquemático de la protección de polaridad, del monitor de batería y de la entrada del cargador.]{}
 
-	\textit{.} \par\medskip
+	\textit{Esquemático de la protección de polaridad, del monitor de batería y de la entrada del cargador.}\par\medskip
 
-	\begin{minipage}{0.5\textwidth}
-		\centering
-		\includegraphics[width=\linewidth]{Recursos/Imagenes/ImagenesDisenoElectronico/EntradaProteccion.png}
-	\end{minipage}\hfill
-	\begin{minipage}{0.5\textwidth}
-		\centering
-		\includegraphics[width=\linewidth]{Recursos/Imagenes/ImagenesDisenoElectronico/ContadorCulombios.png}
-	\end{minipage}
+	\centering
+	\includegraphics[width=0.95\textwidth]{Recursos/Imagenes/ImagenesDisenoElectronico/Esquematicos/EB_Polaridad_Monitor.png}
+	\par\medskip
+	\includegraphics[width=0.45\textwidth]{Recursos/Imagenes/ImagenesDisenoElectronico/Esquematicos/EB_Cargador.png}
 	\par\medskip
 
 	\raggedright
@@ -87,21 +82,21 @@ de $3.09$ a $3.79\text{ kHz}$ con la tolerancia del condensador, más de dos dé
 Un convertidor regulado mantiene constante la potencia de salida, por lo que su resistencia de entrada incremental es negativa, $R_i = -V^2/P$, y el filtro de entrada puede formar con ella un circuito inestable si su impedancia de salida, que alcanza su máximo en torno a la resonancia, no es mucho menor que $|R_i|$ \citep{middlebrook_1976}. Con los $25.4\text{ W}$ que toman los convertidores de la línea protegida en el caso más severo, con $20.84\text{ V}$, $|R_i| = 17.1\text{ }\Omega$, y la impedancia de salida máxima del filtro, calculada con la misma resistencia serie del condensador, es de $0.26\text{ }\Omega$, unas $65$ veces menor.
 
 La corriente de la bobina es de $1.22\text{ A}$ con la demanda máxima, y el limitador la acota a $2.85\text{ A}$ en el arranque y ante un cortocircuito a la salida del filtro, por lo que la corriente de saturación de la bobina debe superar ese valor. La hoja de datos de la 2000-4R7-H-RC no da una corriente de saturación, sino una inductancia de $4.7\text{ }\mu\text{H} \pm 20\%$ a $1\text{ kHz}$, una corriente nominal de $10.1\text{ A}$ para una elevación de $40^\circ\text{C}$, con la que la inductancia es de $3.5\text{ }\mu\text{H}$, y una resistencia máxima de $7.7\text{ m}\Omega$ \citep{bourns_2000}. Se supone que la inductancia decrece de forma monótona con la corriente, de modo que con $2.85\text{ A}$ es de al menos $3.5\text{ }\mu\text{H}$; aun así, la resonancia sube como máximo un $16\%$, a unos $4.4\text{ kHz}$, todavía dos décadas por debajo de la frecuencia de conmutación. Con la carga máxima, la bobina disipa unos $11\text{ mW}$ y produce una caída de unos $9\text{ mV}$.
-En cada nodo del filtro se coloca un condensador cerámico X7R de $22\text{ }\mu\text{F}$ y $50\text{ V}$, cuya impedancia a $500\text{ kHz}$ es menor que la resistencia serie del electrolítico. Con la misma inductancia serie supuesta, la atenuación a $500\text{ kHz}$ sube a $51$ a $59\text{ dB}$, aun si el cerámico conserva solo la mitad de su capacidad con la tensión continua. Un cerámico de $10\text{ }\mu\text{F}$, en cambio, puede formar con la inductancia serie del electrolítico una antirresonancia cercana a $500\text{ kHz}$ y reducir la atenuación por debajo de la del filtro sin cerámicos. En el nodo de salida del LTC4364, los $22\text{ }\mu\text{F}$ quedan por debajo del máximo de cerámicos que admite el fabricante, un décimo del electrolítico, es decir, $47\text{ }\mu\text{F}$ \citep{adi_ltc4364}.
+En cada nodo del filtro se coloca un condensador cerámico X7R de $22\text{ }\mu\text{F}$ y $50\text{ V}$, cuya impedancia a $500\text{ kHz}$ es menor que la resistencia serie del electrolítico. Con la misma inductancia serie supuesta, la atenuación a $500\text{ kHz}$ sube a $51$ a $59\text{ dB}$, aun si el cerámico conserva solo la mitad de su capacidad con la tensión continua. Un cerámico de $10\text{ }\mu\text{F}$, en cambio, puede formar con la inductancia serie del electrolítico una antirresonancia cercana a $500\text{ kHz}$ y reducir la atenuación por debajo de la del filtro sin cerámicos. En el nodo de salida del LTC4364, los $22\text{ }\mu\text{F}$ quedan por debajo del máximo de cerámicos que admite el fabricante, un décimo del electrolítico, es decir, $47\text{ }\mu\text{F}$ \citep{adi_ltc4364}. La Figura \ref{fig:FiltroPI} muestra el esquemático del limitador de sobretensiones y del filtro pasa bajas en $\pi$.
 
 %%%--------------------------------------------------------------------------------------------%%%
 %%%--------------------------------------------------------------------------------------------%%%
 
 \begin{figure}[H]
-	% Fuerza la alineación izquierda y quita los ":" después del número
 	\captionsetup{justification=raggedright, singlelinecheck=false, labelsep=none}
 
-	\caption[.]{}
+	\caption[Esquemático del limitador de sobretensiones y filtro pasa bajas en $\pi$.]{}
 
-	\textit{.} \par\medskip
+	\textit{Esquemático del limitador de sobretensiones y filtro pasa bajas en $\pi$.}\par\medskip
 
 	\centering
-	\includegraphics[width=\textwidth]{Recursos/Imagenes/ImagenesDisenoElectronico/FiltroPI.png} \par\medskip
+	\includegraphics[width=0.55\textwidth]{Recursos/Imagenes/ImagenesDisenoElectronico/Esquematicos/EB_FiltroLinea.png}
+	\par\medskip
 
 	\raggedright
 	\footnotesize \textit{Nota.} Elaboración propia.
@@ -120,8 +115,26 @@ En esta etapa no se emplea el transistor de diodo ideal, cuyo terminal de compue
 
 Con una resistencia de detección de $2\text{ m}\Omega$, el límite de corriente es de $21.5$ a $28.5\text{ A}$, por encima de la demanda máxima de la barra, $18.4\text{ A}$ con la batería en $21.0\text{ V}$, y de $9.0$ a $16.0\text{ A}$ con la salida por debajo de $1.5\text{ V}$ \citep{adi_ltc4364}; la resistencia disipa $0.68\text{ W}$ con la demanda máxima y se emplea una Vishay WSK2512 de $2\text{ m}\Omega$, de $1\text{ W}$, $\pm 1\%$ y cuatro terminales \citep{vishay_wsk2512}. Los límites de corriente incluyen solo la tolerancia del umbral del controlador; con la de $\pm 1\%$ de la resistencia, el límite mínimo baja a unos $21.3\text{ A}$, todavía por encima de la demanda máxima. Se fija una corriente de arranque de $1\text{ A}$ como máximo, con la mayor corriente de carga de compuerta y la tolerancia de $\pm 20\%$ de los condensadores \citep{samxon_gt}, lo que requiere $C_{HG} = 68\text{ nF}$, con la misma resistencia de $100\text{ }\Omega$ y el mismo diodo en serie que en la línea de control. La corriente de arranque es de $0.22$ a $1.00\text{ A}$ y la barra se carga en $67$ a $200\text{ ms}$. El transistor se verifica como el de la línea de control, con su base a $110^\circ\text{C}$, la temperatura que alcanza en el ascenso de la pendiente de $16^\circ$: con $11.8\text{ A}$ en la barra disipa $1.20\text{ W}$, y su resistencia térmica entre la unión y el ambiente es de $50\text{ K/W}$ con la huella mínima \citep{nexperia_psmn4r8}. El pulso equivalente del arranque, de $1.00\text{ A}$ durante $33\text{ ms}$, queda muy por debajo de los $6.6\text{ A}$ admisibles. Durante la rampa, los drivers y el convertidor de los servomotores ya están conectados, y su consumo en ese intervalo no se incluye en este cálculo.
 
-En una falla, el transistor limita la corriente hasta que el temporizador lo apaga. Los casos son la sobrecarga con $2.5\text{ V}$ en la salida, con $26.9\text{ V}$ y $28.5\text{ A}$, es decir, $767\text{ W}$, y el cortocircuito franco de la barra, con $29.4\text{ V}$ y $16.0\text{ A}$, es decir, $470\text{ W}$. % PENDIENTE: C_TMR de la barra pasó de 47 a 33 nF el 2026-11-23 (memoria 11, base de M1 a 110 °C con la masa de 29.0 kg); actualizar el valor en el esquemático de la placa de potencia.
+En una falla, el transistor limita la corriente hasta que el temporizador lo apaga. Los casos son la sobrecarga con $2.5\text{ V}$ en la salida, con $26.9\text{ V}$ y $28.5\text{ A}$, es decir, $767\text{ W}$, y el cortocircuito franco de la barra, con $29.4\text{ V}$ y $16.0\text{ A}$, es decir, $470\text{ W}$.
 Se adopta $C_{TMR} = 33\text{ nF}$, el mayor valor normalizado con el que el transistor queda dentro de su área de operación segura con la duración duplicada: las fallas duran como máximo $0.56$ y $0.51\text{ ms}$, y con el doble de esa duración el transistor admite $29$ y $30\text{ A}$. Tras el apagado, el integrado espera $1.25\text{ s}$ antes de reintentar \citep{adi_ltc4364}. Como en la línea de control, entre la compuerta y la fuente del transistor se coloca un diodo Zener MMSZ4702 de $15\text{ V}$, y la tensión máxima de la barra, $48.4\text{ V}$, queda por debajo de los $80\text{ V}$ de operación del terminal VCC \citep{adi_ltc4364} y de los $100\text{ V}$ del transistor.
+
+El circuito de arranque suave de la barra, con sus cuatro bornes, se muestra en la Figura \ref{fig:ArranqueBarra}.
+
+\begin{figure}[H]
+	\captionsetup{justification=raggedright, singlelinecheck=false, labelsep=none}
+
+	\caption[Esquemático del arranque suave y de los bornes de la barra de actuadores.]{}
+
+	\textit{Esquemático del arranque suave y de los bornes de la barra de actuadores.}\par\medskip
+
+	\centering
+	\includegraphics[width=0.9\textwidth]{Recursos/Imagenes/ImagenesDisenoElectronico/Esquematicos/EB_ArranqueSuave.png}
+	\par\medskip
+
+	\raggedright
+	\footnotesize \textit{Nota.} Elaboración propia.
+	\label{fig:ArranqueBarra}
+\end{figure}
 
 \subsection{Conversión reductora y distribución de rieles lógicos}
 
@@ -148,23 +161,24 @@ El diodo debe soportar una tensión inversa mayor que la entrada máxima, prefer
 Un regulador lineal LM1084-3.3 se alimenta desde la línea de $5.0\text{ V}$ para los circuitos de $3.3\text{ V}$, con una caída nominal de $1.7\text{ V}$, mayor que la máxima de $1.5\text{ V}$ \citep{ti_lm1084}. Con las tolerancias, la entrada mínima, $4.87\text{ V}$, supera los $4.8\text{ V}$ con que el fabricante especifica la salida, de $3.235$ a $3.365\text{ V}$ \citep{ti_lm1084}, y la diferencia mínima entre entrada y salida, $1.50\text{ V}$, iguala la caída máxima, especificada a $5\text{ A}$, muy por encima de la carga de esta línea. Con una carga de unos $0.15\text{ A}$ y la corriente de reposo de hasta $10\text{ mA}$ \citep{ti_lm1084}, disipa como máximo $0.34\text{ W}$, que en encapsulado TO-220, con $22.7^\circ\text{C/W}$ \citep{ti_lm1084}, elevan la unión unos $8^\circ\text{C}$, sin necesidad de disipador.
 
 El lazo del regulador requiere la resistencia serie de un condensador de tantalio o de aluminio a la salida para su estabilidad, y el fabricante recomienda $10\text{ }\mu\text{F}$ de tantalio o $50\text{ }\mu\text{F}$ de aluminio a la salida y $10\text{ }\mu\text{F}$ a la entrada \citep{ti_lm1084}; se emplean un condensador de tantalio de $10\text{ }\mu\text{F}$ a la salida y uno de $10\text{ }\mu\text{F}$ a la entrada. Entre la salida y la entrada del regulador se coloca además un diodo Schottky 1N5817 en antiparalelo, de $20\text{ V}$, $1\text{ A}$ y $25\text{ A}$ de pico no repetitivo, con una caída máxima de $0.45\text{ V}$ con $1\text{ A}$ \citep{diodes_1n5817}, menor que la del diodo interno del regulador, que descarga los condensadores de salida si la entrada cae durante el apagado; el fabricante solo lo considera necesario con $1000\text{ }\mu\text{F}$ o más a la salida, ya que el diodo interno del regulador soporta los picos de descarga de condensadores menores \citep{ti_lm1084}.
-% PENDIENTE: actualizar la Figura del circuito: el TPS54540 entrega $5.0\text{ V}$ y se elimina el LM1084-5.0
 
-Se supone que los gabinetes están protegidos de la radiación solar directa y se adopta $50^\circ\text{C}$ como temperatura interna máxima de diseño, que coincide con el límite superior de operación de los drivers DM542 \citep{leadshine_dm542} y de la computadora de placa única \citep{rpi4_datasheet}. El análisis térmico detallado de los gabinetes queda fuera del alcance de este trabajo.
+Se supone que los gabinetes están protegidos de la radiación solar directa y se adopta $50^\circ\text{C}$ como temperatura interna máxima de diseño, que coincide con el límite superior de operación de los drivers DM542 \citep{leadshine_dm542} y de la computadora de placa única \citep{rpi4_datasheet}. El análisis térmico detallado de los gabinetes queda fuera del alcance de este trabajo. La Figura \ref{fig:2x5V_3_3V} muestra el esquemático de conversión y regulación de los rieles lógicos de $5.0\text{ V}$ y $3.3\text{ V}$.
 
 %%%--------------------------------------------------------------------------------------------%%%
 %%%--------------------------------------------------------------------------------------------%%%
 
 \begin{figure}[H]
-	% Fuerza la alineación izquierda y quita los ":" después del número
 	\captionsetup{justification=raggedright, singlelinecheck=false, labelsep=none}
 
-	\caption[.]{}
+	\caption[Esquemático de conversión y regulación de los rieles lógicos de 5,0 V y 3,3 V.]{}
 
-	\textit{.}\par\medskip
+	\textit{Esquemático de conversión y regulación de los rieles lógicos de 5,0 V y 3,3 V.}\par\medskip
 
 	\centering
-	\includegraphics[width=\textwidth]{Recursos/Imagenes/ImagenesDisenoElectronico/2x5V_3_3V.png} \par\medskip
+	\includegraphics[width=0.95\textwidth]{Recursos/Imagenes/ImagenesDisenoElectronico/Esquematicos/EB_Regulacion5V.png}
+	\par\medskip
+	\includegraphics[width=0.4\textwidth]{Recursos/Imagenes/ImagenesDisenoElectronico/Esquematicos/CB_Regulador3V3.png}
+	\par\medskip
 
 	\raggedright
 	\footnotesize \textit{Nota.} Elaboración propia.
@@ -188,21 +202,21 @@ La entrada, conectada a la barra de actuadores, requiere al menos $3\text{ }\mu\
 
 Con la salida electrolítica, el polo del modulador está en $130\text{ Hz}$ y el cero de la resistencia serie en $7.9\text{ kHz}$, $61$ veces por encima, como requiere el método de compensación de la hoja de datos \citep{ti_tps54560}. La media geométrica de $\sqrt{f_p f_z}$ y $\sqrt{f_p f_{sw}/2}$ da un cruce de $2.4\text{ kHz}$, con el que $R_c = 19.4\text{ k}\Omega$, de modo que se adopta $20\text{ k}\Omega$, $C_c = 56\text{ nF}$ y, para cancelar el cero de la resistencia serie, $C_o R_{ESR}/R_c = 1\text{ nF}$ en paralelo \citep{ti_tps54560}. Con los servomotores en bloqueo, el integrado disipa $1.0\text{ W}$, que con $42^\circ\text{C/W}$ \citep{ti_tps54560} elevan la unión a unos $92^\circ\text{C}$.
 
-Con los dos servomotores en bloqueo y $29.4\text{ V}$ de entrada, el diodo conduce en promedio $3.58\text{ A}$ y disipa $2.2\text{ W}$ con la caída máxima a $25^\circ\text{C}$ \citep{diodes_pds760}. Con la misma superficie de cobre que en el convertidor de $5.0\text{ V}$, $45^\circ\text{C/W}$, la unión alcanza $149^\circ\text{C}$, en el límite de los $150^\circ\text{C}$ admisibles, y $138^\circ\text{C}$ con la caída a $125^\circ\text{C}$ \citep{diodes_pds760}. Este caso supone el bloqueo continuo de ambos servomotores, una condición transitoria de la dirección, mientras que en reposo toman $10\text{ mA}$, por lo que se acepta.
+Con los dos servomotores en bloqueo y $29.4\text{ V}$ de entrada, el diodo conduce en promedio $3.58\text{ A}$ y disipa $2.2\text{ W}$ con la caída máxima a $25^\circ\text{C}$ \citep{diodes_pds760}. Con la misma superficie de cobre que en el convertidor de $5.0\text{ V}$, $45^\circ\text{C/W}$, la unión alcanza $149^\circ\text{C}$, en el límite de los $150^\circ\text{C}$ admisibles, y $138^\circ\text{C}$ con la caída a $125^\circ\text{C}$ \citep{diodes_pds760}. Este caso supone el bloqueo continuo de ambos servomotores, una condición transitoria de la dirección, mientras que en reposo toman $10\text{ mA}$, por lo que se acepta. La Figura \ref{fig:BuckServo} presenta el esquemático del convertidor reductor de $6.5\text{ V}$ dedicado a los servomotores de dirección.
 
 %%%--------------------------------------------------------------------------------------------%%%
 %%%--------------------------------------------------------------------------------------------%%%
 
 \begin{figure}[H]
-	% Fuerza la alineación izquierda y quita los ":" después del número
 	\captionsetup{justification=raggedright, singlelinecheck=false, labelsep=none}
 
-	\caption[.]{}
+	\caption[Esquemático del convertidor reductor de 6,5 V para los servomotores de dirección.]{}
 
-	\textit{.}\par\medskip
+	\textit{Esquemático del convertidor reductor de 6,5 V para los servomotores de dirección.}\par\medskip
 
 	\centering
-	\includegraphics[width=\textwidth]{Recursos/Imagenes/ImagenesDisenoElectronico/BuckServo.png} \par\medskip
+	\includegraphics[width=0.85\textwidth]{Recursos/Imagenes/ImagenesDisenoElectronico/Esquematicos/EB_BuckServo.png}
+	\par\medskip
 
 	\raggedright
 	\footnotesize \textit{Nota.} Elaboración propia.
@@ -234,20 +248,20 @@ El operador de la planta elige los instrumentos meteorológicos, un piranómetro
 Los instrumentos deben admitir el rango completo de la salida elegida. En los extremos, la salida de $12\text{ V}$ puede descender hasta $11.53\text{ V}$, por lo que un instrumento que requiera al menos $12\text{ V}$, como algunos transmisores con salida analógica de $0$ a $10\text{ V}$, debe emplearse con su salida de corriente de $4$ a $20\text{ mA}$, si la tiene, o con la conexión directa; y la conexión directa llega a $29.4\text{ V}$, por encima de los $26.4\text{ V}$ que admite un instrumento de $24\text{ V}$ nominales con una tolerancia de $\pm 10\%$. Con la corriente de diseño, el LM1085 disipa $1.85\text{ V} \times 0.3\text{ A} = 0.56\text{ W}$, y como máximo $0.66\text{ W}$ con la mayor diferencia entre entrada y salida y la corriente de su divisor, que en encapsulado TO-263, con $40.6^\circ\text{C/W}$ \citep{ti_lm1085}, elevan la unión unos $27^\circ\text{C}$. El diseño de la batería no admite instrumentos con calefacción, cuya demanda es mucho mayor que la corriente de diseño.
 
 La tensión de la instrumentación se selecciona mediante un conmutador rotativo de un polo y tres posiciones, el Grayhill 56A36-01-1-03N, sin cortocircuito entre posiciones, con $200\text{ mA}$ a $30\text{ V}$ de corriente continua y una resistencia de contacto máxima de $100\text{ m}\Omega$ \citep{grayhill_56}, que cambia la resistencia inferior del terminal de ajuste del LM1085: $200\text{ }\Omega$ para $3.3\text{ V}$, $360\text{ }\Omega$ para $5.0\text{ V}$ y $1\text{ k}\Omega$ en serie con $30\text{ }\Omega$ para $12.0\text{ V}$. Por el conmutador circula la corriente del divisor de ajuste, de unos $10\text{ mA}$, y su resistencia de contacto es menor que el $0.05\%$ de la menor de estas resistencias, por debajo de su tolerancia de $1\%$. El conmutador y el interruptor de la barra se accionan solo con el robot apagado: mientras el conmutador cambia de posición, el terminal de ajuste queda sin su resistencia inferior y la tensión de la barra sube por encima de la elegida.
-La resistencia superior es de $120\text{ }\Omega$. Con la referencia de $1.225$ a $1.270\text{ V}$, la corriente del terminal de ajuste de hasta $120\text{ }\mu\text{A}$ \citep{ti_lm1085} y resistencias de $1\%$, las salidas son de $3.34\text{ V}$ (de $3.23$ a $3.45\text{ V}$), $5.02\text{ V}$ (de $4.83$ a $5.20\text{ V}$) y $12.04\text{ V}$ (de $11.53$ a $12.52\text{ V}$). La corriente del divisor, $10.4\text{ mA}$, cubre la carga mínima de $10\text{ mA}$ del regulador \citep{ti_lm1085}. Como en el LM1084, la estabilidad requiere la resistencia serie de un condensador de tantalio o de aluminio a la salida \citep{ti_lm1085}, y se emplea uno de tantalio de $10\text{ }\mu\text{F}$.
+La resistencia superior es de $120\text{ }\Omega$. Con la referencia de $1.225$ a $1.270\text{ V}$, la corriente del terminal de ajuste de hasta $120\text{ }\mu\text{A}$ \citep{ti_lm1085} y resistencias de $1\%$, las salidas son de $3.34\text{ V}$ (de $3.23$ a $3.45\text{ V}$), $5.02\text{ V}$ (de $4.83$ a $5.20\text{ V}$) y $12.04\text{ V}$ (de $11.53$ a $12.52\text{ V}$). La corriente del divisor, $10.4\text{ mA}$, cubre la carga mínima de $10\text{ mA}$ del regulador \citep{ti_lm1085}. Como en el LM1084, la estabilidad requiere la resistencia serie de un condensador de tantalio o de aluminio a la salida \citep{ti_lm1085}, y se emplea uno de tantalio de $10\text{ }\mu\text{F}$. La Figura \ref{fig:BuckTracking} presenta el esquemático de la fuente regulable con lazo de seguimiento activo para la instrumentación meteorológica.
 %%%--------------------------------------------------------------------------------------------%%%
 %%%--------------------------------------------------------------------------------------------%%%
 
 \begin{figure}[H]
-	% Fuerza la alineación izquierda y quita los ":" después del número
 	\captionsetup{justification=raggedright, singlelinecheck=false, labelsep=none}
 
-	\caption[.]{}
+	\caption[Esquemático de la fuente regulable de alimentación para la instrumentación meteorológica.]{}
 
-	\textit{.}\par\medskip
+	\textit{Esquemático de la fuente regulable de alimentación para la instrumentación meteorológica.}\par\medskip
 
 	\centering
-	\includegraphics[width=\textwidth]{Recursos/Imagenes/ImagenesDisenoElectronico/BuckTracking.png} \par\medskip
+	\includegraphics[width=0.95\textwidth]{Recursos/Imagenes/ImagenesDisenoElectronico/Esquematicos/EB_FuenteMeteo.png}
+	\par\medskip
 
 	\raggedright
 	\footnotesize \textit{Nota.} Elaboración propia.
@@ -265,11 +279,11 @@ La placa de potencia lleva siete indicadores LED. Cinco señalan la presencia de
 
 La capacidad de la batería se determina para el requerimiento de autonomía de $1\text{ h}$ (Tabla \ref{tab:lista_requerimientos}), con el robot en movimiento durante toda la hora. Como caso de diseño, el robot recorre el $75\%$ del tiempo terreno plano y el $25\%$ una pendiente de $16^\circ$, ambos a $1\text{ m/s}$, sobre un camino natural en buen estado con un coeficiente de rodadura de $0.05$ y la masa de diseño de $29.0\text{ kg}$ (Sección \ref{sec:subsistema_traccion}). Las cargas se agrupan en cuatro dominios.
 
-\textbf{Tracción.} La fuerza de tracción es de $14.2\text{ N}$ en terreno plano y de $92.1\text{ N}$ en la pendiente de $16^\circ$ (Sección \ref{sec:subsistema_traccion}), de modo que la potencia mecánica media en las ruedas es $0.75 \cdot 14.2\text{ W} + 0.25 \cdot 92.1\text{ W} = 33.7\text{ W}$. Con la eficiencia del motorreductor 42PG-775-67 en su punto nominal, $53.9\text{ W}/(24\text{ V} \times 6\text{ A}) = 0.374$, que es una cota inferior porque el fabricante da la corriente nominal como un máximo \citep{motor_42pg775}, la potencia eléctrica media de tracción es de $90.1\text{ W}$. A carga ligera, la corriente en vacío reduce la eficiencia, por lo que este valor debe confirmarse en pruebas. Como estimación alternativa, se ajusta un modelo de motor de corriente continua, $V = k_e\,\omega + R\,I$, a los puntos en vacío y nominal del fabricante a $24\text{ V}$ \citep{motor_42pg775}, referido al eje de salida del reductor: $R = 0.557\ \Omega$ y $k_e = 1.879\text{ V}\cdot\text{s/rad}$. El modelo reproduce los $105.9\text{ rpm}$ calculados para la pendiente en la Sección \ref{sec:subsistema_traccion}. A $1\text{ m/s}$, ambos motores toman $57.6\text{ W}$ en terreno plano y $249.1\text{ W}$ en la pendiente, con una media de $105.5\text{ W}$ frente a los $90.1\text{ W}$ anteriores. La diferencia está en terreno plano, donde la eficiencia real es menor que la nominal.
+El primer dominio es la tracción. La fuerza de tracción es de $14.2\text{ N}$ en terreno plano y de $92.1\text{ N}$ en la pendiente de $16^\circ$ (Sección \ref{sec:subsistema_traccion}), de modo que la potencia mecánica media en las ruedas es $0.75 \cdot 14.2\text{ W} + 0.25 \cdot 92.1\text{ W} = 33.7\text{ W}$. Con la eficiencia del motorreductor 42PG-775-67 en su punto nominal, $53.9\text{ W}/(24\text{ V} \times 6\text{ A}) = 0.374$, que es una cota inferior porque el fabricante da la corriente nominal como un máximo \citep{motor_42pg775}, la potencia eléctrica media de tracción es de $90.1\text{ W}$. A carga ligera, la corriente en vacío reduce la eficiencia, por lo que este valor debe confirmarse en pruebas. Como estimación alternativa, se ajusta un modelo de motor de corriente continua, $V = k_e\,\omega + R\,I$, a los puntos en vacío y nominal del fabricante a $24\text{ V}$ \citep{motor_42pg775}, referido al eje de salida del reductor: $R = 0.557\ \Omega$ y $k_e = 1.879\text{ V}\cdot\text{s/rad}$. El modelo reproduce los $105.9\text{ rpm}$ calculados para la pendiente en la Sección \ref{sec:subsistema_traccion}. A $1\text{ m/s}$, ambos motores toman $57.6\text{ W}$ en terreno plano y $249.1\text{ W}$ en la pendiente, con una media de $105.5\text{ W}$ frente a los $90.1\text{ W}$ anteriores. La diferencia está en terreno plano, donde la eficiencia real es menor que la nominal.
 
-\textbf{Motores paso a paso y servomotores.} Los ajustes de altura y de inclinación son breves y poco frecuentes, de modo que domina la retención con corriente reducida al $50\%$ \citep{leadshine_dm542}: $0.73^2 \times 1.30\text{ }\Omega = 0.69\text{ W}$ en el motor de orientación y $2.10^2 \times 0.42\text{ }\Omega = 1.85\text{ W}$ en el de elevación. Los servomotores consumen $5\text{ mA}$ en reposo \citep{dsservo_rds3225}, unos $0.07\text{ W}$ entre ambos, y los giros cada $5\text{ min}$ tienen un aporte despreciable.
+El segundo dominio agrupa los motores paso a paso y los servomotores. Los ajustes de altura y de inclinación son breves y poco frecuentes, de modo que domina la retención con corriente reducida al $50\%$ \citep{leadshine_dm542}: $0.73^2 \times 1.30\text{ }\Omega = 0.69\text{ W}$ en el motor de orientación y $2.10^2 \times 0.42\text{ }\Omega = 1.85\text{ W}$ en el de elevación. Los servomotores consumen $5\text{ mA}$ en reposo \citep{dsservo_rds3225}, unos $0.07\text{ W}$ entre ambos, y los giros cada $5\text{ min}$ tienen un aporte despreciable.
 
-\textbf{Procesamiento, sensores y comunicaciones.} La línea de $5.0\text{ V}$ alimenta las siguientes cargas:
+El tercer dominio agrupa el procesamiento, los sensores y las comunicaciones. La línea de $5.0\text{ V}$ alimenta las siguientes cargas:
 \begin{itemize}
     \item la Raspberry Pi 4 (4 GB), con $8\text{ W}$, el límite superior medido a plena carga, frente a unos $2.9\text{ W}$ en reposo \citep{raspberrytips_power};
     \item el microcontrolador, con $4.0\text{ W}$, cota superior que corresponde a los $800\text{ mA}$ de su regulador integrado \citep{naylamp_mega2560}, ya que el proveedor no indica el consumo de la placa;
@@ -280,7 +294,7 @@ La capacidad de la batería se determina para el requerimiento de autonomía de 
 \end{itemize}
 En total, la línea entrega $13.9\text{ W}$, es decir, $2.78\text{ A}$ en promedio. Con una eficiencia supuesta de $0.90$ en el convertidor TPS54540, la potencia tomada de la batería es de $15.4\text{ W}$. La corriente máxima de la línea, con el transceptor transmitiendo de forma continua y la carga de diseño de $0.15\text{ A}$ del regulador de $3.3\text{ V}$, es de $3.44\text{ A}$, dentro de los $5\text{ A}$ del TPS54540 \citep{ti_tps54540}. Con la línea protegida en el umbral de desconexión de $20.84\text{ V}$, el convertidor toma entonces $0.92\text{ A}$, y la línea protegida, junto con la barra meteorológica, $1.22\text{ A}$.
 
-\textbf{Instrumentación meteorológica.} Con la corriente máxima de diseño de $300\text{ mA}$, la potencia tomada de la batería depende de la salida elegida por el usuario: $1.7\text{ W}$ a $3.3\text{ V}$, $2.3\text{ W}$ a $5.0\text{ V}$ y $4.6\text{ W}$ a $12.0\text{ V}$, con la caída de $1.85\text{ V}$ del regulador lineal y una eficiencia de $0.90$ en el convertidor, y $7.6\text{ W}$ en la conexión directa a la línea protegida, a la tensión nominal de $25.2\text{ V}$. Se adopta este último valor, el mayor de los cuatro.
+El cuarto dominio es la instrumentación meteorológica. Con la corriente máxima de diseño de $300\text{ mA}$, la potencia tomada de la batería depende de la salida elegida por el usuario: $1.7\text{ W}$ a $3.3\text{ V}$, $2.3\text{ W}$ a $5.0\text{ V}$ y $4.6\text{ W}$ a $12.0\text{ V}$, con la caída de $1.85\text{ V}$ del regulador lineal y una eficiencia de $0.90$ en el convertidor, y $7.6\text{ W}$ en la conexión directa a la línea protegida, a la tensión nominal de $25.2\text{ V}$. Se adopta este último valor, el mayor de los cuatro.
 
 La potencia media total en los bornes de la batería es:
 \begin{equation}

@@ -4,7 +4,844 @@
 	(generator_version "10.0")
 	(uuid "5ab49c40-2832-41b9-9245-3a2cf0e07f5a")
 	(paper "A3")
+	(title_block
+		(title "SISTEMA DE CONTROL DE ROBOT AUTÓNOMO")
+		(date "2026-12-01")
+		(company "PUCP")
+	)
 	(lib_symbols
+		(symbol "Connector:Raspberry_Pi_4"
+			(exclude_from_sim no)
+			(in_bom yes)
+			(on_board yes)
+			(in_pos_files yes)
+			(duplicate_pin_numbers_are_jumpers no)
+			(property "Reference" "J"
+				(at -17.526 48.768 0)
+				(show_name no)
+				(do_not_autoplace no)
+				(effects
+					(font
+						(size 1.27 1.27)
+					)
+					(justify left bottom)
+				)
+			)
+			(property "Value" "Raspberry_Pi_4"
+				(at 15.748 -26.416 0)
+				(show_name no)
+				(do_not_autoplace no)
+				(effects
+					(font
+						(size 1.27 1.27)
+					)
+					(justify left top)
+				)
+			)
+			(property "Footprint" ""
+				(at 70.104 -47.498 0)
+				(show_name no)
+				(do_not_autoplace no)
+				(hide yes)
+				(effects
+					(font
+						(size 1.27 1.27)
+					)
+					(justify left)
+				)
+			)
+			(property "Datasheet" "https://datasheets.raspberrypi.com/rpi4/raspberry-pi-4-datasheet.pdf"
+				(at 15.748 -32.258 0)
+				(show_name no)
+				(do_not_autoplace no)
+				(hide yes)
+				(effects
+					(font
+						(size 1.27 1.27)
+					)
+					(justify left)
+				)
+			)
+			(property "Description" "Raspberry Pi 4 Model B"
+				(at 15.748 -29.718 0)
+				(show_name no)
+				(do_not_autoplace no)
+				(hide yes)
+				(effects
+					(font
+						(size 1.27 1.27)
+					)
+					(justify left)
+				)
+			)
+			(property "ki_keywords" "SBC RPi"
+				(at 0 0 0)
+				(show_name no)
+				(do_not_autoplace no)
+				(hide yes)
+				(effects
+					(font
+						(size 1.27 1.27)
+					)
+				)
+			)
+			(property "ki_fp_filters" "PinHeader*2x20*P2.54mm*Vertical* PinSocket*2x20*P2.54mm*Vertical*"
+				(at 0 0 0)
+				(show_name no)
+				(do_not_autoplace no)
+				(hide yes)
+				(effects
+					(font
+						(size 1.27 1.27)
+					)
+				)
+			)
+			(symbol "Raspberry_Pi_4_0_1"
+				(rectangle
+					(start -30.48 25.4)
+					(end 30.48 -25.4)
+					(stroke
+						(width 0.254)
+						(type default)
+					)
+					(fill
+						(type background)
+					)
+				)
+			)
+			(symbol "Raspberry_Pi_4_1_1"
+				(pin power_out line
+					(at 33.02 20.32 180)
+					(length 2.54)
+					(name "3V3"
+						(effects
+							(font
+								(size 1.27 1.27)
+							)
+						)
+					)
+					(number "1"
+						(effects
+							(font
+								(size 1.27 1.27)
+							)
+						)
+					)
+				)
+				(pin power_out line
+					(at 33.02 22.86 180)
+					(length 2.54)
+					(name "5V"
+						(effects
+							(font
+								(size 1.27 1.27)
+							)
+						)
+					)
+					(number "2"
+						(effects
+							(font
+								(size 1.27 1.27)
+							)
+						)
+					)
+				)
+				(pin bidirectional line
+					(at 33.02 7.62 180)
+					(length 2.54)
+					(name "SDA_I2C1/GPIO02"
+						(effects
+							(font
+								(size 1.27 1.27)
+							)
+						)
+					)
+					(number "3"
+						(effects
+							(font
+								(size 1.27 1.27)
+							)
+						)
+					)
+				)
+				(pin passive line
+					(at 33.02 22.86 180)
+					(length 2.54)
+					(hide yes)
+					(name "5V"
+						(effects
+							(font
+								(size 1.27 1.27)
+							)
+						)
+					)
+					(number "4"
+						(effects
+							(font
+								(size 1.27 1.27)
+							)
+						)
+					)
+				)
+				(pin bidirectional line
+					(at 33.02 5.08 180)
+					(length 2.54)
+					(name "SCL_I2C1/GPIO03"
+						(effects
+							(font
+								(size 1.27 1.27)
+							)
+						)
+					)
+					(number "5"
+						(effects
+							(font
+								(size 1.27 1.27)
+							)
+						)
+					)
+				)
+				(pin power_out line
+					(at 0 -27.94 90)
+					(length 2.54)
+					(name "GND"
+						(effects
+							(font
+								(size 1.27 1.27)
+							)
+						)
+					)
+					(number "6"
+						(effects
+							(font
+								(size 1.27 1.27)
+							)
+						)
+					)
+				)
+				(pin bidirectional line
+					(at 33.02 0 180)
+					(length 2.54)
+					(name "GPCLK0/GPIO04"
+						(effects
+							(font
+								(size 1.27 1.27)
+							)
+						)
+					)
+					(number "7"
+						(effects
+							(font
+								(size 1.27 1.27)
+							)
+						)
+					)
+				)
+				(pin bidirectional line
+					(at -33.02 15.24 0)
+					(length 2.54)
+					(name "GPIO14/UART_TXD"
+						(effects
+							(font
+								(size 1.27 1.27)
+							)
+						)
+					)
+					(number "8"
+						(effects
+							(font
+								(size 1.27 1.27)
+							)
+						)
+					)
+				)
+				(pin passive line
+					(at 0 -27.94 90)
+					(length 2.54)
+					(hide yes)
+					(name "GND"
+						(effects
+							(font
+								(size 1.27 1.27)
+							)
+						)
+					)
+					(number "9"
+						(effects
+							(font
+								(size 1.27 1.27)
+							)
+						)
+					)
+				)
+				(pin bidirectional line
+					(at -33.02 12.7 0)
+					(length 2.54)
+					(name "GPIO15/UART_RXD"
+						(effects
+							(font
+								(size 1.27 1.27)
+							)
+						)
+					)
+					(number "10"
+						(effects
+							(font
+								(size 1.27 1.27)
+							)
+						)
+					)
+				)
+				(pin bidirectional line
+					(at -33.02 5.08 0)
+					(length 2.54)
+					(name "GPIO17/SPI1_~{CE1}"
+						(effects
+							(font
+								(size 1.27 1.27)
+							)
+						)
+					)
+					(number "11"
+						(effects
+							(font
+								(size 1.27 1.27)
+							)
+						)
+					)
+				)
+				(pin bidirectional line
+					(at -33.02 2.54 0)
+					(length 2.54)
+					(name "GPIO18/SPI1_~{CE0}/PCM_CLK/PWM0"
+						(effects
+							(font
+								(size 1.27 1.27)
+							)
+						)
+					)
+					(number "12"
+						(effects
+							(font
+								(size 1.27 1.27)
+							)
+						)
+					)
+				)
+				(pin bidirectional line
+					(at -33.02 -22.86 0)
+					(length 2.54)
+					(name "GPIO27/SDIO_DAT3"
+						(effects
+							(font
+								(size 1.27 1.27)
+							)
+						)
+					)
+					(number "13"
+						(effects
+							(font
+								(size 1.27 1.27)
+							)
+						)
+					)
+				)
+				(pin passive line
+					(at 0 -27.94 90)
+					(length 2.54)
+					(hide yes)
+					(name "GND"
+						(effects
+							(font
+								(size 1.27 1.27)
+							)
+						)
+					)
+					(number "14"
+						(effects
+							(font
+								(size 1.27 1.27)
+							)
+						)
+					)
+				)
+				(pin bidirectional line
+					(at -33.02 -10.16 0)
+					(length 2.54)
+					(name "GPIO22/SDIO_CLK"
+						(effects
+							(font
+								(size 1.27 1.27)
+							)
+						)
+					)
+					(number "15"
+						(effects
+							(font
+								(size 1.27 1.27)
+							)
+						)
+					)
+				)
+				(pin bidirectional line
+					(at -33.02 -12.7 0)
+					(length 2.54)
+					(name "GPIO23/SDIO_CMD"
+						(effects
+							(font
+								(size 1.27 1.27)
+							)
+						)
+					)
+					(number "16"
+						(effects
+							(font
+								(size 1.27 1.27)
+							)
+						)
+					)
+				)
+				(pin passive line
+					(at 33.02 20.32 180)
+					(length 2.54)
+					(hide yes)
+					(name "3V3"
+						(effects
+							(font
+								(size 1.27 1.27)
+							)
+						)
+					)
+					(number "17"
+						(effects
+							(font
+								(size 1.27 1.27)
+							)
+						)
+					)
+				)
+				(pin bidirectional line
+					(at -33.02 -15.24 0)
+					(length 2.54)
+					(name "GPIO24/SDIO_DAT0"
+						(effects
+							(font
+								(size 1.27 1.27)
+							)
+						)
+					)
+					(number "18"
+						(effects
+							(font
+								(size 1.27 1.27)
+							)
+						)
+					)
+				)
+				(pin bidirectional line
+					(at 33.02 -17.78 180)
+					(length 2.54)
+					(name "MOSI_SPI0/GPIO10"
+						(effects
+							(font
+								(size 1.27 1.27)
+							)
+						)
+					)
+					(number "19"
+						(effects
+							(font
+								(size 1.27 1.27)
+							)
+						)
+					)
+				)
+				(pin passive line
+					(at 0 -27.94 90)
+					(length 2.54)
+					(hide yes)
+					(name "GND"
+						(effects
+							(font
+								(size 1.27 1.27)
+							)
+						)
+					)
+					(number "20"
+						(effects
+							(font
+								(size 1.27 1.27)
+							)
+						)
+					)
+				)
+				(pin bidirectional line
+					(at 33.02 -15.24 180)
+					(length 2.54)
+					(name "MISO_SPI0/GPIO09"
+						(effects
+							(font
+								(size 1.27 1.27)
+							)
+						)
+					)
+					(number "21"
+						(effects
+							(font
+								(size 1.27 1.27)
+							)
+						)
+					)
+				)
+				(pin bidirectional line
+					(at -33.02 -17.78 0)
+					(length 2.54)
+					(name "GPIO25/SDIO_DAT1"
+						(effects
+							(font
+								(size 1.27 1.27)
+							)
+						)
+					)
+					(number "22"
+						(effects
+							(font
+								(size 1.27 1.27)
+							)
+						)
+					)
+				)
+				(pin bidirectional line
+					(at 33.02 -20.32 180)
+					(length 2.54)
+					(name "SCLK_SPI0/GPIO11"
+						(effects
+							(font
+								(size 1.27 1.27)
+							)
+						)
+					)
+					(number "23"
+						(effects
+							(font
+								(size 1.27 1.27)
+							)
+						)
+					)
+				)
+				(pin bidirectional line
+					(at 33.02 -12.7 180)
+					(length 2.54)
+					(name "~{CE0}_SPI0/GPIO08"
+						(effects
+							(font
+								(size 1.27 1.27)
+							)
+						)
+					)
+					(number "24"
+						(effects
+							(font
+								(size 1.27 1.27)
+							)
+						)
+					)
+				)
+				(pin passive line
+					(at 0 -27.94 90)
+					(length 2.54)
+					(hide yes)
+					(name "GND"
+						(effects
+							(font
+								(size 1.27 1.27)
+							)
+						)
+					)
+					(number "25"
+						(effects
+							(font
+								(size 1.27 1.27)
+							)
+						)
+					)
+				)
+				(pin bidirectional line
+					(at 33.02 -10.16 180)
+					(length 2.54)
+					(name "~{CE1}_SPI0/GPIO07"
+						(effects
+							(font
+								(size 1.27 1.27)
+							)
+						)
+					)
+					(number "26"
+						(effects
+							(font
+								(size 1.27 1.27)
+							)
+						)
+					)
+				)
+				(pin bidirectional line
+					(at 33.02 15.24 180)
+					(length 2.54)
+					(name "ID_SD_I2C0/GPIO00"
+						(effects
+							(font
+								(size 1.27 1.27)
+							)
+						)
+					)
+					(number "27"
+						(effects
+							(font
+								(size 1.27 1.27)
+							)
+						)
+					)
+				)
+				(pin bidirectional line
+					(at 33.02 12.7 180)
+					(length 2.54)
+					(name "ID_SC_I2C0/GPIO01"
+						(effects
+							(font
+								(size 1.27 1.27)
+							)
+						)
+					)
+					(number "28"
+						(effects
+							(font
+								(size 1.27 1.27)
+							)
+						)
+					)
+				)
+				(pin bidirectional line
+					(at 33.02 -2.54 180)
+					(length 2.54)
+					(name "GPCLK1/GPIO05"
+						(effects
+							(font
+								(size 1.27 1.27)
+							)
+						)
+					)
+					(number "29"
+						(effects
+							(font
+								(size 1.27 1.27)
+							)
+						)
+					)
+				)
+				(pin passive line
+					(at 0 -27.94 90)
+					(length 2.54)
+					(hide yes)
+					(name "GND"
+						(effects
+							(font
+								(size 1.27 1.27)
+							)
+						)
+					)
+					(number "30"
+						(effects
+							(font
+								(size 1.27 1.27)
+							)
+						)
+					)
+				)
+				(pin bidirectional line
+					(at 33.02 -5.08 180)
+					(length 2.54)
+					(name "GPCLK2/GPIO06"
+						(effects
+							(font
+								(size 1.27 1.27)
+							)
+						)
+					)
+					(number "31"
+						(effects
+							(font
+								(size 1.27 1.27)
+							)
+						)
+					)
+				)
+				(pin bidirectional line
+					(at -33.02 22.86 0)
+					(length 2.54)
+					(name "GPIO12/PWM0"
+						(effects
+							(font
+								(size 1.27 1.27)
+							)
+						)
+					)
+					(number "32"
+						(effects
+							(font
+								(size 1.27 1.27)
+							)
+						)
+					)
+				)
+				(pin bidirectional line
+					(at -33.02 20.32 0)
+					(length 2.54)
+					(name "GPIO13/PWM1"
+						(effects
+							(font
+								(size 1.27 1.27)
+							)
+						)
+					)
+					(number "33"
+						(effects
+							(font
+								(size 1.27 1.27)
+							)
+						)
+					)
+				)
+				(pin passive line
+					(at 0 -27.94 90)
+					(length 2.54)
+					(hide yes)
+					(name "GND"
+						(effects
+							(font
+								(size 1.27 1.27)
+							)
+						)
+					)
+					(number "34"
+						(effects
+							(font
+								(size 1.27 1.27)
+							)
+						)
+					)
+				)
+				(pin bidirectional line
+					(at -33.02 0 0)
+					(length 2.54)
+					(name "GPIO19/SPI1_MISO/PCM_FS"
+						(effects
+							(font
+								(size 1.27 1.27)
+							)
+						)
+					)
+					(number "35"
+						(effects
+							(font
+								(size 1.27 1.27)
+							)
+						)
+					)
+				)
+				(pin bidirectional line
+					(at -33.02 7.62 0)
+					(length 2.54)
+					(name "GPIO16/SPI1_~{CE2}"
+						(effects
+							(font
+								(size 1.27 1.27)
+							)
+						)
+					)
+					(number "36"
+						(effects
+							(font
+								(size 1.27 1.27)
+							)
+						)
+					)
+				)
+				(pin bidirectional line
+					(at -33.02 -20.32 0)
+					(length 2.54)
+					(name "GPIO26/SDIO_DAT2"
+						(effects
+							(font
+								(size 1.27 1.27)
+							)
+						)
+					)
+					(number "37"
+						(effects
+							(font
+								(size 1.27 1.27)
+							)
+						)
+					)
+				)
+				(pin bidirectional line
+					(at -33.02 -2.54 0)
+					(length 2.54)
+					(name "GPIO20/SPI1_MOSI/PCM_DIN/PWM1"
+						(effects
+							(font
+								(size 1.27 1.27)
+							)
+						)
+					)
+					(number "38"
+						(effects
+							(font
+								(size 1.27 1.27)
+							)
+						)
+					)
+				)
+				(pin passive line
+					(at 0 -27.94 90)
+					(length 2.54)
+					(hide yes)
+					(name "GND"
+						(effects
+							(font
+								(size 1.27 1.27)
+							)
+						)
+					)
+					(number "39"
+						(effects
+							(font
+								(size 1.27 1.27)
+							)
+						)
+					)
+				)
+				(pin bidirectional line
+					(at -33.02 -5.08 0)
+					(length 2.54)
+					(name "GPIO21/SPI1_SCLK/PCM_DOUT"
+						(effects
+							(font
+								(size 1.27 1.27)
+							)
+						)
+					)
+					(number "40"
+						(effects
+							(font
+								(size 1.27 1.27)
+							)
+						)
+					)
+				)
+			)
+			(embedded_fonts no)
+		)
 		(symbol "Connector:Screw_Terminal_01x02"
 			(pin_names
 				(offset 1.016)
@@ -983,8 +1820,10 @@
 			)
 			(embedded_fonts no)
 		)
-		(symbol "PCM_SparkFun-PowerSymbol:5V"
-			(power global)
+		(symbol "Device:R"
+			(pin_numbers
+				(hide yes)
+			)
 			(pin_names
 				(offset 0)
 			)
@@ -993,21 +1832,20 @@
 			(on_board yes)
 			(in_pos_files yes)
 			(duplicate_pin_numbers_are_jumpers no)
-			(property "Reference" "#PWR"
-				(at 0 -3.81 0)
+			(property "Reference" "R"
+				(at 2.032 0 90)
 				(show_name no)
 				(do_not_autoplace no)
-				(hide yes)
 				(effects
 					(font
 						(size 1.27 1.27)
 					)
 				)
 			)
-			(property "Value" "5V"
-				(at 0 3.81 0)
+			(property "Value" "R"
+				(at 0 0 90)
 				(show_name no)
-				(do_not_autoplace yes)
+				(do_not_autoplace no)
 				(effects
 					(font
 						(size 1.27 1.27)
@@ -1015,7 +1853,7 @@
 				)
 			)
 			(property "Footprint" ""
-				(at 0 0 0)
+				(at -1.778 0 90)
 				(show_name no)
 				(do_not_autoplace no)
 				(hide yes)
@@ -1036,18 +1874,7 @@
 					)
 				)
 			)
-			(property "Description" "Power symbol creates a global label with name \"5V\""
-				(at 0 -6.35 0)
-				(show_name no)
-				(do_not_autoplace no)
-				(hide yes)
-				(effects
-					(font
-						(size 1.27 1.27)
-					)
-				)
-			)
-			(property "ki_keywords" "SparkFun global power"
+			(property "Description" "Resistor"
 				(at 0 0 0)
 				(show_name no)
 				(do_not_autoplace no)
@@ -1058,37 +1885,34 @@
 					)
 				)
 			)
-			(symbol "5V_0_1"
-				(polyline
-					(pts
-						(xy -0.762 1.27) (xy 0 2.54)
-					)
-					(stroke
-						(width 0)
-						(type default)
-					)
-					(fill
-						(type none)
+			(property "ki_keywords" "R res resistor"
+				(at 0 0 0)
+				(show_name no)
+				(do_not_autoplace no)
+				(hide yes)
+				(effects
+					(font
+						(size 1.27 1.27)
 					)
 				)
-				(polyline
-					(pts
-						(xy 0 2.54) (xy 0.762 1.27)
-					)
-					(stroke
-						(width 0)
-						(type default)
-					)
-					(fill
-						(type none)
+			)
+			(property "ki_fp_filters" "R_*"
+				(at 0 0 0)
+				(show_name no)
+				(do_not_autoplace no)
+				(hide yes)
+				(effects
+					(font
+						(size 1.27 1.27)
 					)
 				)
-				(polyline
-					(pts
-						(xy 0 0) (xy 0 2.54)
-					)
+			)
+			(symbol "R_0_1"
+				(rectangle
+					(start -1.016 -2.54)
+					(end 1.016 2.54)
 					(stroke
-						(width 0)
+						(width 0.254)
 						(type default)
 					)
 					(fill
@@ -1096,12 +1920,11 @@
 					)
 				)
 			)
-			(symbol "5V_1_1"
-				(pin power_in line
-					(at 0 0 90)
-					(length 0)
-					(hide yes)
-					(name "5V"
+			(symbol "R_1_1"
+				(pin passive line
+					(at 0 3.81 270)
+					(length 1.27)
+					(name ""
 						(effects
 							(font
 								(size 1.27 1.27)
@@ -1109,6 +1932,24 @@
 						)
 					)
 					(number "1"
+						(effects
+							(font
+								(size 1.27 1.27)
+							)
+						)
+					)
+				)
+				(pin passive line
+					(at 0 -3.81 90)
+					(length 1.27)
+					(name ""
+						(effects
+							(font
+								(size 1.27 1.27)
+							)
+						)
+					)
+					(number "2"
 						(effects
 							(font
 								(size 1.27 1.27)
@@ -3676,6 +4517,145 @@
 			)
 			(embedded_fonts no)
 		)
+		(symbol "power:+5V"
+			(power global)
+			(pin_numbers
+				(hide yes)
+			)
+			(pin_names
+				(offset 0)
+				(hide yes)
+			)
+			(exclude_from_sim no)
+			(in_bom yes)
+			(on_board yes)
+			(in_pos_files yes)
+			(duplicate_pin_numbers_are_jumpers no)
+			(property "Reference" "#PWR"
+				(at 0 -3.81 0)
+				(show_name no)
+				(do_not_autoplace no)
+				(hide yes)
+				(effects
+					(font
+						(size 1.27 1.27)
+					)
+				)
+			)
+			(property "Value" "+5V"
+				(at 0 3.556 0)
+				(show_name no)
+				(do_not_autoplace no)
+				(effects
+					(font
+						(size 1.27 1.27)
+					)
+				)
+			)
+			(property "Footprint" ""
+				(at 0 0 0)
+				(show_name no)
+				(do_not_autoplace no)
+				(hide yes)
+				(effects
+					(font
+						(size 1.27 1.27)
+					)
+				)
+			)
+			(property "Datasheet" ""
+				(at 0 0 0)
+				(show_name no)
+				(do_not_autoplace no)
+				(hide yes)
+				(effects
+					(font
+						(size 1.27 1.27)
+					)
+				)
+			)
+			(property "Description" "Power symbol creates a global label with name \"+5V\""
+				(at 0 0 0)
+				(show_name no)
+				(do_not_autoplace no)
+				(hide yes)
+				(effects
+					(font
+						(size 1.27 1.27)
+					)
+				)
+			)
+			(property "ki_keywords" "global power"
+				(at 0 0 0)
+				(show_name no)
+				(do_not_autoplace no)
+				(hide yes)
+				(effects
+					(font
+						(size 1.27 1.27)
+					)
+				)
+			)
+			(symbol "+5V_0_1"
+				(polyline
+					(pts
+						(xy -0.762 1.27) (xy 0 2.54)
+					)
+					(stroke
+						(width 0)
+						(type default)
+					)
+					(fill
+						(type none)
+					)
+				)
+				(polyline
+					(pts
+						(xy 0 2.54) (xy 0.762 1.27)
+					)
+					(stroke
+						(width 0)
+						(type default)
+					)
+					(fill
+						(type none)
+					)
+				)
+				(polyline
+					(pts
+						(xy 0 0) (xy 0 2.54)
+					)
+					(stroke
+						(width 0)
+						(type default)
+					)
+					(fill
+						(type none)
+					)
+				)
+			)
+			(symbol "+5V_1_1"
+				(pin power_in line
+					(at 0 0 90)
+					(length 0)
+					(name ""
+						(effects
+							(font
+								(size 1.27 1.27)
+							)
+						)
+					)
+					(number "1"
+						(effects
+							(font
+								(size 1.27 1.27)
+							)
+						)
+					)
+				)
+			)
+			(embedded_fonts no)
+		)
 		(symbol "power:GND"
 			(power global)
 			(pin_numbers
@@ -3907,57 +4887,549 @@
 			(embedded_fonts no)
 		)
 	)
+	(text_box "RASPBERRY PI 4"
+		(exclude_from_sim no)
+		(at 257.81 13.97 0)
+		(size 116.205 78.105)
+		(margins 0.9525 0.9525 0.9525 0.9525)
+		(stroke
+			(width 0)
+			(type solid)
+		)
+		(fill
+			(type none)
+		)
+		(effects
+			(font
+				(size 1.27 1.27)
+			)
+			(justify left top)
+		)
+		(uuid "33115d51-5c99-48cd-a4e4-a97b3fd722b4")
+	)
+	(text_box "CONECTORES"
+		(exclude_from_sim no)
+		(at 13.97 13.97 0)
+		(size 101.6 43.18)
+		(margins 0.9525 0.9525 0.9525 0.9525)
+		(stroke
+			(width 0)
+			(type solid)
+		)
+		(fill
+			(type none)
+		)
+		(effects
+			(font
+				(size 1.27 1.27)
+			)
+			(justify left top)
+		)
+		(uuid "5c31efe0-23f8-46d3-a5bf-df65cffe93d2")
+	)
+	(text_box "MEGA 2560"
+		(exclude_from_sim no)
+		(at 118.11 13.97 0)
+		(size 137.16 146.05)
+		(margins 0.9525 0.9525 0.9525 0.9525)
+		(stroke
+			(width 0)
+			(type solid)
+		)
+		(fill
+			(type none)
+		)
+		(effects
+			(font
+				(size 1.27 1.27)
+			)
+			(justify left top)
+		)
+		(uuid "ab81e980-0ee3-4d0e-9688-ead5ed077651")
+	)
+	(text_box "REGULADOR 3V3"
+		(exclude_from_sim no)
+		(at 13.97 59.055 0)
+		(size 63.5 44.45)
+		(margins 0.9525 0.9525 0.9525 0.9525)
+		(stroke
+			(width 0)
+			(type solid)
+		)
+		(fill
+			(type none)
+		)
+		(effects
+			(font
+				(size 1.27 1.27)
+			)
+			(justify left top)
+		)
+		(uuid "efc3ec29-096c-48dd-968f-b20db050d9d9")
+	)
 	(junction
-		(at 57.785 114.3)
+		(at 128.905 147.32)
+		(diameter 0)
+		(color 0 0 0 0)
+		(uuid "07b84ef6-7055-4c4f-9338-cab3e7340be8")
+	)
+	(junction
+		(at 43.18 91.44)
 		(diameter 0)
 		(color 0 0 0 0)
 		(uuid "0f824c73-42a9-4a4b-be09-b4ea7b9be7ab")
 	)
 	(junction
-		(at 46.99 103.505)
+		(at 128.905 139.7)
+		(diameter 0)
+		(color 0 0 0 0)
+		(uuid "11129706-0417-4b25-a0e5-aa5e9bce18b8")
+	)
+	(junction
+		(at 32.385 80.645)
 		(diameter 0)
 		(color 0 0 0 0)
 		(uuid "2f9ff745-e421-4b56-993b-28b467c1ef68")
 	)
 	(junction
-		(at 56.515 30.48)
+		(at 45.085 33.02)
 		(diameter 0)
 		(color 0 0 0 0)
 		(uuid "3b50affa-e7a1-4541-a8d4-0e6e11e87b6e")
 	)
 	(junction
-		(at 71.755 103.505)
+		(at 62.23 80.645)
 		(diameter 0)
 		(color 0 0 0 0)
 		(uuid "4812b307-0317-47f0-a17a-c58b1cfd1fe2")
 	)
 	(junction
-		(at 67.945 103.505)
+		(at 53.34 80.645)
 		(diameter 0)
 		(color 0 0 0 0)
 		(uuid "57f64f33-7312-4c89-a9d4-3d18b1a04b05")
 	)
 	(junction
-		(at 56.515 38.735)
+		(at 45.085 41.275)
 		(diameter 0)
 		(color 0 0 0 0)
 		(uuid "718dab02-b5b6-4885-804c-d36cc7dbe47c")
 	)
 	(junction
-		(at 42.545 103.505)
+		(at 128.905 142.24)
+		(diameter 0)
+		(color 0 0 0 0)
+		(uuid "a10cc57b-0e24-4876-8e5f-1a76e3e9d688")
+	)
+	(junction
+		(at 22.86 80.645)
 		(diameter 0)
 		(color 0 0 0 0)
 		(uuid "a58c152e-2b7a-4ba1-87b7-7c5d7d78fcb1")
 	)
 	(junction
-		(at 42.545 114.3)
+		(at 22.86 91.44)
 		(diameter 0)
 		(color 0 0 0 0)
 		(uuid "e0adbb22-3f37-4714-90e1-4c4e6576bdf1")
 	)
+	(junction
+		(at 128.905 144.78)
+		(diameter 0)
+		(color 0 0 0 0)
+		(uuid "f993820b-ce71-4422-b926-37cfaa32aa9d")
+	)
+	(no_connect
+		(at 132.715 111.76)
+		(uuid "00e2e133-0e16-404e-ac2b-e21a7179b3be")
+	)
+	(no_connect
+		(at 198.755 66.04)
+		(uuid "02f014dc-65f7-4314-a4d9-560718cb1e71")
+	)
+	(no_connect
+		(at 363.22 59.69)
+		(uuid "04152e57-7783-47ae-8691-ad0784a2814f")
+	)
+	(no_connect
+		(at 132.715 99.06)
+		(uuid "04b9c4d7-23b2-4840-a9a3-8a3dd7cdb161")
+	)
+	(no_connect
+		(at 198.755 119.38)
+		(uuid "08fc7926-469b-471a-a011-ee146e30727d")
+	)
+	(no_connect
+		(at 132.715 116.84)
+		(uuid "0b677594-220e-44ba-b127-3b0ccfb4d3e4")
+	)
+	(no_connect
+		(at 297.18 59.69)
+		(uuid "116c6b36-c6c1-470f-a0d0-5c8e3f61c7e0")
+	)
+	(no_connect
+		(at 297.18 67.31)
+		(uuid "175a8363-7c40-465a-bdd6-b3e2d0bcf3f8")
+	)
+	(no_connect
+		(at 363.22 62.23)
+		(uuid "17a51989-f00b-4b12-b470-b571c543415d")
+	)
+	(no_connect
+		(at 198.755 43.18)
+		(uuid "1c058af2-0567-4f27-bf4a-c336009dc84c")
+	)
+	(no_connect
+		(at 132.715 104.14)
+		(uuid "1d38e886-dad7-4446-adc0-5d15056fd8c7")
+	)
+	(no_connect
+		(at 132.715 86.36)
+		(uuid "1e0bf2e5-87fd-4eec-ada5-481cb91109d9")
+	)
+	(no_connect
+		(at 132.715 50.8)
+		(uuid "1fcd844d-fdc0-4581-afa5-f538ca4f4f32")
+	)
+	(no_connect
+		(at 198.755 104.14)
+		(uuid "209e2b4f-f035-4abd-ad10-70eff1cdccb8")
+	)
+	(no_connect
+		(at 198.755 144.78)
+		(uuid "277da109-864d-4a9a-86ea-3fbeb54b4e72")
+	)
+	(no_connect
+		(at 159.385 26.67)
+		(uuid "282a185d-3a47-4104-9b7c-b155a9fae603")
+	)
+	(no_connect
+		(at 198.755 134.62)
+		(uuid "2aa1c76f-985c-416f-9e7f-fb9630e4fb8c")
+	)
+	(no_connect
+		(at 198.755 106.68)
+		(uuid "2da8b558-8be1-4cae-9896-27b644b78389")
+	)
+	(no_connect
+		(at 297.18 62.23)
+		(uuid "329ca834-53bb-4841-9b53-75165b06b0ad")
+	)
+	(no_connect
+		(at 363.22 57.15)
+		(uuid "39147409-113c-436c-8e29-055afff1b9be")
+	)
+	(no_connect
+		(at 198.755 121.92)
+		(uuid "3aab5183-df36-4f97-afc0-0acd6244d535")
+	)
+	(no_connect
+		(at 297.18 34.29)
+		(uuid "3d943e42-4ae0-478e-a194-8927e9a0850a")
+	)
+	(no_connect
+		(at 169.545 26.67)
+		(uuid "42293e4d-5e25-4550-b60a-e10a7d5ecaea")
+	)
+	(no_connect
+		(at 172.085 26.67)
+		(uuid "43496848-017f-4729-add4-f4e4bdc72660")
+	)
+	(no_connect
+		(at 363.22 52.07)
+		(uuid "44114bae-c248-4add-bcbf-a44419d6b3e2")
+	)
+	(no_connect
+		(at 132.715 101.6)
+		(uuid "45302f60-e704-4e79-b2ad-62100338a1b3")
+	)
+	(no_connect
+		(at 198.755 96.52)
+		(uuid "47e03a01-eb11-42d7-8e4c-21beb853cd5e")
+	)
+	(no_connect
+		(at 132.715 119.38)
+		(uuid "4ce63ea6-667a-4c58-aa44-679ca2269aca")
+	)
+	(no_connect
+		(at 198.755 129.54)
+		(uuid "52ee4b4a-dfc4-4557-926c-1cba3dddd35c")
+	)
+	(no_connect
+		(at 297.18 46.99)
+		(uuid "56e8ade0-acae-4b4c-8391-26523a232ba8")
+	)
+	(no_connect
+		(at 363.22 64.77)
+		(uuid "575fc328-33af-4958-834b-eb8ad4fd3322")
+	)
+	(no_connect
+		(at 198.755 139.7)
+		(uuid "58745367-55fe-4a81-b025-fe150d9e6e07")
+	)
+	(no_connect
+		(at 132.715 91.44)
+		(uuid "5ca1f24e-3be8-46a3-a19a-793401489a96")
+	)
+	(no_connect
+		(at 363.22 39.37)
+		(uuid "6221b7f0-08b8-466b-bb91-88e876e6664e")
+	)
+	(no_connect
+		(at 198.755 78.74)
+		(uuid "6277a657-8c1b-47a4-abef-4e852154252a")
+	)
+	(no_connect
+		(at 297.18 52.07)
+		(uuid "6959edfb-02d3-471d-892a-e25911b34681")
+	)
+	(no_connect
+		(at 132.715 48.26)
+		(uuid "6d2af34e-77b8-46a1-9d8e-9b2213fe8d5c")
+	)
+	(no_connect
+		(at 198.755 132.08)
+		(uuid "6f09de99-fa27-4535-a28c-40e474a7aab8")
+	)
+	(no_connect
+		(at 363.22 67.31)
+		(uuid "72fa967c-a8ac-4882-a1b6-b0f7935846d9")
+	)
+	(no_connect
+		(at 198.755 111.76)
+		(uuid "73b8b709-dfb6-4622-8bc4-fb6f0e861209")
+	)
+	(no_connect
+		(at 132.715 106.68)
+		(uuid "76c0eff0-3a15-4edd-a298-e9e2aa76ad72")
+	)
+	(no_connect
+		(at 132.715 66.04)
+		(uuid "7b71d58b-cccf-44a8-bda4-c50fbea2029a")
+	)
+	(no_connect
+		(at 132.715 132.08)
+		(uuid "7bc3d582-0ba5-4a69-93c8-0935c524aa81")
+	)
+	(no_connect
+		(at 132.715 78.74)
+		(uuid "7e45988d-e4ab-470c-88d4-09afa1285271")
+	)
+	(no_connect
+		(at 297.18 44.45)
+		(uuid "83e1334c-83e0-4e25-9c04-c1c7d36f69e3")
+	)
+	(no_connect
+		(at 363.22 31.75)
+		(uuid "8cf83f15-9427-4849-98af-669135dad5d6")
+	)
+	(no_connect
+		(at 132.715 88.9)
+		(uuid "8feacde3-7855-4120-81a6-80d8abf4dc1b")
+	)
+	(no_connect
+		(at 363.22 26.67)
+		(uuid "996a159b-9cc3-4a9d-bba0-f7d85076e119")
+	)
+	(no_connect
+		(at 198.755 142.24)
+		(uuid "9bacf5e5-02d3-4dbe-9f32-6ed899857324")
+	)
+	(no_connect
+		(at 297.18 49.53)
+		(uuid "9df3e678-0762-47f8-a0e1-7de564a1b73f")
+	)
+	(no_connect
+		(at 198.755 63.5)
+		(uuid "a1c8ab53-509c-4eae-8dd5-ca67f78d4bfb")
+	)
+	(no_connect
+		(at 132.715 93.98)
+		(uuid "a8b5a691-7ea9-44a3-a050-8c6d980a6d2e")
+	)
+	(no_connect
+		(at 297.18 64.77)
+		(uuid "ab73fb8a-d6e5-4f72-8403-7c48ff785383")
+	)
+	(no_connect
+		(at 198.755 101.6)
+		(uuid "c1e79be3-aff2-4cea-88cf-f59812a73753")
+	)
+	(no_connect
+		(at 132.715 55.88)
+		(uuid "c1fd4cae-3ab9-41cb-85a2-7d25d254e332")
+	)
+	(no_connect
+		(at 198.755 99.06)
+		(uuid "c3068c89-95d9-4eb8-90cb-f90c0c8865b8")
+	)
+	(no_connect
+		(at 198.755 116.84)
+		(uuid "c585bd11-5f5e-4e20-b4b9-70e9159815b3")
+	)
+	(no_connect
+		(at 132.715 63.5)
+		(uuid "c9336655-c5a7-4e5d-b6d9-8d9797f0a52a")
+	)
+	(no_connect
+		(at 363.22 34.29)
+		(uuid "ca7e866d-d969-4a9e-8c1c-6601dd60683d")
+	)
+	(no_connect
+		(at 132.715 124.46)
+		(uuid "cb8d1217-b119-4b1d-b405-41f64c9ef9a9")
+	)
+	(no_connect
+		(at 198.755 114.3)
+		(uuid "cc4dbf15-9f0c-425e-af36-b900a2ac2b3c")
+	)
+	(no_connect
+		(at 132.715 53.34)
+		(uuid "cddb09cf-4dd2-43b8-8e59-e30f93158083")
+	)
+	(no_connect
+		(at 198.755 147.32)
+		(uuid "cf8f6a7e-167b-4da9-ad9e-7e9899f72c26")
+	)
+	(no_connect
+		(at 132.715 96.52)
+		(uuid "d08e526e-ad49-4e56-9e98-806bc134e558")
+	)
+	(no_connect
+		(at 132.715 134.62)
+		(uuid "d1d0989e-7230-4894-a6ee-e1beedde90c0")
+	)
+	(no_connect
+		(at 161.925 26.67)
+		(uuid "d26ce865-d89f-45a1-9817-565a325eca63")
+	)
+	(no_connect
+		(at 164.465 26.67)
+		(uuid "d46bf131-2028-40f2-944f-aadcdbf23cf2")
+	)
+	(no_connect
+		(at 297.18 31.75)
+		(uuid "d8a1047e-983a-41b1-82a1-19cbd45eeef3")
+	)
+	(no_connect
+		(at 132.715 129.54)
+		(uuid "d92003d1-48c3-4714-aac3-74724f1072dc")
+	)
+	(no_connect
+		(at 198.755 137.16)
+		(uuid "dee3960b-c931-4157-8d6b-e7534ffb5205")
+	)
+	(no_connect
+		(at 363.22 41.91)
+		(uuid "e0b28529-6177-411e-873b-42f66a0ae431")
+	)
+	(no_connect
+		(at 167.005 26.67)
+		(uuid "e1712b49-ee09-481f-a27f-3aa2a252c774")
+	)
+	(no_connect
+		(at 198.755 81.28)
+		(uuid "e3003d73-d33b-444f-91cc-4aa5f90000ae")
+	)
+	(no_connect
+		(at 132.715 40.64)
+		(uuid "e30e3be8-c391-4a4c-b6e0-66b419ef5455")
+	)
+	(no_connect
+		(at 132.715 83.82)
+		(uuid "e8e8ed92-36b7-4a0b-aed0-501d5ce63a67")
+	)
+	(no_connect
+		(at 132.715 109.22)
+		(uuid "ef2ac5fc-4013-4add-bd96-b77b3a853f22")
+	)
+	(no_connect
+		(at 132.715 38.1)
+		(uuid "f5105989-e255-44a6-8207-93c5679b45b6")
+	)
+	(no_connect
+		(at 132.715 81.28)
+		(uuid "f8227f4e-91ee-4c55-b055-70868375a6d5")
+	)
+	(no_connect
+		(at 198.755 93.98)
+		(uuid "f99a68ea-8cf4-4772-aafe-639034fbe15f")
+	)
+	(no_connect
+		(at 297.18 39.37)
+		(uuid "fa205ffb-c452-4b80-97ab-f9fddca8804e")
+	)
+	(no_connect
+		(at 198.755 58.42)
+		(uuid "fabf0ea6-04e2-4640-b8f1-5594259454f1")
+	)
+	(no_connect
+		(at 198.755 109.22)
+		(uuid "fef8ab01-550d-4503-ba20-79a475a469aa")
+	)
 	(wire
 		(pts
-			(xy 52.07 63.5) (xy 52.07 67.31)
+			(xy 292.1 59.69) (xy 292.1 69.85)
+		)
+		(stroke
+			(width 0)
+			(type default)
+		)
+		(uuid "00364fa7-db20-40e3-83bb-53756fd1c383")
+	)
+	(wire
+		(pts
+			(xy 198.755 76.2) (xy 231.14 76.2)
+		)
+		(stroke
+			(width 0)
+			(type default)
+		)
+		(uuid "009e7866-5bd4-41ec-b237-392a2043dcb2")
+	)
+	(wire
+		(pts
+			(xy 128.905 137.16) (xy 128.905 139.7)
+		)
+		(stroke
+			(width 0)
+			(type default)
+		)
+		(uuid "00c2fd25-2335-4d0a-9627-cccff9a34dcc")
+	)
+	(wire
+		(pts
+			(xy 284.48 26.67) (xy 297.18 26.67)
+		)
+		(stroke
+			(width 0)
+			(type default)
+		)
+		(uuid "04009738-98f1-4b6c-8b92-d614197b2495")
+	)
+	(wire
+		(pts
+			(xy 198.755 55.88) (xy 231.14 55.88)
+		)
+		(stroke
+			(width 0)
+			(type default)
+		)
+		(uuid "05b3b779-f077-4ca0-967d-a748ed3b9dbf")
+	)
+	(wire
+		(pts
+			(xy 367.03 22.225) (xy 367.03 24.13)
+		)
+		(stroke
+			(width 0)
+			(type default)
+		)
+		(uuid "0ba73f07-2a5a-4582-9a98-1090d97c0456")
+	)
+	(wire
+		(pts
+			(xy 90.805 46.355) (xy 90.805 48.26)
 		)
 		(stroke
 			(width 0)
@@ -3967,7 +5439,17 @@
 	)
 	(wire
 		(pts
-			(xy 50.165 103.505) (xy 46.99 103.505)
+			(xy 218.44 91.44) (xy 231.14 91.44)
+		)
+		(stroke
+			(width 0)
+			(type default)
+		)
+		(uuid "10d6ea64-30c3-4901-bd2b-3039e239bea5")
+	)
+	(wire
+		(pts
+			(xy 35.56 80.645) (xy 32.385 80.645)
 		)
 		(stroke
 			(width 0)
@@ -3977,7 +5459,37 @@
 	)
 	(wire
 		(pts
-			(xy 46.99 103.505) (xy 46.99 92.075)
+			(xy 128.905 139.7) (xy 132.715 139.7)
+		)
+		(stroke
+			(width 0)
+			(type default)
+		)
+		(uuid "1597cd56-845c-4aee-a282-3643324dda43")
+	)
+	(wire
+		(pts
+			(xy 213.995 26.67) (xy 213.995 38.1)
+		)
+		(stroke
+			(width 0)
+			(type default)
+		)
+		(uuid "17356f67-6306-4d2b-9ea3-737715d0bdae")
+	)
+	(wire
+		(pts
+			(xy 128.905 144.78) (xy 128.905 147.32)
+		)
+		(stroke
+			(width 0)
+			(type default)
+		)
+		(uuid "1be45b01-e734-454d-b5d4-0243d56dde5f")
+	)
+	(wire
+		(pts
+			(xy 32.385 80.645) (xy 32.385 69.215)
 		)
 		(stroke
 			(width 0)
@@ -3987,7 +5499,27 @@
 	)
 	(wire
 		(pts
-			(xy 67.945 92.075) (xy 67.945 103.505)
+			(xy 128.905 127) (xy 132.715 127)
+		)
+		(stroke
+			(width 0)
+			(type default)
+		)
+		(uuid "1f4f593d-544f-4b06-90cc-778a8556e7b0")
+	)
+	(wire
+		(pts
+			(xy 128.905 139.7) (xy 128.905 142.24)
+		)
+		(stroke
+			(width 0)
+			(type default)
+		)
+		(uuid "217adabb-949e-4d2f-956c-733ecae03e7b")
+	)
+	(wire
+		(pts
+			(xy 53.34 69.215) (xy 53.34 80.645)
 		)
 		(stroke
 			(width 0)
@@ -3997,7 +5529,37 @@
 	)
 	(wire
 		(pts
-			(xy 46.355 50.8) (xy 58.42 50.8)
+			(xy 216.535 29.21) (xy 231.14 29.21)
+		)
+		(stroke
+			(width 0)
+			(type default)
+		)
+		(uuid "27361571-272e-4092-a03c-219439e219b3")
+	)
+	(wire
+		(pts
+			(xy 198.755 50.8) (xy 231.14 50.8)
+		)
+		(stroke
+			(width 0)
+			(type default)
+		)
+		(uuid "2844bf5e-9316-4978-9ec6-dd653d45207b")
+	)
+	(wire
+		(pts
+			(xy 292.1 69.85) (xy 297.18 69.85)
+		)
+		(stroke
+			(width 0)
+			(type default)
+		)
+		(uuid "2868dcdd-cef9-4ce7-a483-fd8a2f75fb11")
+	)
+	(wire
+		(pts
+			(xy 85.09 33.655) (xy 106.68 33.655)
 		)
 		(stroke
 			(width 0)
@@ -4007,7 +5569,7 @@
 	)
 	(wire
 		(pts
-			(xy 65.405 103.505) (xy 67.945 103.505)
+			(xy 50.8 80.645) (xy 53.34 80.645)
 		)
 		(stroke
 			(width 0)
@@ -4017,7 +5579,7 @@
 	)
 	(wire
 		(pts
-			(xy 46.355 58.42) (xy 58.42 58.42)
+			(xy 85.09 41.275) (xy 97.155 41.275)
 		)
 		(stroke
 			(width 0)
@@ -4027,7 +5589,37 @@
 	)
 	(wire
 		(pts
-			(xy 57.785 111.125) (xy 57.785 114.3)
+			(xy 218.44 36.83) (xy 231.14 36.83)
+		)
+		(stroke
+			(width 0)
+			(type default)
+		)
+		(uuid "34885078-86dd-4f3d-b435-54452462e749")
+	)
+	(wire
+		(pts
+			(xy 128.905 147.32) (xy 132.715 147.32)
+		)
+		(stroke
+			(width 0)
+			(type default)
+		)
+		(uuid "35d929b4-dcb7-4597-a53f-4e47a6cae19f")
+	)
+	(wire
+		(pts
+			(xy 198.755 124.46) (xy 208.28 124.46)
+		)
+		(stroke
+			(width 0)
+			(type default)
+		)
+		(uuid "36bd7ed9-c07c-4a4e-bdb9-59f0a921337b")
+	)
+	(wire
+		(pts
+			(xy 43.18 88.265) (xy 43.18 91.44)
 		)
 		(stroke
 			(width 0)
@@ -4037,7 +5629,17 @@
 	)
 	(wire
 		(pts
-			(xy 46.355 63.5) (xy 52.07 63.5)
+			(xy 218.44 31.75) (xy 231.14 31.75)
+		)
+		(stroke
+			(width 0)
+			(type default)
+		)
+		(uuid "3e72f163-f142-4cfe-ad89-1a04cc4e6d79")
+	)
+	(wire
+		(pts
+			(xy 85.09 46.355) (xy 90.805 46.355)
 		)
 		(stroke
 			(width 0)
@@ -4047,7 +5649,67 @@
 	)
 	(wire
 		(pts
-			(xy 61.595 92.075) (xy 67.945 92.075)
+			(xy 198.755 53.34) (xy 231.14 53.34)
+		)
+		(stroke
+			(width 0)
+			(type default)
+		)
+		(uuid "429bef12-e989-4099-9bd2-45c6d36e92bb")
+	)
+	(wire
+		(pts
+			(xy 128.905 137.16) (xy 132.715 137.16)
+		)
+		(stroke
+			(width 0)
+			(type default)
+		)
+		(uuid "4c3847d4-c87b-4f97-b98a-72aabb705557")
+	)
+	(wire
+		(pts
+			(xy 128.905 144.78) (xy 132.715 144.78)
+		)
+		(stroke
+			(width 0)
+			(type default)
+		)
+		(uuid "508795b1-9f33-455e-8f54-fbed62657835")
+	)
+	(wire
+		(pts
+			(xy 128.905 142.24) (xy 132.715 142.24)
+		)
+		(stroke
+			(width 0)
+			(type default)
+		)
+		(uuid "543ffa85-2144-47aa-97b8-670cba2ab208")
+	)
+	(wire
+		(pts
+			(xy 284.48 88.265) (xy 369.57 88.265)
+		)
+		(stroke
+			(width 0)
+			(type default)
+		)
+		(uuid "545bd238-b05f-457b-9fff-988d81a5fe3b")
+	)
+	(wire
+		(pts
+			(xy 106.68 22.86) (xy 106.68 22.225)
+		)
+		(stroke
+			(width 0)
+			(type default)
+		)
+		(uuid "59617e8f-551a-46d9-9e3f-936c10cd9557")
+	)
+	(wire
+		(pts
+			(xy 46.99 69.215) (xy 53.34 69.215)
 		)
 		(stroke
 			(width 0)
@@ -4057,7 +5719,17 @@
 	)
 	(wire
 		(pts
-			(xy 46.355 60.96) (xy 58.42 60.96)
+			(xy 198.755 91.44) (xy 208.28 91.44)
+		)
+		(stroke
+			(width 0)
+			(type default)
+		)
+		(uuid "5d5b82d8-a7e3-41b6-bd15-1013cf57302b")
+	)
+	(wire
+		(pts
+			(xy 85.09 43.815) (xy 97.155 43.815)
 		)
 		(stroke
 			(width 0)
@@ -4067,7 +5739,57 @@
 	)
 	(wire
 		(pts
-			(xy 46.99 34.29) (xy 56.515 34.29)
+			(xy 198.755 48.26) (xy 231.14 48.26)
+		)
+		(stroke
+			(width 0)
+			(type default)
+		)
+		(uuid "60031ac0-7c2b-4873-a5b9-85e6c1cf2704")
+	)
+	(wire
+		(pts
+			(xy 284.48 59.69) (xy 292.1 59.69)
+		)
+		(stroke
+			(width 0)
+			(type default)
+		)
+		(uuid "62fa3a4b-2186-401e-a77f-825014466a8f")
+	)
+	(wire
+		(pts
+			(xy 218.44 34.29) (xy 231.14 34.29)
+		)
+		(stroke
+			(width 0)
+			(type default)
+		)
+		(uuid "6ba795a3-b469-4f6c-bb1a-6303097f452a")
+	)
+	(wire
+		(pts
+			(xy 367.03 85.725) (xy 367.03 49.53)
+		)
+		(stroke
+			(width 0)
+			(type default)
+		)
+		(uuid "6dfbdde7-109d-443e-a2f5-67ca51ff022a")
+	)
+	(wire
+		(pts
+			(xy 198.755 86.36) (xy 231.14 86.36)
+		)
+		(stroke
+			(width 0)
+			(type default)
+		)
+		(uuid "730c6fd5-60a0-4511-9072-ddb70fea1a0e")
+	)
+	(wire
+		(pts
+			(xy 35.56 36.83) (xy 45.085 36.83)
 		)
 		(stroke
 			(width 0)
@@ -4077,7 +5799,17 @@
 	)
 	(wire
 		(pts
-			(xy 46.355 53.34) (xy 58.42 53.34)
+			(xy 367.03 24.13) (xy 363.22 24.13)
+		)
+		(stroke
+			(width 0)
+			(type default)
+		)
+		(uuid "76a0339a-7742-4cf2-849a-9c98a4f8f922")
+	)
+	(wire
+		(pts
+			(xy 85.09 36.195) (xy 97.155 36.195)
 		)
 		(stroke
 			(width 0)
@@ -4087,7 +5819,7 @@
 	)
 	(wire
 		(pts
-			(xy 57.785 114.3) (xy 71.755 114.3)
+			(xy 43.18 91.44) (xy 62.23 91.44)
 		)
 		(stroke
 			(width 0)
@@ -4097,7 +5829,7 @@
 	)
 	(wire
 		(pts
-			(xy 42.545 100.33) (xy 42.545 103.505)
+			(xy 22.86 77.47) (xy 22.86 80.645)
 		)
 		(stroke
 			(width 0)
@@ -4107,7 +5839,47 @@
 	)
 	(wire
 		(pts
-			(xy 71.755 103.505) (xy 71.755 104.775)
+			(xy 130.175 24.13) (xy 231.14 24.13)
+		)
+		(stroke
+			(width 0)
+			(type default)
+		)
+		(uuid "7a939d19-688e-4729-9069-6e7332d64b89")
+	)
+	(wire
+		(pts
+			(xy 198.755 88.9) (xy 231.14 88.9)
+		)
+		(stroke
+			(width 0)
+			(type default)
+		)
+		(uuid "7b469ad9-c856-46f6-bdab-cc5048ce4c7a")
+	)
+	(wire
+		(pts
+			(xy 198.755 68.58) (xy 231.14 68.58)
+		)
+		(stroke
+			(width 0)
+			(type default)
+		)
+		(uuid "7cb4d70a-288a-482b-9bc9-4c271911e132")
+	)
+	(wire
+		(pts
+			(xy 127.635 21.59) (xy 127.635 45.72)
+		)
+		(stroke
+			(width 0)
+			(type default)
+		)
+		(uuid "7ff51313-5f30-40f9-9db2-65429c136a85")
+	)
+	(wire
+		(pts
+			(xy 62.23 80.645) (xy 62.23 81.915)
 		)
 		(stroke
 			(width 0)
@@ -4117,7 +5889,7 @@
 	)
 	(wire
 		(pts
-			(xy 67.945 103.505) (xy 71.755 103.505)
+			(xy 53.34 80.645) (xy 62.23 80.645)
 		)
 		(stroke
 			(width 0)
@@ -4127,7 +5899,7 @@
 	)
 	(wire
 		(pts
-			(xy 71.755 100.33) (xy 71.755 103.505)
+			(xy 62.23 77.47) (xy 62.23 80.645)
 		)
 		(stroke
 			(width 0)
@@ -4137,7 +5909,37 @@
 	)
 	(wire
 		(pts
-			(xy 46.99 31.75) (xy 56.515 31.75)
+			(xy 198.755 60.96) (xy 231.14 60.96)
+		)
+		(stroke
+			(width 0)
+			(type default)
+		)
+		(uuid "869876e6-447e-4f74-8d0c-937b14bb74a7")
+	)
+	(wire
+		(pts
+			(xy 216.535 40.64) (xy 198.755 40.64)
+		)
+		(stroke
+			(width 0)
+			(type default)
+		)
+		(uuid "88104ec6-7c94-4df3-aeaa-0443c2cb0184")
+	)
+	(wire
+		(pts
+			(xy 330.2 74.93) (xy 330.2 77.47)
+		)
+		(stroke
+			(width 0)
+			(type default)
+		)
+		(uuid "8b3cd5eb-6c6e-4bda-861f-9caae84139e4")
+	)
+	(wire
+		(pts
+			(xy 35.56 34.29) (xy 45.085 34.29)
 		)
 		(stroke
 			(width 0)
@@ -4147,7 +5949,67 @@
 	)
 	(wire
 		(pts
-			(xy 56.515 38.735) (xy 56.515 40.005)
+			(xy 132.715 43.18) (xy 130.175 43.18)
+		)
+		(stroke
+			(width 0)
+			(type default)
+		)
+		(uuid "919bc10c-5d3f-461c-b035-f0be35ab1d45")
+	)
+	(wire
+		(pts
+			(xy 127.635 45.72) (xy 132.715 45.72)
+		)
+		(stroke
+			(width 0)
+			(type default)
+		)
+		(uuid "9201d812-f17e-48a3-ab23-9b1dfa4c3780")
+	)
+	(wire
+		(pts
+			(xy 284.48 85.725) (xy 367.03 85.725)
+		)
+		(stroke
+			(width 0)
+			(type default)
+		)
+		(uuid "939a2114-e02d-4cb6-a006-a9ddf11bbd22")
+	)
+	(wire
+		(pts
+			(xy 198.755 71.12) (xy 231.14 71.12)
+		)
+		(stroke
+			(width 0)
+			(type default)
+		)
+		(uuid "9469d217-4495-4982-b8dd-a394449bd9b0")
+	)
+	(wire
+		(pts
+			(xy 128.905 149.225) (xy 128.905 147.32)
+		)
+		(stroke
+			(width 0)
+			(type default)
+		)
+		(uuid "98e66925-41d6-4e22-a3bc-9cdba2f8e106")
+	)
+	(wire
+		(pts
+			(xy 127.635 21.59) (xy 231.14 21.59)
+		)
+		(stroke
+			(width 0)
+			(type default)
+		)
+		(uuid "9b8ca798-166b-4b1b-b21e-1bea47af1181")
+	)
+	(wire
+		(pts
+			(xy 45.085 41.275) (xy 45.085 42.545)
 		)
 		(stroke
 			(width 0)
@@ -4157,7 +6019,7 @@
 	)
 	(wire
 		(pts
-			(xy 71.755 114.3) (xy 71.755 112.395)
+			(xy 62.23 91.44) (xy 62.23 89.535)
 		)
 		(stroke
 			(width 0)
@@ -4167,7 +6029,27 @@
 	)
 	(wire
 		(pts
-			(xy 56.515 34.29) (xy 56.515 38.735)
+			(xy 213.995 38.1) (xy 198.755 38.1)
+		)
+		(stroke
+			(width 0)
+			(type default)
+		)
+		(uuid "9e345d52-9ff1-4c5f-97bc-98be460c7a93")
+	)
+	(wire
+		(pts
+			(xy 367.03 49.53) (xy 363.22 49.53)
+		)
+		(stroke
+			(width 0)
+			(type default)
+		)
+		(uuid "9e50b9b4-0df8-4197-8feb-48b35cbcde49")
+	)
+	(wire
+		(pts
+			(xy 45.085 36.83) (xy 45.085 41.275)
 		)
 		(stroke
 			(width 0)
@@ -4177,7 +6059,17 @@
 	)
 	(wire
 		(pts
-			(xy 46.99 103.505) (xy 42.545 103.505)
+			(xy 213.995 26.67) (xy 231.14 26.67)
+		)
+		(stroke
+			(width 0)
+			(type default)
+		)
+		(uuid "a0d04d22-1c99-43a3-8299-7844c3df5e94")
+	)
+	(wire
+		(pts
+			(xy 32.385 80.645) (xy 22.86 80.645)
 		)
 		(stroke
 			(width 0)
@@ -4187,7 +6079,7 @@
 	)
 	(wire
 		(pts
-			(xy 57.785 114.3) (xy 42.545 114.3)
+			(xy 43.18 91.44) (xy 22.86 91.44)
 		)
 		(stroke
 			(width 0)
@@ -4197,7 +6089,17 @@
 	)
 	(wire
 		(pts
-			(xy 42.545 112.395) (xy 42.545 114.3)
+			(xy 198.755 73.66) (xy 231.14 73.66)
+		)
+		(stroke
+			(width 0)
+			(type default)
+		)
+		(uuid "a8b98f8e-7cb4-4121-be42-61cab389b7dd")
+	)
+	(wire
+		(pts
+			(xy 22.86 89.535) (xy 22.86 91.44)
 		)
 		(stroke
 			(width 0)
@@ -4207,7 +6109,27 @@
 	)
 	(wire
 		(pts
-			(xy 56.515 30.48) (xy 56.515 27.94)
+			(xy 369.57 88.265) (xy 369.57 46.99)
+		)
+		(stroke
+			(width 0)
+			(type default)
+		)
+		(uuid "b17152a6-89d9-4f4b-bcc9-77c0e4859bf3")
+	)
+	(wire
+		(pts
+			(xy 128.905 127) (xy 128.905 125.095)
+		)
+		(stroke
+			(width 0)
+			(type default)
+		)
+		(uuid "b2ad4be7-c51f-4ef3-9a8c-933f3397ce92")
+	)
+	(wire
+		(pts
+			(xy 45.085 33.02) (xy 45.085 30.48)
 		)
 		(stroke
 			(width 0)
@@ -4217,7 +6139,7 @@
 	)
 	(wire
 		(pts
-			(xy 42.545 114.3) (xy 42.545 116.205)
+			(xy 22.86 91.44) (xy 22.86 93.345)
 		)
 		(stroke
 			(width 0)
@@ -4227,7 +6149,27 @@
 	)
 	(wire
 		(pts
-			(xy 56.515 31.75) (xy 56.515 30.48)
+			(xy 218.44 93.98) (xy 231.14 93.98)
+		)
+		(stroke
+			(width 0)
+			(type default)
+		)
+		(uuid "bd239ade-11d1-494a-985e-7b9d1ea8beb3")
+	)
+	(wire
+		(pts
+			(xy 284.48 57.15) (xy 297.18 57.15)
+		)
+		(stroke
+			(width 0)
+			(type default)
+		)
+		(uuid "bedba240-b7f6-47d0-945f-2eb515c1b09f")
+	)
+	(wire
+		(pts
+			(xy 45.085 34.29) (xy 45.085 33.02)
 		)
 		(stroke
 			(width 0)
@@ -4237,7 +6179,17 @@
 	)
 	(wire
 		(pts
-			(xy 42.545 103.505) (xy 42.545 104.775)
+			(xy 198.755 45.72) (xy 231.14 45.72)
+		)
+		(stroke
+			(width 0)
+			(type default)
+		)
+		(uuid "c1ddb453-be95-4f93-9489-d1a98cd83fd8")
+	)
+	(wire
+		(pts
+			(xy 22.86 80.645) (xy 22.86 81.915)
 		)
 		(stroke
 			(width 0)
@@ -4247,7 +6199,7 @@
 	)
 	(wire
 		(pts
-			(xy 123.19 61.595) (xy 137.16 61.595)
+			(xy 121.92 60.96) (xy 132.715 60.96)
 		)
 		(stroke
 			(width 0)
@@ -4257,7 +6209,67 @@
 	)
 	(wire
 		(pts
-			(xy 46.99 92.075) (xy 53.975 92.075)
+			(xy 216.535 29.21) (xy 216.535 40.64)
+		)
+		(stroke
+			(width 0)
+			(type default)
+		)
+		(uuid "cb1641f0-0558-4a0e-b7fb-f721c89bd4a6")
+	)
+	(wire
+		(pts
+			(xy 198.755 127) (xy 208.28 127)
+		)
+		(stroke
+			(width 0)
+			(type default)
+		)
+		(uuid "cc95cdb0-02ea-427f-af9a-3342c97f86d5")
+	)
+	(wire
+		(pts
+			(xy 121.92 73.66) (xy 132.715 73.66)
+		)
+		(stroke
+			(width 0)
+			(type default)
+		)
+		(uuid "d04a8992-2d57-46f3-a31f-0cb1f867882b")
+	)
+	(wire
+		(pts
+			(xy 121.92 76.2) (xy 132.715 76.2)
+		)
+		(stroke
+			(width 0)
+			(type default)
+		)
+		(uuid "d22baa87-d2f2-4884-8f75-29de4f9fc475")
+	)
+	(wire
+		(pts
+			(xy 128.905 142.24) (xy 128.905 144.78)
+		)
+		(stroke
+			(width 0)
+			(type default)
+		)
+		(uuid "d827c704-20a9-4140-a721-9f582e3730c6")
+	)
+	(wire
+		(pts
+			(xy 284.48 24.13) (xy 297.18 24.13)
+		)
+		(stroke
+			(width 0)
+			(type default)
+		)
+		(uuid "d99a1bd1-312b-466d-83a9-8e757a846a0e")
+	)
+	(wire
+		(pts
+			(xy 32.385 69.215) (xy 39.37 69.215)
 		)
 		(stroke
 			(width 0)
@@ -4267,7 +6279,27 @@
 	)
 	(wire
 		(pts
-			(xy 123.19 59.055) (xy 137.16 59.055)
+			(xy 284.48 41.91) (xy 297.18 41.91)
+		)
+		(stroke
+			(width 0)
+			(type default)
+		)
+		(uuid "dc702553-f172-457f-890d-e33c1b9e4c70")
+	)
+	(wire
+		(pts
+			(xy 106.68 33.655) (xy 106.68 30.48)
+		)
+		(stroke
+			(width 0)
+			(type default)
+		)
+		(uuid "e21ab6cd-e573-4ebf-81ff-70d1f43a9d4c")
+	)
+	(wire
+		(pts
+			(xy 121.92 58.42) (xy 132.715 58.42)
 		)
 		(stroke
 			(width 0)
@@ -4277,17 +6309,17 @@
 	)
 	(wire
 		(pts
-			(xy 217.17 92.075) (xy 203.2 92.075)
+			(xy 121.92 71.12) (xy 132.715 71.12)
 		)
 		(stroke
 			(width 0)
 			(type default)
 		)
-		(uuid "e30d7966-1b4c-4e68-98a4-ebb6f0946d50")
+		(uuid "e4373312-2cf3-4ba0-a724-f314f7d1dc6c")
 	)
 	(wire
 		(pts
-			(xy 46.355 55.88) (xy 58.42 55.88)
+			(xy 85.09 38.735) (xy 97.155 38.735)
 		)
 		(stroke
 			(width 0)
@@ -4295,8 +6327,38 @@
 		)
 		(uuid "e844810a-37dd-4c62-a8de-6724bbc173d5")
 	)
+	(wire
+		(pts
+			(xy 130.175 43.18) (xy 130.175 24.13)
+		)
+		(stroke
+			(width 0)
+			(type default)
+		)
+		(uuid "f7c7d6cc-7b34-409c-8c67-a3c1f78b922f")
+	)
+	(wire
+		(pts
+			(xy 369.57 46.99) (xy 363.22 46.99)
+		)
+		(stroke
+			(width 0)
+			(type default)
+		)
+		(uuid "fbb92e98-01f7-486b-860f-0ca3416d2a48")
+	)
+	(wire
+		(pts
+			(xy 198.755 83.82) (xy 231.14 83.82)
+		)
+		(stroke
+			(width 0)
+			(type default)
+		)
+		(uuid "fea1bc36-02af-4986-a6b9-c3ee944d65df")
+	)
 	(label "PWM_M3"
-		(at 58.42 58.42 180)
+		(at 97.155 41.275 180)
 		(effects
 			(font
 				(size 1.27 1.27)
@@ -4305,18 +6367,28 @@
 		)
 		(uuid "03572c82-baab-4802-9f02-9b9f419f5b96")
 	)
-	(label "SCL"
-		(at 58.42 55.88 180)
+	(label "SCL_PIN"
+		(at 121.92 60.96 0)
 		(effects
 			(font
 				(size 1.27 1.27)
 			)
-			(justify right bottom)
+			(justify left bottom)
 		)
-		(uuid "34e4ec1e-ea7f-4f51-bdb5-9974a158056b")
+		(uuid "13fd568f-9eef-47cb-bed4-bc7ddfbbae8b")
+	)
+	(label "SCL_PIN"
+		(at 218.44 31.75 0)
+		(effects
+			(font
+				(size 1.27 1.27)
+			)
+			(justify left bottom)
+		)
+		(uuid "2285aa61-1f00-4205-87e6-7da61a61c4dc")
 	)
 	(label "ALCC"
-		(at 58.42 50.8 180)
+		(at 105.41 33.655 180)
 		(effects
 			(font
 				(size 1.27 1.27)
@@ -4325,8 +6397,98 @@
 		)
 		(uuid "3a0839b5-0427-4b65-8732-36534693ef66")
 	)
+	(label "SDA_PIN"
+		(at 121.92 58.42 0)
+		(effects
+			(font
+				(size 1.27 1.27)
+			)
+			(justify left bottom)
+		)
+		(uuid "3db47344-90f0-4fbb-98f1-9d70aa313df7")
+	)
+	(label "SDA_PIN"
+		(at 218.44 34.29 0)
+		(effects
+			(font
+				(size 1.27 1.27)
+			)
+			(justify left bottom)
+		)
+		(uuid "422ca35b-1ed0-4862-b84f-d4ff17a9977a")
+	)
+	(label "M5_CS_PIN"
+		(at 121.92 73.66 0)
+		(effects
+			(font
+				(size 1.27 1.27)
+			)
+			(justify left bottom)
+		)
+		(uuid "44bf8558-b7e3-4db4-aa5c-c1c65bac3ca4")
+	)
 	(label "PWM_M4"
-		(at 58.42 60.96 180)
+		(at 208.28 127 180)
+		(effects
+			(font
+				(size 1.27 1.27)
+			)
+			(justify right bottom)
+		)
+		(uuid "51048999-26c3-4560-9b1f-bc0c13d1a49f")
+	)
+	(label "M5_CS_PIN"
+		(at 218.44 91.44 0)
+		(effects
+			(font
+				(size 1.27 1.27)
+			)
+			(justify left bottom)
+		)
+		(uuid "5c61e39b-913f-457b-8587-6ef9cf67282b")
+	)
+	(label "PWM_M3"
+		(at 208.28 124.46 180)
+		(effects
+			(font
+				(size 1.27 1.27)
+			)
+			(justify right bottom)
+		)
+		(uuid "60bba0ce-90cd-452b-8610-57b17fd892a3")
+	)
+	(label "M6_CS_PIN"
+		(at 121.92 76.2 0)
+		(effects
+			(font
+				(size 1.27 1.27)
+			)
+			(justify left bottom)
+		)
+		(uuid "690358ba-d950-4347-bbf5-9db3c1738a86")
+	)
+	(label "SDA_PIN"
+		(at 97.155 36.195 180)
+		(effects
+			(font
+				(size 1.27 1.27)
+			)
+			(justify right bottom)
+		)
+		(uuid "6e2cd85e-aefd-45f7-83cd-adb9d074dd14")
+	)
+	(label "NTC_PIN"
+		(at 121.92 71.12 0)
+		(effects
+			(font
+				(size 1.27 1.27)
+			)
+			(justify left bottom)
+		)
+		(uuid "a3932c4e-15bd-4b71-96a5-e36b3d95e4ba")
+	)
+	(label "PWM_M4"
+		(at 97.155 43.815 180)
 		(effects
 			(font
 				(size 1.27 1.27)
@@ -4335,18 +6497,8 @@
 		)
 		(uuid "c45c73ca-0ac0-4b0a-8cd5-383f3d72d9ae")
 	)
-	(label "SDA"
-		(at 58.42 53.34 180)
-		(effects
-			(font
-				(size 1.27 1.27)
-			)
-			(justify right bottom)
-		)
-		(uuid "c629fc5f-ef1c-4240-a44d-c861a413ca43")
-	)
 	(label "ALCC"
-		(at 217.17 92.075 180)
+		(at 208.28 91.44 180)
 		(effects
 			(font
 				(size 1.27 1.27)
@@ -4355,29 +6507,39 @@
 		)
 		(uuid "c7057da5-4d0e-40e8-b890-f63c2cd16875")
 	)
-	(label "SCL"
-		(at 123.19 59.055 0)
+	(label "NTC_PIN"
+		(at 218.44 36.83 0)
 		(effects
 			(font
 				(size 1.27 1.27)
 			)
 			(justify left bottom)
 		)
-		(uuid "dfd8a8dd-8a11-4242-92c1-7a04cc667890")
+		(uuid "c71c9144-c80f-41f5-812c-79171563602e")
 	)
-	(label "SDA"
-		(at 123.19 61.595 0)
+	(label "M6_CS_PIN"
+		(at 218.44 93.98 0)
 		(effects
 			(font
 				(size 1.27 1.27)
 			)
 			(justify left bottom)
 		)
-		(uuid "ef9aa72c-e4aa-4924-a9d5-a5fc09d4b711")
+		(uuid "d10c844d-6605-4612-9c4f-5df46ab3a4da")
+	)
+	(label "SCL_PIN"
+		(at 97.155 38.735 180)
+		(effects
+			(font
+				(size 1.27 1.27)
+			)
+			(justify right bottom)
+		)
+		(uuid "ef3849bb-67bc-44c8-bb03-1fdad31243fc")
 	)
 	(symbol
 		(lib_id "Device:D_Schottky")
-		(at 57.785 92.075 0)
+		(at 43.18 69.215 0)
 		(unit 1)
 		(body_style 1)
 		(exclude_from_sim no)
@@ -4387,8 +6549,8 @@
 		(dnp no)
 		(fields_autoplaced yes)
 		(uuid "019e56e3-bdcf-4ad3-b327-28f80135565e")
-		(property "Reference" "D?"
-			(at 57.4675 86.36 0)
+		(property "Reference" "D101"
+			(at 42.8625 62.865 0)
 			(show_name no)
 			(do_not_autoplace no)
 			(effects
@@ -4398,7 +6560,7 @@
 			)
 		)
 		(property "Value" "1N5817"
-			(at 57.4675 88.9 0)
+			(at 42.8625 65.405 0)
 			(show_name no)
 			(do_not_autoplace no)
 			(effects
@@ -4408,7 +6570,7 @@
 			)
 		)
 		(property "Footprint" ""
-			(at 57.785 92.075 0)
+			(at 43.18 69.215 0)
 			(hide yes)
 			(show_name no)
 			(do_not_autoplace no)
@@ -4419,7 +6581,7 @@
 			)
 		)
 		(property "Datasheet" ""
-			(at 57.785 92.075 0)
+			(at 43.18 69.215 0)
 			(hide yes)
 			(show_name no)
 			(do_not_autoplace no)
@@ -4430,7 +6592,7 @@
 			)
 		)
 		(property "Description" "Schottky diode"
-			(at 57.785 92.075 0)
+			(at 43.18 69.215 0)
 			(hide yes)
 			(show_name no)
 			(do_not_autoplace no)
@@ -4449,7 +6611,7 @@
 		(instances
 			(project "TFCControlBoard"
 				(path "/5ab49c40-2832-41b9-9245-3a2cf0e07f5a"
-					(reference "D?")
+					(reference "D101")
 					(unit 1)
 				)
 			)
@@ -4457,7 +6619,7 @@
 	)
 	(symbol
 		(lib_id "TESIS:Arduino_Mega_2560_Pro")
-		(at 170.18 154.305 0)
+		(at 165.735 153.67 0)
 		(unit 1)
 		(body_style 1)
 		(exclude_from_sim no)
@@ -4465,10 +6627,9 @@
 		(on_board yes)
 		(in_pos_files yes)
 		(dnp no)
-		(fields_autoplaced yes)
 		(uuid "0ac1bab8-01bb-470e-a729-0132279774d2")
-		(property "Reference" "U?"
-			(at 170.18 154.305 0)
+		(property "Reference" "U102"
+			(at 165.735 153.67 0)
 			(show_name no)
 			(do_not_autoplace no)
 			(effects
@@ -4477,8 +6638,8 @@
 				)
 			)
 		)
-		(property "Value" ""
-			(at 170.18 154.305 0)
+		(property "Value" "ARDUINO MEGA 2560 PRO"
+			(at 165.735 156.21 0)
 			(show_name no)
 			(do_not_autoplace no)
 			(effects
@@ -4488,7 +6649,7 @@
 			)
 		)
 		(property "Footprint" ""
-			(at 170.18 154.305 0)
+			(at 165.735 153.67 0)
 			(hide yes)
 			(show_name no)
 			(do_not_autoplace no)
@@ -4499,7 +6660,7 @@
 			)
 		)
 		(property "Datasheet" ""
-			(at 170.18 154.305 0)
+			(at 165.735 153.67 0)
 			(hide yes)
 			(show_name no)
 			(do_not_autoplace no)
@@ -4510,7 +6671,7 @@
 			)
 		)
 		(property "Description" ""
-			(at 170.18 154.305 0)
+			(at 165.735 153.67 0)
 			(hide yes)
 			(show_name no)
 			(do_not_autoplace no)
@@ -4796,15 +6957,15 @@
 		(instances
 			(project "TFCControlBoard"
 				(path "/5ab49c40-2832-41b9-9245-3a2cf0e07f5a"
-					(reference "U?")
+					(reference "U102")
 					(unit 1)
 				)
 			)
 		)
 	)
 	(symbol
-		(lib_id "Device:C")
-		(at 42.545 108.585 0)
+		(lib_id "power:+5V")
+		(at 128.905 125.095 0)
 		(unit 1)
 		(body_style 1)
 		(exclude_from_sim no)
@@ -4813,31 +6974,30 @@
 		(in_pos_files yes)
 		(dnp no)
 		(fields_autoplaced yes)
-		(uuid "132130df-4499-41f8-9278-2fc2d5b7e88e")
-		(property "Reference" "C?"
-			(at 46.355 107.3149 0)
+		(uuid "0dc3f7e1-4772-4ded-b761-19c5fe5d8eaa")
+		(property "Reference" "#PWR066"
+			(at 128.905 128.905 0)
+			(hide yes)
 			(show_name no)
 			(do_not_autoplace no)
 			(effects
 				(font
 					(size 1.27 1.27)
 				)
-				(justify left)
 			)
 		)
-		(property "Value" "10 uF"
-			(at 46.355 109.8549 0)
+		(property "Value" "+5V"
+			(at 128.905 120.015 0)
 			(show_name no)
 			(do_not_autoplace no)
 			(effects
 				(font
 					(size 1.27 1.27)
 				)
-				(justify left)
 			)
 		)
 		(property "Footprint" ""
-			(at 43.5102 112.395 0)
+			(at 128.905 125.095 0)
 			(hide yes)
 			(show_name no)
 			(do_not_autoplace no)
@@ -4848,7 +7008,86 @@
 			)
 		)
 		(property "Datasheet" ""
-			(at 42.545 108.585 0)
+			(at 128.905 125.095 0)
+			(hide yes)
+			(show_name no)
+			(do_not_autoplace no)
+			(effects
+				(font
+					(size 1.27 1.27)
+				)
+			)
+		)
+		(property "Description" "Power symbol creates a global label with name \"+5V\""
+			(at 128.905 125.095 0)
+			(hide yes)
+			(show_name no)
+			(do_not_autoplace no)
+			(effects
+				(font
+					(size 1.27 1.27)
+				)
+			)
+		)
+		(pin "1"
+			(uuid "6157c931-933b-4b24-aa98-b7db48218575")
+		)
+		(instances
+			(project "TFCControlBoard"
+				(path "/5ab49c40-2832-41b9-9245-3a2cf0e07f5a"
+					(reference "#PWR066")
+					(unit 1)
+				)
+			)
+		)
+	)
+	(symbol
+		(lib_id "Device:C")
+		(at 22.86 85.725 0)
+		(unit 1)
+		(body_style 1)
+		(exclude_from_sim no)
+		(in_bom yes)
+		(on_board yes)
+		(in_pos_files yes)
+		(dnp no)
+		(fields_autoplaced yes)
+		(uuid "132130df-4499-41f8-9278-2fc2d5b7e88e")
+		(property "Reference" "C101"
+			(at 26.67 84.4549 0)
+			(show_name no)
+			(do_not_autoplace no)
+			(effects
+				(font
+					(size 1.27 1.27)
+				)
+				(justify left)
+			)
+		)
+		(property "Value" "10 uF"
+			(at 26.67 86.9949 0)
+			(show_name no)
+			(do_not_autoplace no)
+			(effects
+				(font
+					(size 1.27 1.27)
+				)
+				(justify left)
+			)
+		)
+		(property "Footprint" ""
+			(at 23.8252 89.535 0)
+			(hide yes)
+			(show_name no)
+			(do_not_autoplace no)
+			(effects
+				(font
+					(size 1.27 1.27)
+				)
+			)
+		)
+		(property "Datasheet" ""
+			(at 22.86 85.725 0)
 			(hide yes)
 			(show_name no)
 			(do_not_autoplace no)
@@ -4859,7 +7098,7 @@
 			)
 		)
 		(property "Description" "Unpolarized capacitor"
-			(at 42.545 108.585 0)
+			(at 22.86 85.725 0)
 			(hide yes)
 			(show_name no)
 			(do_not_autoplace no)
@@ -4878,15 +7117,15 @@
 		(instances
 			(project "TFCControlBoard"
 				(path "/5ab49c40-2832-41b9-9245-3a2cf0e07f5a"
-					(reference "C?")
+					(reference "C101")
 					(unit 1)
 				)
 			)
 		)
 	)
 	(symbol
-		(lib_id "power:GND")
-		(at 42.545 116.205 0)
+		(lib_id "power:+5V")
+		(at 106.68 22.225 0)
 		(unit 1)
 		(body_style 1)
 		(exclude_from_sim no)
@@ -4895,9 +7134,9 @@
 		(in_pos_files yes)
 		(dnp no)
 		(fields_autoplaced yes)
-		(uuid "55cca967-f5e1-4849-a1db-f585345fb4f0")
-		(property "Reference" "#PWR04"
-			(at 42.545 122.555 0)
+		(uuid "1518e5e4-0182-4446-a50d-ac35f3588725")
+		(property "Reference" "#PWR070"
+			(at 106.68 26.035 0)
 			(hide yes)
 			(show_name no)
 			(do_not_autoplace no)
@@ -4907,8 +7146,8 @@
 				)
 			)
 		)
-		(property "Value" "GND"
-			(at 42.545 121.285 0)
+		(property "Value" "+5V"
+			(at 106.68 17.145 0)
 			(show_name no)
 			(do_not_autoplace no)
 			(effects
@@ -4918,7 +7157,7 @@
 			)
 		)
 		(property "Footprint" ""
-			(at 42.545 116.205 0)
+			(at 106.68 22.225 0)
 			(hide yes)
 			(show_name no)
 			(do_not_autoplace no)
@@ -4929,7 +7168,165 @@
 			)
 		)
 		(property "Datasheet" ""
-			(at 42.545 116.205 0)
+			(at 106.68 22.225 0)
+			(hide yes)
+			(show_name no)
+			(do_not_autoplace no)
+			(effects
+				(font
+					(size 1.27 1.27)
+				)
+			)
+		)
+		(property "Description" "Power symbol creates a global label with name \"+5V\""
+			(at 106.68 22.225 0)
+			(hide yes)
+			(show_name no)
+			(do_not_autoplace no)
+			(effects
+				(font
+					(size 1.27 1.27)
+				)
+			)
+		)
+		(pin "1"
+			(uuid "654329a1-a7d4-445a-8e28-130d40c8b99e")
+		)
+		(instances
+			(project "TFCControlBoard"
+				(path "/5ab49c40-2832-41b9-9245-3a2cf0e07f5a"
+					(reference "#PWR070")
+					(unit 1)
+				)
+			)
+		)
+	)
+	(symbol
+		(lib_id "Device:R")
+		(at 106.68 26.67 0)
+		(unit 1)
+		(body_style 1)
+		(exclude_from_sim no)
+		(in_bom yes)
+		(on_board yes)
+		(in_pos_files yes)
+		(dnp no)
+		(uuid "1900fa52-1fc6-41f4-b90d-b28006574c42")
+		(property "Reference" "R101"
+			(at 108.585 25.3999 0)
+			(show_name no)
+			(do_not_autoplace no)
+			(effects
+				(font
+					(size 1.27 1.27)
+				)
+				(justify left)
+			)
+		)
+		(property "Value" "10k"
+			(at 108.585 27.9399 0)
+			(show_name no)
+			(do_not_autoplace no)
+			(effects
+				(font
+					(size 1.27 1.27)
+				)
+				(justify left)
+			)
+		)
+		(property "Footprint" ""
+			(at 104.902 26.67 90)
+			(hide yes)
+			(show_name no)
+			(do_not_autoplace no)
+			(effects
+				(font
+					(size 1.27 1.27)
+				)
+			)
+		)
+		(property "Datasheet" ""
+			(at 106.68 26.67 0)
+			(hide yes)
+			(show_name no)
+			(do_not_autoplace no)
+			(effects
+				(font
+					(size 1.27 1.27)
+				)
+			)
+		)
+		(property "Description" "Resistor"
+			(at 106.68 26.67 0)
+			(hide yes)
+			(show_name no)
+			(do_not_autoplace no)
+			(effects
+				(font
+					(size 1.27 1.27)
+				)
+			)
+		)
+		(pin "2"
+			(uuid "2936004b-84c2-4476-9af6-d70461117114")
+		)
+		(pin "1"
+			(uuid "6bc407a6-8384-46d7-bbb3-2e948f844092")
+		)
+		(instances
+			(project "TFCControlBoard"
+				(path "/5ab49c40-2832-41b9-9245-3a2cf0e07f5a"
+					(reference "R101")
+					(unit 1)
+				)
+			)
+		)
+	)
+	(symbol
+		(lib_id "power:GND")
+		(at 330.2 77.47 0)
+		(unit 1)
+		(body_style 1)
+		(exclude_from_sim no)
+		(in_bom yes)
+		(on_board yes)
+		(in_pos_files yes)
+		(dnp no)
+		(uuid "1f7aa120-a659-4d41-879d-9eb85ebef9c1")
+		(property "Reference" "#PWR068"
+			(at 330.2 83.82 0)
+			(hide yes)
+			(show_name no)
+			(do_not_autoplace no)
+			(effects
+				(font
+					(size 1.27 1.27)
+				)
+			)
+		)
+		(property "Value" "GND"
+			(at 330.2 82.55 0)
+			(show_name no)
+			(do_not_autoplace no)
+			(effects
+				(font
+					(size 1.27 1.27)
+				)
+			)
+		)
+		(property "Footprint" ""
+			(at 330.2 77.47 0)
+			(hide yes)
+			(show_name no)
+			(do_not_autoplace no)
+			(effects
+				(font
+					(size 1.27 1.27)
+				)
+			)
+		)
+		(property "Datasheet" ""
+			(at 330.2 77.47 0)
 			(hide yes)
 			(show_name no)
 			(do_not_autoplace no)
@@ -4940,7 +7337,163 @@
 			)
 		)
 		(property "Description" "Power symbol creates a global label with name \"GND\" , ground"
-			(at 42.545 116.205 0)
+			(at 330.2 77.47 0)
+			(hide yes)
+			(show_name no)
+			(do_not_autoplace no)
+			(effects
+				(font
+					(size 1.27 1.27)
+				)
+			)
+		)
+		(pin "1"
+			(uuid "9e5c4553-1df3-40b1-8ea0-43728e943270")
+		)
+		(instances
+			(project "TFCControlBoard"
+				(path "/5ab49c40-2832-41b9-9245-3a2cf0e07f5a"
+					(reference "#PWR068")
+					(unit 1)
+				)
+			)
+		)
+	)
+	(symbol
+		(lib_id "power:+5V")
+		(at 22.86 77.47 0)
+		(unit 1)
+		(body_style 1)
+		(exclude_from_sim no)
+		(in_bom yes)
+		(on_board yes)
+		(in_pos_files yes)
+		(dnp no)
+		(fields_autoplaced yes)
+		(uuid "29aea344-9af1-4656-9987-a85c68d488c6")
+		(property "Reference" "#PWR05"
+			(at 22.86 81.28 0)
+			(hide yes)
+			(show_name no)
+			(do_not_autoplace no)
+			(effects
+				(font
+					(size 1.27 1.27)
+				)
+			)
+		)
+		(property "Value" "+5V"
+			(at 22.86 72.39 0)
+			(show_name no)
+			(do_not_autoplace no)
+			(effects
+				(font
+					(size 1.27 1.27)
+				)
+			)
+		)
+		(property "Footprint" ""
+			(at 22.86 77.47 0)
+			(hide yes)
+			(show_name no)
+			(do_not_autoplace no)
+			(effects
+				(font
+					(size 1.27 1.27)
+				)
+			)
+		)
+		(property "Datasheet" ""
+			(at 22.86 77.47 0)
+			(hide yes)
+			(show_name no)
+			(do_not_autoplace no)
+			(effects
+				(font
+					(size 1.27 1.27)
+				)
+			)
+		)
+		(property "Description" "Power symbol creates a global label with name \"+5V\""
+			(at 22.86 77.47 0)
+			(hide yes)
+			(show_name no)
+			(do_not_autoplace no)
+			(effects
+				(font
+					(size 1.27 1.27)
+				)
+			)
+		)
+		(pin "1"
+			(uuid "7f3b1fa7-a733-46c8-8bb5-71015b9cf734")
+		)
+		(instances
+			(project "TFCControlBoard"
+				(path "/5ab49c40-2832-41b9-9245-3a2cf0e07f5a"
+					(reference "#PWR05")
+					(unit 1)
+				)
+			)
+		)
+	)
+	(symbol
+		(lib_id "power:GND")
+		(at 22.86 93.345 0)
+		(unit 1)
+		(body_style 1)
+		(exclude_from_sim no)
+		(in_bom yes)
+		(on_board yes)
+		(in_pos_files yes)
+		(dnp no)
+		(fields_autoplaced yes)
+		(uuid "55cca967-f5e1-4849-a1db-f585345fb4f0")
+		(property "Reference" "#PWR04"
+			(at 22.86 99.695 0)
+			(hide yes)
+			(show_name no)
+			(do_not_autoplace no)
+			(effects
+				(font
+					(size 1.27 1.27)
+				)
+			)
+		)
+		(property "Value" "GND"
+			(at 22.86 98.425 0)
+			(show_name no)
+			(do_not_autoplace no)
+			(effects
+				(font
+					(size 1.27 1.27)
+				)
+			)
+		)
+		(property "Footprint" ""
+			(at 22.86 93.345 0)
+			(hide yes)
+			(show_name no)
+			(do_not_autoplace no)
+			(effects
+				(font
+					(size 1.27 1.27)
+				)
+			)
+		)
+		(property "Datasheet" ""
+			(at 22.86 93.345 0)
+			(hide yes)
+			(show_name no)
+			(do_not_autoplace no)
+			(effects
+				(font
+					(size 1.27 1.27)
+				)
+			)
+		)
+		(property "Description" "Power symbol creates a global label with name \"GND\" , ground"
+			(at 22.86 93.345 0)
 			(hide yes)
 			(show_name no)
 			(do_not_autoplace no)
@@ -4963,8 +7516,8 @@
 		)
 	)
 	(symbol
-		(lib_id "PCM_SparkFun-PowerSymbol:5V")
-		(at 42.545 100.33 0)
+		(lib_id "power:+5V")
+		(at 45.085 30.48 0)
 		(unit 1)
 		(body_style 1)
 		(exclude_from_sim no)
@@ -4973,9 +7526,9 @@
 		(in_pos_files yes)
 		(dnp no)
 		(fields_autoplaced yes)
-		(uuid "5c13a456-bb89-4194-8c4e-1f8c8f6ff715")
-		(property "Reference" "#PWR05"
-			(at 42.545 104.14 0)
+		(uuid "5c96414b-de02-494b-9213-77e12d614421")
+		(property "Reference" "#PWR01"
+			(at 45.085 34.29 0)
 			(hide yes)
 			(show_name no)
 			(do_not_autoplace no)
@@ -4985,10 +7538,10 @@
 				)
 			)
 		)
-		(property "Value" "5V"
-			(at 42.545 96.52 0)
+		(property "Value" "+5V"
+			(at 45.085 25.4 0)
 			(show_name no)
-			(do_not_autoplace yes)
+			(do_not_autoplace no)
 			(effects
 				(font
 					(size 1.27 1.27)
@@ -4996,7 +7549,7 @@
 			)
 		)
 		(property "Footprint" ""
-			(at 42.545 100.33 0)
+			(at 45.085 30.48 0)
 			(hide yes)
 			(show_name no)
 			(do_not_autoplace no)
@@ -5007,7 +7560,7 @@
 			)
 		)
 		(property "Datasheet" ""
-			(at 42.545 100.33 0)
+			(at 45.085 30.48 0)
 			(hide yes)
 			(show_name no)
 			(do_not_autoplace no)
@@ -5017,8 +7570,8 @@
 				)
 			)
 		)
-		(property "Description" "Power symbol creates a global label with name \"5V\""
-			(at 42.545 106.68 0)
+		(property "Description" "Power symbol creates a global label with name \"+5V\""
+			(at 45.085 30.48 0)
 			(hide yes)
 			(show_name no)
 			(do_not_autoplace no)
@@ -5029,12 +7582,12 @@
 			)
 		)
 		(pin "1"
-			(uuid "3d2ad2a9-c7eb-4b2b-b147-754098364753")
+			(uuid "c2a8abee-2f91-44e7-acde-2f6e257fb02d")
 		)
 		(instances
 			(project "TFCControlBoard"
 				(path "/5ab49c40-2832-41b9-9245-3a2cf0e07f5a"
-					(reference "#PWR05")
+					(reference "#PWR01")
 					(unit 1)
 				)
 			)
@@ -5042,7 +7595,7 @@
 	)
 	(symbol
 		(lib_id "Device:C_Polarized")
-		(at 71.755 108.585 0)
+		(at 62.23 85.725 0)
 		(unit 1)
 		(body_style 1)
 		(exclude_from_sim no)
@@ -5052,8 +7605,8 @@
 		(dnp no)
 		(fields_autoplaced yes)
 		(uuid "65818dfa-3be1-4eaa-b275-a4b171e3698d")
-		(property "Reference" "C?"
-			(at 75.565 106.4259 0)
+		(property "Reference" "C102"
+			(at 66.04 83.5659 0)
 			(show_name no)
 			(do_not_autoplace no)
 			(effects
@@ -5064,7 +7617,7 @@
 			)
 		)
 		(property "Value" "10 uF"
-			(at 75.565 108.9659 0)
+			(at 66.04 86.1059 0)
 			(show_name no)
 			(do_not_autoplace no)
 			(effects
@@ -5075,7 +7628,7 @@
 			)
 		)
 		(property "Footprint" ""
-			(at 72.7202 112.395 0)
+			(at 63.1952 89.535 0)
 			(hide yes)
 			(show_name no)
 			(do_not_autoplace no)
@@ -5086,7 +7639,7 @@
 			)
 		)
 		(property "Datasheet" ""
-			(at 71.755 108.585 0)
+			(at 62.23 85.725 0)
 			(hide yes)
 			(show_name no)
 			(do_not_autoplace no)
@@ -5097,7 +7650,7 @@
 			)
 		)
 		(property "Description" "Polarized capacitor"
-			(at 71.755 108.585 0)
+			(at 62.23 85.725 0)
 			(hide yes)
 			(show_name no)
 			(do_not_autoplace no)
@@ -5116,7 +7669,7 @@
 		(instances
 			(project "TFCControlBoard"
 				(path "/5ab49c40-2832-41b9-9245-3a2cf0e07f5a"
-					(reference "C?")
+					(reference "C102")
 					(unit 1)
 				)
 			)
@@ -5124,7 +7677,7 @@
 	)
 	(symbol
 		(lib_id "power:PWR_FLAG")
-		(at 56.515 38.735 270)
+		(at 45.085 41.275 270)
 		(unit 1)
 		(body_style 1)
 		(exclude_from_sim no)
@@ -5135,7 +7688,7 @@
 		(fields_autoplaced yes)
 		(uuid "6942d92e-eceb-4ba6-8b0c-c7659dde888e")
 		(property "Reference" "#FLG02"
-			(at 58.42 38.735 0)
+			(at 46.99 41.275 0)
 			(hide yes)
 			(show_name no)
 			(do_not_autoplace no)
@@ -5146,7 +7699,7 @@
 			)
 		)
 		(property "Value" "PWR_FLAG"
-			(at 60.325 38.7349 90)
+			(at 48.895 41.2749 90)
 			(show_name no)
 			(do_not_autoplace no)
 			(effects
@@ -5157,7 +7710,7 @@
 			)
 		)
 		(property "Footprint" ""
-			(at 56.515 38.735 0)
+			(at 45.085 41.275 0)
 			(hide yes)
 			(show_name no)
 			(do_not_autoplace no)
@@ -5168,7 +7721,7 @@
 			)
 		)
 		(property "Datasheet" ""
-			(at 56.515 38.735 0)
+			(at 45.085 41.275 0)
 			(hide yes)
 			(show_name no)
 			(do_not_autoplace no)
@@ -5179,7 +7732,7 @@
 			)
 		)
 		(property "Description" "Special symbol for telling ERC where power comes from"
-			(at 56.515 38.735 0)
+			(at 45.085 41.275 0)
 			(hide yes)
 			(show_name no)
 			(do_not_autoplace no)
@@ -5203,7 +7756,7 @@
 	)
 	(symbol
 		(lib_id "power:GND")
-		(at 52.07 67.31 0)
+		(at 128.905 149.225 0)
 		(unit 1)
 		(body_style 1)
 		(exclude_from_sim no)
@@ -5211,10 +7764,9 @@
 		(on_board yes)
 		(in_pos_files yes)
 		(dnp no)
-		(fields_autoplaced yes)
-		(uuid "767d9029-2836-4329-8e54-411cf7d21885")
-		(property "Reference" "#PWR02"
-			(at 52.07 73.66 0)
+		(uuid "6a0c1afe-a19d-41df-8206-45b9c91bf8fe")
+		(property "Reference" "#PWR065"
+			(at 128.905 155.575 0)
 			(hide yes)
 			(show_name no)
 			(do_not_autoplace no)
@@ -5225,7 +7777,7 @@
 			)
 		)
 		(property "Value" "GND"
-			(at 52.07 72.39 0)
+			(at 128.905 154.305 0)
 			(show_name no)
 			(do_not_autoplace no)
 			(effects
@@ -5235,7 +7787,7 @@
 			)
 		)
 		(property "Footprint" ""
-			(at 52.07 67.31 0)
+			(at 128.905 149.225 0)
 			(hide yes)
 			(show_name no)
 			(do_not_autoplace no)
@@ -5246,7 +7798,7 @@
 			)
 		)
 		(property "Datasheet" ""
-			(at 52.07 67.31 0)
+			(at 128.905 149.225 0)
 			(hide yes)
 			(show_name no)
 			(do_not_autoplace no)
@@ -5257,7 +7809,85 @@
 			)
 		)
 		(property "Description" "Power symbol creates a global label with name \"GND\" , ground"
-			(at 52.07 67.31 0)
+			(at 128.905 149.225 0)
+			(hide yes)
+			(show_name no)
+			(do_not_autoplace no)
+			(effects
+				(font
+					(size 1.27 1.27)
+				)
+			)
+		)
+		(pin "1"
+			(uuid "2369acc0-2143-4f8e-976f-36b269639662")
+		)
+		(instances
+			(project "TFCControlBoard"
+				(path "/5ab49c40-2832-41b9-9245-3a2cf0e07f5a"
+					(reference "#PWR065")
+					(unit 1)
+				)
+			)
+		)
+	)
+	(symbol
+		(lib_id "power:GND")
+		(at 90.805 48.26 0)
+		(unit 1)
+		(body_style 1)
+		(exclude_from_sim no)
+		(in_bom yes)
+		(on_board yes)
+		(in_pos_files yes)
+		(dnp no)
+		(fields_autoplaced yes)
+		(uuid "767d9029-2836-4329-8e54-411cf7d21885")
+		(property "Reference" "#PWR02"
+			(at 90.805 54.61 0)
+			(hide yes)
+			(show_name no)
+			(do_not_autoplace no)
+			(effects
+				(font
+					(size 1.27 1.27)
+				)
+			)
+		)
+		(property "Value" "GND"
+			(at 90.805 53.34 0)
+			(show_name no)
+			(do_not_autoplace no)
+			(effects
+				(font
+					(size 1.27 1.27)
+				)
+			)
+		)
+		(property "Footprint" ""
+			(at 90.805 48.26 0)
+			(hide yes)
+			(show_name no)
+			(do_not_autoplace no)
+			(effects
+				(font
+					(size 1.27 1.27)
+				)
+			)
+		)
+		(property "Datasheet" ""
+			(at 90.805 48.26 0)
+			(hide yes)
+			(show_name no)
+			(do_not_autoplace no)
+			(effects
+				(font
+					(size 1.27 1.27)
+				)
+			)
+		)
+		(property "Description" "Power symbol creates a global label with name \"GND\" , ground"
+			(at 90.805 48.26 0)
 			(hide yes)
 			(show_name no)
 			(do_not_autoplace no)
@@ -5280,8 +7910,8 @@
 		)
 	)
 	(symbol
-		(lib_id "Connector_Generic:Conn_01x06")
-		(at 41.275 58.42 180)
+		(lib_id "Connector:Raspberry_Pi_4")
+		(at 330.2 46.99 0)
 		(unit 1)
 		(body_style 1)
 		(exclude_from_sim no)
@@ -5290,9 +7920,9 @@
 		(in_pos_files yes)
 		(dnp no)
 		(fields_autoplaced yes)
-		(uuid "a18c7939-a911-4031-b76f-5514b61be3d3")
-		(property "Reference" "J?"
-			(at 41.275 44.45 0)
+		(uuid "a09481ca-20fd-4a50-9dc9-c5a3617b837f")
+		(property "Reference" "J103"
+			(at 330.2 16.51 0)
 			(show_name no)
 			(do_not_autoplace no)
 			(effects
@@ -5301,8 +7931,8 @@
 				)
 			)
 		)
-		(property "Value" "CONECTOR SEÑALES"
-			(at 41.275 46.99 0)
+		(property "Value" "Raspberry_Pi_4"
+			(at 330.2 19.05 0)
 			(show_name no)
 			(do_not_autoplace no)
 			(effects
@@ -5312,7 +7942,204 @@
 			)
 		)
 		(property "Footprint" ""
-			(at 41.275 58.42 0)
+			(at 400.304 94.488 0)
+			(hide yes)
+			(show_name no)
+			(do_not_autoplace no)
+			(effects
+				(font
+					(size 1.27 1.27)
+				)
+				(justify left)
+			)
+		)
+		(property "Datasheet" "https://datasheets.raspberrypi.com/rpi4/raspberry-pi-4-datasheet.pdf"
+			(at 345.948 79.248 0)
+			(hide yes)
+			(show_name no)
+			(do_not_autoplace no)
+			(effects
+				(font
+					(size 1.27 1.27)
+				)
+				(justify left)
+			)
+		)
+		(property "Description" "Raspberry Pi 4 Model B"
+			(at 345.948 76.708 0)
+			(hide yes)
+			(show_name no)
+			(do_not_autoplace no)
+			(effects
+				(font
+					(size 1.27 1.27)
+				)
+				(justify left)
+			)
+		)
+		(pin "14"
+			(uuid "ff26a478-1cf0-4493-99e4-e5450127937f")
+		)
+		(pin "24"
+			(uuid "4f33bc26-bc42-4c8b-87c9-9f67127093ad")
+		)
+		(pin "26"
+			(uuid "55a0852f-4663-4e40-a214-498116c31ae9")
+		)
+		(pin "7"
+			(uuid "908c4f9f-0c78-4ff1-8188-5ea181dc84ad")
+		)
+		(pin "6"
+			(uuid "da8d8089-3402-4b9b-bf2e-3a56e7da6ac5")
+		)
+		(pin "4"
+			(uuid "37ec3ffc-4f7a-43e2-82a7-e0ec3eb00563")
+		)
+		(pin "12"
+			(uuid "9cb6a2bf-96f8-4ce3-bcd1-133d3c55374d")
+		)
+		(pin "13"
+			(uuid "42cb55a3-816e-48ef-9155-4f28031ecbef")
+		)
+		(pin "3"
+			(uuid "eba25a53-cdd0-417a-a9b3-75d7c45a4cad")
+		)
+		(pin "15"
+			(uuid "7e3ee3aa-7681-4c60-953f-65e5d731d86e")
+		)
+		(pin "18"
+			(uuid "34c44868-85e2-48d2-b044-740f8866ba68")
+		)
+		(pin "2"
+			(uuid "fafcc0de-a7c6-4e85-8c4c-58b0e32fff14")
+		)
+		(pin "1"
+			(uuid "1e6f53ed-f5c7-4c76-8e63-357813db1c77")
+		)
+		(pin "10"
+			(uuid "dd5a3120-2354-46b2-b028-740d1bd4b721")
+		)
+		(pin "8"
+			(uuid "9b433b2a-dcbe-4359-9829-69221dc4e8f4")
+		)
+		(pin "19"
+			(uuid "0d0acdf4-00cd-45f0-892e-d7eac88c8774")
+		)
+		(pin "5"
+			(uuid "1a7a30d6-b14b-4f8a-ba74-e12396b26e8f")
+		)
+		(pin "9"
+			(uuid "30f4da51-0270-4e90-ad4d-17a78b73f047")
+		)
+		(pin "11"
+			(uuid "ff4d498c-16b3-43a4-9eff-2ed7f7fd7b71")
+		)
+		(pin "16"
+			(uuid "427ab89f-0fc2-4188-803e-e4c122b6ee05")
+		)
+		(pin "17"
+			(uuid "15088257-57b4-4856-83d7-cb44a8f54114")
+		)
+		(pin "20"
+			(uuid "e88c7b8e-954f-49a8-9818-206d3de4a9aa")
+		)
+		(pin "21"
+			(uuid "a23aef32-b2e7-4f57-9f80-544227d42e2c")
+		)
+		(pin "22"
+			(uuid "c272a199-fafd-40c7-aa56-5d5877ca2fd6")
+		)
+		(pin "23"
+			(uuid "89ee8ea5-2d35-475e-a8b8-08e04392daea")
+		)
+		(pin "25"
+			(uuid "d4f5203d-d6ec-499b-9f9c-c40619137e8a")
+		)
+		(pin "33"
+			(uuid "5eb9162e-a4c5-47d2-9b83-6c63120e3516")
+		)
+		(pin "37"
+			(uuid "3104ee99-846a-4731-b211-6bae501d53ca")
+		)
+		(pin "29"
+			(uuid "3a2de4d0-d976-4228-95eb-9cc2717ac82a")
+		)
+		(pin "38"
+			(uuid "830f0452-4c38-420a-8f15-1593e571a866")
+		)
+		(pin "28"
+			(uuid "72ee64f5-c6c5-49eb-af89-cc841b2a4afe")
+		)
+		(pin "31"
+			(uuid "9970cf77-5b6f-47a4-8180-1dee134a2e7a")
+		)
+		(pin "35"
+			(uuid "698a5da6-7e72-4188-bd2e-bc316fab7c0d")
+		)
+		(pin "36"
+			(uuid "bbc0b246-745b-4387-9102-d6dd7c498e04")
+		)
+		(pin "30"
+			(uuid "c3cd3cae-da1a-4c0d-a2af-ddbd27c8d302")
+		)
+		(pin "32"
+			(uuid "2f4676cf-2d9b-416d-b450-0a90672776ad")
+		)
+		(pin "40"
+			(uuid "736d21da-117d-427b-ae4c-3ca4cee0e49d")
+		)
+		(pin "27"
+			(uuid "b7156f68-8878-487d-9b2a-83b2fa28c345")
+		)
+		(pin "34"
+			(uuid "963e2a4c-74de-407a-a02e-33fcc49a7d7d")
+		)
+		(pin "39"
+			(uuid "51045281-7cd3-4ca5-9b65-cf8f74b38963")
+		)
+		(instances
+			(project "TFCControlBoard"
+				(path "/5ab49c40-2832-41b9-9245-3a2cf0e07f5a"
+					(reference "J103")
+					(unit 1)
+				)
+			)
+		)
+	)
+	(symbol
+		(lib_id "Connector_Generic:Conn_01x06")
+		(at 80.01 41.275 180)
+		(unit 1)
+		(body_style 1)
+		(exclude_from_sim no)
+		(in_bom yes)
+		(on_board yes)
+		(in_pos_files yes)
+		(dnp no)
+		(fields_autoplaced yes)
+		(uuid "a18c7939-a911-4031-b76f-5514b61be3d3")
+		(property "Reference" "J102"
+			(at 80.01 27.94 0)
+			(show_name no)
+			(do_not_autoplace no)
+			(effects
+				(font
+					(size 1.27 1.27)
+				)
+			)
+		)
+		(property "Value" "CONECTOR SEÑALES"
+			(at 80.01 30.48 0)
+			(show_name no)
+			(do_not_autoplace no)
+			(effects
+				(font
+					(size 1.27 1.27)
+				)
+			)
+		)
+		(property "Footprint" ""
+			(at 80.01 41.275 0)
 			(hide yes)
 			(show_name no)
 			(do_not_autoplace no)
@@ -5323,7 +8150,7 @@
 			)
 		)
 		(property "Datasheet" ""
-			(at 41.275 58.42 0)
+			(at 80.01 41.275 0)
 			(hide yes)
 			(show_name no)
 			(do_not_autoplace no)
@@ -5334,7 +8161,7 @@
 			)
 		)
 		(property "Description" "Generic connector, single row, 01x06, script generated (kicad-library-utils/schlib/autogen/connector/)"
-			(at 41.275 58.42 0)
+			(at 80.01 41.275 0)
 			(hide yes)
 			(show_name no)
 			(do_not_autoplace no)
@@ -5365,7 +8192,7 @@
 		(instances
 			(project "TFCControlBoard"
 				(path "/5ab49c40-2832-41b9-9245-3a2cf0e07f5a"
-					(reference "J?")
+					(reference "J102")
 					(unit 1)
 				)
 			)
@@ -5373,7 +8200,7 @@
 	)
 	(symbol
 		(lib_id "Connector:Screw_Terminal_01x02")
-		(at 41.91 34.29 180)
+		(at 30.48 36.83 180)
 		(unit 1)
 		(body_style 1)
 		(exclude_from_sim no)
@@ -5383,8 +8210,8 @@
 		(dnp no)
 		(fields_autoplaced yes)
 		(uuid "a35f4811-0314-4a2a-aef6-5aa54b61d877")
-		(property "Reference" "J?"
-			(at 41.91 25.4 0)
+		(property "Reference" "J101"
+			(at 30.48 28.575 0)
 			(show_name no)
 			(do_not_autoplace no)
 			(effects
@@ -5394,7 +8221,7 @@
 			)
 		)
 		(property "Value" "TERMINAL FUENTE 5V"
-			(at 41.91 27.94 0)
+			(at 30.48 31.115 0)
 			(show_name no)
 			(do_not_autoplace no)
 			(effects
@@ -5404,7 +8231,7 @@
 			)
 		)
 		(property "Footprint" ""
-			(at 41.91 34.29 0)
+			(at 30.48 36.83 0)
 			(hide yes)
 			(show_name no)
 			(do_not_autoplace no)
@@ -5415,7 +8242,7 @@
 			)
 		)
 		(property "Datasheet" ""
-			(at 41.91 34.29 0)
+			(at 30.48 36.83 0)
 			(hide yes)
 			(show_name no)
 			(do_not_autoplace no)
@@ -5426,7 +8253,7 @@
 			)
 		)
 		(property "Description" "Generic screw terminal, single row, 01x02, script generated (kicad-library-utils/schlib/autogen/connector/)"
-			(at 41.91 34.29 0)
+			(at 30.48 36.83 0)
 			(hide yes)
 			(show_name no)
 			(do_not_autoplace no)
@@ -5445,7 +8272,7 @@
 		(instances
 			(project "TFCControlBoard"
 				(path "/5ab49c40-2832-41b9-9245-3a2cf0e07f5a"
-					(reference "J?")
+					(reference "J101")
 					(unit 1)
 				)
 			)
@@ -5453,7 +8280,7 @@
 	)
 	(symbol
 		(lib_id "Regulator_Linear:LM1084-3.3")
-		(at 57.785 103.505 0)
+		(at 43.18 80.645 0)
 		(unit 1)
 		(body_style 1)
 		(exclude_from_sim no)
@@ -5463,8 +8290,8 @@
 		(dnp no)
 		(fields_autoplaced yes)
 		(uuid "c2551394-714e-47c4-9f89-99af35e12c03")
-		(property "Reference" "U?"
-			(at 57.785 97.155 0)
+		(property "Reference" "U101"
+			(at 43.18 74.295 0)
 			(show_name no)
 			(do_not_autoplace no)
 			(effects
@@ -5474,7 +8301,7 @@
 			)
 		)
 		(property "Value" "LM1084-3.3"
-			(at 57.785 99.695 0)
+			(at 43.18 76.835 0)
 			(show_name no)
 			(do_not_autoplace no)
 			(effects
@@ -5484,7 +8311,7 @@
 			)
 		)
 		(property "Footprint" ""
-			(at 57.785 97.155 0)
+			(at 43.18 74.295 0)
 			(hide yes)
 			(show_name no)
 			(do_not_autoplace no)
@@ -5496,7 +8323,7 @@
 			)
 		)
 		(property "Datasheet" "http://www.ti.com/lit/ds/symlink/lm1084.pdf"
-			(at 57.785 103.505 0)
+			(at 43.18 80.645 0)
 			(hide yes)
 			(show_name no)
 			(do_not_autoplace no)
@@ -5507,7 +8334,7 @@
 			)
 		)
 		(property "Description" "5A 27V Linear Regulator, Fixed Output 3.3V, TO-220/TO-263"
-			(at 57.785 103.505 0)
+			(at 43.18 80.645 0)
 			(hide yes)
 			(show_name no)
 			(do_not_autoplace no)
@@ -5529,7 +8356,7 @@
 		(instances
 			(project "TFCControlBoard"
 				(path "/5ab49c40-2832-41b9-9245-3a2cf0e07f5a"
-					(reference "U?")
+					(reference "U101")
 					(unit 1)
 				)
 			)
@@ -5537,7 +8364,7 @@
 	)
 	(symbol
 		(lib_id "power:PWR_FLAG")
-		(at 56.515 30.48 270)
+		(at 45.085 33.02 270)
 		(unit 1)
 		(body_style 1)
 		(exclude_from_sim no)
@@ -5548,7 +8375,7 @@
 		(fields_autoplaced yes)
 		(uuid "c44871b8-8b59-49cb-82ac-a5e492d216af")
 		(property "Reference" "#FLG03"
-			(at 58.42 30.48 0)
+			(at 46.99 33.02 0)
 			(hide yes)
 			(show_name no)
 			(do_not_autoplace no)
@@ -5559,7 +8386,7 @@
 			)
 		)
 		(property "Value" "PWR_FLAG"
-			(at 60.325 30.4799 90)
+			(at 48.895 33.0199 90)
 			(show_name no)
 			(do_not_autoplace no)
 			(effects
@@ -5570,7 +8397,7 @@
 			)
 		)
 		(property "Footprint" ""
-			(at 56.515 30.48 0)
+			(at 45.085 33.02 0)
 			(hide yes)
 			(show_name no)
 			(do_not_autoplace no)
@@ -5581,7 +8408,7 @@
 			)
 		)
 		(property "Datasheet" ""
-			(at 56.515 30.48 0)
+			(at 45.085 33.02 0)
 			(hide yes)
 			(show_name no)
 			(do_not_autoplace no)
@@ -5592,7 +8419,7 @@
 			)
 		)
 		(property "Description" "Special symbol for telling ERC where power comes from"
-			(at 56.515 30.48 0)
+			(at 45.085 33.02 0)
 			(hide yes)
 			(show_name no)
 			(do_not_autoplace no)
@@ -5615,86 +8442,8 @@
 		)
 	)
 	(symbol
-		(lib_id "PCM_SparkFun-PowerSymbol:5V")
-		(at 56.515 27.94 0)
-		(unit 1)
-		(body_style 1)
-		(exclude_from_sim no)
-		(in_bom yes)
-		(on_board yes)
-		(in_pos_files yes)
-		(dnp no)
-		(fields_autoplaced yes)
-		(uuid "dd6628f3-3a3d-4b35-9308-44dd7626ca1c")
-		(property "Reference" "#PWR01"
-			(at 56.515 31.75 0)
-			(hide yes)
-			(show_name no)
-			(do_not_autoplace no)
-			(effects
-				(font
-					(size 1.27 1.27)
-				)
-			)
-		)
-		(property "Value" "5V"
-			(at 56.515 24.13 0)
-			(show_name no)
-			(do_not_autoplace yes)
-			(effects
-				(font
-					(size 1.27 1.27)
-				)
-			)
-		)
-		(property "Footprint" ""
-			(at 56.515 27.94 0)
-			(hide yes)
-			(show_name no)
-			(do_not_autoplace no)
-			(effects
-				(font
-					(size 1.27 1.27)
-				)
-			)
-		)
-		(property "Datasheet" ""
-			(at 56.515 27.94 0)
-			(hide yes)
-			(show_name no)
-			(do_not_autoplace no)
-			(effects
-				(font
-					(size 1.27 1.27)
-				)
-			)
-		)
-		(property "Description" "Power symbol creates a global label with name \"5V\""
-			(at 56.515 34.29 0)
-			(hide yes)
-			(show_name no)
-			(do_not_autoplace no)
-			(effects
-				(font
-					(size 1.27 1.27)
-				)
-			)
-		)
-		(pin "1"
-			(uuid "1c6386d3-aa2e-4a50-870d-90dd4ed5408e")
-		)
-		(instances
-			(project "TFCControlBoard"
-				(path "/5ab49c40-2832-41b9-9245-3a2cf0e07f5a"
-					(reference "#PWR01")
-					(unit 1)
-				)
-			)
-		)
-	)
-	(symbol
 		(lib_id "PCM_SparkFun-PowerSymbol:GND")
-		(at 56.515 40.005 0)
+		(at 45.085 42.545 0)
 		(unit 1)
 		(body_style 1)
 		(exclude_from_sim no)
@@ -5705,7 +8454,7 @@
 		(fields_autoplaced yes)
 		(uuid "eabb8a17-5bb2-40b0-9b41-fb99f042c48a")
 		(property "Reference" "#PWR03"
-			(at 56.515 46.355 0)
+			(at 45.085 48.895 0)
 			(hide yes)
 			(show_name no)
 			(do_not_autoplace no)
@@ -5716,7 +8465,7 @@
 			)
 		)
 		(property "Value" "GND"
-			(at 56.515 43.815 0)
+			(at 45.085 46.355 0)
 			(show_name no)
 			(do_not_autoplace yes)
 			(effects
@@ -5726,7 +8475,7 @@
 			)
 		)
 		(property "Footprint" ""
-			(at 56.515 40.005 0)
+			(at 45.085 42.545 0)
 			(hide yes)
 			(show_name no)
 			(do_not_autoplace no)
@@ -5737,7 +8486,7 @@
 			)
 		)
 		(property "Datasheet" ""
-			(at 56.515 40.005 0)
+			(at 45.085 42.545 0)
 			(hide yes)
 			(show_name no)
 			(do_not_autoplace no)
@@ -5748,7 +8497,7 @@
 			)
 		)
 		(property "Description" "Power symbol creates a global label with name \"GND\" , ground"
-			(at 56.515 48.895 0)
+			(at 45.085 51.435 0)
 			(hide yes)
 			(show_name no)
 			(do_not_autoplace no)
@@ -5772,7 +8521,7 @@
 	)
 	(symbol
 		(lib_id "power:+3V3")
-		(at 71.755 100.33 0)
+		(at 62.23 77.47 0)
 		(unit 1)
 		(body_style 1)
 		(exclude_from_sim no)
@@ -5783,7 +8532,7 @@
 		(fields_autoplaced yes)
 		(uuid "eb2e33b2-2fb5-4116-8b51-6403bef1afe7")
 		(property "Reference" "#PWR06"
-			(at 71.755 104.14 0)
+			(at 62.23 81.28 0)
 			(hide yes)
 			(show_name no)
 			(do_not_autoplace no)
@@ -5794,7 +8543,7 @@
 			)
 		)
 		(property "Value" "+3V3"
-			(at 71.755 95.885 0)
+			(at 62.23 73.025 0)
 			(show_name no)
 			(do_not_autoplace no)
 			(effects
@@ -5804,7 +8553,7 @@
 			)
 		)
 		(property "Footprint" ""
-			(at 71.755 100.33 0)
+			(at 62.23 77.47 0)
 			(hide yes)
 			(show_name no)
 			(do_not_autoplace no)
@@ -5815,7 +8564,7 @@
 			)
 		)
 		(property "Datasheet" ""
-			(at 71.755 100.33 0)
+			(at 62.23 77.47 0)
 			(hide yes)
 			(show_name no)
 			(do_not_autoplace no)
@@ -5826,7 +8575,7 @@
 			)
 		)
 		(property "Description" "Power symbol creates a global label with name \"+3V3\""
-			(at 71.755 100.33 0)
+			(at 62.23 77.47 0)
 			(hide yes)
 			(show_name no)
 			(do_not_autoplace no)
@@ -5848,9 +8597,87 @@
 			)
 		)
 	)
+	(symbol
+		(lib_id "power:+5V")
+		(at 367.03 22.225 0)
+		(unit 1)
+		(body_style 1)
+		(exclude_from_sim no)
+		(in_bom yes)
+		(on_board yes)
+		(in_pos_files yes)
+		(dnp no)
+		(fields_autoplaced yes)
+		(uuid "f9512829-2f82-487e-80f2-ad6a0238dba8")
+		(property "Reference" "#PWR067"
+			(at 367.03 26.035 0)
+			(hide yes)
+			(show_name no)
+			(do_not_autoplace no)
+			(effects
+				(font
+					(size 1.27 1.27)
+				)
+			)
+		)
+		(property "Value" "+5V"
+			(at 367.03 17.145 0)
+			(show_name no)
+			(do_not_autoplace no)
+			(effects
+				(font
+					(size 1.27 1.27)
+				)
+			)
+		)
+		(property "Footprint" ""
+			(at 367.03 22.225 0)
+			(hide yes)
+			(show_name no)
+			(do_not_autoplace no)
+			(effects
+				(font
+					(size 1.27 1.27)
+				)
+			)
+		)
+		(property "Datasheet" ""
+			(at 367.03 22.225 0)
+			(hide yes)
+			(show_name no)
+			(do_not_autoplace no)
+			(effects
+				(font
+					(size 1.27 1.27)
+				)
+			)
+		)
+		(property "Description" "Power symbol creates a global label with name \"+5V\""
+			(at 367.03 22.225 0)
+			(hide yes)
+			(show_name no)
+			(do_not_autoplace no)
+			(effects
+				(font
+					(size 1.27 1.27)
+				)
+			)
+		)
+		(pin "1"
+			(uuid "bf93b302-dc6c-465a-99ab-9ae5acd00b74")
+		)
+		(instances
+			(project "TFCControlBoard"
+				(path "/5ab49c40-2832-41b9-9245-3a2cf0e07f5a"
+					(reference "#PWR067")
+					(unit 1)
+				)
+			)
+		)
+	)
 	(sheet
-		(at 267.335 153.035)
-		(size 46.99 34.925)
+		(at 231.14 19.685)
+		(size 20.955 19.05)
 		(exclude_from_sim no)
 		(in_bom yes)
 		(on_board yes)
@@ -5865,7 +8692,7 @@
 		)
 		(uuid "841c0ad2-3901-411c-ae45-e95e8a09c174")
 		(property "Sheetname" "MÓDULO SENSORES"
-			(at 267.335 152.3234 0)
+			(at 231.14 18.9734 0)
 			(show_name no)
 			(do_not_autoplace no)
 			(effects
@@ -5876,7 +8703,7 @@
 			)
 		)
 		(property "Sheetfile" "modulo_sensores.kicad_sch"
-			(at 267.335 188.5446 0)
+			(at 231.14 39.3196 0)
 			(hide yes)
 			(show_name no)
 			(do_not_autoplace no)
@@ -5885,6 +8712,76 @@
 					(size 1.27 1.27)
 				)
 				(justify left top)
+			)
+		)
+		(pin "ENC_L_A" input
+			(at 231.14 26.67 180)
+			(uuid "5c60f36d-fc7f-431e-925d-a31fa2b37390")
+			(effects
+				(font
+					(size 1.27 1.27)
+				)
+				(justify left)
+			)
+		)
+		(pin "ENC_L_B" input
+			(at 231.14 29.21 180)
+			(uuid "ad227840-7be6-41fd-9ee4-809ccefbaf9e")
+			(effects
+				(font
+					(size 1.27 1.27)
+				)
+				(justify left)
+			)
+		)
+		(pin "ENC_R_A" input
+			(at 231.14 21.59 180)
+			(uuid "9b44caf3-ecd7-4a4a-b666-ef1457a6d3e9")
+			(effects
+				(font
+					(size 1.27 1.27)
+				)
+				(justify left)
+			)
+		)
+		(pin "ENC_R_B" input
+			(at 231.14 24.13 180)
+			(uuid "cb9f5459-3112-4905-a8e1-8666140a8eb3")
+			(effects
+				(font
+					(size 1.27 1.27)
+				)
+				(justify left)
+			)
+		)
+		(pin "NTC" input
+			(at 231.14 36.83 180)
+			(uuid "6e9cf734-b9f4-4eee-96e2-5ce7ce7deb27")
+			(effects
+				(font
+					(size 1.27 1.27)
+				)
+				(justify left)
+			)
+		)
+		(pin "SCL" input
+			(at 231.14 31.75 180)
+			(uuid "ea7a42e3-7cc0-4fbd-8e26-90ef0bda803c")
+			(effects
+				(font
+					(size 1.27 1.27)
+				)
+				(justify left)
+			)
+		)
+		(pin "SDA" input
+			(at 231.14 34.29 180)
+			(uuid "11140453-7c6f-4cd8-85d9-9796494401f7")
+			(effects
+				(font
+					(size 1.27 1.27)
+				)
+				(justify left)
 			)
 		)
 		(instances
@@ -5896,8 +8793,8 @@
 		)
 	)
 	(sheet
-		(at 321.945 230.505)
-		(size 42.545 25.4)
+		(at 260.985 21.59)
+		(size 23.495 69.215)
 		(exclude_from_sim no)
 		(in_bom yes)
 		(on_board yes)
@@ -5912,7 +8809,7 @@
 		)
 		(uuid "db0b259e-5cf5-4a4b-89b6-d10824989dd8")
 		(property "Sheetname" "MÓDULO COMUNICACIÓN"
-			(at 321.945 229.7934 0)
+			(at 260.985 20.8784 0)
 			(show_name no)
 			(do_not_autoplace no)
 			(effects
@@ -5923,7 +8820,7 @@
 			)
 		)
 		(property "Sheetfile" "modulo_comunicaciones.kicad_sch"
-			(at 321.945 256.4896 0)
+			(at 260.985 91.3896 0)
 			(hide yes)
 			(show_name no)
 			(do_not_autoplace no)
@@ -5932,6 +8829,76 @@
 					(size 1.27 1.27)
 				)
 				(justify left top)
+			)
+		)
+		(pin "LORA_AUX" input
+			(at 284.48 41.91 0)
+			(uuid "c4e08a6c-734e-4622-90ef-876e7f5f8138")
+			(effects
+				(font
+					(size 1.27 1.27)
+				)
+				(justify right)
+			)
+		)
+		(pin "LORA_M0" input
+			(at 284.48 57.15 0)
+			(uuid "e76815a2-bded-450d-afab-c73a529abc20")
+			(effects
+				(font
+					(size 1.27 1.27)
+				)
+				(justify right)
+			)
+		)
+		(pin "LORA_M1" input
+			(at 284.48 59.69 0)
+			(uuid "769813f1-f879-45ee-a218-e9f3dabe92a2")
+			(effects
+				(font
+					(size 1.27 1.27)
+				)
+				(justify right)
+			)
+		)
+		(pin "PI_RX3" input
+			(at 284.48 85.725 0)
+			(uuid "b711f4d9-50b5-4f73-917b-4da70868b8e5")
+			(effects
+				(font
+					(size 1.27 1.27)
+				)
+				(justify right)
+			)
+		)
+		(pin "PI_RX5" input
+			(at 284.48 26.67 0)
+			(uuid "71d6ebc6-1369-4549-b3ba-0c4a4a330edb")
+			(effects
+				(font
+					(size 1.27 1.27)
+				)
+				(justify right)
+			)
+		)
+		(pin "PI_TX3" input
+			(at 284.48 88.265 0)
+			(uuid "453456b4-5f67-4f16-a422-ae964e9b3ed0")
+			(effects
+				(font
+					(size 1.27 1.27)
+				)
+				(justify right)
+			)
+		)
+		(pin "PI_TX5" input
+			(at 284.48 24.13 0)
+			(uuid "3380cafe-bf65-40fb-84bb-6f3098ed0aa2")
+			(effects
+				(font
+					(size 1.27 1.27)
+				)
+				(justify right)
 			)
 		)
 		(instances
@@ -5943,8 +8910,8 @@
 		)
 	)
 	(sheet
-		(at 344.17 158.115)
-		(size 61.595 48.26)
+		(at 231.14 42.545)
+		(size 20.955 53.975)
 		(exclude_from_sim no)
 		(in_bom yes)
 		(on_board yes)
@@ -5959,7 +8926,7 @@
 		)
 		(uuid "e0bd04b5-6c9f-4c99-8e8d-b4fad07c7a72")
 		(property "Sheetname" "MÓDULO ACTUADORES"
-			(at 344.17 157.4034 0)
+			(at 231.14 41.8334 0)
 			(show_name no)
 			(do_not_autoplace no)
 			(effects
@@ -5970,7 +8937,7 @@
 			)
 		)
 		(property "Sheetfile" "modulo_actuadores.kicad_sch"
-			(at 344.17 206.9596 0)
+			(at 231.14 97.1046 0)
 			(hide yes)
 			(show_name no)
 			(do_not_autoplace no)
@@ -5979,6 +8946,156 @@
 					(size 1.27 1.27)
 				)
 				(justify left top)
+			)
+		)
+		(pin "M1_DIR" input
+			(at 231.14 68.58 180)
+			(uuid "62732cfb-c448-462e-ab27-8cce0345e0c8")
+			(effects
+				(font
+					(size 1.27 1.27)
+				)
+				(justify left)
+			)
+		)
+		(pin "M1_ENA" input
+			(at 231.14 71.12 180)
+			(uuid "6b06fa88-d397-4e7b-b508-576b184b0e58")
+			(effects
+				(font
+					(size 1.27 1.27)
+				)
+				(justify left)
+			)
+		)
+		(pin "M1_PUL" input
+			(at 231.14 60.96 180)
+			(uuid "ac2b5845-8767-48e2-96c6-08313cadfc00")
+			(effects
+				(font
+					(size 1.27 1.27)
+				)
+				(justify left)
+			)
+		)
+		(pin "M2_DIR" input
+			(at 231.14 73.66 180)
+			(uuid "b66cece9-383d-46b6-8250-708a92d33179")
+			(effects
+				(font
+					(size 1.27 1.27)
+				)
+				(justify left)
+			)
+		)
+		(pin "M2_ENA" input
+			(at 231.14 76.2 180)
+			(uuid "5fddbb0a-cb32-4034-b769-8b7e34688e75")
+			(effects
+				(font
+					(size 1.27 1.27)
+				)
+				(justify left)
+			)
+		)
+		(pin "M2_PUL" input
+			(at 231.14 45.72 180)
+			(uuid "84740c1b-88f6-4f3c-af9e-8bb730d75cd3")
+			(effects
+				(font
+					(size 1.27 1.27)
+				)
+				(justify left)
+			)
+		)
+		(pin "M5_CS" input
+			(at 231.14 91.44 180)
+			(uuid "b1632977-7eec-4066-b8be-f3a79c3fbc92")
+			(effects
+				(font
+					(size 1.27 1.27)
+				)
+				(justify left)
+			)
+		)
+		(pin "M5_FLT" input
+			(at 231.14 83.82 180)
+			(uuid "ad55e3a2-e749-4345-a43b-e43cef3d8b81")
+			(effects
+				(font
+					(size 1.27 1.27)
+				)
+				(justify left)
+			)
+		)
+		(pin "M5_PWMA" input
+			(at 231.14 48.26 180)
+			(uuid "3cabbfea-ea59-45d4-87d9-53b21d14bb59")
+			(effects
+				(font
+					(size 1.27 1.27)
+				)
+				(justify left)
+			)
+		)
+		(pin "M5_PWMB" input
+			(at 231.14 50.8 180)
+			(uuid "9a97aede-6a47-4cc9-b9a4-b1a17a5fb1e3")
+			(effects
+				(font
+					(size 1.27 1.27)
+				)
+				(justify left)
+			)
+		)
+		(pin "M6_CS" input
+			(at 231.14 93.98 180)
+			(uuid "cdfabd56-ed23-4563-8258-8a5a1fa63b01")
+			(effects
+				(font
+					(size 1.27 1.27)
+				)
+				(justify left)
+			)
+		)
+		(pin "M6_FLT" input
+			(at 231.14 86.36 180)
+			(uuid "ff2e9fbd-09d0-43ac-8825-0b010ac552a8")
+			(effects
+				(font
+					(size 1.27 1.27)
+				)
+				(justify left)
+			)
+		)
+		(pin "M6_PWMA" input
+			(at 231.14 53.34 180)
+			(uuid "0f2030a4-5b51-4d46-a66e-9174da590d9b")
+			(effects
+				(font
+					(size 1.27 1.27)
+				)
+				(justify left)
+			)
+		)
+		(pin "M6_PWMB" input
+			(at 231.14 55.88 180)
+			(uuid "200d62a6-103b-4f95-a9c9-ffc25425f21e")
+			(effects
+				(font
+					(size 1.27 1.27)
+				)
+				(justify left)
+			)
+		)
+		(pin "SLP" input
+			(at 231.14 88.9 180)
+			(uuid "a82aef06-8e73-4ab6-ac6c-7a804522802a")
+			(effects
+				(font
+					(size 1.27 1.27)
+				)
+				(justify left)
 			)
 		)
 		(instances

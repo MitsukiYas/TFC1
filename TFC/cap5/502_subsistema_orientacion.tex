@@ -5,7 +5,7 @@
 
 \subsection{Descripción general del subsistema}
 
-El subsistema de orientación, mostrado en la Figura \ref{fig:SubsistemaOrientacion}, gira la plataforma que porta el piranómetro alrededor de un eje paralelo a la dirección de avance del robot (giro de alabeo o \textit{roll}). Cuando el robot circula por el pasillo paralelo a las filas de módulos, este giro iguala la inclinación del sensor con la del plano de los módulos fotovoltaicos. Para sistemas de monitoreo Clase A, la norma IEC 61724-1 exige que los sensores de irradiancia alineados con ese plano tengan una tolerancia de $0.5^\circ$ en inclinación y de $1.0^\circ$ en azimut \citep{IEC61724-1_2021}. El subsistema controla la inclinación; el azimut depende del rumbo del robot respecto a la fila de módulos.
+El subsistema de orientación, mostrado en la Figura \ref{fig:SubsistemaOrientacion}, gira la plataforma que porta el piranómetro alrededor de un eje paralelo a la dirección de avance del robot (giro de alabeo o \textit{roll}), lo que inclina la plataforma lateralmente en el plano transversal del vehículo. Cuando el robot circula por el pasillo paralelo a las filas de módulos, cuyos paneles están inclinados hacia un costado del pasillo, el giro de alabeo iguala la inclinación del sensor con la del plano de los módulos fotovoltaicos. Para sistemas de monitoreo Clase A, la norma IEC 61724-1 exige que los sensores de irradiancia alineados con ese plano tengan una tolerancia de $0.5^\circ$ en inclinación y de $1.0^\circ$ en azimut \citep{IEC61724-1_2021}. El subsistema controla la inclinación; el azimut depende del rumbo del robot respecto a la fila de módulos.
 
 Un motor a pasos NEMA 17 mueve el eje mediante un tornillo sin fin, fabricado en torno CNC, y una corona, tallada en fresadora universal. La transmisión se autobloquea en reposo, de modo que el peso del sensor y el viento no hacen retroceder el mecanismo. Un sensor inercial MPU-6050, montado en una chapa solidaria al eje, mide el ángulo de alabeo y cierra el lazo de control de posición.
 
@@ -13,16 +13,16 @@ La plataforma no gira en cabeceo (\textit{pitch}) respecto al chasis, así que e
 
 \begin{figure}[H]
 	\captionsetup{justification=raggedright, singlelinecheck=false, labelsep=none}
-	\caption[Vista isométrica y derecha del subsistema de orientación.]{}
-	\textit{Vista isométrica y derecha del subsistema de orientación.} \par\medskip
+	\caption[Vistas isométricas del subsistema de orientación.]{}
+	\textit{Vistas isométricas del subsistema de orientación.} \par\medskip
 
 	\begin{minipage}{0.5\textwidth}
 		\centering
-		\includegraphics[width=\linewidth]{Recursos/Imagenes/ImagenesDisenoMecanico/MECANISMO_ORIENTACION_ISO1.png}
+		\includegraphics[width=\linewidth]{Recursos/Imagenes/ImagenesDisenoMecanico/Mecanismo_Orientacion_1.png}
 	\end{minipage}\hfill
 	\begin{minipage}{0.5\textwidth}
 		\centering
-		\includegraphics[width=\linewidth]{Recursos/Imagenes/ImagenesDisenoMecanico/MECANISMO_ORIENTACION_ISO2.png}
+		\includegraphics[width=\linewidth]{Recursos/Imagenes/ImagenesDisenoMecanico/Mecanismo_Orientacion_2.png}
 	\end{minipage}
 	\par\medskip
 
@@ -33,7 +33,7 @@ La plataforma no gira en cabeceo (\textit{pitch}) respecto al chasis, así que e
 
 \subsection{Planteamiento inicial y parámetros de diseño}
 
-El subsistema debe orientar una plataforma que gira alrededor de un eje central y que soporta el sensor de irradiancia. El diseño debe sostener la carga en cualquier punto de la trayectoria, resistir la carga de viento y alcanzar la tolerancia angular de la norma. Los datos de entrada y las restricciones del análisis se resumen en la Tabla \ref{tab:parametros_diseno_tilt}.
+El diseño debe sostener la carga en cualquier punto de la trayectoria, resistir la carga de viento y cumplir la tolerancia de inclinación del requerimiento 13 (Tabla \ref{tab:lista_requerimientos}). La Tabla \ref{tab:parametros_diseno_tilt} reúne los datos de entrada del análisis.
 
 \begin{center}
     \footnotesize
@@ -41,14 +41,14 @@ El subsistema debe orientar una plataforma que gira alrededor de un eje central 
         \caption{Datos de entrada y restricciones del subsistema de orientación\label{tab:parametros_diseno_tilt}} \\
         \hline
         \rowcolor[HTML]{D9E1F2}
-        Parámetro & Símbolo & Valor & Descripción \\ \hline
+        Parámetro & Símbolo & Valor & Fuente \\ \hline
         \endfirsthead
 
         \multicolumn{4}{c}%
         {\tablename\ \thetable{} -- Continuación de la página anterior} \\
         \hline
         \rowcolor[HTML]{D9E1F2}
-        Parámetro & Símbolo & Valor & Descripción \\ \hline
+        Parámetro & Símbolo & Valor & Fuente \\ \hline
         \endhead
 
         \hline
@@ -58,68 +58,43 @@ El subsistema debe orientar una plataforma que gira alrededor de un eje central 
         \endlastfoot
 
         \multicolumn{4}{|l|}{\textbf{Carga y plataforma}} \\ \hline
-        Masa de diseño del sensor & $m_{\text{carga}}$ & $0.50\text{ kg}$ & Envolvente de piranómetros Clase A de masa $\leq 0.50\text{ kg}$. \\ \hline
-        Excentricidad horizontal del centro de masa & $d_{\text{cm}}$ & $25\text{ mm}$ & Distancia horizontal supuesta, con la plataforma nivelada, entre el eje de giro y el centro de masa del sensor. \\ \hline
-        Altura del centro de masa del sensor & $z_{s}$ & $54.3\text{ mm}$ & Distancia vertical, con la plataforma nivelada, entre el eje de giro y el centro de masa del sensor, obtenida de la geometría del ensamble. \\ \hline
-        Masa de la plataforma & $m_{\text{plat}}$ & $0.25\text{ kg}$ & Plataforma, soportes y elementos de sujeción. La placa de aluminio y su tornillería suman $0.066\text{ kg}$; los soportes, impresos en ABS, no se cuentan. \\ \hline
-        Altura del centro de masa de la plataforma & $z_{\text{plat}}$ & $16.4\text{ mm}$ & Distancia vertical entre el eje de giro y el centro de masa de la placa y su tornillería, obtenida de la geometría del ensamble. \\ \hline
-        Longitud de la plataforma & $L_{\text{plat}}$ & $90\text{ mm}$ & Dimensión de la plataforma en el plano de giro. La placa mide $90\times100\times3\text{ mm}$; los $100\text{ mm}$ van a lo largo del eje basculante. \\ \hline
+        Masa de diseño del sensor & $m_{\text{carga}}$ & $0.50\text{ kg}$ & Envolvente Clase A \citep{iso9060_2018} \\ \hline
+        Excentricidad horizontal del centro de masa del sensor & $d_{\text{cm}}$ & $25\text{ mm}$ & Supuesto \\ \hline
+        Altura del centro de masa del sensor sobre el eje & $z_{s}$ & $54.3\text{ mm}$ & Ensamble \\ \hline
+        Masa de la plataforma & $m_{\text{plat}}$ & $0.25\text{ kg}$ & Supuesto \\ \hline
+        Altura del centro de masa de la plataforma sobre el eje & $z_{\text{plat}}$ & $16.4\text{ mm}$ & Ensamble \\ \hline
         \multicolumn{4}{|l|}{\textbf{Movimiento}} \\ \hline
-        Rango angular & $\theta$ & $-30^\circ$ a $+30^\circ$ & Barrido total $\Delta\theta = 60^\circ$. \\ \hline
-        Tiempo de barrido & $t_{b}$ & $5.0\text{ s}$ & Tiempo para recorrer el barrido completo. \\ \hline
-        Fracción de aceleración & $f_{a}$ & $0.25$ & Fracción de $t_b$ en aceleración e igual en desaceleración. \\ \hline
-        Tolerancia de inclinación & $\varepsilon_{\text{adm}}$ & $0.5^\circ$ & IEC 61724-1, Clase A \citep{IEC61724-1_2021}. \\ \hline
+        Rango angular & $\theta$ & $-30^\circ$ a $+30^\circ$ & Requerimiento 12 (Tabla \ref{tab:lista_requerimientos}) \\ \hline
+        Tiempo de barrido & $t_{b}$ & $5.0\text{ s}$ & Requerimiento 12 (Tabla \ref{tab:lista_requerimientos}) \\ \hline
+        Fracción de $t_b$ en aceleración y en desaceleración & $f_{a}$ & $0.25$ & Supuesto \\ \hline
+        Tolerancia de inclinación & $\varepsilon_{\text{adm}}$ & $0.5^\circ$ & Requerimiento 13 (Tabla \ref{tab:lista_requerimientos}) \\ \hline
         \multicolumn{4}{|l|}{\textbf{Transmisión}} \\ \hline
-        Módulo axial & $m$ & $1.0\text{ mm}$ & Módulo del par tornillo sin fin y corona. \\ \hline
-        Entradas del sin fin & $Z_1$ & $1$ & Número de hilos del tornillo sin fin. \\ \hline
-        Dientes de la corona & $Z_2$ & $30$ & Relación de reducción $i = 30$. \\ \hline
-        Diámetro exterior del sin fin & $d_{\text{ext}}$ & $14.5\text{ mm}$ & Diámetro de paso $d_w = d_{\text{ext}} - 2m = 12.5\text{ mm}$. \\ \hline
-        Ángulo de presión normal & $\phi_n$ & $20^\circ$ & Valor de los pares de módulo axial de KHK \citep{khk_gear_ref}. \\ \hline
+        Módulo axial & $m$ & $1.0\text{ mm}$ & Diseño \\ \hline
+        Entradas del sin fin & $Z_1$ & $1$ & Diseño \\ \hline
+        Dientes de la corona & $Z_2$ & $30$ & Diseño ($i = 30$) \\ \hline
+        Ángulo de presión normal & $\phi_n$ & $20^\circ$ & \citep{khk_gear_ref} \\ \hline
         % PENDIENTE: el valor mu_s = 0.15 no tiene referencia; añadir la fuente (\citep).
-        Coeficiente de fricción & $\mu_s$ & $0.15$ & Fricción estática acero--bronce lubricado. \\ \hline
-        Juego circunferencial & $j_t$ & $0.28\text{ mm}$ & Referencia de transmisiones comerciales de igual módulo y número de dientes. \\ \hline
-        \multicolumn{4}{|l|}{\textbf{Viento (NTE E.020)}} \\ \hline
-        Velocidad de diseño & $V$ & $75\text{ km/h}$ & Valor mínimo normativo a $10\text{ m}$ de altura. \\ \hline
-        Factor de forma & $C$ & $1.5$ & Elemento con una dimensión corta en la dirección del viento. \\ \hline
-        Factor de ráfaga & $f_r$ & $1.2$ & Estructura Tipo 2. \\ \hline
-        Área expuesta & $A_{\text{exp}}$ & $0.012\text{ m}^2$ & Envolvente del área proyectada del sensor y la plataforma. La geometría del ensamble da entre $0.0078$ y $0.0089\text{ m}^2$. \\ \hline
-        Brazo del centro de presión & $h_{\text{cp}}$ & $60\text{ mm}$ & Envolvente de la distancia del centro de presión al eje de giro. La geometría del ensamble da entre $36$ y $47\text{ mm}$. \\ \hline
+        Coeficiente de fricción estática & $\mu_s$ & $0.15$ & Supuesto (acero y bronce lubricado) \\ \hline
+        Juego circunferencial & $j_t$ & $0.28\text{ mm}$ & \citep{khk_pg1_30r1j8} \\ \hline
+        \multicolumn{4}{|l|}{\textbf{Viento}} \\ \hline
+        Velocidad de diseño & $V$ & $75\text{ km/h}$ & Mínimo normativo \citep{nte_e020} \\ \hline
+        Área expuesta & $A_{\text{exp}}$ & $0.012\text{ m}^2$ & Envolvente; el ensamble da de $0.0078$ a $0.0089\text{ m}^2$ \\ \hline
+        Brazo del centro de presión & $h_{\text{cp}}$ & $60\text{ mm}$ & Envolvente; el ensamble da de $36$ a $47\text{ mm}$ \\ \hline
         \multicolumn{4}{|l|}{\textbf{Actuador}} \\ \hline
-        Factor de seguridad de torque & $S$ & $1.30$ & Margen para evitar la pérdida de pasos. \\ \hline
-        Ángulo de paso y micropasos & -- & $1.8^\circ$, 1/16 & Configuración del motor y del driver. \\ \hline
-        Corriente configurada & $I_{\text{set}}$ & $1.40\text{ A}$ & Corriente del driver, $70\%$ de la nominal. \\ \hline
+        Factor de seguridad de torque & $S$ & $1.30$ & Criterio de diseño \\ \hline
+        Corriente de diseño & $I_{\text{set}}$ & $1.40\text{ A}$ & $70\%$ de la nominal; el driver del Cap. 6 se ajusta a $1.46\text{ A}$ pico \\ \hline
 	\end{xltabular}
 \end{center}
 
-La masa de diseño de $0.50\text{ kg}$ es una envolvente conservadora. El piranómetro de referencia, el EKO MS-80, tiene una masa de $0.35\text{ kg}$ ($0.41\text{ kg}$ en la versión MS-80S), un diámetro de $96\text{ mm}$ con la pantalla solar y una altura total de $101\text{ mm}$ \citep{eko_ms80_2023}. La envolvente admite cualquier piranómetro Clase A según ISO 9060 \citep{iso9060_2018} de masa igual o menor a $0.50\text{ kg}$. La plataforma y el sensor son simétricos respecto al plano vertical que contiene el eje, pero ambos quedan por encima de él: el centro de masa del sensor está $54.3\text{ mm}$ sobre el eje y el de la placa con su tornillería, $16.4\text{ mm}$. Por ello, ambos pesos generan momento cuando la plataforma se inclina. Con un ángulo de orientación nulo, el centro de masa del sensor queda prácticamente sobre la vertical del eje (a $0.1\text{ mm}$); aun así, se adopta una excentricidad horizontal de $25\text{ mm}$ para cubrir desbalances del soporte de interfaz, de los conectores y del cableado lateral. Los soportes de la plataforma y la chapa del sensor inercial se imprimen en ABS. Su masa no se cuenta en la altura $z_{\text{plat}}$: como su centro de masa está casi a la altura del eje ($3.6\text{ mm}$ por encima), omitirlos eleva $z_{\text{plat}}$, lo que es conservador para las cargas. La placa y su tornillería suman $0.066\text{ kg}$, de modo que el valor de diseño de $0.25\text{ kg}$ es conservador.
+La masa de diseño del sensor cubre cualquier piranómetro Clase A según ISO 9060 de hasta $0.50\text{ kg}$; el piranómetro de referencia, el EKO MS-80, tiene $0.35\text{ kg}$ \citep{eko_ms80_2023}. Con la plataforma nivelada, el centro de masa del sensor queda casi sobre la vertical del eje, y la excentricidad de $25\text{ mm}$ cubre los desbalances del soporte de interfaz, los conectores y el cableado. La masa de la plataforma, $0.25\text{ kg}$, supera los $0.066\text{ kg}$ de la placa de aluminio y su tornillería; los soportes y la chapa del sensor inercial, impresos en ABS, no se cuentan.
 
-El rango de $\pm 30^\circ$ cubre la inclinación de módulos fijos en el Perú, cuya latitud varía entre $0^\circ$ y $18^\circ$ S. En latitudes bajas, la inclinación óptima de un módulo fijo es cercana a la latitud del sitio \citep{jacobson2018tilt}. Como el robot circula sobre terreno inclinado, la plataforma debe compensar la suma de la inclinación del módulo y la pendiente del terreno; si esta suma supera $30^\circ$, la configuración queda fuera del rango operativo. Los seguidores solares de un eje alcanzan inclinaciones mayores y no se incluyen en el alcance de este subsistema.
-
-\begin{figure}[H]
-	\captionsetup{justification=raggedright, singlelinecheck=false, labelsep=none}
-	\caption[Plataforma basculante del piranómetro (izquierda) y mecanismo de transmisión de potencia al eje basculante (derecha).]{}
-	\textit{Plataforma basculante del piranómetro (izquierda) y mecanismo de transmisión de potencia al eje basculante (derecha).} \par\medskip
-
-	\begin{minipage}{0.5\textwidth}
-		\centering
-		\includegraphics[width=\linewidth]{Recursos/Imagenes/ImagenesDisenoMecanico/SubsistemaOrientacionDisenhoA1.png}
-	\end{minipage}\hfill
-	\begin{minipage}{0.5\textwidth}
-		\centering
-		\includegraphics[width=\linewidth]{Recursos/Imagenes/ImagenesDisenoMecanico/SubsistemaOrientacionDisenhoA2.png}
-	\end{minipage}
-	\par\medskip
-
-	\raggedright
-	\footnotesize \textit{Nota.} Derecha, flechas rojas representan la transmisión de potencia desde el motor hacia el eje.
-	\label{fig:SubsistemaOrientacionDisenhoA}
-\end{figure}
+Como el robot circula sobre terreno inclinado, la plataforma compensa la suma de la inclinación del módulo y la pendiente del terreno. Si esa suma supera $30^\circ$, la configuración queda fuera del rango del requerimiento 12.
 
 \subsection{Planteamiento cinemático y estático}
 
 \subsubsection{Perfil de movimiento}
 
-La plataforma recorre el barrido de $-30^\circ$ a $+30^\circ$ con un perfil trapezoidal de velocidad: acelera durante un tiempo $t_a = f_a\, t_b$, se mueve a velocidad constante y desacelera durante el mismo $t_a$. La velocidad angular máxima y la aceleración angular son:
+La plataforma recorre el barrido de $-30^\circ$ a $+30^\circ$ con un perfil trapezoidal de velocidad: acelera durante un tiempo $t_a = f_a\, t_b$, avanza a velocidad constante y desacelera durante el mismo $t_a$. La velocidad angular máxima y la aceleración angular son:
 
 \begin{equation}\label{eq:perfil_tilt}
     \omega_{\text{máx}} = \frac{\Delta\theta}{t_b - t_a}, \qquad \ddot{\theta} = \frac{\omega_{\text{máx}}}{t_a}
@@ -149,49 +124,49 @@ Con $t_b = 5.0\text{ s}$ y $f_a = 0.25$, se obtiene $\omega_{\text{máx}} = 0.27
 
 \subsubsection{Cargas sobre el eje de giro}
 
-Según el diagrama de cuerpo libre de la Figura \ref{fig:DCLSubsistemaOrientacion}, el sensor y la plataforma generan momento gravitacional. El sensor lo genera por su excentricidad horizontal $d_{\text{cm}}$ y por la altura $z_s$ de su centro de masa sobre el eje; la plataforma, solo por la altura $z_{\text{plat}}$. El momento gravitacional en función del ángulo es:
+En el diagrama de cuerpo libre de la Figura \ref{fig:DCLSubsistemaOrientacion}, el sensor genera momento gravitacional por su excentricidad horizontal $d_{\text{cm}}$ y por la altura $z_s$ de su centro de masa sobre el eje, y la plataforma, solo por la altura $z_{\text{plat}}$:
 
 \begin{equation}\label{eq:Mpiv}
     M_{\text{piv}}(\theta) = g\left[m_{\text{carga}}\left(d_{\text{cm}} \cos\theta + z_s \sin\theta\right) + m_{\text{plat}}\, z_{\text{plat}} \sin\theta\right]
 \end{equation}
 
-Como la excentricidad $d_{\text{cm}}$ puede estar a cualquier lado del eje, se toma el signo más desfavorable. Con él, el valor máximo ocurre en un extremo del barrido ($\theta = \pm 30^\circ$) y es $|M_{\text{piv}}| = 0.2595\text{ N}\cdot\text{m}$; en $\theta = 0^\circ$ vale $0.1226\text{ N}\cdot\text{m}$. El momento gravitacional cambia de signo dentro del barrido: con la excentricidad de diseño, en $\theta = \pm 21.8^\circ$, y con el sensor centrado sobre el eje, en $\theta = 0^\circ$.
+La excentricidad puede estar a cualquier lado del eje, así que se toma el signo más desfavorable. Con él, el momento máximo ocurre en un extremo del barrido ($\theta = \pm 30^\circ$) y vale $|M_{\text{piv}}| = 0.2595\text{ N}\cdot\text{m}$; en $\theta = 0^\circ$ vale $0.1226\text{ N}\cdot\text{m}$. El momento cambia de signo dentro del barrido: en $\theta = \pm 21.8^\circ$ con la excentricidad de diseño, y en $\theta = 0^\circ$ con el sensor centrado sobre el eje.
 
-La carga de viento se calcula con la norma NTE E.020 \citep{nte_e020}. La norma define la velocidad de diseño hasta $10\text{ m}$ de altura como la velocidad máxima de la zona según su mapa eólico, con un período de retorno de 50 años, y no menor de $75\text{ km/h}$. Como el robot no tiene un sitio de operación definido, se adopta el mínimo de $75\text{ km/h}$ para el cálculo, y como el sensor está a menos de $10\text{ m}$ de altura, se toma $V_h = V$. Para que el diseño no dependa del valor de cada zona, se repitió la cadena de cálculo con $130\text{ km/h}$, el mayor valor que se lee en el mapa eólico de la norma. Las verificaciones de resistencia y del motor (\textit{pull-out} y retención del motor, fluencia del eje, flexión del diente de la corona y prisioneros) mantienen un factor de seguridad de al menos $1.11$, y la primera en llegar a $1$ es el \textit{pull-out} del motor, a $139\text{ km/h}$. Por lo tanto, ninguno de estos componentes falla con la velocidad de diseño de cualquier zona del mapa. Este resultado usa como criterio un factor de seguridad de $1$: los factores mínimos de diseño ($3.0$ para el eje, el diente de la corona y los rodamientos, y $4$ para los prisioneros) y las demás verificaciones (fatiga, rodamientos, flechas, autobloqueo y error angular) no se evaluaron a $130\text{ km/h}$. La velocidad de diseño a la altura $h$ y la presión de viento son:
+La carga de viento se calcula con la norma NTE E.020, que fija como velocidad de diseño hasta $10\text{ m}$ de altura la máxima de la zona según su mapa eólico, con un período de retorno de 50 años y no menor de $75\text{ km/h}$ \citep{nte_e020}. Como el robot no tiene un sitio de operación definido, se adopta el mínimo de $75\text{ km/h}$, y como el sensor está a menos de $10\text{ m}$ de altura, $V_h = V$. La velocidad de diseño a la altura $h$ y la presión de viento son:
 
 \begin{equation}\label{eq:viento_tilt}
     V_h = V \left(\frac{h}{10}\right)^{0.22}, \qquad P_h = f_r \cdot 0.005\, C\, V_h^2
 \end{equation}
 
-donde $V_h$ está en km/h y $P_h$ en kgf/m$^2$. El factor de forma $C = 1.5$ corresponde a elementos aislados con una dimensión corta en la dirección del viento, y el factor $f_r = 1.2$ se aplica a las estructuras Tipo 2, sensibles a ráfagas \citep{nte_e020}. La presión resultante es de $50.63\text{ kgf/m}^2$ ($496.5\text{ Pa}$). Sobre el área expuesta de $0.012\text{ m}^2$, la fuerza lateral es $F_v = 5.96\text{ N}$, y con el brazo de $60\text{ mm}$ genera un momento $M_v = 0.3575\text{ N}\cdot\text{m}$ sobre el eje. El área y el brazo son una envolvente: en la geometría del ensamble, el producto del área proyectada por la altura de su centroide es de $3.66 \times 10^{-4}\text{ m}^3$ con la plataforma nivelada y de $3.15 \times 10^{-4}\text{ m}^3$ a $\pm 30^\circ$, frente a $7.2 \times 10^{-4}\text{ m}^3$ de la envolvente, de modo que el momento de viento adoptado es cerca del doble del que resulta de la geometría. Aun así, el viento es la mayor de las cargas sobre el eje.
+donde $V_h$ está en km/h y $P_h$ en kgf/m$^2$. El factor de forma $C = 1.5$ corresponde a elementos aislados con una dimensión corta en la dirección del viento, y el factor de ráfaga $f_r = 1.2$, a las estructuras Tipo 2 \citep{nte_e020}. La presión resultante es de $50.63\text{ kgf/m}^2$ ($496.5\text{ Pa}$). Sobre el área expuesta de $0.012\text{ m}^2$, la fuerza lateral es $F_v = 5.96\text{ N}$, que con el brazo de $60\text{ mm}$ genera un momento $M_v = 0.3575\text{ N}\cdot\text{m}$ sobre el eje, la mayor de las cargas. Como el área y el brazo son envolventes, este momento es cerca del doble del que resulta de la geometría del ensamble. Con $130\text{ km/h}$, el mayor valor del mapa eólico, las verificaciones de resistencia y del motor mantienen un factor de seguridad de al menos $1.11$ frente a la falla; las demás verificaciones no se evaluaron con esa velocidad.
 
 % PENDIENTE: T_rod = 0.0201 N·m se apoya en un par de sellos de 0.01 N·m por rodamiento que es un valor estimado (MC01), no un dato del modelo de SKF; añadir la fuente de ese valor o declararlo como estimación.
-La fricción de los rodamientos del eje, $T_{\text{rod}} = 0.0201\text{ N}\cdot\text{m}$, se estima con el modelo simplificado de SKF \citep{skf2020bearings}. Este valor se estimó para rodamientos con sellos de contacto. Los rodamientos seleccionados tienen escudos metálicos, que no rozan el aro interior, por lo que su fricción es menor y el valor adoptado es conservador.
+La fricción de los rodamientos del eje, $T_{\text{rod}} = 0.0201\text{ N}\cdot\text{m}$, se estima con el modelo simplificado de SKF para rodamientos con sellos de contacto \citep{skf2020bearings}. Los rodamientos seleccionados tienen escudos metálicos, que no rozan el aro interior, por lo que el valor es conservador.
 
 \subsubsection{Inercia y torque requerido}
 
-La inercia respecto al eje de giro incluye la plataforma, el sensor (con el término de Steiner por su excentricidad), la corona y el propio eje:
+La inercia respecto al eje de giro incluye la plataforma, el sensor, la corona y el propio eje:
 
 \begin{equation}\label{eq:Jtotal_tilt}
     J_{\text{total}} = J_{\text{plat}} + J_{\text{carga}} + J_{\text{corona}} + J_{\text{eje}}
 \end{equation}
 
-Las inercias se calculan respecto al eje de giro con la geometría de cada pieza y la densidad de su material. La inercia del sensor es $J_{\text{carga}} = m_{\text{carga}}\left(k_s^2 + d_{\text{cm}}^2\right)$, donde $k_s = 61.3\text{ mm}$ es el radio de giro del sólido del sensor respecto al eje, que ya incluye la altura $z_s$ de su centro de masa; con densidad uniforme y la masa de diseño, $J_{\text{carga}} = 2.193 \times 10^{-3}\text{ kg}\cdot\text{m}^2$. La inercia de la placa y su tornillería, escalada a la masa de diseño de $0.25\text{ kg}$, es $J_{\text{plat}} = 2.284 \times 10^{-4}\text{ kg}\cdot\text{m}^2$. El sensor aporta la mayor parte del total, seguido de la plataforma; la corona ($5.9 \times 10^{-6}$) y el eje ($1.3 \times 10^{-6}\text{ kg}\cdot\text{m}^2$) contribuyen de forma marginal. La inercia total es $J_{\text{total}} = 2.429 \times 10^{-3}\text{ kg}\cdot\text{m}^2$.
+Cada inercia se calcula con la geometría de la pieza y la densidad de su material. Para el sensor, $J_{\text{carga}} = m_{\text{carga}}\left(k_s^2 + d_{\text{cm}}^2\right) = 2.193 \times 10^{-3}\text{ kg}\cdot\text{m}^2$, donde $k_s = 61.3\text{ mm}$ es el radio de giro del sólido del sensor respecto al eje, que ya incluye la altura $z_s$. La placa y su tornillería, escaladas a la masa de diseño de $0.25\text{ kg}$, aportan $J_{\text{plat}} = 2.284 \times 10^{-4}\text{ kg}\cdot\text{m}^2$, y la corona y el eje, $5.9 \times 10^{-6}$ y $1.3 \times 10^{-6}\text{ kg}\cdot\text{m}^2$. La inercia total es $J_{\text{total}} = 2.429 \times 10^{-3}\text{ kg}\cdot\text{m}^2$.
 
-Como la transmisión se autobloquea, el motor siempre debe impulsar la carga, incluso cuando la gravedad o el viento actúan a favor del giro. Por ello, el torque en el eje de salida se calcula sumando los módulos de todos los términos:
+Como la transmisión se autobloquea, el motor debe impulsar la carga aun cuando la gravedad o el viento actúan a favor del giro. Por ello, el torque en el eje de salida suma los módulos de todos los términos:
 
 \begin{equation}\label{eq:Tout_tilt}
     T_{\text{out}}(t) = \left|M_{\text{piv}}(\theta)\right| + M_v + T_{\text{rod}} + J_{\text{total}} \left|\ddot{\theta}(t)\right|
 \end{equation}
 
-El torque requerido en el motor divide el torque de salida por la relación de reducción y la eficiencia estática del engrane, y suma la aceleración de las masas del lado del motor (rotor y tornillo sin fin):
+El torque requerido en el motor divide el torque de salida por la relación de reducción y la eficiencia estática del engrane, y suma la aceleración del rotor y del tornillo sin fin:
 % PENDIENTE: en MC01, P.J_acople = 1.0e-6 kg m^2 corresponde al acoplamiento flexible eliminado; ponerlo en 0 (mantenerlo es conservador) y volver a ejecutar las memorias.
 
 \begin{equation}\label{eq:Tmotor_tilt}
     T_{\text{motor}}(t) = \frac{S\, T_{\text{out}}(t)}{i\, \eta_s} + S\, J_{\text{m}}\, i \left|\ddot{\theta}(t)\right|
 \end{equation}
 
-Se usa la eficiencia estática $\eta_s$ porque el caso crítico de un motor a pasos es el arranque desde el reposo, cuando la fricción del engrane es máxima. La fricción de los rodamientos queda dentro de $T_{\text{out}}$, y la fricción del engrane, dentro de $\eta_s$, de modo que ninguna se cuenta dos veces.
+Se usa la eficiencia estática $\eta_s$ porque el caso crítico de un motor a pasos es el arranque desde el reposo, cuando la fricción del engrane es máxima. La fricción de los rodamientos está en $T_{\text{out}}$ y la del engrane en $\eta_s$, de modo que ninguna se cuenta dos veces.
 
 \subsection{Dimensionamiento de componentes}
 
@@ -243,7 +218,7 @@ La distancia entre centros del ensamble es de $21.08\text{ mm}$, $0.17\text{ mm}
 
 \subsubsection{Eje basculante}
 
-La Figura \ref{fig:SubsistemaOrientacionDisenhoA} muestra la disposición del eje. De izquierda a derecha se encuentran el rodamiento izquierdo, los dos soportes de la plataforma ubicados junto a cada rodamiento, el rodamiento derecho y, en voladizo fuera de los rodamientos, la corona y la chapa del sensor inercial. Los dos rodamientos están separados $111\text{ mm}$; cada soporte de la plataforma está a $13\text{ mm}$ de su rodamiento, el plano medio de la corona a $35.5\text{ mm}$ por fuera del rodamiento derecho y la chapa del sensor inercial a $54.6\text{ mm}$.
+En el eje basculante se disponen, de izquierda a derecha, el rodamiento izquierdo, los dos soportes de la plataforma ubicados junto a cada rodamiento, el rodamiento derecho y, en voladizo fuera de los rodamientos, la corona y la chapa del sensor inercial. Los dos rodamientos están separados $111\text{ mm}$; cada soporte de la plataforma está a $13\text{ mm}$ de su rodamiento, el plano medio de la corona a $35.5\text{ mm}$ por fuera del rodamiento derecho y la chapa del sensor inercial a $54.6\text{ mm}$.
 
 El eje se modela como una viga simplemente apoyada en los rodamientos, con un voladizo a la derecha. Las cargas son:
 \begin{itemize}

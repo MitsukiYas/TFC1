@@ -5,7 +5,9 @@
 	(uuid "c8331b44-22e7-4d98-8faf-8e38565e0698")
 	(paper "A3")
 	(title_block
-		(date "2026-11-17")
+		(title "MÓDULO DE SENSORES DEL SISTEMA DE ENERGÍA")
+		(date "2026-12-01")
+		(company "PUCP")
 	)
 	(lib_symbols
 		(symbol "Connector:Screw_Terminal_01x02"

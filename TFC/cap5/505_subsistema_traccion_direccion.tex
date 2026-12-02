@@ -5,7 +5,7 @@
 
 \subsection{Descripción general del subsistema}
 
-El vehículo avanza mediante tracción en el eje posterior, donde cada rueda tiene su propio motorreductor acoplado directamente, y vira mediante una dirección tipo Ackermann en el eje frontal, donde cada mangueta es orientada por su propio servomotor acoplado al pivote. Las cuatro ruedas quedan fuera del bastidor de la estructura de soporte (Figura \ref{fig:EstructuraEnsamble}, Sección \ref{sec:subsistema_estructura}): las posteriores giran sobre semiejes apoyados en soportes de rodamientos fijados al travesaño trasero, y las delanteras pivotan en soportes soldados fijados a los postes delanteros.
+El vehículo avanza mediante tracción en el eje posterior, donde cada rueda tiene su propio motorreductor acoplado directamente, y vira mediante una dirección tipo Ackermann en el eje frontal, donde cada mangueta es orientada por su propio servomotor acoplado al pivote. Las cuatro ruedas quedan fuera del bastidor de la estructura de soporte (Sección \ref{sec:subsistema_estructura}): las posteriores giran sobre semiejes apoyados en soportes de rodamientos fijados al travesaño trasero, y las delanteras pivotan en soportes soldados fijados a los postes delanteros.
 
 \subsection{Planteamiento inicial y parámetros de diseño}
 
@@ -94,9 +94,9 @@ Cada pivote de dirección está inclinado $15.1^\circ$ hacia el interior del veh
 
 Las dos inercias son cotas superiores, porque no se conoce cómo se reparte la masa de la rueda, que no tiene ficha técnica. Para $J_{\text{ruedas}}$, toda la masa de la rueda, de $0.75\text{ kg}$, se ubica en su radio exterior ($m r^2$), y se suman el semieje, la brida y el acople, que aportan unos $1 \times 10^{-5}\text{ kg}\cdot\text{m}^2$. Para $J_{\text{mang}}$, la rueda se trata como un anillo delgado respecto a su diámetro, más el término de su ancho; se le suma el término de traslación por la distancia de $26.1\text{ mm}$ entre el centro de la rueda y el eje inclinado del pivote, más la mangueta y el cubo con sus rodamientos.
 
-Siguiendo los criterios de modelado descritos por Siegwart en 2004 \citep{siegwart2004mobile} y la teoría de terramecánica de Wong \citep{wong2022ground}, se asume lo siguiente:
+Siguiendo los criterios de modelado descritos por Siegwart \citep{siegwart2004mobile} y la teoría de terramecánica de Wong \citep{wong2022ground}, se asume lo siguiente:
 \begin{enumerate}
-    \item Todos los componentes del bastidor y la estructura principal actúan como un cuerpo rígido indeformable en el plano de movimiento \citep{gillespie1992vehicle}. [COMENTARIO: TENER EN CUENTA LO QUE PASARÍA SI NO SE TOMA ESTA SUPOSICIÓN, QUÉ CAMBIARÍA? APRENDE QUÉ PASA PARA PODER RESPONDER.]
+    \item Todos los componentes del bastidor y la estructura principal actúan como un cuerpo rígido indeformable en el plano de movimiento \citep{gillespie1992vehicle}.
     \item Las ruedas operan bajo condiciones de rodadura pura en la dirección de marcha y sin deslizamiento transversal instantáneo en el punto de contacto con el suelo.
     \item Las ruedas del eje frontal giran ángulos diferenciados de forma que sus líneas de centro, extendidas junto con el eje posterior, concurren en un único Centro Instantáneo de Rotación.
     \item La masa total del robot se distribuye de manera simétrica respecto al plano medio longitudinal, concentrando las variaciones de carga dinámica en el plano longitudinal al subir pendientes.
