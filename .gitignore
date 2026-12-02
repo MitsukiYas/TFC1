@@ -35,3 +35,4 @@ slprj/
 __pycache__/
 *.pyc
 Calculos&Simulaciones/SubsistemaEstructura/Planos/Normalizados/modelos/traccion/cache_*.pkl
+Calculos&Simulaciones/SubsistemaEstructura/Planos/Normalizados/modelos/direccion/cache_*.pkl

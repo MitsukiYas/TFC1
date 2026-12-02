@@ -1,0 +1,772 @@
+[
+ {
+  "file": "p001.brep",
+  "name": "SOPORTE PIVOTE V2:1",
+  "path": "",
+  "bbox": [
+   -22.0,
+   -143.37,
+   98.52,
+   22.0,
+   90.63,
+   173.35
+  ],
+  "vol": 39536.2
+ },
+ {
+  "file": "p002.brep",
+  "name": "ISO-10642 BOLT M4X8:1",
+  "path": "/SERVO ACOPLADO:1",
+  "bbox": [
+   -21.0,
+   72.97,
+   138.65,
+   -13.0,
+   84.37,
+   147.06
+  ],
+  "vol": 149.1
+ },
+ {
+  "file": "p003.brep",
+  "name": "ISO-10642 BOLT M4X8:2",
+  "path": "/SERVO ACOPLADO:1",
+  "bbox": [
+   13.0,
+   72.97,
+   138.65,
+   21.0,
+   84.37,
+   147.06
+  ],
+  "vol": 149.1
+ },
+ {
+  "file": "p004.brep",
+  "name": "PLACA DE MONTAJE SERVO:1",
+  "path": "/SERVO ACOPLADO:1",
+  "bbox": [
+   -22.0,
+   75.01,
+   115.62,
+   42.1,
+   130.52,
+   159.08
+  ],
+  "vol": 8686.6
+ },
+ {
+  "file": "p005.brep",
+  "name": "SERVO RDS:1",
+  "path": "/SERVO ACOPLADO:1",
+  "bbox": [
+   -10.0,
+   74.64,
+   121.19,
+   39.1,
+   129.97,
+   153.81
+  ],
+  "vol": 36749.0
+ },
+ {
+  "file": "p006.brep",
+  "name": "PASADOR 3X18:1",
+  "path": "/SERVO ACOPLADO:1",
+  "bbox": [
+   -19.62,
+   62.87,
+   135.62,
+   -16.38,
+   80.79,
+   143.07
+  ],
+  "vol": 125.7
+ },
+ {
+  "file": "p007.brep",
+  "name": "PASADOR 3X18:2",
+  "path": "/SERVO ACOPLADO:1",
+  "bbox": [
+   16.38,
+   66.0,
+   147.21,
+   19.62,
+   83.92,
+   154.65
+  ],
+  "vol": 125.7
+ },
+ {
+  "file": "p008.brep",
+  "name": "SELF TAPPING SCREW M3X8:1",
+  "path": "/SERVO ACOPLADO:1",
+  "bbox": [
+   -2.85,
+   73.28,
+   147.17,
+   2.85,
+   83.48,
+   153.51
+  ],
+  "vol": 82.0
+ },
+ {
+  "file": "p009.brep",
+  "name": "SELF TAPPING SCREW M3X8:2",
+  "path": "/SERVO ACOPLADO:1",
+  "bbox": [
+   -2.85,
+   69.63,
+   133.65,
+   2.85,
+   79.83,
+   139.99
+  ],
+  "vol": 82.0
+ },
+ {
+  "file": "p010.brep",
+  "name": "SELF TAPPING SCREW M3X8:3",
+  "path": "/SERVO ACOPLADO:1",
+  "bbox": [
+   4.15,
+   71.45,
+   140.41,
+   9.85,
+   81.66,
+   146.75
+  ],
+  "vol": 82.0
+ },
+ {
+  "file": "p011.brep",
+  "name": "SELF TAPPING SCREW M3X8:4",
+  "path": "/SERVO ACOPLADO:1",
+  "bbox": [
+   -9.85,
+   71.45,
+   140.41,
+   -4.15,
+   81.66,
+   146.75
+  ],
+  "vol": 82.0
+ },
+ {
+  "file": "p012.brep",
+  "name": "PASADOR SUPERIOR:1",
+  "path": "/SERVO ACOPLADO:1",
+  "bbox": [
+   -12.0,
+   44.44,
+   132.7,
+   12.0,
+   80.24,
+   157.82
+  ],
+  "vol": 4945.3
+ },
+ {
+  "file": "p013.brep",
+  "name": "CHAVETA 2X2X8:1",
+  "path": "/SERVO ACOPLADO:1",
+  "bbox": [
+   -1.0,
+   45.14,
+   145.55,
+   1.0,
+   53.39,
+   149.57
+  ],
+  "vol": 32.0
+ },
+ {
+  "file": "p014.brep",
+  "name": "SEPARADOR HEXAGONAL M4X12:1",
+  "path": "/SERVO ACOPLADO:1",
+  "bbox": [
+   13.52,
+   61.29,
+   139.73,
+   20.52,
+   80.23,
+   150.66
+  ],
+  "vol": 525.6
+ },
+ {
+  "file": "p015.brep",
+  "name": "SEPARADOR HEXAGONAL M4X12:2",
+  "path": "/SERVO ACOPLADO:1",
+  "bbox": [
+   -20.48,
+   61.29,
+   139.73,
+   -13.48,
+   80.23,
+   150.66
+  ],
+  "vol": 525.6
+ },
+ {
+  "file": "p016.brep",
+  "name": "NUT M3:1",
+  "path": "/SERVO ACOPLADO:1",
+  "bbox": [
+   34.6,
+   105.39,
+   127.18,
+   37.0,
+   112.08,
+   133.88
+  ],
+  "vol": 62.2
+ },
+ {
+  "file": "p017.brep",
+  "name": "ALLEN BOLT M3X8:1",
+  "path": "/SERVO ACOPLADO:1",
+  "bbox": [
+   34.1,
+   105.76,
+   127.55,
+   45.1,
+   111.71,
+   133.51
+  ],
+  "vol": 117.1
+ },
+ {
+  "file": "p018.brep",
+  "name": "ALLEN BOLT M3X8:2",
+  "path": "/SERVO ACOPLADO:1",
+  "bbox": [
+   34.1,
+   98.78,
+   139.69,
+   45.1,
+   104.73,
+   145.64
+  ],
+  "vol": 117.1
+ },
+ {
+  "file": "p019.brep",
+  "name": "NUT M3:2",
+  "path": "/SERVO ACOPLADO:1",
+  "bbox": [
+   34.6,
+   107.97,
+   136.74,
+   37.0,
+   114.66,
+   143.44
+  ],
+  "vol": 62.2
+ },
+ {
+  "file": "p020.brep",
+  "name": "ALLEN BOLT M3X8:3",
+  "path": "/SERVO ACOPLADO:1",
+  "bbox": [
+   34.1,
+   108.34,
+   137.11,
+   45.1,
+   114.29,
+   143.07
+  ],
+  "vol": 117.1
+ },
+ {
+  "file": "p021.brep",
+  "name": "NUT M3:3",
+  "path": "/SERVO ACOPLADO:1",
+  "bbox": [
+   34.6,
+   98.41,
+   139.32,
+   37.0,
+   105.1,
+   146.02
+  ],
+  "vol": 62.2
+ },
+ {
+  "file": "p022.brep",
+  "name": "ALLEN BOLT M3X8:4",
+  "path": "/SERVO ACOPLADO:1",
+  "bbox": [
+   34.1,
+   96.2,
+   130.13,
+   45.1,
+   102.15,
+   136.09
+  ],
+  "vol": 117.1
+ },
+ {
+  "file": "p023.brep",
+  "name": "NUT M3:4",
+  "path": "/SERVO ACOPLADO:1",
+  "bbox": [
+   34.6,
+   95.83,
+   129.76,
+   37.0,
+   102.52,
+   136.46
+  ],
+  "vol": 62.2
+ },
+ {
+  "file": "p024.brep",
+  "name": "MANGUETA V2:1",
+  "path": "",
+  "bbox": [
+   -10.0,
+   -106.6,
+   141.27,
+   10.0,
+   62.4,
+   191.31
+  ],
+  "vol": 28180.2
+ },
+ {
+  "file": "p025.brep",
+  "name": "ALLEN BOLT M5X10:1",
+  "path": "",
+  "bbox": [
+   -4.6,
+   38.34,
+   148.09,
+   4.6,
+   54.52,
+   158.68
+  ],
+  "vol": 436.3
+ },
+ {
+  "file": "p026.brep",
+  "name": "ARANDELA M5 DIN 125A:1",
+  "path": "",
+  "bbox": [
+   -5.0,
+   42.92,
+   147.98,
+   5.0,
+   46.49,
+   157.89
+  ],
+  "vol": 56.5
+ },
+ {
+  "file": "p027.brep",
+  "name": "PASADOR INFERIOR:1",
+  "path": "",
+  "bbox": [
+   -6.0,
+   0.53,
+   154.13,
+   6.0,
+   27.44,
+   170.11
+  ],
+  "vol": 1459.4
+ },
+ {
+  "file": "p028.brep",
+  "name": "BUJE 10X12X12:1",
+  "path": "",
+  "bbox": [
+   -6.0,
+   54.44,
+   140.97,
+   6.0,
+   69.15,
+   155.68
+  ],
+  "vol": 414.7
+ },
+ {
+  "file": "p029.brep",
+  "name": "BUJE 8X10X9.5:1",
+  "path": "",
+  "bbox": [
+   -5.0,
+   18.3,
+   152.4,
+   5.0,
+   30.08,
+   164.53
+  ],
+  "vol": 268.6
+ },
+ {
+  "file": "p030.brep",
+  "name": "RODAMIENTO 6800-2RS:1",
+  "path": "/RUEDA DELANTERA ACOPLADA:1",
+  "bbox": [
+   -9.94,
+   -107.54,
+   200.31,
+   9.94,
+   -87.66,
+   205.31
+  ],
+  "vol": 976.9
+ },
+ {
+  "file": "p031.brep",
+  "name": "RODAMIENTO 6800-2RS:2",
+  "path": "/RUEDA DELANTERA ACOPLADA:1",
+  "bbox": [
+   -9.94,
+   -107.54,
+   221.31,
+   9.94,
+   -87.66,
+   226.31
+  ],
+  "vol": 976.9
+ },
+ {
+  "file": "p032.brep",
+  "name": "CUBO-BRIDA DELANTERO:1",
+  "path": "/RUEDA DELANTERA ACOPLADA:1",
+  "bbox": [
+   -28.0,
+   -125.6,
+   200.31,
+   28.0,
+   -69.6,
+   226.31
+  ],
+  "vol": 17973.1
+ },
+ {
+  "file": "p033.brep",
+  "name": "Tire:1",
+  "path": "/RUEDA DELANTERA ACOPLADA:1/RUEDA 200X50:1",
+  "bbox": [
+   -100.03,
+   -197.61,
+   196.8,
+   100.02,
+   2.41,
+   239.82
+  ],
+  "vol": 741856.2
+ },
+ {
+  "file": "p034.brep",
+  "name": "Rim:1",
+  "path": "/RUEDA DELANTERA ACOPLADA:1/RUEDA 200X50:1",
+  "bbox": [
+   -64.0,
+   -161.6,
+   201.81,
+   64.0,
+   -33.6,
+   234.81
+  ],
+  "vol": 162977.2
+ },
+ {
+  "file": "p035.brep",
+  "name": "ALLEN BOLT M5X20:1",
+  "path": "/RUEDA DELANTERA ACOPLADA:1",
+  "bbox": [
+   -23.52,
+   -108.6,
+   203.31,
+   -14.37,
+   -99.44,
+   228.31
+  ],
+  "vol": 624.9
+ },
+ {
+  "file": "p036.brep",
+  "name": "ALLEN BOLT M5X20:2",
+  "path": "/RUEDA DELANTERA ACOPLADA:1",
+  "bbox": [
+   1.82,
+   -121.14,
+   203.31,
+   11.02,
+   -111.94,
+   228.31
+  ],
+  "vol": 624.9
+ },
+ {
+  "file": "p037.brep",
+  "name": "ALLEN BOLT M5X20:3",
+  "path": "/RUEDA DELANTERA ACOPLADA:1",
+  "bbox": [
+   14.49,
+   -95.63,
+   203.31,
+   23.39,
+   -86.73,
+   228.31
+  ],
+  "vol": 624.9
+ },
+ {
+  "file": "p038.brep",
+  "name": "ALLEN BOLT M5X20:4",
+  "path": "/RUEDA DELANTERA ACOPLADA:1",
+  "bbox": [
+   -10.88,
+   -83.12,
+   203.31,
+   -1.96,
+   -74.19,
+   228.31
+  ],
+  "vol": 624.9
+ },
+ {
+  "file": "p039.brep",
+  "name": "NUT M5:1",
+  "path": "/RUEDA DELANTERA ACOPLADA:1",
+  "bbox": [
+   2.4,
+   -121.16,
+   203.31,
+   10.44,
+   -111.92,
+   207.31
+  ],
+  "vol": 164.7
+ },
+ {
+  "file": "p040.brep",
+  "name": "NUT M5:2",
+  "path": "/RUEDA DELANTERA ACOPLADA:1",
+  "bbox": [
+   -10.86,
+   -83.14,
+   203.31,
+   -1.98,
+   -74.18,
+   207.31
+  ],
+  "vol": 164.7
+ },
+ {
+  "file": "p041.brep",
+  "name": "NUT M5:3",
+  "path": "/RUEDA DELANTERA ACOPLADA:1",
+  "bbox": [
+   14.32,
+   -95.19,
+   203.31,
+   23.56,
+   -87.17,
+   207.31
+  ],
+  "vol": 164.7
+ },
+ {
+  "file": "p042.brep",
+  "name": "NUT M5:4",
+  "path": "/RUEDA DELANTERA ACOPLADA:1",
+  "bbox": [
+   -23.55,
+   -108.13,
+   203.31,
+   -14.33,
+   -99.91,
+   207.31
+  ],
+  "vol": 164.7
+ },
+ {
+  "file": "p043.brep",
+  "name": "ESPIGA FIJA:1",
+  "path": "",
+  "bbox": [
+   -7.0,
+   -104.6,
+   171.31,
+   7.0,
+   -90.6,
+   238.31
+  ],
+  "vol": 5706.3
+ },
+ {
+  "file": "p044.brep",
+  "name": "ARANDELA M5 DIN 125A:2",
+  "path": "",
+  "bbox": [
+   -5.0,
+   -102.6,
+   170.31,
+   5.0,
+   -92.6,
+   171.31
+  ],
+  "vol": 56.5
+ },
+ {
+  "file": "p045.brep",
+  "name": "ALLEN BOLT M5X10:2",
+  "path": "",
+  "bbox": [
+   -4.6,
+   -102.2,
+   165.31,
+   4.6,
+   -93.0,
+   180.31
+  ],
+  "vol": 436.3
+ },
+ {
+  "file": "p046.brep",
+  "name": "LOW PROFILE BOLT M5X10:1",
+  "path": "",
+  "bbox": [
+   -4.5,
+   -129.87,
+   112.52,
+   4.5,
+   -120.87,
+   124.02
+  ],
+  "vol": 252.3
+ },
+ {
+  "file": "p047.brep",
+  "name": "T-NUT S20 M5:1",
+  "path": "",
+  "bbox": [
+   -5.0,
+   -28.32,
+   112.52,
+   5.0,
+   -22.42,
+   116.52
+  ],
+  "vol": 137.9
+ },
+ {
+  "file": "p048.brep",
+  "name": "T-NUT S20 M5:2",
+  "path": "",
+  "bbox": [
+   -5.0,
+   -78.32,
+   112.52,
+   5.0,
+   -72.42,
+   116.52
+  ],
+  "vol": 137.9
+ },
+ {
+  "file": "p049.brep",
+  "name": "LOW PROFILE BOLT M5X10:2",
+  "path": "",
+  "bbox": [
+   -4.5,
+   35.13,
+   112.52,
+   4.5,
+   44.13,
+   124.02
+  ],
+  "vol": 252.3
+ },
+ {
+  "file": "p050.brep",
+  "name": "T-NUT S20 M5:3",
+  "path": "",
+  "bbox": [
+   -5.0,
+   76.68,
+   112.52,
+   5.0,
+   82.58,
+   116.52
+  ],
+  "vol": 137.9
+ },
+ {
+  "file": "p051.brep",
+  "name": "LOW PROFILE BOLT M5X10:3",
+  "path": "",
+  "bbox": [
+   -4.5,
+   -79.87,
+   112.52,
+   4.5,
+   -70.87,
+   124.02
+  ],
+  "vol": 252.3
+ },
+ {
+  "file": "p052.brep",
+  "name": "T-NUT S20 M5:4",
+  "path": "",
+  "bbox": [
+   -5.0,
+   36.68,
+   112.52,
+   5.0,
+   42.58,
+   116.52
+  ],
+  "vol": 137.9
+ },
+ {
+  "file": "p053.brep",
+  "name": "LOW PROFILE BOLT M5X10:4",
+  "path": "",
+  "bbox": [
+   -4.5,
+   75.13,
+   112.52,
+   4.5,
+   84.13,
+   124.02
+  ],
+  "vol": 252.3
+ },
+ {
+  "file": "p054.brep",
+  "name": "T-NUT S20 M5:5",
+  "path": "",
+  "bbox": [
+   -5.0,
+   -128.32,
+   112.52,
+   5.0,
+   -122.42,
+   116.52
+  ],
+  "vol": 137.9
+ },
+ {
+  "file": "p055.brep",
+  "name": "LOW PROFILE BOLT M5X10:5",
+  "path": "",
+  "bbox": [
+   -4.5,
+   -29.87,
+   112.52,
+   4.5,
+   -20.87,
+   124.02
+  ],
+  "vol": 252.3
+ }
+]
