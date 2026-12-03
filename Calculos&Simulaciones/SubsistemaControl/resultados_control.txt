@@ -1,5 +1,5 @@
 SIMULACIÓN DE LOS LAZOS DE ELEVACIÓN Y ORIENTACIÓN
-Generado: 23-Nov-2026 18:40:54
+Generado: 03-Dec-2026 16:38:48
 
 Período del lazo 20 ms; ruido del sensor 0.091° rms; filtro tau = 0.20 s; espera 1.0 s
 Elevación: 0.0045°/pulso, juego 0.567°, banda 0.10°, w_max 7.37°/s, alfa 2.95°/s²

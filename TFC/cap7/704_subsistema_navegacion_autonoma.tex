@@ -1,7 +1,321 @@
 \documentclass[../../General.tex]{subfiles}
 \begin{document}
 
-\section{Diseño del subsistema de navegación autónoma}
+\section{Diseño del subsistema de navegación autónoma}\label{sec:navegacion_autonoma}
 
+El subsistema de navegación autónoma se ejecuta en la Raspberry Pi 4 (hilo de navegación y medición, Sección \ref{subsec:flujo_navegacion}) y resuelve el seguimiento de rutas predefinidas de puntos de referencia (\textit{waypoints}) a lo largo de los pasillos entre filas de módulos fotovoltaicos de inclinación fija, deteniendo el vehículo en cada punto de medición (requerimiento 8, Tabla \ref{tab:lista_requerimientos}). Conforme al alcance del proyecto (Sección \ref{sec:lazos_control} y Capítulo 1), este subsistema no contempla detección ni evasión automática de obstáculos y asume pasillos transitables con pendiente máxima de $16^\circ$.
+
+%----------------------------------------------------------------------------------------
+
+\subsection{Representación de rutas y gestión de \textit{waypoints}}\label{subsec:rutas_waypoints}
+
+Antes de energizar el vehículo, el técnico carga en la tarjeta microSD de la Raspberry Pi 4 el archivo de ruta correspondiente a los pasillos por inspeccionar (Figura \ref{fig:DiagramaOperaciones1}). La ruta se almacena como una tabla ordenada en formato CSV cuyas columnas se resumen en la Tabla \ref{tab:formato_ruta}. Además de las coordenadas geográficas WGS84 de cada punto, el archivo incluye la bandera de medición y los parámetros fijos de la fila —altura $H^{*}$, inclinación $\beta$ y azimut de la fila $\psi_{\text{fila}}$— que utilizan los lazos de elevación y orientación (Sección \ref{sec:lazos_control}).
+
+\begin{center}
+    \footnotesize
+    \begin{xltabular}{\textwidth}{|p{2.2cm}|p{2.4cm}|>{\centering\arraybackslash}p{2.2cm}|>{\raggedright\arraybackslash}X|}
+        \caption{Estructura del archivo de ruta (\textit{waypoints}) almacenado en la tarjeta microSD\label{tab:formato_ruta}} \\
+        \hline
+        \rowcolor[HTML]{D9E1F2}
+        \textbf{Campo} & \textbf{Tipo / Unidad} & \textbf{Rango válido} & \textbf{Función en la navegación} \\ \hline
+        \endfirsthead
+
+        \multicolumn{4}{c}%
+        {{\bfseries \tablename\ \thetable{} -- Continuación de la página anterior}} \\
+        \hline
+        \rowcolor[HTML]{D9E1F2}
+        \textbf{Campo} & \textbf{Tipo / Unidad} & \textbf{Rango válido} & \textbf{Función en la navegación} \\ \hline
+        \endhead
+
+        \hline
+        \endfoot
+
+        \hline
+        \endlastfoot
+
+        \texttt{id} & Entero & $0, 1, \dots, N$ & Índice secuencial del punto de referencia ($0$: cabecera inicial). \\ \hline
+        \texttt{lat}, \texttt{lon} & Real [$^\circ$] & WGS84 & Coordenadas geográficas de referencia convertidas al plano local ENU. \\ \hline
+        \texttt{medir} & Booleano & $\{0, 1\}$ & $0$: punto de paso o curva en cabecera; $1$: parada y medición climática. \\ \hline
+        \texttt{H\_ref} & Real [mm] & $893.1$ a $1302.7$ & Consigna de altura $H^{*}$ del plano óptico ($\ge 1300\text{ mm}$ en medición). \\ \hline
+        \texttt{beta\_ref} & Real [$^\circ$] & $-30.0$ a $+30.0$ & Inclinación fija $\beta$ de los módulos fotovoltaicos de la fila. \\ \hline
+        \texttt{psi\_fila} & Real [$^\circ$] & $0.0$ a $360.0$ & Azimut de referencia de la fila para verificar $|\Delta\psi| \leq 0.5^\circ$ (Req. 13). \\ \hline
+    \end{xltabular}
+\end{center}
+
+Al iniciar el programa maestro, las coordenadas geográficas $(\text{lat}_i, \text{lon}_i)$ expresadas en radianes de cada \textit{waypoint} y de cada sentencia NMEA del receptor GNSS SAM-M8Q se proyectan a un marco cartesiano local tangente ENU (eje $x$ hacia el Este y eje $y$ hacia el Norte), fijando como origen $(0, 0)$ la cabecera inicial del pasillo $(\text{lat}_0, \text{lon}_0)$:
+
+\begin{equation}\label{eq:enu_proj}
+    x_i = R_{\oplus}\cos(\text{lat}_0)\,(\text{lon}_i - \text{lon}_0), \qquad y_i = R_{\oplus}\,(\text{lat}_i - \text{lat}_0)
+\end{equation}
+
+donde $R_{\oplus} = 6\,371\,000\text{ m}$ es el radio medio terrestre. Para las extensiones típicas de inspección de una planta fotovoltaica (del orden de cientos de metros a unos pocos kilómetros), esta proyección plana local introduce un error geométrico despreciable frente a la incertidumbre del receptor GNSS y permite ejecutar tanto la estimación de pose como el algoritmo Pure Pursuit directamente en metros. Asimismo, el azimut geográfico $\psi_{\text{azimut}}$ (medido en sentido horario desde el Norte, tanto en el campo \texttt{psi\_fila} como en la brújula del BNO055) se convierte a la convención matemática ENU ($\psi = 0$ hacia el Este, positivo en sentido antihorario) mediante $\psi = \tfrac{\pi}{2} - \psi_{\text{azimut}}$, normalizado al intervalo $(-\pi, \pi]$.
+
+Cuando el hilo de monitoreo de energía activa la orden de retorno automático por estado de carga $\text{SoC} \leq 15\%$ (Sección \ref{subsec:flujo_energia}), el gestor de rutas construye la trayectoria de retorno invirtiendo la secuencia de \textit{waypoints} ya recorridos desde la posición actual hasta el origen $(0, 0)$, con \texttt{medir = 0} en todos los puntos y con el mecanismo de elevación replegado a $15^\circ$. De este modo, el vehículo regresa únicamente por pasillos ya verificados y no intenta cruzar transversalmente entre filas de paneles.
+
+En el plano longitudinal, la consigna de velocidad nominal es $v_{\text{nom}} = 1.0\text{ m/s}$ (requerimiento 3), alcanzada con la rampa de aceleración $a_{\text{ref}} = 0.30\text{ m/s}^2$ (Sección \ref{sec:subsistema_traccion}) y acotada en curvas por $v_{\lim}(R)$ según la Ecuación \ref{eq:vlim_control}, siguiendo el esquema acoplado de gestión longitudinal y de \textit{waypoints} de \citet{mathworks_pure_pursuit}. Al aproximarse a un punto marcado con \texttt{medir = 1} o al punto final de la cabecera inicial, el planificador aplica la misma desaceleración suave $a_{\text{ref}}$ para evitar sacudidas o patinamiento. Por cinemática de movimiento uniformemente desacelerado \citep{jazar2017vehicle}, la distancia de frenado desde la velocidad $v$ es:
+
+\begin{equation}\label{eq:dist_freno}
+    d_{\text{freno}} = \frac{v^2}{2\,a_{\text{ref}}}
+\end{equation}
+
+que a $v_{\text{nom}} = 1.0\text{ m/s}$ resulta en $1.67\text{ m}$. Cuando la distancia euclidiana remanente $d_{\text{wp}}$ al punto de parada cae por debajo de $d_{\text{freno}}$, la consigna se reduce progresivamente según:
+
+\begin{equation}\label{eq:vel_aprox}
+    v^{*} = \min\left[ v_{\text{nom}},\; v_{\lim}(R),\; \sqrt{2\,a_{\text{ref}}\,d_{\text{wp}}} \right]
+\end{equation}
+
+hasta comandar $v^{*} = 0$ cuando el vehículo ingresa en un radio de llegada $r_{\text{llegada}} = 0.25\text{ m}$ alrededor del punto objetivo o cruza la línea perpendicular al segmento de ruta en dicho \textit{waypoint} (proyección longitudinal remanente $\le 0$). Esta condición combinada evita que una actualización discreta del GNSS a $1\text{ Hz}$ desplace la pose estimada fuera del radio de $0.25\text{ m}$ y provoque giros innecesarios; una vez detenido, se habilitan los lazos de altura e inclinación para realizar la medición.
+
+%----------------------------------------------------------------------------------------
+
+\subsection{Estimación de pose mediante fusión sensorial (EKF)}\label{subsec:fusion_ekf}
+
+El seguimiento estable de pasillos requiere conocer la pose del centro del eje posterior en el plano ENU, $\mathbf{x}_k = [x_k,\; y_k,\; \psi_k]^{T}$, a la misma frecuencia de $50\text{ Hz}$ ($T_s = 20\text{ ms}$) con que se intercambian las tramas con el microcontrolador. Ningún sensor embarcado resulta suficiente de forma aislada:
+\begin{itemize}
+    \item \textbf{Odometría por encoders ($50\text{ Hz}$):} ofrece alta resolución ($0.276\text{ mm/cuenta}$, Sección \ref{sec:lazos_control}) y suavidad entre muestras, pero acumula deriva de posición por el deslizamiento longitudinal de los neumáticos ($2.0\%$ en terreno plano y hasta $10.0\%$ en pendiente de $16^\circ$, Sección \ref{subsec:simulacion_lazos}).
+    \item \textbf{Receptor GNSS SAM-M8Q ($1\text{ Hz}$):} entrega coordenadas globales sin deriva acumulada, pero con una exactitud horizontal de $2.5\text{ m}$ CEP ($50\%$ de probabilidad circular, Capítulo 6) \citep{ublox_samm8q}. Aplicado directamente a Pure Pursuit, ese ruido provocaría variaciones bruscas en el ángulo de dirección.
+    \item \textbf{Unidad inercial BNO055 ($50\text{ Hz}$ vía Arduino):} entrega el rumbo absoluto $\psi$ con fusión interna en chip (precisión declarada de $0.5^\circ$, Capítulo 6) \citep{bosch_bno055}, eliminando la deriva angular propia de la integración odométrica.
+\end{itemize}
+
+Para combinar las ventajas de los tres sensores se formula un Filtro de Kalman Extendido (EKF) en tiempo discreto sobre el modelo cinemático de bicicleta \citep{corke2011robotics}.
+
+\subsubsection{Paso de predicción (odometría a 50 Hz)}
+
+En cada intervalo $T_s = 20\text{ ms}$, a partir de los incrementos angulares medidos por los encoders de las ruedas posteriores ($\Delta\theta_{\text{izq},k}$ y $\Delta\theta_{\text{der},k}$) y del ángulo medio de dirección comandado $\delta_k$, el avance del centro del eje posterior y el cambio de rumbo según el modelo cinemático de bicicleta son:
+
+\begin{equation}\label{eq:odo_inc}
+    \Delta s_k = \frac{r}{2}\left(\Delta\theta_{\text{izq},k} + \Delta\theta_{\text{der},k}\right), \qquad \Delta\psi_k = \frac{\Delta s_k}{L_e}\tan\delta_k
+\end{equation}
+
+con $r = 0.10\text{ m}$ y $L_e = 0.410\text{ m}$. La predicción del estado $\hat{\mathbf{x}}_{k|k-1}$ y de la matriz de covarianza del error $\mathbf{P}_{k|k-1}$ sigue el modelo de transición no lineal $\mathbf{f}(\cdot)$:
+
+\begin{equation}\label{eq:ekf_pred_x}
+    \hat{\mathbf{x}}_{k|k-1} = \mathbf{f}\left(\hat{\mathbf{x}}_{k-1}, \mathbf{u}_k\right) =
+    \begin{bmatrix}
+        \hat{x}_{k-1} + \Delta s_k \cos\hat{\psi}_{k-1} \\
+        \hat{y}_{k-1} + \Delta s_k \sin\hat{\psi}_{k-1} \\
+        \hat{\psi}_{k-1} + \Delta\psi_k
+    \end{bmatrix}
+\end{equation}
+
+\begin{equation}\label{eq:ekf_pred_p}
+    \mathbf{P}_{k|k-1} = \mathbf{F}_k\,\mathbf{P}_{k-1}\,\mathbf{F}_k^{T} + \mathbf{G}_k\,\mathbf{V}\,\mathbf{G}_k^{T}
+\end{equation}
+
+donde $\mathbf{V} = \operatorname{diag}(\sigma_{\Delta s}^2,\; \sigma_{\Delta\psi}^2)$ es la covarianza del ruido odométrico (que recoge el deslizamiento de los neumáticos y la incertidumbre del ángulo de dirección), y las matrices Jacobianas de $\mathbf{f}$ respecto al estado y a las entradas odométricas $\mathbf{u}_k = [\Delta s_k,\; \Delta\psi_k]^{T}$ son:
+
+\begin{equation}\label{eq:ekf_jacobians}
+    \mathbf{F}_k =
+    \begin{bmatrix}
+        1 & 0 & -\Delta s_k \sin\hat{\psi}_{k-1} \\
+        0 & 1 & \Delta s_k \cos\hat{\psi}_{k-1} \\
+        0 & 0 & 1
+    \end{bmatrix},
+    \qquad
+    \mathbf{G}_k =
+    \begin{bmatrix}
+        \cos\hat{\psi}_{k-1} & 0 \\
+        \sin\hat{\psi}_{k-1} & 0 \\
+        0 & 1
+    \end{bmatrix}
+\end{equation}
+
+\subsubsection{Paso de actualización (BNO055 a 50 Hz y GNSS a 1 Hz)}
+
+Cada vez que llega una medición $\mathbf{z}_k$ de alguno de los sensores absolutos con matriz de observación $\mathbf{H}$ y covarianza de ruido $\mathbf{W}$, el filtro calcula la ganancia de Kalman $\mathbf{K}_k$ y corrige el estado y su covarianza:
+
+\begin{equation}\label{eq:ekf_update}
+    \mathbf{K}_k = \mathbf{P}_{k|k-1}\mathbf{H}^{T}\left(\mathbf{H}\mathbf{P}_{k|k-1}\mathbf{H}^{T} + \mathbf{W}\right)^{-1}
+\end{equation}
+\begin{equation}\label{eq:ekf_state_cov}
+    \hat{\mathbf{x}}_{k} = \hat{\mathbf{x}}_{k|k-1} + \mathbf{K}_k\left(\mathbf{z}_k - \mathbf{H}\hat{\mathbf{x}}_{k|k-1}\right), \qquad \mathbf{P}_k = \left(\mathbf{I} - \mathbf{K}_k\mathbf{H}\right)\mathbf{P}_{k|k-1}
+\end{equation}
+
+Las dos actualizaciones se ejecutan de forma asíncrona según la disponibilidad de cada sensor:
+\begin{itemize}
+    \item \textbf{Actualización de rumbo (BNO055, $50\text{ Hz}$):} emplea $z_{\psi,k} = \psi_{\text{BNO055}}$, $\mathbf{H}_{\psi} = [0,\; 0,\; 1]$ y $W_{\psi} = \sigma_{\psi}^2$, normalizando la innovación angular al intervalo $(-\pi, \pi]$ para evitar discontinuidades en $\pm 180^\circ$.
+    \item \textbf{Actualización de posición (GNSS SAM-M8Q, $1\text{ Hz}$):} emplea $\mathbf{z}_{\text{GNSS},k} = [x_{\text{GNSS},k},\; y_{\text{GNSS},k}]^{T}$ (proyectada con la Ecuación \ref{eq:enu_proj}), $\mathbf{H}_{\text{GNSS}} = \begin{bmatrix} 1 & 0 & 0 \\ 0 & 1 & 0 \end{bmatrix}$ y $\mathbf{W}_{\text{GNSS}} = \operatorname{diag}(\sigma_{\text{GNSS}}^2,\; \sigma_{\text{GNSS}}^2)$. A partir del error circular probable $\text{CEP}_{50} = 2.5\text{ m}$ del SAM-M8Q y la identidad de la distribución de Rayleigh para ruido gaussiano isotrópico en 2D ($\text{CEP}_{50} = \sqrt{2\ln 2}\,\sigma \approx 1.1774\,\sigma$), la desviación estándar por eje resulta $\sigma_{\text{GNSS}} \approx 2.12\text{ m}$. Si el receptor pierde fijación satelital (bit 7 de la Tabla \ref{tab:payload_mapping}), se omite esta actualización y el filtro continúa operando por estima con odometría y BNO055 hasta recuperar la señal o recibir una parada remota.
+\end{itemize}
+
+\subsubsection{Alcance y limitación de exactitud en pasillos}
+
+Los pasillos entre filas de una planta fotovoltaica miden entre $5$ y $9\text{ m}$ de ancho (Capítulo 2), mientras que el ancho exterior total del robot —vía de $600\text{ mm}$ más neumáticos de $40\text{ mm}$— es de $0.64\text{ m}$, lo que deja una holgura lateral de $2.18$ a $4.18\text{ m}$ a cada lado del eje central del pasillo. Al fusionar la odometría y el rumbo del BNO055 con el GNSS a $1\text{ Hz}$, el EKF atenúa la dispersión instantánea de las lecturas satelitales y evita cambios bruscos de trayectoria, siguiendo el enfoque de observadores EKF con GPS e IMU adoptado en vehículos terrestres de inspección fotovoltaica \citep{Figgis2025}. No obstante, al emplearse un receptor GNSS autónomo sin corrección diferencial ($\text{CEP}_{50} = 2.5\text{ m}$), la exactitud absoluta de posición en trayectos largos permanece acotada por el desempeño del receptor; para operar en pasillos más estrechos ($< 5\text{ m}$) o exigir precisión submétrica —en la literatura de inspección solar, los sistemas comerciales con RTK-GPS alcanzan hasta $14\text{ mm}$ en condiciones ideales \citep{Figgis2025}—, una iteración futura deberá incorporar un receptor GNSS con corrección diferencial o RTK.
+
+%----------------------------------------------------------------------------------------
+
+\subsection{Seguimiento de trayectoria Pure Pursuit y selección de \texorpdfstring{$l_d$}{ld}}\label{subsec:pure_pursuit_ld}
+
+Para gobernar el ángulo de dirección sobre la ruta de \textit{waypoints} se adopta el algoritmo geométrico \textit{Pure Pursuit}, seleccionado en la matriz morfológica (Capítulo 3) e implementado sobre el modelo cinemático de bicicleta de la Sección \ref{sec:subsistema_traccion} \citep{snider2009automatic, corke2011robotics, mathworks_pure_pursuit}. A la velocidad nominal de operación del robot ($1.0\text{ m/s}$), los efectos dinámicos de deslizamiento lateral de los neumáticos son despreciables, por lo que el modelo geométrico aproxima fielmente el comportamiento real del vehículo. Frente a otras estrategias geométricas como el método Stanley, \textit{Pure Pursuit} exhibe mayor robustez ante discontinuidades entre segmentos de ruta y cambios laterales bruscos —típicos en las transiciones entre pasillos rectos y giros en cabecera en plantas solares \citep{Figgis2025}—, además de demandar un costo computacional muy bajo a $50\text{ Hz}$ en la Raspberry Pi 4 \citep{snider2009automatic}.
+
+\subsubsection{Formulación geométrica y ley de dirección}
+
+En cada ciclo de $20\text{ ms}$, a partir de la pose estimada por el EKF en el centro del eje posterior $(\hat{x}_k, \hat{y}_k, \hat{\psi}_k)$, el controlador localiza el punto objetivo $(x_g, y_g)$ sobre el segmento activo de la polilínea de \textit{waypoints} que intercepta la circunferencia de radio de anticipación $l_d$ avanzando a lo largo de la ruta:
+
+\begin{equation}\label{eq:pp_circle}
+    \left(x_g - \hat{x}_k\right)^2 + \left(y_g - \hat{y}_k\right)^2 = l_d^2
+\end{equation}
+
+Si el error lateral instantáneo supera momentáneamente a $l_d$ y no existe intersección con la polilínea, el algoritmo adopta temporalmente como punto objetivo el punto más cercano de la trayectoria de referencia (o el siguiente \textit{waypoint} activo) hasta que el vehículo reingresa dentro del radio $l_d$.
+
+Como ilustra la Figura \ref{fig:GeometriaPurePursuit}, dicho punto se transforma al marco local del vehículo (eje $x^{\text{loc}}$ alineado con el rumbo $\hat{\psi}_k$) para obtener su desplazamiento lateral proyectado $e_{l_d} = y_g^{\text{loc}}$ y el ángulo $\alpha$ entre el vector de avance y la cuerda hacia el punto objetivo:
+
+\begin{equation}\label{eq:pp_local}
+    \begin{bmatrix} x_g^{\text{loc}} \\ y_g^{\text{loc}} \end{bmatrix}
+    =
+    \begin{bmatrix}
+        \cos\hat{\psi}_k & \sin\hat{\psi}_k \\
+        -\sin\hat{\psi}_k & \cos\hat{\psi}_k
+    \end{bmatrix}
+    \begin{bmatrix} x_g - \hat{x}_k \\ y_g - \hat{y}_k \end{bmatrix},
+    \qquad
+    \alpha = \operatorname{atan2}\left(y_g^{\text{loc}},\; x_g^{\text{loc}}\right)
+\end{equation}
+
+\begin{figure}[H]
+	\captionsetup{justification=raggedright, singlelinecheck=false, labelsep=none}
+	\caption[Geometría del algoritmo Pure Pursuit sobre el modelo cinemático de bicicleta.]{}
+	\textit{Geometría del algoritmo Pure Pursuit sobre el modelo cinemático de bicicleta.} \par\medskip
+	\centering
+	\includegraphics[width=0.82\textwidth]{Recursos/Imagenes/ImagenesDisenoProgramacion/GeometriaPurePursuit.png} \par\medskip
+	\raggedright
+	\footnotesize \textit{Nota.} Elaboración propia.
+	\label{fig:GeometriaPurePursuit}
+\end{figure}
+
+Aplicando la ley de senos al triángulo isósceles formado por el Centro Instantáneo de Rotación (CIR), el eje posterior y el punto objetivo (Figura \ref{fig:GeometriaPurePursuit}), el radio del arco circular $R$ y su curvatura $\kappa = 1/R$ cumplen:
+
+\begin{equation}\label{eq:pp_ley_senos}
+    \frac{l_d}{\sin(2\alpha)} = \frac{R}{\sin\left(\frac{\pi}{2} - \alpha\right)}
+    \implies
+    \kappa = \frac{1}{R} = \frac{2\sin\alpha}{l_d} = \frac{2\,e_{l_d}}{l_d^2}
+\end{equation}
+
+La última igualdad muestra que \textit{Pure Pursuit} actúa como un controlador proporcional sobre el error lateral proyectado $e_{l_d}$ con ganancia $2/l_d^2$. Combinando la curvatura con la relación cinemática de Ackermann ($\tan\delta = L_e\,\kappa$, con $L_e = 0.410\text{ m}$) y aplicando la saturación mecánica del eje delantero ($\delta_{\max} = 25.5^\circ$, equivalente a $R_{\min} = 0.859\text{ m}$ y $\delta_i = 35.0^\circ$, Sección \ref{sec:lazos_control}), la consigna de dirección enviada al microcontrolador es:
+
+\begin{equation}\label{eq:pp_steering}
+    \delta = \operatorname{sat}_{\pm 25.5^\circ}\!\left[\arctan\!\left(\frac{2\,L_e\sin\alpha}{l_d}\right)\right]
+\end{equation}
+
+A partir del ángulo saturado se obtiene la curvatura efectiva $\kappa_{\text{ef}} = \tan|\delta|/L_e$, cuyo radio asociado $R = 1/\kappa_{\text{ef}} \ge 0.859\text{ m}$ define la reducción nominal de velocidad en curva en la Ecuación \ref{eq:vel_aprox}; adicionalmente, al recibir la consigna $\delta$, el microcontrolador reaplica el límite $v_{\lim}(R)$ en tiempo real usando la tensión viva $V_{\text{bat}}$ medida por el LTC2944 (Ecuación \ref{eq:vlim_control}), garantizando un acoplamiento consistente entre el control lateral y el longitudinal.
+
+\subsubsection{Ley de distancia de anticipación \texorpdfstring{$l_d$}{ld} y criterio de sintonización}
+
+El único parámetro de sintonización del algoritmo es la distancia de anticipación $l_d$. Un valor reducido incrementa la ganancia $2/l_d^2$ y persigue con mayor rigor la polilínea, pero induce oscilaciones alrededor del eje del pasillo —especialmente ante el ruido de posición del GNSS—; por el contrario, un valor excesivo suaviza el seguimiento, pero provoca recorte de curvas (\textit{corner cutting}) en los giros en cabecera entre pasillos. Para adaptar la respuesta a la velocidad de marcha —incluyendo los tramos de desaceleración hacia cada punto de medición— se escala $l_d$ linealmente con la velocidad longitudinal $v$ y se acota entre un mínimo y un máximo:
+
+\begin{equation}\label{eq:pp_ld}
+    l_d = \operatorname{clip}\!\left(k_{dd}\,v,\; l_{d,\min},\; l_{d,\max}\right)
+\end{equation}
+
+donde $k_{dd}$ es la ganancia de tiempo de anticipación (en segundos). Se fija un límite inferior $l_{d,\min} = 0.60\text{ m}$ ($\approx 1.5\,L_e$) para evitar que la ganancia $2/l_d^2$ diverja cuando el vehículo frena al acercarse a un punto de medición, y un límite superior $l_{d,\max} = 1.80\text{ m}$ para acotar el recorte en virajes cerrados sin restringir el rango de evaluación de $k_{dd}$. Dado que el desempeño de \textit{Pure Pursuit} depende de la curvatura del recorrido y no debe sobre-sintonizarse para una sola maniobra, el valor de $k_{dd}$ se determina mediante simulación en la Sección \ref{subsec:sim_navegacion} sobre un circuito combinado de planta fotovoltaica (corrección de error lateral inicial, pasillos paralelos de $40\text{ m}$ separados $6.0\text{ m}$ y giro en U en cabecera), evaluando comparativamente $k_{dd} \in \{0.6,\; 1.0,\; 1.6\}\text{ s}$.
+
+%----------------------------------------------------------------------------------------
+
+\subsection{Validación por simulación en escenario de planta fotovoltaica}\label{subsec:sim_navegacion}
+
+Para sintonizar $k_{dd}$ y verificar el desempeño integrado del gestor de \textit{waypoints}, el algoritmo \textit{Pure Pursuit} y el Filtro de Kalman Extendido (EKF), se implementó una simulación en tiempo discreto en MATLAB ($T_s = 20\text{ ms}$, $50\text{ Hz}$) utilizando los mismos parámetros físicos y de control de la Sección \ref{sec:lazos_control}: $L_e = 0.410\text{ m}$, $b_w = 0.600\text{ m}$ (ancho exterior total $0.640\text{ m}$), $R_{\min} = 0.859\text{ m}$ ($\delta_{\max} = 25.5^\circ$), $v_{\text{nom}} = 1.0\text{ m/s}$, $a_{\text{ref}} = 0.30\text{ m/s}^2$, constante de tiempo del lazo de velocidad $\tau_{cl} = 0.20\text{ s}$ y tasa de giro limitada por el servomotor de dirección.
+
+El circuito de prueba reproduce una maniobra representativa de inspección en planta solar: dos pasillos paralelos de $40\text{ m}$ separados $6.0\text{ m}$ (dentro del rango de $5$ a $9\text{ m}$ del Capítulo 2) unidos por un giro en U en cabecera definido por los vértices de la polilínea ($86.0\text{ m}$ totales), dos puntos intermedios de medición con parada de $5\text{ s}$ en $(20,\; 0)\text{ m}$ y $(20,\; 6)\text{ m}$, una parada final en $(0,\; 6)\text{ m}$ y un error lateral inicial de $-0.50\text{ m}$ respecto al eje del primer pasillo. Los sensores se modelaron con los errores característicos de los Capítulos 6 y 7: encoders con cuantización de $0.276\text{ mm/cuenta}$, deslizamiento longitudinal real de $2.0\%$ en terreno plano (Sección \ref{subsec:simulacion_lazos}) y sesgo mecánico residual de $0.15^\circ$ en el cero de dirección; rumbo BNO055 a $50\text{ Hz}$ con $\sigma_{\psi} = 0.5^\circ$; y receptor GNSS SAM-M8Q a $1\text{ Hz}$ con ruido gaussiano isotrópico $\sigma_{\text{GNSS}} = 2.12\text{ m}$ por eje ($\text{CEP}_{50} = 2.5\text{ m}$). Conviene subrayar que este modelo evalúa el rechazo del EKF al ruido aleatorio de cada época GNSS; eventuales sesgos satelitales de baja frecuencia (efemérides o multitrayecto en campo) no pueden suprimirse únicamente con un EKF y mantienen la exactitud absoluta a largo plazo acotada por el receptor autónomo, tal como se indicó en la Sección \ref{subsec:fusion_ekf}.
+
+\subsubsection{Sintonización de \texorpdfstring{$k_{dd}$}{kdd}}
+
+Se compararon tres valores de la ganancia de anticipación, $k_{dd} \in \{0.6,\; 1.0,\; 1.6\}\text{ s}$, primero en condiciones nominales (pose exacta) para aislar el compromiso geométrico puro y luego con el EKF completo mediante un conjunto de $N = 30$ corridas Monte Carlo con distintas realizaciones de ruido sensorial. La Tabla \ref{tab:sim_barrido_kdd} resume las métricas obtenidas y la Figura \ref{fig:NavBarridoKdd} muestra la respuesta espacial y temporal.
+
+\begin{center}
+    \footnotesize
+    \begin{xltabular}{\textwidth}{|>{\centering\arraybackslash}p{1.3cm}|>{\centering\arraybackslash}p{1.8cm}|>{\centering\arraybackslash}p{2.0cm}|>{\centering\arraybackslash}p{1.7cm}|>{\centering\arraybackslash}p{2.2cm}|>{\centering\arraybackslash}p{2.1cm}|>{\centering\arraybackslash}X|}
+        \caption{Resultados del barrido de $k_{dd}$ en condiciones nominales y con fusión EKF ($N = 30$ corridas Monte Carlo)\label{tab:sim_barrido_kdd}} \\
+        \hline
+        \rowcolor[HTML]{D9E1F2}
+        \textbf{$k_{dd}$ [s]} & \textbf{$e_{\text{lat}}$ RMS nominal [m]} & \textbf{Desvío cabecera nominal [m]} & \textbf{$v_{\min}$ cabecera [m/s]} & \textbf{$e_{\text{lat}}$ RMS EKF (MC) [m]} & \textbf{Desvío cabecera EKF (MC) [m]} & \textbf{Tasa $|\dot{\delta}|$ RMS EKF [$^\circ$/s]} \\ \hline
+        \endfirsthead
+
+        \multicolumn{7}{c}%
+        {{\bfseries \tablename\ \thetable{} -- Continuación de la página anterior}} \\
+        \hline
+        \rowcolor[HTML]{D9E1F2}
+        \textbf{$k_{dd}$ [s]} & \textbf{$e_{\text{lat}}$ RMS nominal [m]} & \textbf{Desvío cabecera nominal [m]} & \textbf{$v_{\min}$ cabecera [m/s]} & \textbf{$e_{\text{lat}}$ RMS EKF (MC) [m]} & \textbf{Desvío cabecera EKF (MC) [m]} & \textbf{Tasa $|\dot{\delta}|$ RMS EKF [$^\circ$/s]} \\ \hline
+        \endhead
+
+        \hline
+        \endfoot
+
+        \hline
+        \endlastfoot
+
+        $0.6$ & $0.086$ & $0.378$ & $0.915$ & $0.184 \pm 0.053$ & $0.521$ & $45.00$ \\ \hline
+        $\mathbf{1.0}$ & $\mathbf{0.072}$ & $\mathbf{0.250}$ & $\mathbf{0.927}$ & $\mathbf{0.183} \boldsymbol{\pm} \mathbf{0.055}$ & $\mathbf{0.568}$ & $\mathbf{25.36}$ \\ \hline
+        $1.6$ & $0.089$ & $0.420$ & $1.000$ & $0.186 \pm 0.051$ & $0.712$ & $14.69$ \\ \hline
+    \end{xltabular}
+\end{center}
+
+\begin{figure}[H]
+	\captionsetup{justification=raggedright, singlelinecheck=false, labelsep=none}
+	\caption[Barrido de la ganancia de anticipación $k_{dd}$ sobre el circuito fotovoltaico (nominal y con EKF).]{}
+	\textit{Barrido de la ganancia de anticipación $k_{dd}$ sobre el circuito fotovoltaico (nominal y con EKF).} \par\medskip
+	\centering
+	\includegraphics[width=\textwidth]{Recursos/Imagenes/ImagenesDisenoProgramacion/Nav_Barrido_kdd.png} \par\medskip
+	\raggedright
+	\footnotesize \textit{Nota.} Elaboración propia a partir de la simulación en MATLAB.
+	\label{fig:NavBarridoKdd}
+\end{figure}
+
+El análisis de los resultados confirma el compromiso clásico de \textit{Pure Pursuit} y justifica la elección de $k_{dd} = 1.0\text{ s}$:
+\begin{itemize}
+    \item Con $k_{dd} = 0.6\text{ s}$, la distancia de anticipación en crucero ($l_d = 0.60\text{ m}$) es inferior al radio mínimo de giro del vehículo ($R_{\min} = 0.859\text{ m}$). Aunque corrige rápidamente el error inicial ($0.024\text{ m}$ de sobrepico), al abordar los vértices de $90^\circ$ en cabecera inicia el viraje demasiado tarde y sobrepasa el exterior de la esquina ($0.378\text{ m}$ en nominal). Además, con fusión EKF, la ganancia elevada $2/l_d^2$ amplifica las correcciones del GNSS e incrementa en $77\%$ la actividad del servo de dirección ($45.0^\circ/\text{s}$ frente a $25.4^\circ/\text{s}$).
+    \item Con $k_{dd} = 1.6\text{ s}$, la actuación de dirección es más suave ($14.7^\circ/\text{s}$), pero el aumento de $l_d$ a $1.60\text{ m}$ retarda la convergencia inicial (sobrepico de $0.072\text{ m}$) y acentúa el recorte interior de las esquinas en cabecera ($0.420\text{ m}$ en nominal y $0.712\text{ m}$ en media con EKF).
+    \item Con $k_{dd} = 1.0\text{ s}$ ($l_d = 1.00\text{ m} \approx 1.16\,R_{\min}$ a velocidad nominal), se obtienen el menor error lateral RMS nominal ($0.072\text{ m}$), el menor desvío en cabecera ($0.250\text{ m}$), una reducción de $44\%$ en la tasa de variación de $\delta$ frente a $k_{dd} = 0.6\text{ s}$ y un $100\%$ de corridas Monte Carlo dentro de la holgura del pasillo mínimo de $5\text{ m}$ ($2.18\text{ m}$).
+\end{itemize}
+
+\subsubsection{Evaluación de la fusión sensorial EKF y perfil longitudinal}
+
+Fijado $k_{dd} = 1.0\text{ s}$, se comparó el desempeño del lazo completo bajo tres esquemas de estimación de pose en el mismo circuito ($N = 30$ corridas Monte Carlo): (i) la fusión sensorial EKF diseñada, (ii) estima únicamente por odometría (sin BNO055 ni GNSS) y (iii) lecturas crudas del GNSS a $1\text{ Hz}$ (retenedor de orden cero) combinadas con el rumbo del BNO055. Los resultados estadísticos se resumen en la Tabla \ref{tab:sim_fusion_ekf} y una realización representativa (semilla 42) se presenta en la Figura \ref{fig:NavFusionEKF}.
+
+\begin{center}
+    \footnotesize
+    \begin{xltabular}{\textwidth}{|>{\raggedright\arraybackslash}p{2.9cm}|>{\centering\arraybackslash}p{2.0cm}|>{\centering\arraybackslash}p{2.3cm}|>{\centering\arraybackslash}p{1.8cm}|>{\centering\arraybackslash}p{1.8cm}|>{\centering\arraybackslash}X|}
+        \caption{Comparación de estimadores de pose con $k_{dd} = 1.0\text{ s}$ ($N = 30$ corridas Monte Carlo)\label{tab:sim_fusion_ekf}} \\
+        \hline
+        \rowcolor[HTML]{D9E1F2}
+        \textbf{Estimador} & \textbf{$e_{\text{lat}}$ RMS [m]} & \textbf{$e_{\text{lat}}$ máx. media / p95 [m]} & \textbf{$e_{\text{est}}$ pos. RMS [m]} & \textbf{Tasa $|\dot{\delta}|$ RMS [$^\circ$/s]} & \textbf{Dentro de holgura ($5\text{ m}$ / $6\text{ m}$)} \\ \hline
+        \endfirsthead
+
+        \multicolumn{6}{c}%
+        {{\bfseries \tablename\ \thetable{} -- Continuación de la página anterior}} \\
+        \hline
+        \rowcolor[HTML]{D9E1F2}
+        \textbf{Estimador} & \textbf{$e_{\text{lat}}$ RMS [m]} & \textbf{$e_{\text{lat}}$ máx. media / p95 [m]} & \textbf{$e_{\text{est}}$ pos. RMS [m]} & \textbf{Tasa $|\dot{\delta}|$ RMS [$^\circ$/s]} & \textbf{Dentro de holgura ($5\text{ m}$ / $6\text{ m}$)} \\ \hline
+        \endhead
+
+        \hline
+        \endfoot
+
+        \hline
+        \endlastfoot
+
+        \textbf{Fusión EKF} & $\mathbf{0.183} \boldsymbol{\pm} \mathbf{0.055}$ & $\mathbf{0.605}$ / $\mathbf{1.198}$ & $\mathbf{0.382}$ & $\mathbf{25.36}$ & \textbf{100\% / 100\%} \\ \hline
+        Solo odometría & $4.429 \pm 0.018$ & $12.732$ / $12.808$ & $5.019$ & $11.72$ & $0\%$ / $0\%$ \\ \hline
+        GNSS crudo + BNO055 & $1.679 \pm 0.231$ & $4.565$ / $7.190$ & $3.117$ & $169.45$ & $0\%$ / $0\%$ \\ \hline
+    \end{xltabular}
+\end{center}
+
+\begin{figure}[H]
+	\captionsetup{justification=raggedright, singlelinecheck=false, labelsep=none}
+	\caption[Comparación de estimadores de pose (EKF, odometría pura y GNSS crudo) y perfil longitudinal con $k_{dd} = 1.0\text{ s}$.]{}
+	\textit{Comparación de estimadores de pose (EKF, odometría pura y GNSS crudo) y perfil longitudinal con $k_{dd} = 1.0\text{ s}$.} \par\medskip
+	\centering
+	\includegraphics[width=\textwidth]{Recursos/Imagenes/ImagenesDisenoProgramacion/Nav_Fusion_EKF.png} \par\medskip
+	\raggedright
+	\footnotesize \textit{Nota.} Elaboración propia a partir de la simulación en MATLAB.
+	\label{fig:NavFusionEKF}
+\end{figure}
+
+La comparación evidencia la necesidad de la fusión sensorial:
+\begin{itemize}
+    \item \textbf{Solo odometría:} aun con un sesgo mecánico pequeño ($0.15^\circ$ en dirección) y $2.0\%$ de deslizamiento longitudinal, la integración sin referencias absolutas acumula una deriva progresiva de rumbo y posición que alcanza $12.73\text{ m}$ de error lateral máximo en $86\text{ m}$ de recorrido, invadiendo las filas de módulos en el $100\%$ de los casos.
+    \item \textbf{GNSS crudo + BNO055:} al aplicar directamente las muestras de $1\text{ Hz}$ ($\sigma_{\text{GNSS}} = 2.12\text{ m}$) sobre \textit{Pure Pursuit}, los saltos de posición provocan oscilaciones severas en la dirección ($|\dot{\delta}|_{\text{RMS}} = 169.5^\circ/\text{s}$), errores laterales de $4.57\text{ m}$ en media ($7.19\text{ m}$ en percentil 95) e impiden completar la ruta dentro del horizonte de simulación.
+    \item \textbf{Fusión EKF:} combina la suavidad local de los encoders y el rumbo absoluto del BNO055 con la corrección de deriva del GNSS, reduciendo el error de estimación de posición de $3.12\text{ m}$ a $0.38\text{ m}$ RMS y manteniendo el error lateral real en $0.183\text{ m}$ RMS ($1.198\text{ m}$ en percentil 95). El $100\%$ de las $30$ corridas permanece con amplio margen dentro de la holgura lateral de $2.18\text{ m}$ correspondiente al pasillo mínimo de $5\text{ m}$.
+\end{itemize}
+
+Finalmente, el panel inferior de la Figura \ref{fig:NavFusionEKF} verifica el funcionamiento coordinado del perfil longitudinal y del escalado dinámico de $l_d$ en la corrida con EKF ($T = 103.7\text{ s}$): el vehículo acelera con la rampa de $0.30\text{ m/s}^2$ hasta $v_{\text{nom}} = 1.0\text{ m/s}$, aplica el frenado anticipado ($d_{\text{freno}} = 1.67\text{ m}$) para detenerse durante los $5\text{ s}$ de cada punto de medición y en la parada final (con errores reales de parada de $0.32$ a $0.54\text{ m}$ acotados por la incertidumbre de la estimación GNSS), reduce automáticamente la velocidad hasta $0.917\text{ m/s}$ en ambos vértices de la cabecera mediante $v_{\lim}(R)$ al saturarse la dirección en $25.5^\circ$ (Sección \ref{subsec:lazo_traslacion}) y acota $l_d$ a $l_{d,\min} = 0.60\text{ m}$ durante el frenado y las paradas. Con la configuración validada ($k_{dd} = 1.0\text{ s}$, $l_d \in [0.60,\; 1.80]\text{ m}$, $r_{\text{llegada}} = 0.25\text{ m}$ y EKF a $50\text{ Hz}$/$1\text{ Hz}$), el subsistema satisface los requerimientos 3 y 8 (Tabla \ref{tab:lista_requerimientos}) dentro de los pasillos de una planta fotovoltaica convencional.
 
 \end{document}

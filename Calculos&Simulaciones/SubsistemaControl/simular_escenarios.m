@@ -33,24 +33,47 @@ tolB = 0.5;    % grados (IEC 61724-1, 502)
 %% E1. Ajuste de altura de 1000 a 1300 mm y de 1300 a 1000 mm
 rep('=== E1. Ajuste de altura ===\n');
 casos = [1000 1300; 1300 1000];
-figure('Name', 'E1', 'Position', [100 100 900 600]);
+s_e1 = cell(1, 2);
 for k = 1:2
     P = PE; P.H_ini = casos(k,1); P.H_fin = casos(k,2); P.th0 = thH(P.H_ini) + PE.b2; P.t_fin = 25;
     s = simular('lazo_elevacion', KE, P);
+    s_e1{k} = s;
     r = resumen(s, KE.Ts, P.t_ref);
     eH = s(end,9) - P.H_fin;
     rep('  %4d -> %4d mm: en banda a los %.2f s de la orden, %d movimientos, error final %+.2f mm (tol. ±%d) -> %s\n', ...
         casos(k,1), casos(k,2), r.t_banda, r.n_mov, eH, tolH, ok(abs(eH) <= tolH));
-    subplot(2,2,k); t = tiempo(s, KE.Ts);
-    plot(t, s(:,8), 'k--', t, s(:,9), 'b', 'LineWidth', 1.2); grid on;
-    xlabel('Tiempo [s]'); ylabel('Altura del plano óptico [mm]');
-    title(sprintf('%d a %d mm', casos(k,1), casos(k,2))); legend('Consigna', 'Real', 'Location', 'best');
-    subplot(2,2,k+2);
-    plot(t, s(:,9) - s(:,8), 'b', 'LineWidth', 1.2); hold on;
-    yline([-tolH tolH], 'r--'); grid on; ylim([-40 40]);
-    xlabel('Tiempo [s]'); ylabel('Error de altura [mm]');
 end
-guardar(gcf, 'Ctrl_Elev_Ajuste');
+t_e1 = tiempo(s_e1{1}, KE.Ts);
+figE1 = figure('Name', 'E1', 'Position', [100 100 960 360]);
+tlE1 = tiledlayout(figE1, 1, 2, 'TileSpacing', 'compact', 'Padding', 'compact');
+
+% Panel izquierdo: subida y bajada superpuestas
+ax1 = nexttile(tlE1);
+plot(ax1, t_e1, s_e1{1}(:,8), 'k--', 'LineWidth', 1.1, 'DisplayName', 'Consigna'); hold(ax1, 'on');
+plot(ax1, t_e1, s_e1{2}(:,8), 'k--', 'LineWidth', 1.1, 'HandleVisibility', 'off');
+plot(ax1, t_e1, s_e1{1}(:,9), '-', 'Color', [0.00 0.45 0.74], 'LineWidth', 1.5, 'DisplayName', 'Subida (1000 \rightarrow 1300 mm)');
+plot(ax1, t_e1, s_e1{2}(:,9), '-', 'Color', [0.85 0.33 0.10], 'LineWidth', 1.5, 'DisplayName', 'Bajada (1300 \rightarrow 1000 mm)');
+grid(ax1, 'on'); xlim(ax1, [0 20]); ylim(ax1, [960 1340]);
+xlabel(ax1, 'Tiempo [s]'); ylabel(ax1, 'Altura del plano óptico [mm]');
+title(ax1, 'Seguimiento de consigna de altura');
+legend(ax1, 'Location', 'east');
+
+% Panel derecho: detalle del error durante el asentamiento (sin recorte de caja)
+ax2 = nexttile(tlE1);
+iw = t_e1 >= 8.0 & t_e1 <= 15.0;
+e_sub = s_e1{1}(iw, 9) - s_e1{1}(iw, 8);
+e_baj = s_e1{2}(iw, 9) - s_e1{2}(iw, 8);
+plot(ax2, t_e1(iw), e_sub, '-', 'Color', [0.00 0.45 0.74], 'LineWidth', 1.5, 'DisplayName', 'Subida (1000 \rightarrow 1300 mm)'); hold(ax2, 'on');
+plot(ax2, t_e1(iw), e_baj, '-', 'Color', [0.85 0.33 0.10], 'LineWidth', 1.5, 'DisplayName', 'Bajada (1300 \rightarrow 1000 mm)');
+yline(ax2,  tolH, 'r--', 'LineWidth', 1.1, 'DisplayName', 'Tolerancia \pm15 mm');
+yline(ax2, -tolH, 'r--', 'LineWidth', 1.1, 'HandleVisibility', 'off');
+y_lo = min([-tolH - 5, min([e_sub; e_baj]) - 4]);
+y_hi = max([ tolH + 5, max([e_sub; e_baj]) + 4]);
+grid(ax2, 'on'); xlim(ax2, [8.0 15.0]); ylim(ax2, [y_lo y_hi]);
+xlabel(ax2, 'Tiempo [s]'); ylabel(ax2, 'Error de altura [mm]');
+title(ax2, 'Detalle del error en el asentamiento (t = 8 a 15 s)');
+legend(ax2, 'Location', 'northeast');
+guardar(figE1, 'Ctrl_Elev_Ajuste');
 
 %% E2. Parada de emergencia con descenso del brazo y recuperación
 rep('\n=== E2. Parada de emergencia a 1300 mm ===\n');
@@ -135,26 +158,35 @@ rep('\n=== O2. Ráfagas con los límites de 502 (%.0f km/h para 5° <= |theta| <
 % Dos casos dentro de la condición de operación y uno fuera de ella (10° con 33 km/h).
 betas = [20 8 10];
 Vraf  = [PO.V_lim(2) PO.V_lim(1) PO.V_lim(2)];
-figure('Name', 'O2', 'Position', [100 100 900 850]);
+colsO2 = {[0.47 0.67 0.19], [0.85 0.33 0.10], [0.00 0.45 0.74]};
+estO2  = {'-', '--', '-'};
+lwO2   = [1.5, 1.5, 1.7];
+etqO2  = {sprintf('\\beta = 20°, 33 km/h (en envolvente)'), ...
+          sprintf('\\beta = 8°, 21 km/h (en envolvente)'), ...
+          sprintf('\\beta = 10°, 33 km/h (fuera de envolvente)')};
+figO2 = figure('Name', 'O2', 'Position', [100 100 920 370]);
+axO2 = axes(figO2); hold(axO2, 'on');
+xregion(axO2, 10, 25, 'FaceColor', [1 0.88 0.88], 'DisplayName', 'Ráfaga (15 s)');
+yline(axO2,  tolB, 'r--', 'LineWidth', 1.1, 'DisplayName', 'Tolerancia \pm0.5°');
+yline(axO2, -tolB, 'r--', 'LineWidth', 1.1, 'HandleVisibility', 'off');
 for k = 1:3
     Q = ini_orient(PO, betas(k)); Q.b_fin = betas(k); Q.t_fin = 40;
     Q.V_rafaga = Vraf(k); Q.t_rafaga = [10 25];
     Mret = Q.Kret*sind(betas(k)); Mv = Q.Kv*Q.V_rafaga^2;
     s = simular('lazo_orientacion', KO, Q); t = tiempo(s, KO.Ts);
-    en_raf = t >= Q.t_rafaga(1) & t < Q.t_rafaga(2);
     e = s(:,2) - s(:,1);
     rep('  beta = %2d°, ráfaga de %.0f km/h: M_ret %.4f N·m, M_rafaga %.4f N·m -> %s\n', betas(k), Q.V_rafaga, Mret, Mv, ...
         ternario(Mv > Mret, 'cruza el juego', 'no cruza el juego'));
     rep('     error máximo %.3f°; correcciones del lazo: %d; error al final %+.3f°\n', ...
         max(abs(e)), sum(diff(s(:,4)) ~= 0 & s(2:end,4) == 2), e(end));
     rep('     tiempo con |error| > %.1f° durante y después de la ráfaga: %.2f s\n', tolB, sum(abs(e) > tolB)*KO.Ts);
-    subplot(3,1,k); plot(t, e, 'b', 'LineWidth', 1.2); hold on;
-    xregion(Q.t_rafaga(1), Q.t_rafaga(2), 'FaceColor', [1 0.8 0.8]);
-    yline([-tolB tolB], 'r--'); grid on; ylim([-1.5 1.5]);
-    xlabel('Tiempo [s]'); ylabel('Error de inclinación [°]');
-    title(sprintf('\\beta = %d°, ráfaga de %.0f km/h', betas(k), Q.V_rafaga));
+    plot(axO2, t, e, 'Color', colsO2{k}, 'LineStyle', estO2{k}, 'LineWidth', lwO2(k), 'DisplayName', etqO2{k});
 end
-guardar(gcf, 'Ctrl_Orient_Rafaga');
+grid(axO2, 'on'); xlim(axO2, [0 40]); ylim(axO2, [-1.35 1.35]);
+xlabel(axO2, 'Tiempo [s]'); ylabel(axO2, 'Error de inclinación [°]');
+title(axO2, 'Respuesta del lazo de inclinación ante ráfagas de viento');
+legend(axO2, 'Location', 'southoutside', 'Orientation', 'horizontal', 'NumColumns', 3);
+guardar(figO2, 'Ctrl_Orient_Rafaga');
 
 fclose(FID_REP); FID_REP = [];
 rep('\nReporte: %s\n', archivo);

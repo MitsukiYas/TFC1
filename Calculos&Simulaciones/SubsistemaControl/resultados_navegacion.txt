@@ -1,0 +1,36 @@
+SIMULACIÓN DEL SUBSISTEMA DE NAVEGACIÓN AUTÓNOMA (SECCIÓN 7.4.4)
+Generado: 03-Dec-2026 16:03:58
+
+Parámetros clave:
+  Le = 0.410 m, R_min = 0.859 m, delta_max = 25.53 deg, v_nom = 1.00 m/s, a_ref = 0.30 m/s^2
+  ld_min = 0.60 m, ld_max = 1.80 m, r_llegada = 0.25 m, d_freno(1 m/s) = 1.67 m
+  GNSS SAM-M8Q: CEP50 = 2.50 m -> sigma_xy = 2.123 m (1 Hz); BNO055: 0.50 deg (50 Hz); slip = 2.0 %
+  Circuito PV: 2 pasillos x 40 m, separación 6.0 m (cabecera rectangular), longitud = 86.00 m, pose0 = (0, -0.50 m, 0 deg)
+  Holgura lateral disponible: 2.68 m (pasillo 6 m), 2.18 m (pasillo mínimo 5 m)
+
+=== EXPERIMENTO 1: Sintonización de k_dd ===
+--- Parte A: Condiciones nominales (pose exacta, sin ruido de sensores) ---
+  k_dd = 0.6 s: e_lat RMS = 0.086 m | sobrepico conv. = 0.024 m | recorte esquina = 0.378 m | v_min cabecera = 0.915 m/s | delta máx = 25.53 deg | |ddelta| RMS = 19.85 deg/s | T = 107.2 s
+  k_dd = 1.0 s: e_lat RMS = 0.072 m | sobrepico conv. = 0.051 m | recorte esquina = 0.250 m | v_min cabecera = 0.927 m/s | delta máx = 25.53 deg | |ddelta| RMS = 11.79 deg/s | T = 106.2 s
+  k_dd = 1.6 s: e_lat RMS = 0.089 m | sobrepico conv. = 0.072 m | recorte esquina = 0.420 m | v_min cabecera = 1.000 m/s | delta máx = 25.53 deg | |ddelta| RMS = 6.71 deg/s | T = 105.6 s
+
+--- Parte B: Con fusión sensorial EKF (semilla 42 + Monte Carlo N = 30) ---
+  k_dd = 0.6 s (MC N=30): e_lat RMS = 0.184 +/- 0.053 m | e_lat máx = 0.595 +/- 0.205 m | recorte esq. = 0.521 m | |ddelta| RMS = 45.00 deg/s | dentro holgura 5 m = 100 %
+  k_dd = 1.0 s (MC N=30): e_lat RMS = 0.183 +/- 0.055 m | e_lat máx = 0.605 +/- 0.215 m | recorte esq. = 0.568 m | |ddelta| RMS = 25.36 deg/s | dentro holgura 5 m = 100 %
+  k_dd = 1.6 s (MC N=30): e_lat RMS = 0.186 +/- 0.051 m | e_lat máx = 0.714 +/- 0.203 m | recorte esq. = 0.712 m | |ddelta| RMS = 14.69 deg/s | dentro holgura 5 m = 100 %
+
+=== EXPERIMENTO 2: Fusión sensorial EKF vs. odometría pura vs. GNSS crudo (k_dd = 1.0 s) ===
+  EKF (odometría + BNO055 + GNSS) (semilla 42):
+     e_lat real RMS = 0.233 m | e_lat real máx = 0.923 m | error pos. estimación RMS = 0.617 m
+     delta RMS = 5.57 deg | |ddelta| RMS = 25.80 deg/s | v_min cabecera = 0.917 m/s | error parada = [0.32, 0.47, 0.54] m | T = 103.7 s
+  Solo odometría (sin GNSS ni BNO055) (semilla 42):
+     e_lat real RMS = 4.382 m | e_lat real máx = 12.598 m | error pos. estimación RMS = 4.964 m
+     delta RMS = 5.31 deg | |ddelta| RMS = 11.47 deg/s | v_min cabecera = 0.928 m/s | error parada = [1.31, 3.50, 13.76] m | T = 104.5 s
+  GNSS crudo (1 Hz) + BNO055 (semilla 42):
+     e_lat real RMS = 1.703 m | e_lat real máx = 4.190 m | error pos. estimación RMS = 3.035 m
+     delta RMS = 21.12 deg | |ddelta| RMS = 192.59 deg/s | v_min cabecera = NaN m/s | error parada = [2.37, NaN, NaN] m | T = 160.0 s
+
+--- Estadística Monte Carlo Experimento 2 (N = 30 corridas, k_dd = 1.0 s) ---
+  EKF                 : e_lat RMS = 0.183 +/- 0.055 m | e_lat máx = 0.605 +/- 0.215 m (p95 = 1.198 m) | e_est RMS = 0.382 m | |ddelta| RMS = 25.36 deg/s | OK(5m) = 100% | OK(6m) = 100%
+  Solo odometría      : e_lat RMS = 4.429 +/- 0.018 m | e_lat máx = 12.732 +/- 0.051 m (p95 = 12.808 m) | e_est RMS = 5.019 m | |ddelta| RMS = 11.72 deg/s | OK(5m) = 0% | OK(6m) = 0%
+  GNSS crudo + BNO055 : e_lat RMS = 1.679 +/- 0.231 m | e_lat máx = 4.565 +/- 1.328 m (p95 = 7.190 m) | e_est RMS = 3.117 m | |ddelta| RMS = 169.45 deg/s | OK(5m) = 0% | OK(6m) = 0%

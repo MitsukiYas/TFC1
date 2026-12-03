@@ -1,0 +1,102 @@
+\documentclass[../../General.tex]{subfiles}
+\begin{document}
+
+\section{Diagramas de flujo}\label{sec:diagramas_flujo}
+
+Esta sección detalla la lógica de ejecución del software embarcado en los dos niveles de procesamiento definidos en el Capítulo 6: el programa maestro y sus tres hilos concurrentes en la Raspberry Pi 4, y el lazo determinista en tiempo real del Arduino Mega 2560 Pro. En todos los diagramas se sigue la simbología estándar de diagramas de flujo: óvalos para inicio y fin, rectángulos para procesos internos, rectángulos con doble barra lateral para subprocesos o hilos concurrentes, paralelogramos para operaciones de entrada/salida y comunicaciones, y rombos para decisiones lógicas.
+
+\subsection{Diagrama de flujo general}\label{subsec:flujo_general}
+
+La Figura \ref{fig:DiagramaFlujoGeneral} muestra la secuencia de arranque y supervisión del programa maestro en la Raspberry Pi 4. Al energizarse el hardware, la computadora inicializa los buses de comunicación (enlace USB con el microcontrolador, los dos buses RS-485 de instrumentación meteorológica, UART3 para el transceptor LoRa y UART5 para el receptor GNSS) y carga el archivo de coordenadas de ruta almacenado en la tarjeta microSD. A continuación, el sistema entra en estado de espera hasta recibir exclusivamente el comando inalámbrico de inicio vía LoRa enviado por el gestor remoto (Figuras \ref{fig:DiagramaOperaciones1} y \ref{fig:DiagramaOperaciones2}).
+
+Una vez recibida la orden, el maestro lanza por única vez los tres hilos concurrentes —navegación y medición, telemetría y almacenamiento, y monitoreo de energía y seguridad— y entra en un bucle continuo de supervisión sobre sus banderas de estado compartido, diferenciando dos condiciones de salida:
+\begin{itemize}
+    \item \textbf{Señal de parada:} se activa ante una orden de parada remota por software vía LoRa o ante una falla recuperable (pérdida de comunicación con el microcontrolador o falla enclavada FLT que requiere verificación antes de reanudar). El maestro detiene los actuadores, aborta los hilos, notifica el estado \textit{detenido por software} en el byte 20 de la trama LoRa (Tabla \ref{tab:payload_mapping}) y vuelve al estado de espera de una nueva orden de inicio.
+    \item \textbf{Bandera de cierre o apagado crítico:} se activa al completar la ruta o el retorno automático por batería al $15\%$, o bien ante una condición crítica no recuperable en campo: tensión de batería en o por debajo de $21.7\text{ V}$ (alerta ALCC), atasco persistente en el mecanismo de elevación ($> 0.5^\circ$) o sobretemperatura persistente en el gabinete ($> 50^\circ\text{C}$, termistor NTC). En cualquiera de estos casos, el maestro detiene los actuadores, cierra de forma segura la base de datos en la tarjeta microSD, envía la trama final con los bytes 19 y 20 actualizados y concluye el ciclo autónomo.
+\end{itemize}
+Estas acciones operan por software y no sustituyen a la parada de emergencia física del Capítulo 6, cuyo pulsador corta la alimentación de todo el sistema sin intervención de ningún procesador en menos de $0.1\text{ s}$ (Sección \ref{subsec:parada_emergencia}, requerimiento 11).
+
+\begin{figure}[H]
+	\captionsetup{justification=raggedright, singlelinecheck=false, labelsep=none}
+	\caption[Diagrama de flujo de proceso general (programa maestro en Raspberry Pi 4).]{}
+	\textit{Diagrama de flujo de proceso general (programa maestro en Raspberry Pi 4).} \par\medskip
+	\centering
+	\includegraphics[width=0.95\textwidth]{Recursos/Imagenes/ImagenesDisenoProgramacion/FlujoPrincipal.png} \par\medskip
+	\raggedright
+	\footnotesize \textit{Nota.} Elaboración propia.
+	\label{fig:DiagramaFlujoGeneral}
+\end{figure}
+
+\subsection{Hilo de navegación y medición}\label{subsec:flujo_navegacion}
+
+La Figura \ref{fig:FlujoHiloNavegacion} describe el ciclo de seguimiento de trayectoria y captura en los puntos de medición. En cada iteración, el hilo actualiza la pose estimada $(x, y, \psi)$ mediante el Filtro de Kalman Extendido (GNSS, BNO055 y odometría, Sección \ref{sec:navegacion_autonoma}) y comprueba si existe una orden activa de retorno automático por estado de carga $\le 15\%$, caso en el cual repliega el cuadrilátero de elevación a $15^\circ$ y reasigna la ruta directa hacia la cabecera inicial del pasillo. Luego calcula las consignas $(\delta, v^{*})$ con el algoritmo Pure Pursuit y las transmite al microcontrolador mediante la trama binaria de $10\text{ bytes}$ a $50\text{ Hz}$ (Sección \ref{subsec:interconexion_serial}).
+
+Al arribar a cada punto de medición (\textit{waypoint}), el hilo detiene la tracción ($v^{*} = 0$), verifica las condiciones de cabeceo $|p|$ y de alineación de rumbo ($|\Delta\psi| \le 0.5^\circ$), envía las consignas $(H^{*}, \beta)$ al microcontrolador y espera el asentamiento de ambos lazos. Durante la ventana de muestreo de $5\text{ s}$ supervisa directamente en las lecturas del MPU-6050 del eje que el alabeo permanezca estable ($|\phi - \beta| \le 0.2^\circ$) y el cabeceo dentro de límite, sin depender del sensor de viento (Sección \ref{subsec:lazo_inclinacion}). Si la medición resulta válida, registra la muestra junto con $p$ y $\Delta\psi$; en caso contrario, ejecuta una repetición breve o marca el registro como no válido en la microSD. Antes de emprender desplazamientos largos, baja el mecanismo de elevación a $15^\circ$. Una vez completada la ruta o el retorno a la cabecera inicial, activa la bandera de cierre de ruta en el byte 20.
+
+\begin{figure}[H]
+	\captionsetup{justification=raggedright, singlelinecheck=false, labelsep=none}
+	\caption[Diagrama de flujo del hilo de navegación y medición.]{}
+	\textit{Diagrama de flujo del hilo de navegación y medición.} \par\medskip
+	\centering
+	\includegraphics[width=0.95\textwidth]{Recursos/Imagenes/ImagenesDisenoProgramacion/FlujoHiloNavegacion.png} \par\medskip
+	\raggedright
+	\footnotesize \textit{Nota.} Elaboración propia.
+	\label{fig:FlujoHiloNavegacion}
+\end{figure}
+
+\subsection{Hilo de telemetría y almacenamiento}\label{subsec:flujo_telemetria}
+
+La Figura \ref{fig:FlujoHiloTelemetria} muestra el flujo encargado de la adquisición meteorológica, el respaldo local y el enlace inalámbrico. El hilo consulta periódicamente los instrumentos meteorológicos por Modbus RTU cada $1\text{ s}$ (irradiancia, temperatura, humedad y viento, Sección \ref{subsec:puertos_meteo}), lee la última trama recibida del microcontrolador ($50\text{ Hz}$) y las sentencias GNSS ($1\text{ Hz}$), y consolida los registros en la base de datos local de la tarjeta microSD dentro de la frecuencia máxima de $5\text{ min}$ del requerimiento 7.
+
+Cuando se cumple la periodicidad de telemetría configurada por el gestor —o de manera inmediata ante una alerta crítica o cierre de ruta—, empaqueta la trama binaria de $22\text{ bytes}$ (Tabla \ref{tab:payload_mapping}, incluyendo nivel de batería en el byte 18, banderas de falla en el byte 19, estado operativo en el byte 20 y suma de verificación) y la transmite a través del transceptor LoRa E220-900T30D. En el mismo ciclo escucha comandos entrantes por LoRa dentro de la latencia máxima de $2\text{ s}$ (requerimiento 7) para actualizar la periodicidad de envío o activar la señal de parada por software. Ante una orden de cierre o aborto del maestro, cierra ordenadamente el archivo en la microSD antes de finalizar el hilo.
+
+\begin{figure}[H]
+	\captionsetup{justification=raggedright, singlelinecheck=false, labelsep=none}
+	\caption[Diagrama de flujo del hilo de telemetría y almacenamiento.]{}
+	\textit{Diagrama de flujo del hilo de telemetría y almacenamiento.} \par\medskip
+	\centering
+	\includegraphics[width=0.95\textwidth]{Recursos/Imagenes/ImagenesDisenoProgramacion/FlujoHiloTelemetria.png} \par\medskip
+	\raggedright
+	\footnotesize \textit{Nota.} Elaboración propia.
+	\label{fig:FlujoHiloTelemetria}
+\end{figure}
+
+\subsection{Hilo de monitoreo de energía y seguridad}\label{subsec:flujo_energia}
+
+La Figura \ref{fig:FlujoHiloEnergia} detalla la lógica de supervisión energética y de fallas en la computadora principal, ordenada por prioridad de riesgo. A partir de las variables recibidas del microcontrolador a $50\text{ Hz}$, estima el estado de carga porcentual (SoC) de la batería 7S mediante el registro de carga acumulada del contador coulómbico LTC2944 y evalúa cuatro niveles secuenciales:
+\begin{enumerate}
+    \item \textbf{Tensión crítica ($V \le 21.7\text{ V}$, salida ALCC):} activa el bit 0 del byte 19 y dispara la bandera de apagado crítico (el firmware del microcontrolador ya ha detenido de inmediato los actuadores).
+    \item \textbf{Falla mecánica o térmica persistente:} ante un atasco detectado en la elevación ($> 0.5^\circ$) o sobretemperatura del gabinete/chasis ($> 50^\circ\text{C}$ en el termistor NTC), activa el bit 4 o el bit 5 del byte 19 y levanta la bandera de detención o apagado crítico.
+    \item \textbf{Umbral operativo de retorno ($\text{SoC} \le 15\%$):} activa la orden de retorno automático hacia la cabecera inicial para el hilo de navegación y actualiza el byte 20 al estado \textit{retorno por batería baja}.
+    \item \textbf{Fallas recuperables:} ante una falla enclavada FLT de los puentes H de tracción, sobrecorriente/bloqueo o error de comunicación en buses Modbus, I$^2$C o GNSS, activa los bits correspondientes del byte 19 (bits 1 a 3, 6 o 7) y solicita el reinicio mediante la línea SLP o la señal de parada recuperable.
+\end{enumerate}
+
+\begin{figure}[H]
+	\captionsetup{justification=raggedright, singlelinecheck=false, labelsep=none}
+	\caption[Diagrama de flujo del hilo de monitoreo de energía y seguridad.]{}
+	\textit{Diagrama de flujo del hilo de monitoreo de energía y seguridad.} \par\medskip
+	\centering
+	\includegraphics[width=0.95\textwidth]{Recursos/Imagenes/ImagenesDisenoProgramacion/FlujoHiloEnergia.png} \par\medskip
+	\raggedright
+	\footnotesize \textit{Nota.} Elaboración propia.
+	\label{fig:FlujoHiloEnergia}
+\end{figure}
+
+\subsection{Lazo en tiempo real del microcontrolador}\label{subsec:flujo_microcontrolador}
+
+La Figura \ref{fig:FlujoMicrocontrolador} presenta el ciclo determinista ejecutado en el Arduino Mega 2560 Pro con un período fijo $T_s = 20\text{ ms}$. Tras inicializar los temporizadores de hardware (PWM de tracción a $20\text{ kHz}$, servomotores a $50\text{ Hz}$ y generadores de pulsos para los controladores DM542), el bus I$^2$C, las interrupciones de los encoders y el puerto USB, cada ciclo verifica en primer lugar la recepción válida de la trama de consignas de $10\text{ bytes}$ (CRC-16), el temporizador de vigilancia (\textit{watchdog} $\le 200\text{ ms}$) y la entrada digital ALCC de tensión crítica ($21.7\text{ V}$). Si se activa el \textit{watchdog} o la alerta ALCC, el firmware detiene de inmediato todos los actuadores y reporta la condición a la computadora.
+
+En operación normal, el microcontrolador lee todos los sensores de bajo nivel (encoders, BNO055, los dos MPU-6050, LTC2944, termistor NTC, corrientes CS y fallas FLT), ejecuta los algoritmos de dirección Ackermann, límite de velocidad en curva $v_{\lim}(R)$, diferencial electrónico, control PI por rueda y limitador de ciclo de trabajo ($24\text{ V}/V_{\text{bat}}$, $99\%$ y límite de $8\text{ A}$). Cuando el vehículo se encuentra detenido y las habilitaciones de la trama lo autorizan, ejecuta los lazos de elevación (con compensación de cabeceo $\theta_{\text{MPU}} - p_{\text{BNO055}}$ y detección de atascos a $0.5^\circ$) e inclinación (límites por software en $\pm 31.17^\circ$). Al cierre de cada período de $20\text{ ms}$, empaqueta y transmite la trama binaria de $56\text{ bytes}$ con CRC-16 hacia la Raspberry Pi 4.
+
+\begin{figure}[H]
+	\captionsetup{justification=raggedright, singlelinecheck=false, labelsep=none}
+	\caption[Diagrama de flujo del lazo en tiempo real del microcontrolador (Arduino Mega 2560 Pro).]{}
+	\textit{Diagrama de flujo del lazo en tiempo real del microcontrolador (Arduino Mega 2560 Pro).} \par\medskip
+	\centering
+	\includegraphics[width=0.95\textwidth]{Recursos/Imagenes/ImagenesDisenoProgramacion/FlujoMicrocontrolador.png} \par\medskip
+	\raggedright
+	\footnotesize \textit{Nota.} Elaboración propia.
+	\label{fig:FlujoMicrocontrolador}
+\end{figure}
+
+\end{document}

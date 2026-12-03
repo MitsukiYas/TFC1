@@ -4,7 +4,7 @@
 
 \section{Diagrama de operaciones}
 
-    Para diferenciar las responsabilidades y los canales de interacción de cada actor identificado en el análisis de stakeholders, la descripción se divide en dos diagramas independientes: el del usuario principal (técnico de O\&M en campo) y el del usuario directo (gestor de activos o auditor de O\&M remoto). En ambos diagramas, los óvalos representan el inicio y el fin del proceso; los paralelogramos, los procedimientos o comandos del usuario; los rectángulos, las subrutinas y respuestas automáticas del robot; y los rombos, las decisiones lógicas.
+    Para diferenciar las responsabilidades y los canales de interacción de cada actor identificado en el análisis de stakeholders, la descripción se divide en dos diagramas independientes: el del usuario principal (técnico de O\&M en campo) y el del usuario directo (gestor de activos o auditor de O\&M remoto). En ambos diagramas, los óvalos representan el inicio y el fin del proceso; los paralelogramos, los procedimientos o comandos del usuario; los rectángulos, las subrutinas y respuestas automáticas del robot o de la estación base; y los rombos, las decisiones lógicas.
 
     \subsection{Flujo de operación del usuario principal}
 
@@ -23,8 +23,7 @@
         \textit{Flujo de operación del usuario principal.} \par\medskip
         
         \centering
-        % PENDIENTE: regenerar la figura según el texto actualizado: eliminar «Visión por CMOS», detección y evasión de obstáculos (fuera del alcance), «Selección de ruta en pantalla» y «Confirmar inicio» (no hay pantalla LCD ni botón; el inicio es exclusivamente por comando LoRa); unificar a tres fases y «punto inicial del pasillo» (en lugar de «base de carga»); corregir «translación» por «traslación» y ubicar el accionamiento de mecanismos con el robot detenido entre tramos; separar los tres hilos concurrentes (navegación y medición, telemetría y almacenamiento, y monitoreo de energía con los dos umbrales: 15 % por contador coulómbico y 21.7 V crítico).
-        \includegraphics[width=0.8\textwidth]{Recursos/Imagenes/ImagenesDisenoProgramacion/FlujoOperaciones1.png} \par\medskip
+        \includegraphics[width=0.95\textwidth]{Recursos/Imagenes/ImagenesDisenoProgramacion/FlujoOperaciones1.png} \par\medskip
         
         \raggedright
         \footnotesize \textit{Nota.} Elaboración propia.
@@ -32,7 +31,7 @@
     \end{figure}
 
 
-    Finalmente, al llegar a la cabecera inicial (por ruta completada o retorno automático al alcanzar el $15\%$ de carga), el robot detiene los actuadores y concluye el ciclo autónomo. El técnico apaga el equipo desde el interruptor principal, respalda la base de datos de mediciones almacenada en la tarjeta microSD, limpia el piranómetro y conecta la batería al cargador comercial.
+    Finalmente, al llegar a la cabecera inicial (por ruta completada o retorno automático al alcanzar el $15\%$ de carga), el robot detiene los actuadores, notifica el cierre vía LoRa y concluye el ciclo autónomo; si el recorrido se interrumpe por el umbral crítico de $21.7\text{ V}$ o por una parada remota vía LoRa, el robot se detiene en el lugar para su recuperación en campo. En cualquier caso, el técnico apaga el equipo desde el interruptor principal, respalda la base de datos de mediciones almacenada en la tarjeta microSD, limpia el piranómetro y conecta la batería al cargador comercial.
 
 
     \subsection{Flujo de operación del usuario directo}
@@ -46,8 +45,7 @@
         \textit{Flujo de operación del usuario directo.} \par\medskip
         
         \centering
-        % PENDIENTE: regenerar la figura según el texto actualizado: retirar elementos de la interfaz gráfica o estación base fuera del alcance, corregir «Decodificación GPS e IMU» (la trama LoRa no transmite datos de la IMU, solo coordenadas GNSS), agregar la salida hacia FIN por finalización normal del recorrido y diferenciar la parada remota por software.
-        \includegraphics[width=0.8\textwidth]{Recursos/Imagenes/ImagenesDisenoProgramacion/FlujoOperaciones2.png} \par\medskip
+        \includegraphics[width=0.95\textwidth]{Recursos/Imagenes/ImagenesDisenoProgramacion/FlujoOperaciones2.png} \par\medskip
         
         \raggedright
         \footnotesize \textit{Nota.} Elaboración propia.

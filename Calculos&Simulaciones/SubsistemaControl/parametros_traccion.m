@@ -7,23 +7,23 @@ function [KT, PT] = parametros_traccion()
 %   Unidades SI salvo indicación. Los supuestos propios se marcan con SUPOSICIÓN.
 
 %% ---------------- Vehículo (505) ----------------
-PT.m    = 29.0;            % kg, masa de diseño
+PT.m    = 28.14;           % kg, masa de diseño (ensamble completo E1)
 PT.g    = 9.81;
 PT.r    = 0.10;            % m, radio efectivo de rueda
 PT.fr   = 0.05;            % coeficiente de rodadura
 PT.mu   = 0.60;            % coeficiente de adherencia
-PT.L    = 0.440;           % m, distancia entre ejes
+PT.L    = 0.410;           % m, distancia entre ejes
 PT.b    = 0.546;           % m, separación entre pivotes (Ackermann)
 PT.t    = 0.600;           % m, ancho de vía b_w (diferencial electrónico)
 % Centro de gravedad: [elevación baja, elevación alta]
-PT.cg_Lcm = [0.1828 0.1378];   % m, desde el eje posterior
-PT.cg_hcm = [0.2889 0.3258];   % m, desde el suelo
+PT.cg_Lcm = [0.1742 0.1388];   % m, desde el eje posterior
+PT.cg_hcm = [0.2725 0.3081];   % m, desde el suelo
 % Por omisión, la elevación baja: es la más desfavorable para la adherencia (505)
 % y además la tracción se hace con el mecanismo abajo en los desplazamientos (503).
 PT.Lcm  = PT.cg_Lcm(1);
 PT.hcm  = PT.cg_hcm(1);
 PT.d_i_max = 35;           % grados, giro máximo de la rueda interior
-PT.Rmin = PT.L/tand(PT.d_i_max) + PT.b/2;   % m, radio mínimo al centro del eje posterior (0.901 m)
+PT.Rmin = PT.L/tand(PT.d_i_max) + PT.b/2;   % m, radio mínimo al centro del eje posterior (0.859 m)
 PT.pend = 16;              % grados (requerimiento 4)
 PT.a_ref = 0.30;           % m/s^2, aceleración de arranque
 PT.v_nom = 1.0;            % m/s (requerimiento 3)
@@ -59,9 +59,9 @@ PT.cuentas = 2*PT.ppr*PT.i_red;
 %% ---------------- Servomotores RDS3225 (505) ----------------
 % Velocidad sin carga de 0.13 s/60° según la hoja de datos (dsservo_rds3225); 505 no
 % la usa. Con torque y velocidad lineales hasta el torque de bloqueo de 2.35 N·m a
-% 6.5 V (505) y el torque requerido en terreno plano de 1.50 N·m (505):
+% 6.5 V (505) y el torque requerido en terreno plano de 1.49 N·m (505):
 PT.w_servo0 = 60/0.13;                        % grados/s
-PT.T_servo  = 1.50;  PT.T_bloq_servo = 2.35;  % N·m
+PT.T_servo  = 1.49;  PT.T_bloq_servo = 2.35;  % N·m
 PT.w_servo  = PT.w_servo0*(1 - PT.T_servo/PT.T_bloq_servo);   % grados/s
 % SUPOSICIÓN: relación lineal entre torque y velocidad del servo; la posición la
 % sigue sin error en régimen (lazo interno del servo).
@@ -92,7 +92,7 @@ KT.L = PT.L; KT.b = PT.b; KT.t = PT.t; KT.r = PT.r;
 % lo calcula con la tensión que mide el LTC2944, con el mismo modelo lineal de 505;
 % para V_bat >= 24.2 V coincide con 505.
 KT.R = PT.R; KT.ke = PT.ke;
-KT.I_plano = PT.I0 + (PT.fr*PT.m*PT.g*PT.r/2)/PT.kt;   % A por motor en plano (0.71 N·m)
+KT.I_plano = PT.I0 + (PT.fr*PT.m*PT.g*PT.r/2)/PT.kt;   % A por motor en plano (0.69 N·m)
 KT.limitar_curva = 1;
 KT.kappa_max = 1/PT.Rmin;
 

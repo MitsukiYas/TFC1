@@ -461,8 +461,7 @@ La resolución del motor no equivale a la precisión del sistema. Con la reducci
 
         Juego del engrane & $1.070$ & Compensado \\ \hline
         Resolución del actuador & $0.060$ & $0.00375$ \\ \hline
-        % PENDIENTE: el valor de 0.100° se refiere al texto del MPU-6050 comentado más abajo; cuando ese texto se coloque en su capítulo correspondiente, añadir la referencia (\ref) a él.
-        Exactitud del sensor inercial & -- & $0.100$ \\ \hline
+        Exactitud del sensor inercial (calibrado, Sección \ref{subsec:calibracion_mpu6050}) & -- & $0.100$ \\ \hline
         % PENDIENTE: el error de montaje de 0.200° y la holgura de los rodamientos de 0.050° no tienen referencia; añadir la fuente o declararlos como valores supuestos.
         Montaje del sensor y de los soportes & $0.200$ & $0.200$ \\ \hline
         Holgura de los rodamientos & $0.050$ & $0.050$ \\ \hline
@@ -480,11 +479,7 @@ Con el sensor equilibrado sobre el eje, el peso del sensor y de la placa retiene
 Como referencia, en la planta solar Majes 20T (Arequipa), la velocidad media diaria del viento registrada entre 2016 y 2019 no superó $2.7\text{ m/s}$ ($9.7\text{ km/h}$) en 1394 días con datos \citep{gts_majes_2020}. Son medias diarias, por lo que no indican la frecuencia de ráfagas superiores a los límites anteriores, pero muestran que el sitio es de viento bajo.
 
 El lazo no detecta los errores entre el eje y la plataforma, es decir, el giro por torsión y el montaje de los soportes y del sensor, por lo que estos se mantienen en el presupuesto.
-% PENDIENTE: mover a otro capítulo el texto comentado a continuación (exactitud, calibración de seis posiciones y compensación por temperatura del MPU-6050); el error del sensor queda fuera del alcance del capítulo 5.
-% PENDIENTE: siguen dependiendo de ese texto la fila «Exactitud del sensor inercial» de la Tabla tab:error_angular_tilt y la frase «la calibración descrita» del párrafo siguiente. Cada uno lleva su propio PENDIENTE para añadir la referencia cuando el texto se coloque en su capítulo.
-% La hoja de datos del MPU-6050 no especifica una exactitud angular; especifica valores típicos de tolerancia del factor de escala de $\pm 3\%$ y de sensibilidad cruzada de $\pm 2\%$ \citep{invensense_mpu6050}. Si solo se calibra la desviación (\textit{offset}), una diferencia de escala $e$ entre los ejes Y y Z produce un error de alabeo de aproximadamente $e \sin\theta \cos\theta$, que a $30^\circ$ y con $e = 3\%$ es de $0.74^\circ$ y supera por sí solo la tolerancia. Por ello, el valor de $0.1^\circ$ de la Tabla \ref{tab:error_angular_tilt} exige calibrar el sensor en seis posiciones (desviación, escala y desalineación de ejes) y verificarlo frente a un inclinómetro de referencia. La temperatura también afecta la medición: la misma hoja de datos da una variación típica de la salida a cero $g$ de $\pm 35\text{ mg}$ en los ejes X e Y entre $0$ y $70^\circ\text{C}$, equivalente a unos $2^\circ$ de inclinación, y una variación de la sensibilidad de $\pm 0.02\%/^\circ\text{C}$ \citep{invensense_mpu6050}. Como el robot opera a la intemperie, la lectura del sensor inercial se compensa por temperatura con el sensor de temperatura integrado en el MPU-6050: durante la calibración se caracterizan la desviación y la sensibilidad a varias temperaturas, y el programa las corrige en cada medición. Con esta compensación, la deriva por temperatura no se incluye en el presupuesto de error, cuyo término de $0.1^\circ$ corresponde al sensor calibrado y compensado.
-% PENDIENTE: «la calibración descrita» se refiere al texto del MPU-6050 comentado arriba; cuando ese texto se coloque en su capítulo correspondiente, añadir aquí la referencia (\ref) a él.
-Con la suma lineal, que es el criterio más conservador, el error en lazo cerrado es de $0.377^\circ$, por debajo de la tolerancia de $0.5^\circ$, siempre que se cumplan la calibración descrita y la condición de operación de viento.
+Con la suma lineal, que es el criterio más conservador, el error en lazo cerrado es de $0.377^\circ$, por debajo de la tolerancia de $0.5^\circ$, siempre que se cumplan la calibración y compensación térmica del sensor descritas en la Sección \ref{subsec:calibracion_mpu6050} y la condición de operación de viento.
 
 \subsubsection{Resumen de resultados}
 

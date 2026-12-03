@@ -44,16 +44,40 @@ guardar(gcf, 'Ctrl_Trac_Plano');
 
 %% S2. Arranque en la pendiente de 16°
 rep('\n=== S2. Arranque desde el reposo en la pendiente de %d° ===\n', PT.pend);
-figure('Name', 'S2', 'Position', [100 100 900 600]);
+s_s2 = cell(1, 2);
 for k = 1:2
     P = PT; P.V_bat = Vb(k); P.pend0 = PT.pend; P.t_fin = 10;
-    s = simular(KT, P); t = tiempo(s, dt); r = metricas(s, t, P);
+    s = simular(KT, P); s_s2{k} = s; t = tiempo(s, dt); r = metricas(s, t, P);
     informe(Vb(k), r, KT);
     rep('     retroceso inicial %.1f mm; F máx. %.1f N frente a mu·N_r = %.1f N en ese instante -> %s\n', ...
         r.retro*1e3, r.F_max, r.muN_en_Fmax, ok(r.F_max <= r.muN_en_Fmax));
-    graficar(t, s, P, k, sprintf('Pendiente de %d°, V_{bat} = %.1f V', PT.pend, Vb(k)), KT);
 end
-guardar(gcf, 'Ctrl_Trac_Pendiente');
+t_s2 = tiempo(s_s2{1}, dt);
+figS2 = figure('Name', 'S2', 'Position', [100 100 960 370]);
+tlS2 = tiledlayout(figS2, 1, 2, 'TileSpacing', 'compact', 'Padding', 'compact');
+
+% Panel izquierdo: velocidades (29.4 V y 21.7 V superpuestas)
+ax1 = nexttile(tlS2);
+plot(ax1, t_s2, s_s2{1}(:,1), 'k--', 'LineWidth', 1.2, 'DisplayName', 'Consigna v*'); hold(ax1, 'on');
+plot(ax1, t_s2, rueda_media(s_s2{1}, PT), '-',  'Color', [0.00 0.45 0.74], 'LineWidth', 1.5, 'DisplayName', 'Rueda (\omega r), 29.4 V');
+plot(ax1, t_s2, s_s2{1}(:,2),             '-',  'Color', [0.47 0.67 0.19], 'LineWidth', 1.5, 'DisplayName', 'Suelo, 29.4 V');
+plot(ax1, t_s2, rueda_media(s_s2{2}, PT), '--', 'Color', [0.85 0.33 0.10], 'LineWidth', 1.4, 'DisplayName', 'Rueda (\omega r), 21.7 V');
+plot(ax1, t_s2, s_s2{2}(:,2),             ':',  'Color', [0.49 0.18 0.56], 'LineWidth', 1.5, 'DisplayName', 'Suelo, 21.7 V');
+grid(ax1, 'on'); xlim(ax1, [0 10]); ylim(ax1, [-0.15 1.15]);
+xlabel(ax1, 'Tiempo [s]'); ylabel(ax1, 'Velocidad [m/s]');
+title(ax1, sprintf('Velocidad en pendiente de %d°', PT.pend));
+legend(ax1, 'Location', 'southeast');
+
+% Panel derecho: corriente por motor (29.4 V y 21.7 V superpuestas)
+ax2 = nexttile(tlS2);
+plot(ax2, t_s2, s_s2{1}(:,9), '-',  'Color', [0.00 0.45 0.74], 'LineWidth', 1.35, 'DisplayName', 'V_{bat} = 29.4 V'); hold(ax2, 'on');
+plot(ax2, t_s2, s_s2{2}(:,9), '--', 'Color', [0.85 0.33 0.10], 'LineWidth', 1.35, 'DisplayName', 'V_{bat} = 21.7 V');
+yline(ax2, KT.I_lim, 'r--', 'LineWidth', 1.1, 'DisplayName', sprintf('Límite (%.0f A)', KT.I_lim));
+grid(ax2, 'on'); xlim(ax2, [0 10]); ylim(ax2, [0 9.0]);
+xlabel(ax2, 'Tiempo [s]'); ylabel(ax2, 'Corriente por motor [A]');
+title(ax2, sprintf('Corriente en pendiente de %d°', PT.pend));
+legend(ax2, 'Location', 'southeast');
+guardar(figS2, 'Ctrl_Trac_Pendiente');
 rep('  Sensibilidad al neumático supuesto (V_bat = 29.4 V):\n');
 for sp = [0.05 0.15]
     P = PT; P.V_bat = 29.4; P.pend0 = PT.pend; P.t_fin = 10; P.s_pico = sp;
@@ -81,11 +105,12 @@ guardar(gcf, 'Ctrl_Trac_Escalon');
 
 %% S4. Viraje de radio mínimo: diferencial y mando de la dirección
 rep('\n=== S4. Viraje de radio %.2f m a %.1f m/s, V_bat = 29.4 V ===\n', PT.Rmin, PT.v_nom);
-casos = {'sin diferencial', 0, 0, 0; ...
-         'diferencial sin límite de velocidad en curva', 1, 0, 0; ...
-         'diferencial con límite en curva, consigna de dirección sin limitar', 1, 0, 1; ...
-         'diferencial con límite en curva y consigna limitada a la velocidad del servo', 1, PT.w_servo, 1};
-figure('Name', 'S4', 'Position', [100 100 900 1000]);
+casos = {'Sin diferencial', 0, 0, 0; ...
+         'Diferencial sin límite de velocidad en curva', 1, 0, 0; ...
+         'Diferencial con límite en curva (seleccionado)', 1, 0, 1; ...
+         'Con límite en curva y dirección limitada al servo', 1, PT.w_servo, 1};
+figS4 = figure('Name', 'S4', 'Position', [100 100 960 540]);
+tlS4 = tiledlayout(figS4, 2, 2, 'TileSpacing', 'compact', 'Padding', 'compact');
 for k = 1:4
     P = PT; P.diferencial = casos{k,2}; P.giro = [6 12 1/PT.Rmin]; P.t_fin = 14;
     K = KT; K.w_servo = casos{k,3}; K.limitar_curva = casos{k,4};
@@ -96,12 +121,19 @@ for k = 1:4
         mean(s(ig,9)), mean(s(ig,10)), mean(s(ig,14)), mean(s(ig,15)), mean(s(ig,2)));
     rep('     al entrar: I máx. %.2f A, I mín. %.2f A; servos en posición a los %.2f s\n', ...
         max(s(it,9:10), [], 'all'), min(s(it,9:10), [], 'all'), t_servo(s, t, 6));
-    subplot(4,1,k); plot(t, s(:,9), 'b', t, s(:,10), 'r', 'LineWidth', 1.2); hold on;
-    xregion(6, 12, 'FaceColor', [0.85 0.85 1]); grid on; ylim([-6 8]);
-    xlabel('Tiempo [s]'); ylabel('Corriente [A]'); title(casos{k,1});
-    legend('Rueda interior', 'Rueda exterior', 'Viraje', 'Location', 'southwest');
+    ax = nexttile(tlS4);
+    xregion(ax, 6, 12, 'FaceColor', [0.88 0.90 1], 'DisplayName', 'Viraje (R = 0.859 m)'); hold(ax, 'on');
+    plot(ax, t, s(:,9),  '-', 'Color', [0.00 0.45 0.74], 'LineWidth', 1.3, 'DisplayName', 'Rueda interior');
+    plot(ax, t, s(:,10), '-', 'Color', [0.85 0.33 0.10], 'LineWidth', 1.3, 'DisplayName', 'Rueda exterior');
+    grid(ax, 'on'); xlim(ax, [0 14]); ylim(ax, [-5.5 7.2]);
+    xlabel(ax, 'Tiempo [s]'); ylabel(ax, 'Corriente [A]'); title(ax, casos{k,1});
+    if k == 1
+        ax_leg = ax;
+    end
 end
-guardar(gcf, 'Ctrl_Trac_Viraje');
+lgd4 = legend(ax_leg, 'Orientation', 'horizontal');
+lgd4.Layout.Tile = 'south';
+guardar(figS4, 'Ctrl_Trac_Viraje');
 for Vb_k = Vb
     w_lim = (min(KT.V_mot, KT.d_max_abs*Vb_k) - KT.R*KT.I_plano)/KT.ke;
     rep('  Límite en curva con V_bat = %.1f V: rueda exterior hasta %.1f rpm -> v máx. %.3f m/s en R_min (%.3f m/s en recta)\n', ...
@@ -198,7 +230,19 @@ end
 
 function guardar(h, nombre)
 theme(h, 'light');
-exportgraphics(h, fullfile(fileparts(mfilename('fullpath')), [nombre '.png']), 'Resolution', 200);
+drawnow;
+destino = fullfile(fileparts(mfilename('fullpath')), [nombre '.png']);
+tmp = [destino '.tmp.png'];
+exportgraphics(h, tmp, 'Resolution', 200);
+for intento = 1:5
+    try
+        movefile(tmp, destino, 'f');
+        return;
+    catch
+        pause(0.25);
+    end
+end
+movefile(tmp, destino, 'f');
 end
 
 function rep(varargin)

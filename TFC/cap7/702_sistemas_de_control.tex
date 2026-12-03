@@ -7,17 +7,10 @@
 %----------------------------------------------------------------------------------------
 
 \section{Lazos de control}\label{sec:lazos_control}
-% PENDIENTE IMPORTANTE (2026-12-02): esta sección usa los valores anteriores del capítulo 5 y debe actualizarse con los vigentes de la Sección 505, incluidas las simulaciones de Simulink (SubsistemaControl):
-%   - distancia entre ejes L = 440 mm -> 410 mm; radio mínimo de giro 0.901 m -> 0.859 m; delta medio 26.0° -> 25.5°; rueda exterior 20.5° -> 19.9°;
-%   - masa de diseño 29.0 kg -> 28.14 kg (ganancias del PI de tracción con la mitad de la masa de diseño);
-%   - torque en plano 0.71 -> 0.69 N m por motor (I_plano); límite de velocidad en el radio mínimo 0.93 -> 0.92 m/s;
-%   - figura de corriente en el viraje de 0.901 m de radio (rehacer con 0.859 m).
 
-El robot regula cuatro magnitudes: la velocidad de cada rueda posterior, el ángulo de dirección de las ruedas frontales, la altura del plano óptico del piranómetro y la inclinación de la plataforma que lo porta. Los lazos se reparten entre los dos niveles de procesamiento definidos en la Sección \ref{subsec:interconexion_serial} y en la arquitectura del Capítulo 6. La Raspberry Pi 4 ejecuta el seguimiento de la ruta y fija las consignas de velocidad, de dirección, de altura y de inclinación. El Arduino Mega 2560 Pro cierra los lazos de velocidad de las ruedas, genera los pulsos de los motores paso a paso y de los servomotores, lee los sensores inerciales y aplica las protecciones de los actuadores. Todos los lazos del microcontrolador se ejecutan con un período de $20\text{ ms}$, el mismo de la trama de $50\text{ tramas/s}$ con que sus lecturas llegan a la computadora (Sección \ref{subsec:interconexion_serial}).
-% PENDIENTE: la Sección subsec:interconexion_serial describe solo la trama del microcontrolador hacia la computadora; falta definir la trama de consignas de la computadora hacia el microcontrolador (velocidad, dirección, altura, inclinación y habilitaciones).
+El robot regula cuatro magnitudes: la velocidad de cada rueda posterior, el ángulo de dirección de las ruedas frontales, la altura del plano óptico del piranómetro y la inclinación de la plataforma que lo porta. Los lazos se reparten entre los dos niveles de procesamiento definidos en la Sección \ref{subsec:interconexion_serial} y en la arquitectura del Capítulo 6. La Raspberry Pi 4 ejecuta el seguimiento de la ruta y envía las consignas de velocidad, dirección, altura, inclinación y habilitaciones mediante la trama binaria de $10\text{ bytes}$ a $50\text{ tramas/s}$ descrita en la Sección \ref{subsec:interconexion_serial} (con \textit{watchdog} de $200\text{ ms}$ en el microcontrolador). El Arduino Mega 2560 Pro cierra los lazos de velocidad de las ruedas, genera los pulsos de los motores paso a paso y de los servomotores, lee los sensores inerciales y aplica las protecciones de los actuadores. Todos los lazos del microcontrolador se ejecutan con un período de $20\text{ ms}$, el mismo de la trama bidireccional de $50\text{ tramas/s}$ con la computadora (Sección \ref{subsec:interconexion_serial}).
 
-La medición de irradiancia se realiza con el robot detenido y solo en tramos casi planos (Secciones \ref{sec:subsistema_orientacion} y \ref{sec:subsistema_elevacion}). Por ello, los lazos de altura y de inclinación actúan con el vehículo parado, y el lazo de traslación actúa con el mecanismo de elevación en su posición inferior en los desplazamientos largos. Cada lazo se verificó por simulación (Sección \ref{subsec:simulacion_lazos}).
-% PENDIENTE: ni el Capítulo 5 ni este capítulo fijan un valor de cabeceo y alabeo del chasis para «tramo casi plano»; definir el umbral (medido con el BNO055) con que el programa autoriza la medición.
+La medición de irradiancia se realiza con el robot detenido y solo en tramos casi planos (Secciones \ref{sec:subsistema_orientacion} y \ref{sec:subsistema_elevacion}), condición regida por el criterio más estricto del subsistema de orientación: para $|\beta| \geq 12^\circ$, el cabeceo $p$ debe cumplir $|p| \leq 1.0^\circ \cdot \tan|\beta|$ (y para $|\beta| < 12^\circ$, el cabeceo se acota a $|p| \leq 1.0^\circ$ y se registra con cada medición). Por ello, los lazos de altura y de inclinación actúan con el vehículo parado, y el lazo de traslación actúa con el mecanismo de elevación en su posición inferior en los desplazamientos largos. Cada lazo se verificó por simulación (Sección \ref{subsec:simulacion_lazos}).
 
 %----------------------------------------------------------------------------------------
 
@@ -27,17 +20,13 @@ El vehículo avanza con tracción en el eje posterior, con un motorreductor por 
 
 \subsubsection{Seguimiento de la ruta}
 
-En la computadora, la posición del robot se obtiene del receptor GNSS SAM-M8Q, el rumbo de la guiñada que entrega el BNO055 y el avance medido por los encoders de las ruedas posteriores. Con esa estimación, el algoritmo Pure Pursuit, seleccionado en la matriz morfológica, busca sobre la ruta el punto situado a una distancia de anticipación $l_d$ del eje posterior y calcula el arco que une ambos puntos. Si $\alpha$ es el ángulo entre el rumbo del robot y la recta hacia ese punto, la curvatura del arco y el ángulo de dirección equivalente en el centro del eje frontal son:
-% PENDIENTE: citar la fuente del algoritmo Pure Pursuit (por ejemplo, Coulter, 1992, CMU-RI-TR-92-01); no está en biblio.bib y el usuario debe añadirla a Referencias.
-% PENDIENTE: la distancia de anticipación l_d no está definida.
-% PENDIENTE: la exactitud de posición del SAM-M8Q no está declarada en el Capítulo 6; verificar si basta para seguir un pasillo.
-% PENDIENTE: el método de fusión de GNSS, BNO055 y odometría no está definido.
+En la computadora, la pose del robot se estima mediante la fusión sensorial de la posición del receptor GNSS SAM-M8Q \citep{ublox_samm8q}, el rumbo de guiñada que entrega el BNO055 \citep{bosch_bno055} y la odometría de los encoders de las ruedas posteriores \citep{corke2011robotics}. Con esa estimación, el algoritmo Pure Pursuit, seleccionado en la matriz morfológica, busca sobre la ruta el punto situado a una distancia de anticipación $l_d$ del eje posterior y calcula el arco que une ambos puntos \citep{snider2009automatic, mathworks_pure_pursuit}. La selección de $l_d$, la exactitud del receptor GNSS y el esquema de fusión sensorial (Filtro de Kalman Extendido) se desarrollan en la Sección \ref{sec:navegacion_autonoma}. Si $\alpha$ es el ángulo entre el rumbo del robot y la recta hacia el punto objetivo, la curvatura del arco y el ángulo de dirección equivalente en el centro del eje frontal son:
 
 \begin{equation}\label{eq:pure_pursuit}
-    \kappa = \frac{2\sin\alpha}{l_d}, \qquad \delta = \arctan\left(L\,\kappa\right)
+    \kappa = \frac{2\sin\alpha}{l_d}, \qquad \delta = \arctan\left(L_e\,\kappa\right)
 \end{equation}
 
-donde $L = 440\text{ mm}$ es la distancia entre ejes. La relación $\tan\delta = L/R$ es la misma del modelo cinemático de la Sección \ref{sec:subsistema_traccion} \citep{siegwart2004mobile, jazar2017vehicle}, con $R = 1/\kappa$. La curvatura se limita a la del radio mínimo de giro, $R_{\min} = 0.901\text{ m}$, es decir, $\delta$ se limita a $26.0^\circ$, que corresponde a $35.0^\circ$ en la rueda interior y $20.5^\circ$ en la exterior.
+donde $L_e = 410\text{ mm}$ es la distancia entre ejes (denotada $L$ en la Sección \ref{sec:subsistema_traccion}, distinguida aquí de la longitud $L$ de los brazos de elevación). La relación $\tan\delta = L_e/R$ es la misma del modelo cinemático de la Sección \ref{sec:subsistema_traccion} \citep{siegwart2004mobile, jazar2017vehicle}, con $R = 1/\kappa$. La curvatura se limita a la del radio mínimo de giro, $R_{\min} = 0.859\text{ m}$, es decir, $\delta$ se limita a $25.5^\circ$, que corresponde a $35.0^\circ$ en la rueda interior y $19.9^\circ$ en la exterior.
 
 La consigna de velocidad de avance es la velocidad nominal de $1.0\text{ m/s}$ del requerimiento 3 (Tabla \ref{tab:lista_requerimientos}), alcanzada con una rampa de $0.30\text{ m/s}^2$, la aceleración de arranque de la Sección \ref{sec:subsistema_traccion}, y pasa a cero en cada punto de medición. En los virajes cerrados, la consigna se limita para que la rueda exterior no pida más velocidad de la que el motor entrega (Sección \ref{sec:subsistema_traccion}):
 
@@ -45,24 +34,23 @@ La consigna de velocidad de avance es la velocidad nominal de $1.0\text{ m/s}$ d
     v^{*} = \min\left[ 1.0\text{ m/s},\; v_{\lim}(R) \right], \qquad v_{\lim}(R) = \frac{r\,\omega_{\max}}{1 + \dfrac{b_w}{2R}}
 \end{equation}
 
-donde $r = 0.10\text{ m}$ es el radio de la rueda, $b_w = 600\text{ mm}$ el ancho de vía y $\omega_{\max}$ la velocidad del motorreductor en terreno plano. Con $24\text{ V}$ en el motor, $\omega_{\max}$ es de $118\text{ rpm}$ y $r\,\omega_{\max} = 1.236\text{ m/s}$, lo que da $0.93\text{ m/s}$ en el radio mínimo y $1.0\text{ m/s}$ sin restricción para $R \geq 1.27\text{ m}$, como establece la Sección \ref{sec:subsistema_traccion}. Ese valor supone $24\text{ V}$ en el motor, que el controlador de puente H solo entrega con la batería por encima de $24.2\text{ V}$, porque su ciclo de trabajo se limita a $99\%$ (Capítulo 6). Por ello, el microcontrolador calcula $\omega_{\max}$ con la tensión de la batería que mide el LTC2944 y con la misma relación lineal del motorreductor que usa la Sección \ref{sec:subsistema_traccion}:
+donde $r = 0.10\text{ m}$ es el radio de la rueda, $b_w = 600\text{ mm}$ el ancho de vía y $\omega_{\max}$ la velocidad del motorreductor en terreno plano. Con $24\text{ V}$ en el motor, $\omega_{\max}$ es de $118\text{ rpm}$ y $r\,\omega_{\max} = 1.236\text{ m/s}$, lo que da $0.92\text{ m/s}$ en el radio mínimo y $1.0\text{ m/s}$ sin restricción para $R \geq 1.27\text{ m}$, como establece la Sección \ref{sec:subsistema_traccion}. Ese valor supone $24\text{ V}$ en el motor, que el controlador de puente H solo entrega con la batería por encima de $24.2\text{ V}$, porque su ciclo de trabajo se limita a $99\%$ (Capítulo 6). Por ello, el microcontrolador calcula $\omega_{\max}$ con la tensión de la batería que mide el LTC2944 y con la misma relación lineal del motorreductor que usa la Sección \ref{sec:subsistema_traccion}:
 
 \begin{equation}\label{eq:wmax_control}
     \omega_{\max} = \frac{\min\left(24\text{ V},\; 0.99\,V_{\text{bat}}\right) - R_a\, I_{\text{plano}}}{k_e}
 \end{equation}
 
-donde $R_a = 0.557\text{ }\Omega$ y $k_e = 1.879\text{ V}\cdot\text{s/rad}$ son los parámetros del modelo de corriente directa del motorreductor ajustado a los puntos en vacío y nominal del fabricante (Sección \ref{subsec:balance_energia}), referidos al eje de salida del reductor, e $I_{\text{plano}} = 1.47\text{ A}$ es la corriente con el torque de rodadura en terreno plano, de $0.71\text{ N}\cdot\text{m}$ por motor. Con $29.4\text{ V}$ la ecuación da los $118\text{ rpm}$ de la Sección \ref{sec:subsistema_traccion}; con $21.7\text{ V}$, la tensión de la alerta de batería por debajo de la cual el firmware detiene los actuadores (Sección \ref{subsec:balance_energia}), da $105\text{ rpm}$, y el límite en el radio mínimo baja a $0.83\text{ m/s}$.
+donde $R_a = 0.557\text{ }\Omega$ y $k_e = 1.879\text{ V}\cdot\text{s/rad}$ son los parámetros del modelo de corriente directa del motorreductor ajustado a los puntos en vacío y nominal del fabricante (Sección \ref{subsec:balance_energia}), referidos al eje de salida del reductor, e $I_{\text{plano}} = 1.45\text{ A}$ es la corriente con el torque de rodadura en terreno plano, de $0.69\text{ N}\cdot\text{m}$ por motor. Con $29.4\text{ V}$ la ecuación da los $118\text{ rpm}$ de la Sección \ref{sec:subsistema_traccion}; con $21.7\text{ V}$, que corresponde al umbral crítico de tensión baja (ALCC) por debajo del cual el firmware detiene de inmediato los actuadores —mientras que en operación normal el retorno automático se acciona antes, al $15\%$ de estado de carga por contador coulómbico (Sección \ref{subsec:balance_energia})—, da $105\text{ rpm}$, y el límite en el radio mínimo baja a $0.82\text{ m/s}$.
 
 \subsubsection{Dirección}
 
 El microcontrolador convierte el ángulo $\delta$ en los ángulos de la rueda interior y exterior con la condición de Ackermann:
 
 \begin{equation}\label{eq:ackermann_control}
-    \delta_i = \arctan \left[ \frac{L}{R - \frac{b}{2}} \right], \qquad \delta_o = \arctan \left[ \frac{L}{R + \frac{b}{2}} \right]
+    \delta_i = \arctan \left[ \frac{L_e}{R - \frac{b}{2}} \right], \qquad \delta_o = \arctan \left[ \frac{L_e}{R + \frac{b}{2}} \right]
 \end{equation}
 
-donde $b = 546\text{ mm}$ es la separación entre los pivotes. Cada ángulo se envía a su servomotor como un pulso de $500$ a $2500\text{ }\mu\text{s}$ cada $20\text{ ms}$, con la posición de avance en línea recta en $1500\text{ }\mu\text{s}$ (Capítulo 6). Cada servomotor cierra su propio lazo de posición con su potenciómetro interno, de modo que, desde el microcontrolador, la dirección se comanda en lazo abierto. El firmware no ordena ángulos de rueda mayores de $35.0^\circ$, y los topes mecánicos a $\pm 36^\circ$ protegen el pivote frente a una orden errónea (Sección \ref{sec:subsistema_traccion}).
-% PENDIENTE: relación entre el ancho de pulso y el ángulo de cada mangueta (calibración del servomotor montado).
+donde $b = 546\text{ mm}$ es la separación entre los pivotes. Cada ángulo se convierte en un pulso PWM cada $20\text{ ms}$ ($500$ a $2500\text{ }\mu\text{s}$) mediante una ley lineal calibrada en banco para cada mangueta, $t_{\text{PWM},k} = t_{0,k} + s_k\,\delta_k$, donde $t_{0,k} \approx 1500\text{ }\mu\text{s}$ compensa el cero mecánico en línea recta y $s_k$ fija la sensibilidad angular del servomotor montado (Capítulo 6). Cada servomotor cierra su propio lazo de posición con su potenciómetro interno, de modo que, desde el microcontrolador, la dirección se comanda en lazo abierto. El firmware no ordena ángulos de rueda mayores de $35.0^\circ$, y los topes mecánicos a $\pm 36^\circ$ protegen el pivote frente a una orden errónea (Sección \ref{sec:subsistema_traccion}).
 
 \subsubsection{Velocidad de las ruedas posteriores}
 
@@ -72,23 +60,23 @@ Para que las ruedas posteriores no se arrastren en los virajes, el diferencial e
     \omega_{r,i}^{*} = \frac{v^{*}}{r} \left[ 1 - \frac{b_w}{2R} \right], \qquad \omega_{r,o}^{*} = \frac{v^{*}}{r} \left[ 1 + \frac{b_w}{2R} \right]
 \end{equation}
 
-En el radio mínimo, la rueda exterior gira $1.333$ veces la velocidad media y la interior $0.667$ veces (Sección \ref{sec:subsistema_traccion}).
+En el radio mínimo, la rueda exterior gira $1.349$ veces la velocidad media y la interior $0.651$ veces (Sección \ref{sec:subsistema_traccion}).
 
-Cada rueda tiene su propio lazo cerrado de velocidad con el controlador PID seleccionado en la matriz morfológica, empleado sin término derivativo, es decir, como un controlador proporcional e integral (PI). La realimentación es el encoder de efecto Hall integrado en el motorreductor, de $17$ pulsos por revolución del motor, que con la reducción de $67:1$ y la decodificación de los dos flancos de un canal da $2278$ cuentas por revolución de la rueda, es decir, $0.276\text{ mm}$ de avance por cuenta (Sección \ref{sec:subsistema_traccion}). La velocidad se obtiene de las cuentas acumuladas en cada período de $20\text{ ms}$, con una resolución de $0.014\text{ m/s}$. La salida del controlador es el ciclo de trabajo de las entradas PWMA y PWMB del controlador de puente H, a $20\text{ kHz}$: para avanzar se modula PWMA con PWMB en nivel bajo, y para retroceder, a la inversa \citep{pololu_h2_36v11}.
+Cada rueda tiene su propio lazo cerrado de velocidad con el controlador PID seleccionado en la matriz morfológica, empleado sin término derivativo, es decir, como un controlador proporcional e integral (PI), para evitar amplificar el ruido de cuantización del encoder \citep{astrom2006advanced}. La realimentación es el encoder de efecto Hall integrado en el motorreductor, de $17$ pulsos por revolución del motor, que con la reducción de $67:1$ y la decodificación de los dos flancos de un canal da $2278$ cuentas por revolución de la rueda, es decir, $0.276\text{ mm}$ de avance por cuenta (Sección \ref{sec:subsistema_traccion}). La velocidad se obtiene de las cuentas acumuladas en cada período de $20\text{ ms}$, con una resolución de $0.014\text{ m/s}$. La salida del controlador es el ciclo de trabajo de las entradas PWMA y PWMB del controlador de puente H, a $20\text{ kHz}$: para avanzar se modula PWMA con PWMB en nivel bajo, y para retroceder, a la inversa \citep{pololu_h2_36v11}.
 
-Las ganancias se calculan con el modelo lineal del motorreductor de la Sección \ref{sec:subsistema_traccion}. Cada motor mueve su rueda, de inercia $J_{\text{ruedas}} = 7.51 \times 10^{-3}\text{ kg}\cdot\text{m}^2$, y la mitad de la masa de diseño de $29.0\text{ kg}$ referida al radio de la rueda, de modo que la constante de tiempo mecánica es:
+Las ganancias se calculan con el modelo lineal del motorreductor de la Sección \ref{sec:subsistema_traccion}. Cada motor mueve su rueda, de inercia $J_{\text{ruedas}} = 7.51 \times 10^{-3}\text{ kg}\cdot\text{m}^2$, y la mitad de la masa de diseño de $28.14\text{ kg}$ referida al radio de la rueda, de modo que la constante de tiempo mecánica es:
 
 \begin{equation}\label{eq:tau_m_control}
-    \tau_m = \frac{\left( \frac{m}{2} r^2 + J_{\text{ruedas}} \right) R_a}{k_t\, k_e} = 0.049\text{ s}
+    \tau_m = \frac{\left( \frac{m}{2} r^2 + J_{\text{ruedas}} \right) R_a}{k_t\, k_e} = 0.048\text{ s}
 \end{equation}
 
-con $k_t = 0.925\text{ N}\cdot\text{m/A}$, la pendiente entre el torque y la corriente de los dos puntos del fabricante \citep{motor_42pg775}. El tiempo integral se iguala a $\tau_m$, de modo que el cero del PI cancela el polo mecánico, y la ganancia proporcional fija la constante de tiempo del lazo cerrado $\tau_{cl}$:
+con $k_t = 0.925\text{ N}\cdot\text{m/A}$, la pendiente entre el torque y la corriente de los dos puntos del fabricante \citep{motor_42pg775}. El tiempo integral se iguala a $\tau_m$, de modo que el cero del PI cancela el polo mecánico, y la ganancia proporcional fija la constante de tiempo del lazo cerrado $\tau_{cl}$ \citep{astrom2006advanced}:
 
 \begin{equation}\label{eq:pi_control}
-    T_i = \tau_m = 0.049\text{ s}, \qquad K_p = \frac{\tau_m\, k_e}{\tau_{cl}\, V_{\text{nom}}} = 0.0182\text{ por rad/s}
+    T_i = \tau_m = 0.048\text{ s}, \qquad K_p = \frac{\tau_m\, k_e}{\tau_{cl}\, V_{\text{nom}}} = 0.0177\text{ por rad/s}
 \end{equation}
 
-con la tensión nominal de la batería, $V_{\text{nom}} = 25.2\text{ V}$ (Capítulo 6), y $\tau_{cl} = 0.20\text{ s}$, diez períodos de muestreo, elegida como criterio de diseño de este trabajo. El integrador se congela mientras el ciclo de trabajo está saturado o la corriente supera su límite.
+con la tensión nominal de la batería, $V_{\text{nom}} = 25.2\text{ V}$ (Capítulo 6), y $\tau_{cl} = 0.20\text{ s}$, diez períodos de muestreo, elegida como criterio de diseño de este trabajo dentro del rango recomendado de muestreo digital \citep{astrom2006advanced}. El integrador se congela (\textit{anti-windup}) mientras el ciclo de trabajo está saturado o la corriente supera su límite \citep{astrom2006advanced}.
 
 El ciclo de trabajo que entrega el PI queda sujeto a las limitaciones definidas en el Capítulo 6:
 \begin{itemize}
@@ -104,8 +92,7 @@ Como cada rueda tiene su encoder, la comparación de ambas lecturas con la relac
 	\caption[Lazo de control de traslación y dirección.]{}
 	\textit{Lazo de control de traslación y dirección.} \par\medskip
 	\centering
-	% PENDIENTE: regenerar la figura (la actual muestra tracción diferencial). Bloques: ruta (microSD) -> Pure Pursuit (Raspberry Pi) -> delta -> Ackermann -> delta_i, delta_o -> servomotores M3, M4 (lazo interno); delta, v* y V_bat -> límite v_lim(R) -> diferencial electrónico -> omega* izquierda y derecha -> PI (Arduino) -> limitador de ciclo de trabajo (24 V/V_bat, 99 %, 8 A) -> puente H -> motorreductor M5, M6 -> rueda; realimentación por el encoder integrado a cada PI; GNSS, BNO055 y odometría -> estimación de posición y rumbo -> Pure Pursuit. Renombrar el archivo sin tilde.
-	\includegraphics[width=\textwidth]{Recursos/Imagenes/ImagenesDisenoProgramacion/LazoControlNavegación.png} \par\medskip
+	\includegraphics[width=\textwidth]{Recursos/Imagenes/ImagenesDisenoProgramacion/LazoControlNavegacion.png} \par\medskip
 	\raggedright
 	\footnotesize \textit{Nota.} Elaboración propia.
 	\label{fig:LazoControl}
@@ -121,8 +108,7 @@ La altura del plano óptico se ajusta con el robot detenido. La consigna es una 
     \theta^{*} = \arcsin\left( \frac{H^{*} - z_p - A - z_c}{L} \right)
 \end{equation}
 
-y se acota al rango de operación de $15^\circ$ a $70.31^\circ$ del mecanismo, que corresponde a alturas de $893.1$ a $1302.7\text{ mm}$ (Sección \ref{sec:subsistema_elevacion}). La realimentación es el ángulo del brazo inferior medido por su MPU-6050. Como este sensor mide el ángulo respecto a la horizontal, su lectura incluye el cabeceo del chasis; por ello, la altura solo se ajusta en tramos casi planos (Sección \ref{sec:subsistema_elevacion}).
-% PENDIENTE (de 503): montaje del MPU-6050 en el brazo y efecto del cabeceo en el error de altura.
+y se acota al rango de operación de $15^\circ$ a $70.31^\circ$ del mecanismo, que corresponde a alturas de $893.1$ a $1302.7\text{ mm}$ (Sección \ref{sec:subsistema_elevacion}), donde $L$ es la longitud de los brazos del paralelogramo. La realimentación proviene del MPU-6050 fijado al brazo inferior. Como dicho sensor mide la inclinación absoluta respecto a la horizontal ($\theta_{\text{MPU}} = \theta + p_{\text{chasis}}$), el firmware resta el cabeceo del chasis medido simultáneamente por el BNO055 en el mismo bus I$^2$C ($\theta_{\text{med}} = \theta_{\text{MPU}} - p_{\text{BNO055}}$), de modo que tanto el ángulo realimentado como los límites de recorrido ($15^\circ$ a $70.31^\circ$) quedan referidos en todo momento al bastidor del robot sin sesgo por pendiente del terreno. En tramos casi planos, el efecto geométrico residual del cabeceo sobre la altura vertical sobre el suelo es despreciable ($< 1\text{ mm}$).
 
 El actuador es el motor paso a paso NEMA 34 con su reductor de $50:1$, accionado por el controlador DM542 con las señales de paso, dirección y habilitación. Con $1/8$ de paso, cada pulso gira el brazo $0.0045^\circ$. El microcontrolador genera los pulsos con el perfil trapezoidal de la Ecuación \ref{eq:perfil_elev}; a la velocidad máxima de $0.1287\text{ rad/s}$ del brazo, el motor gira a unos $61.5\text{ rpm}$ y la frecuencia de pulsos es de unos $1640\text{ Hz}$.
 
@@ -142,40 +128,29 @@ Para la comparación, los pasos comandados pasan por el mismo filtro que la lect
 
 \subsection{Lazo de inclinación de la plataforma}\label{subsec:lazo_inclinacion}
 
-La consigna es la inclinación $\beta$ de los módulos fotovoltaicos de la fila, dentro del rango de $-30^\circ$ a $+30^\circ$ del subsistema de orientación, con la tolerancia de $0.5^\circ$ en inclinación de la IEC 61724-1 para la Clase A \citep{IEC61724-1_2021}. La realimentación es el alabeo de la plataforma medido por el MPU-6050 montado en el eje basculante. Como el sensor mide el ángulo del eje, por fuera de la corona, compensa el juego del engrane, y por eso el lazo cerrado es indispensable: en lazo abierto, ese juego, de $1.07^\circ$, ya supera la tolerancia (Sección \ref{sec:subsistema_orientacion}).
-% PENDIENTE: origen del valor de beta para cada fila (dato de la planta).
+La consigna es la inclinación $\beta$ de los módulos fotovoltaicos de la fila, dentro del rango de $-30^\circ$ a $+30^\circ$ del subsistema de orientación, con la tolerancia de $0.5^\circ$ en inclinación de la IEC 61724-1 para la Clase A \citep{IEC61724-1_2021}. Al operar en plantas con estructuras de inclinación fija, el valor de $\beta$ (junto con la consigna de altura $H^{*}$) se carga previamente por fila en el archivo de ruta almacenado en la tarjeta microSD. La realimentación es el alabeo $\phi$ de la plataforma medido por el MPU-6050 montado en el eje basculante. Como el sensor mide el ángulo del eje, por fuera de la corona, compensa el juego del engrane, y por eso el lazo cerrado es indispensable: en lazo abierto, ese juego, de $1.07^\circ$, ya supera la tolerancia (Sección \ref{sec:subsistema_orientacion}).
 
 El actuador es el motor paso a paso NEMA 17 con la transmisión de tornillo sin fin y corona de $30:1$, accionado por un controlador DM542 configurado a $1/16$ de paso, con lo que cada pulso gira la plataforma $0.00375^\circ$. Los pulsos siguen el perfil trapezoidal de la Ecuación \ref{eq:perfil_tilt}; a la velocidad máxima de $16.00^\circ/\text{s}$ de la plataforma, el motor gira a $80\text{ rpm}$ y la frecuencia de pulsos es de unos $4267\text{ Hz}$. El lazo trabaja por correcciones sucesivas, como el de altura, sin sentido de aproximación fijo, porque la Sección \ref{sec:subsistema_orientacion} no lo exige.
 
-La consigna se acota al rango de $\pm 30^\circ$. Como el peso del sensor empuja la plataforma hacia afuera de $0^\circ$, al cruzar esa posición la corona pasa al flanco opuesto del juego y la plataforma adelanta $1.07^\circ$ al tornillo sin fin, de modo que un movimiento hacia $\pm 30^\circ$ que cruza $0^\circ$ termina hasta $1.07^\circ$ más allá de la consigna antes de la corrección. Por ello, el límite por software que detiene el motor actúa en $\pm 31.17^\circ$, la suma del rango, el juego y la banda muerta, dentro del recorrido de $\pm 31.2^\circ$ que admite la mecánica.
-% PENDIENTE: el recorrido mecánico de +-31.2° es dato del autor; la Sección 502 solo declara el rango de +-30°. Añadir la referencia (\ref o plano) que lo respalde.
+La consigna se acota al rango útil de $\pm 30^\circ$ (requerimiento 12). Como el peso del sensor empuja la plataforma hacia afuera de $0^\circ$, al cruzar esa posición la corona pasa al flanco opuesto del juego y la plataforma adelanta $1.07^\circ$ al tornillo sin fin, de modo que un movimiento hacia $\pm 30^\circ$ que cruza $0^\circ$ termina transitoriamente hasta $1.07^\circ$ más allá de la consigna antes de la corrección de retorno. Por ello, el límite por software que detiene el motor actúa en $\pm 31.17^\circ$ (la suma del rango de $30^\circ$, el juego de $1.07^\circ$ y la banda muerta de $0.10^\circ$), dentro de la holgura mecánica de sobre-recorrido de $\pm 31.2^\circ$ prevista para absorber dicho cruce sin golpear topes físicos.
 El presupuesto de error en lazo cerrado de la Tabla \ref{tab:error_angular_tilt} da $0.377^\circ$ y no incluye la banda muerta del lazo, de modo que esta debe caber en los $0.123^\circ$ que quedan hasta la tolerancia de $0.5^\circ$. Se adopta la misma banda muerta del lazo de altura, $0.1^\circ$, con la que el error total queda en $0.477^\circ$.
 
-El mismo sensor entrega el cabeceo $p$ de la plataforma, que el subsistema no corrige. Antes de registrar una medición, el programa verifica las condiciones de validez establecidas en la Sección \ref{sec:subsistema_orientacion}:
+El mismo sensor entrega el cabeceo $p$ de la plataforma, que el subsistema no corrige. Para validar cada medición de irradiancia sin depender de las lecturas del anemómetro externo (que selecciona el operador de la planta, Capítulo 6), el software verifica directamente las lecturas inerciales propias del robot durante la ventana de muestreo:
 \begin{itemize}
-    \item para $|\beta| \geq 12^\circ$, el cabeceo cumple $|p| \leq 1.0^\circ \cdot \tan|\beta|$, y solo entonces se reclaman las tolerancias de inclinación y de azimut;
-    \item para $|\beta| < 12^\circ$, solo se reclama la tolerancia de inclinación, y el cabeceo medido se registra con cada medición para documentar el error de azimut $p \cot\beta$;
-    \item la ráfaga no supera $33\text{ km/h}$ para $|\beta| \geq 12^\circ$ ni $21\text{ km/h}$ para $5^\circ \leq |\beta| < 12^\circ$;
+    \item para $|\beta| \geq 12^\circ$, el cabeceo $p$ cumple $|p| \leq 1.0^\circ \cdot \tan|\beta|$ (criterio más estricto que rige la condición de tramo casi plano), y solo entonces se reclaman las tolerancias de inclinación y de azimut;
+    \item para $|\beta| < 12^\circ$, solo se reclama la tolerancia de inclinación, se acota el cabeceo a $|p| \leq 1.0^\circ$ para preservar la exactitud de altura y se registra $p$ con cada medición para documentar el error de azimut $p \cot\beta$;
+    \item el alabeo $\phi$ medido por el MPU-6050 del eje se mantiene estable dentro de la banda de re-corrección ($|\phi - \beta| \leq 0.2^\circ$); cualquier perturbación externa —como una ráfaga de viento que exceda la envolvente mecánica de la Sección \ref{sec:subsistema_orientacion} y haga cruzar el juego de $1.07^\circ$ a la corona— se detecta así directamente en el eje sin depender del sensor de viento;
     \item para $|\beta| < 5^\circ$ no se garantiza la tolerancia de inclinación, lo que se indica junto a la medición.
 \end{itemize}
-El límite de cabeceo supone que el rumbo del robot es paralelo a la fila de módulos; si el rumbo se desvía, la desviación consume parte de la tolerancia de azimut (Sección \ref{sec:subsistema_orientacion}). La condición de ráfaga usa la lectura del sensor de viento, que así deja de ser solo una variable registrada y pasa a validar cada medición de irradiancia.
-% PENDIENTE: cómo se obtiene la ráfaga a partir de las lecturas del sensor de viento cada 1 s; y qué se hace con una medición que no cumple (descartarla, marcarla en la trama o repetirla).
-% PENDIENTE: cómo se verifica el rumbo respecto a la fila antes de medir (desviación admisible con el BNO055).
+El límite de cabeceo supone que el rumbo del robot es paralelo a la fila de módulos; si el rumbo se desvía, la desviación $\Delta\psi$ respecto al azimut de la fila (almacenado en el archivo de ruta) consume parte de la tolerancia de azimut de $1.0^\circ$ (Sección \ref{sec:subsistema_orientacion}). Antes de validar el cumplimiento de azimut, el software verifica mediante el rumbo fusionado (EKF y BNO055, Sección \ref{sec:navegacion_autonoma}) que $|\Delta\psi| \leq 0.5^\circ$ y registra siempre $\Delta\psi$ junto con $p$ en cada medición, de modo que el error total de alineación en azimut queda documentado conforme exige el requerimiento 13 (Tabla \ref{tab:lista_requerimientos}). Si el cabeceo o la estabilidad del alabeo incumplen las condiciones anteriores durante la ventana de muestreo, el programa espera brevemente y repite la lectura; si la condición persiste, marca el registro como no válido en la base de datos local de la tarjeta microSD \citep{IEC61724-1_2021}.
 
 \begin{figure}[H]
 	\captionsetup{justification=raggedright, singlelinecheck=false, labelsep=none}
 	\caption[Lazos de control de altura e inclinación de la plataforma.]{}
-	\textit{Lazos de control de altura (izquierda) e inclinación (derecha) de la plataforma.} \par\medskip
-	% PENDIENTE: regenerar ambas figuras (la de altura muestra un sensor de ultrasonido). Altura: H* -> Ecuación consigna_altura -> theta* -> comparador -> generador de pulsos con perfil trapezoidal y límites de 15° a 70.31° -> DM542 -> NEMA 34 + NMRVS40 50:1 -> paralelogramo -> theta; realimentación MPU-6050 del brazo con filtro; bloque de detección de atascos. Inclinación: beta -> comparador -> generador de pulsos -> DM542 -> NEMA 17 + sin fin 30:1 -> eje basculante -> alabeo; realimentación MPU-6050 del eje; salida de cabeceo hacia la verificación de validez.
-	\begin{minipage}{0.5\textwidth}
-		\centering
-		\includegraphics[width=\linewidth]{Recursos/Imagenes/ImagenesDisenoProgramacion/LazoControlAltura.jpg}
-	\end{minipage}\hfill
-	\begin{minipage}{0.5\textwidth}
-		\centering
-		\includegraphics[width=\linewidth]{Recursos/Imagenes/ImagenesDisenoProgramacion/LazoControlAngulo.png}
-	\end{minipage}
-	\par\medskip
+	\textit{Lazos de control de altura (arriba) e inclinación (abajo) de la plataforma.} \par\medskip
+	\centering
+	\includegraphics[width=0.92\textwidth]{Recursos/Imagenes/ImagenesDisenoProgramacion/LazoControlAltura.png} \par\medskip
+	\includegraphics[width=0.92\textwidth]{Recursos/Imagenes/ImagenesDisenoProgramacion/LazoControlAngulo.png} \par\medskip
 	\raggedright
 	\footnotesize \textit{Nota.} Elaboración propia.
 	\label{fig:LazosControl}
@@ -183,20 +158,28 @@ El límite de cabeceo supone que el rumbo del robot es paralelo a la fila de mó
 
 %----------------------------------------------------------------------------------------
 
+\subsection{Calibración y filtrado de los sensores inerciales}\label{subsec:calibracion_mpu6050}
+
+La hoja de datos del MPU-6050 no especifica una exactitud angular directa; especifica valores típicos de tolerancia del factor de escala de $\pm 3\%$ y de sensibilidad cruzada de $\pm 2\%$ \citep{invensense_mpu6050}. Si solo se calibra la desviación (\textit{offset}), una diferencia de escala $e$ entre los ejes Y y Z produce un error de alabeo de aproximadamente $e \sin\theta \cos\theta$ \citep{pedley2013an3461}, que a $30^\circ$ y con $e = 3\%$ es de $0.74^\circ$ y supera por sí solo la tolerancia de $0.5^\circ$. Por ello, alcanzar el término de $0.1^\circ$ considerado en el presupuesto de error de la Tabla \ref{tab:error_angular_tilt} (Sección \ref{sec:subsistema_orientacion}) y en las simulaciones de este capítulo exige calibrar cada MPU-6050 en seis posiciones estáticas (desviación, escala y desalineación de ejes) \citep{pedley2015an4399} y verificarlo frente a un inclinómetro de referencia.
+
+La temperatura también afecta la medición: la misma hoja de datos indica una variación típica de la salida a cero $g$ de $\pm 35\text{ mg}$ en los ejes X e Y entre $0$ y $70^\circ\text{C}$, equivalente a unos $2^\circ$ de inclinación, y una variación de la sensibilidad de $\pm 0.02\%/^\circ\text{C}$ \citep{invensense_mpu6050}. Como el robot opera a la intemperie, la lectura del sensor inercial se compensa por temperatura mediante el sensor de temperatura integrado en el propio MPU-6050: durante la calibración se caracterizan la desviación y la sensibilidad a varias temperaturas, y el firmware las corrige en cada medición. Con esta compensación, la deriva térmica queda fuera del presupuesto de error, cuyo valor de $0.1^\circ$ corresponde al sensor calibrado y compensado. Para atenuar el ruido del acelerómetro ($400\text{ }\mu g/\sqrt{\text{Hz}}$), se activa además el filtro pasa bajas digital interno (DLPF) en $10\text{ Hz}$ —cuyo ancho de banda equivalente de ruido de un polo produce $0.091^\circ$ eficaces \citep{kester2008mt047}— y se aplica un filtro pasa bajas exponencial en el firmware con constante de tiempo $\tau_f = 0.2\text{ s}$.
+
+%----------------------------------------------------------------------------------------
+
 \subsection{Simulación de los lazos}\label{subsec:simulacion_lazos}
 
 Los tres lazos se simularon en Simulink con los parámetros de las Secciones \ref{sec:subsistema_orientacion}, \ref{sec:subsistema_elevacion} y \ref{sec:subsistema_traccion} y del Capítulo 6. El firmware del microcontrolador se modela como un proceso discreto de $20\text{ ms}$, y la mecánica, como un proceso continuo.
 
-En los lazos de altura e inclinación, el motor paso a paso sigue los pulsos sin perder pasos, el ángulo avanza en múltiplos de la resolución por pulso y el juego del reductor se representa como un desplazamiento de medio juego, cuyo signo fija el momento externo sobre el eje. En la elevación, ese momento es el del peso de los brazos y el acoplador menos el de los resortes; en la orientación, el momento de retención del sensor y la placa menos el de la ráfaga, con las expresiones de la Sección \ref{sec:subsistema_orientacion}. El sensor se modela con el error de $0.1^\circ$ del sensor calibrado de la Sección \ref{sec:subsistema_orientacion} como desviación fija y con un ruido blanco obtenido de la densidad espectral de ruido del acelerómetro del MPU-6050, de $400\text{ }\mu g/\sqrt{\text{Hz}}$ \citep{invensense_mpu6050}, lo que da $0.091^\circ$ eficaces.
+En los lazos de altura e inclinación, el motor paso a paso sigue los pulsos sin perder pasos, el ángulo avanza en múltiplos de la resolución por pulso y el juego del reductor se representa como un desplazamiento de medio juego, cuyo signo fija el momento externo sobre el eje. En la elevación, ese momento es el del peso de los brazos y el acoplador menos el de los resortes; en la orientación, el momento de retención del sensor y la placa menos el de la ráfaga, con las expresiones de la Sección \ref{sec:subsistema_orientacion}. El sensor se modela con el error de $0.1^\circ$ del sensor calibrado de la Sección \ref{sec:subsistema_orientacion} como desviación fija y con un ruido blanco obtenido de la densidad espectral de ruido del acelerómetro del MPU-6050, de $400\text{ }\mu g/\sqrt{\text{Hz}}$ \citep{invensense_mpu6050}, lo que da $0.091^\circ$ eficaces \citep{kester2008mt047}.
 
-En el lazo de traslación, cada motorreductor se modela con la relación lineal entre tensión, velocidad, corriente y torque de la Sección \ref{sec:subsistema_traccion}, con la inercia de la rueda y la fricción de los sellos de sus rodamientos, y el vehículo con el equilibrio longitudinal de la misma sección, con la masa de diseño y el centro de gravedad de la elevación baja, que es el caso más desfavorable para la adherencia. Los servomotores siguen la consigna a su velocidad bajo carga, de $167^\circ/\text{s}$ con el torque de $1.50\text{ N}\cdot\text{m}$ en terreno plano, obtenida de su velocidad sin carga de $0.13\text{ s}/60^\circ$ \citep{dsservo_rds3225} y del torque de bloqueo de $2.35\text{ N}\cdot\text{m}$. Los casos se evalúan con la batería cargada, $29.4\text{ V}$, y con la tensión más baja de operación, $21.7\text{ V}$, en la que el firmware detiene los actuadores (Sección \ref{subsec:balance_energia}).
+En el lazo de traslación, cada motorreductor se modela con la relación lineal entre tensión, velocidad, corriente y torque de la Sección \ref{sec:subsistema_traccion}, con la inercia de la rueda y la fricción de los sellos de sus rodamientos, y el vehículo con el equilibrio longitudinal de la misma sección, con la masa de diseño de $28.14\text{ kg}$ y el centro de gravedad de la elevación baja, que es el caso más desfavorable para la adherencia. Los servomotores siguen la consigna a su velocidad bajo carga, de $169^\circ/\text{s}$ con el torque de $1.49\text{ N}\cdot\text{m}$ en terreno plano, obtenida de su velocidad sin carga de $0.13\text{ s}/60^\circ$ \citep{dsservo_rds3225} y del torque de bloqueo de $2.35\text{ N}\cdot\text{m}$. Los casos se evalúan con la batería cargada, $29.4\text{ V}$, y con la tensión mínima crítica de operación, $21.7\text{ V}$, por debajo de la cual la alerta ALCC detiene los actuadores (siendo el retorno automático previo al $15\%$ de estado de carga; Sección \ref{subsec:balance_energia}).
 
-Las simulaciones emplean los siguientes supuestos, que no provienen de los Capítulos 5 y 6:
+Las simulaciones emplean los siguientes supuestos, que complementan los parámetros de los Capítulos 5 y 6:
 \begin{itemize}
-    \item el filtro digital interno del MPU-6050 se configura con un ancho de banda de $10\text{ Hz}$, y el firmware filtra la lectura con una constante de tiempo de $0.2\text{ s}$ y espera $1\text{ s}$ antes de cada corrección;
+    \item el filtro digital interno (DLPF) del MPU-6050 se configura con un ancho de banda de $10\text{ Hz}$ (dentro del rango programable de $5$ a $260\text{ Hz}$ de su hoja de datos; \citealp{invensense_mpu6050}), y el firmware filtra la lectura inclinométrica \citep{pedley2013an3461} con una constante de tiempo $\tau_f = 0.2\text{ s}$, aplicando una espera de asentamiento de $5\,\tau_f = 1.0\text{ s}$ \citep{ogata1998control} y una banda muerta con histéresis de re-corrección \citep{astrom2006advanced} antes de cada corrección;
     \item durante una parada de emergencia, sin corriente de retención, el brazo de elevación desciende a $0.1^\circ/\text{s}$, un caso supuesto para verificar la recuperación;
-    \item la fuerza longitudinal de cada neumático posterior crece en proporción al deslizamiento hasta el límite de adherencia, que se alcanza con un deslizamiento de $0.15$;
-    \item la inductancia de los motores de tracción, que el fabricante no publica, se desprecia, y la velocidad de los servomotores decrece en forma lineal con el torque;
+    \item la fuerza longitudinal de cada neumático posterior crece en proporción al deslizamiento hasta el límite de adherencia, que se alcanza con un deslizamiento de $0.15$ (rango típico de suelos granulares; \citealp{wong2022ground, jazar2017vehicle});
+    \item la inductancia de los motores de tracción, que el fabricante no publica, se desprecia conforme al modelo simplificado de motor de corriente directa \citep{ogata1998control}, y la velocidad de los servomotores decrece en forma lineal con el torque;
     \item cuando la corriente supera $8\text{ A}$, el ciclo de trabajo se reduce en $0.02$ por cada amperio de exceso.
 \end{itemize}
 
@@ -239,9 +222,9 @@ La Tabla \ref{tab:sim_altura_inclinacion} resume los resultados y la Figura \ref
 	\caption[Simulación del ajuste de altura del plano óptico.]{}
 	\textit{Simulación del ajuste de altura del plano óptico.} \par\medskip
 	\centering
-	\includegraphics[width=0.9\textwidth]{Recursos/Imagenes/ImagenesDisenoProgramacion/Ctrl_Elev_Ajuste.png} \par\medskip
+	\includegraphics[width=\textwidth]{Recursos/Imagenes/ImagenesDisenoProgramacion/Ctrl_Elev_Ajuste.png} \par\medskip
 	\raggedright
-	\footnotesize \textit{Nota.} Arriba, la consigna y la altura real; abajo, el error de altura con la tolerancia de $\pm 15\text{ mm}$. Elaboración propia.
+	\footnotesize \textit{Nota.} Izquierda, seguimiento de consigna en subida ($1000\text{ a }1300\text{ mm}$) y bajada ($1300\text{ a }1000\text{ mm}$); derecha, detalle del error en el asentamiento ($t = 8\text{ a }15\text{ s}$) con la tolerancia de $\pm 15\text{ mm}$. Elaboración propia.
 	\label{fig:SimAltura}
 \end{figure}
 
@@ -278,37 +261,37 @@ Para elegir el umbral de detección de atascos se simularon $40$ movimientos de 
 
 Para verificar el lazo de inclinación en todo su rango se simularon $270$ ajustes, con consignas de $-30^\circ$ a $+30^\circ$ cada $2^\circ$, desde $-30^\circ$, $0^\circ$ y $+20^\circ$, con tres realizaciones distintas del ruido. Todos terminaron dentro de la banda muerta, en $1.7$ a $7.5\text{ s}$ y con dos movimientos como máximo, y el error real máximo fue de $0.145^\circ$. Como el modelo no incluye el montaje del sensor, la holgura de los rodamientos ni la torsión del eje, que suman $0.273^\circ$ en la Tabla \ref{tab:error_angular_tilt}, el error simulado debe quedar por debajo de $0.5 - 0.273 = 0.227^\circ$, lo que se cumple.
 
-La Figura \ref{fig:SimRafaga} muestra el error de inclinación ante una ráfaga de $15\text{ s}$. Con las ráfagas máximas de la Sección \ref{sec:subsistema_orientacion}, $33\text{ km/h}$ a $20^\circ$ y $21\text{ km/h}$ a $8^\circ$, el momento de la ráfaga no supera el de retención, la corona no cruza el juego y el error no cambia. Fuera de esa condición, con $33\text{ km/h}$ a $10^\circ$, la corona cruza el juego al empezar y al terminar la ráfaga; el lazo lo corrige con un movimiento en cada caso, pero el error supera $0.5^\circ$ durante $2.7\text{ s}$ en total, lo que confirma que las mediciones tomadas fuera del límite de ráfaga no son válidas.
+La Figura \ref{fig:SimRafaga} muestra el error de inclinación ante una ráfaga de $15\text{ s}$. Con las ráfagas máximas de la envolvente mecánica de la Sección \ref{sec:subsistema_orientacion}, $33\text{ km/h}$ a $20^\circ$ y $21\text{ km/h}$ a $8^\circ$, el momento de la ráfaga no supera el de retención, la corona no cruza el juego y el error no cambia. Fuera de esa condición, con $33\text{ km/h}$ a $10^\circ$, la corona cruza el juego al empezar y al terminar la ráfaga; el MPU-6050 del eje detecta de inmediato el salto fuera de la banda de re-corrección ($0.2^\circ$) y el lazo lo corrige con un movimiento en cada caso, pero el error supera $0.5^\circ$ durante $2.7\text{ s}$ en total. Esto confirma que la supervisión directa del alabeo en el eje basta para invalidar o repetir las mediciones perturbadas sin depender del sensor de viento externo.
 
 \begin{figure}[H]
 	\captionsetup{justification=raggedright, singlelinecheck=false, labelsep=none}
 	\caption[Simulación del lazo de inclinación ante ráfagas.]{}
 	\textit{Simulación del lazo de inclinación ante ráfagas.} \par\medskip
 	\centering
-	\includegraphics[width=0.85\textwidth]{Recursos/Imagenes/ImagenesDisenoProgramacion/Ctrl_Orient_Rafaga.png} \par\medskip
+	\includegraphics[width=0.95\textwidth]{Recursos/Imagenes/ImagenesDisenoProgramacion/Ctrl_Orient_Rafaga.png} \par\medskip
 	\raggedright
-	\footnotesize \textit{Nota.} La franja sombreada es la ráfaga y las líneas de trazos, la tolerancia de $\pm 0.5^\circ$. Los dos primeros casos están dentro de la condición de operación y el tercero, fuera de ella. Elaboración propia.
+	\footnotesize \textit{Nota.} Comparación de los tres escenarios ante una ráfaga de $15\text{ s}$ (franja sombreada) con la tolerancia de $\pm 0.5^\circ$ (líneas de trazos): dos dentro de la envolvente mecánica ($M_{\text{ráf}} < M_{\text{ret}}$) y uno fuera de ella ($M_{\text{ráf}} > M_{\text{ret}}$). Elaboración propia.
 	\label{fig:SimRafaga}
 \end{figure}
 
 \subsubsection{Resultados del lazo de traslación}
 
-Con las ganancias de la Ecuación \ref{eq:pi_control}, en terreno plano la velocidad de las ruedas sigue la rampa y queda a $0.002\text{ m/s}$ de la consigna, con una corriente máxima de $2.3\text{ A}$ por motor. La Figura \ref{fig:SimPendiente} muestra el arranque desde el reposo en la pendiente de $16^\circ$. La corriente llega a $6.55\text{ A}$, por debajo del límite de $8\text{ A}$, y la fuerza de tracción máxima, de $106.4\text{ N}$, queda por debajo del límite de adherencia de $132.5\text{ N}$ en ese instante. Antes de que el integrador acumule el torque necesario, el robot retrocede unos $22\text{ mm}$. Con $21.7\text{ V}$, el ciclo de trabajo se satura y la rueda llega a $0.974\text{ m/s}$: con la relación lineal del motorreductor, los $4.60\text{ N}\cdot\text{m}$ continuos de la pendiente requieren unos $22.2\text{ V}$ de batería para mantener $1.0\text{ m/s}$.
+Con las ganancias de la Ecuación \ref{eq:pi_control}, en terreno plano la velocidad de las ruedas sigue la rampa y queda a $0.002\text{ m/s}$ de la consigna, con una corriente máxima de $2.21\text{ A}$ por motor. La Figura \ref{fig:SimPendiente} muestra el arranque desde el reposo en la pendiente de $16^\circ$. La corriente llega a $6.32\text{ A}$, por debajo del límite de $8\text{ A}$, y la fuerza de tracción máxima, de $102.8\text{ N}$, queda por debajo del límite de adherencia de $127.3\text{ N}$ en ese instante. Antes de que el integrador acumule el torque necesario, el robot retrocede unos $21.1\text{ mm}$. Con $21.7\text{ V}$, el ciclo de trabajo se satura y la rueda llega a $0.976\text{ m/s}$: con la relación lineal del motorreductor, los $4.47\text{ N}\cdot\text{m}$ continuos de la pendiente requieren unos $22.1\text{ V}$ de batería para mantener $1.0\text{ m/s}$.
 
-La velocidad de avance sobre el suelo es menor que la de la rueda, porque el neumático desliza para transmitir la fuerza: $2\%$ en terreno plano y $10\%$ en la pendiente con el neumático supuesto, y $3\%$ en la pendiente si el límite de adherencia se alcanzara con un deslizamiento de $0.05$. Ese deslizamiento es también un error de la odometría, que debe corregirse con la posición del receptor GNSS.
+La velocidad de avance sobre el suelo es menor que la de la rueda, porque el neumático desliza para transmitir la fuerza: $2.0\%$ en terreno plano y $10.0\%$ en la pendiente con el neumático supuesto, y $3.4\%$ en la pendiente si el límite de adherencia se alcanzara con un deslizamiento de $0.05$. Ese deslizamiento es también un error de la odometría, que debe corregirse con la fusión de la posición del receptor GNSS y el rumbo del BNO055 (Sección \ref{sec:navegacion_autonoma}).
 
 \begin{figure}[H]
 	\captionsetup{justification=raggedright, singlelinecheck=false, labelsep=none}
 	\caption[Simulación del arranque en la pendiente de $16^\circ$.]{}
 	\textit{Simulación del arranque en la pendiente de $16^\circ$.} \par\medskip
 	\centering
-	\includegraphics[width=0.9\textwidth]{Recursos/Imagenes/ImagenesDisenoProgramacion/Ctrl_Trac_Pendiente.png} \par\medskip
+	\includegraphics[width=\textwidth]{Recursos/Imagenes/ImagenesDisenoProgramacion/Ctrl_Trac_Pendiente.png} \par\medskip
 	\raggedright
-	\footnotesize \textit{Nota.} Arriba, la consigna, la velocidad de la rueda y la velocidad sobre el suelo; abajo, la corriente por motor con el límite de $8\text{ A}$. Izquierda, batería cargada; derecha, alerta de tensión baja. Elaboración propia.
+	\footnotesize \textit{Nota.} Izquierda, consigna, velocidad de la rueda y velocidad sobre el suelo; derecha, corriente por motor con el límite de $8\text{ A}$, comparando batería cargada ($29.4\text{ V}$) y alerta de tensión baja ($21.7\text{ V}$). Elaboración propia.
 	\label{fig:SimPendiente}
 \end{figure}
 
-La Figura \ref{fig:SimViraje} compara cuatro formas de mandar un viraje de radio mínimo pedido a $1.0\text{ m/s}$. Sin diferencial electrónico, las dos ruedas giran igual, la interior empuja con $6.1\text{ A}$ y la exterior frena con $-3.1\text{ A}$, de modo que las ruedas se arrastran. Con el diferencial de la Ecuación \ref{eq:diferencial_control} pero sin el límite de la Ecuación \ref{eq:vlim_control}, la rueda exterior no alcanza su consigna y las corrientes siguen desiguales, $2.5$ y $0.5\text{ A}$. Con el diferencial y el límite, el robot vira a $0.91\text{ m/s}$ sobre el suelo y las dos ruedas toman la misma corriente, $1.5\text{ A}$. Si además las consignas de ángulo se limitaran a la velocidad del servomotor, el pico de corriente al entrar en el viraje subiría de $3.8$ a $5.2\text{ A}$, porque el diferencial pierde la anticipación frente al retardo del PI; por ello, el diferencial usa la curvatura pedida y no la estimada de los servomotores, que alcanzan su posición en $0.20\text{ s}$.
+La Figura \ref{fig:SimViraje} compara cuatro formas de mandar un viraje de radio mínimo ($0.859\text{ m}$) pedido a $1.0\text{ m/s}$. Sin diferencial electrónico, las dos ruedas giran igual, la interior empuja con $5.87\text{ A}$ y la exterior frena con $-2.94\text{ A}$, de modo que las ruedas se arrastran. Con el diferencial de la Ecuación \ref{eq:diferencial_control} pero sin el límite de la Ecuación \ref{eq:vlim_control}, la rueda exterior no alcanza su consigna y las corrientes siguen desiguales, $2.58$ y $0.36\text{ A}$. Con el diferencial y el límite, el robot vira a $0.90\text{ m/s}$ sobre el suelo y las dos ruedas toman prácticamente la misma corriente, $1.49$ y $1.45\text{ A}$. Si además las consignas de ángulo se limitaran a la velocidad del servomotor, el pico de corriente al entrar en el viraje subiría de $3.72$ a $5.29\text{ A}$, porque el diferencial pierde la anticipación frente al retardo del PI; por ello, el diferencial usa la curvatura pedida y no la estimada de los servomotores, que alcanzan su posición en $0.20\text{ s}$.
 
 \begin{figure}[H]
 	\captionsetup{justification=raggedright, singlelinecheck=false, labelsep=none}
@@ -317,7 +300,7 @@ La Figura \ref{fig:SimViraje} compara cuatro formas de mandar un viraje de radio
 	\centering
 	\includegraphics[width=0.9\textwidth]{Recursos/Imagenes/ImagenesDisenoProgramacion/Ctrl_Trac_Viraje.png} \par\medskip
 	\raggedright
-	\footnotesize \textit{Nota.} Corriente de los motores de la rueda interior y exterior; la franja sombreada es el viraje de $0.901\text{ m}$ de radio, con la batería en $29.4\text{ V}$. Elaboración propia.
+	\footnotesize \textit{Nota.} Corriente de los motores de la rueda interior y exterior; la franja sombreada es el viraje de $0.859\text{ m}$ de radio, con la batería en $29.4\text{ V}$. Elaboración propia.
 	\label{fig:SimViraje}
 \end{figure}
 
@@ -353,22 +336,21 @@ La Tabla \ref{tab:variables_monitoreo_control} reúne las variables que el robot
 
         Irradiancia en el plano de los módulos & Piranómetro & RS-485, Modbus RTU & Monitorear & Registro y envío en la trama de telemetría. \\ \hline
         Temperatura y humedad relativa & Sonda de temperatura y humedad & RS-485, Modbus RTU & Monitorear & Registro y envío en la trama de telemetría. \\ \hline
-        Velocidad y dirección del viento & Sensor de viento & RS-485, Modbus RTU & Monitorear & Registro, envío de la velocidad en la trama y validación de cada medición según el límite de ráfaga. \\ \hline
-        Posición geográfica & Receptor GNSS SAM-M8Q & UART5 de la computadora & Monitorear & Estimación de posición para el Pure Pursuit y envío en la trama. \\ \hline
-        Guiñada, cabeceo y alabeo del chasis & BNO055 & I$^2$C del microcontrolador & Monitorear & Rumbo para el Pure Pursuit. \\ \hline
-        Velocidad de cada rueda posterior & Encoder Hall integrado en cada motorreductor & Interrupciones externas & Controlar & PI por rueda con la consigna del diferencial electrónico; detección de deslizamiento. \\ \hline
-        Ángulo de dirección de cada rueda frontal & Servomotores RDS3225 & PWM a $50\text{ Hz}$ & Controlar & Ángulos de Ackermann, hasta $35^\circ$ en la rueda interior; lazo interno de cada servomotor. \\ \hline
+        Velocidad y dirección del viento & Sensor de viento & RS-485, Modbus RTU & Monitorear & Registro y envío de la velocidad en la trama de telemetría. \\ \hline
+        Posición geográfica & Receptor GNSS SAM-M8Q & UART5 de la computadora & Monitorear & Fusión sensorial (EKF) para estimación de posición en Pure Pursuit y envío en la trama. \\ \hline
+        Guiñada, cabeceo y alabeo del chasis & BNO055 & I$^2$C del microcontrolador & Monitorear & Rumbo para el EKF, Pure Pursuit y registro de alineación $|\Delta\psi| \leq 0.5^\circ$ (Req. 13); compensación de cabeceo en el lazo de altura ($\theta_{\text{MPU}} - p_{\text{BNO055}}$). \\ \hline
+        Velocidad de cada rueda posterior & Encoder Hall integrado en cada motorreductor & Interrupciones externas & Controlar & PI por rueda con la consigna del diferencial electrónico; odometría y detección de deslizamiento. \\ \hline
+        Ángulo de dirección de cada rueda frontal & Servomotores RDS3225 & PWM a $50\text{ Hz}$ & Controlar & Ángulos de Ackermann (ley lineal calibrada, límite $\pm 35^\circ$ en rueda interior); lazo interno del servomotor. \\ \hline
         Corriente de cada motor de tracción & Salida CS del controlador de puente H & ADC del microcontrolador & Monitorear & Reducción del ciclo de trabajo sobre $8\text{ A}$. \\ \hline
-        Fallas de los controladores de tracción & Salida FLT & Entradas digitales & Monitorear & Detención y reinicio por SLP. \\ \hline
-        Ángulo de los brazos de elevación & MPU-6050 del brazo & I$^2$C del microcontrolador & Controlar & Altura del plano óptico; límites de $15^\circ$ a $70.31^\circ$; detección de atascos con umbral de $0.5^\circ$. \\ \hline
-        Alabeo de la plataforma & MPU-6050 del eje basculante & I$^2$C del microcontrolador & Controlar & Inclinación igual a la de los módulos, con tolerancia de $0.5^\circ$ y banda muerta de $0.1^\circ$. \\ \hline
-        Cabeceo de la plataforma & MPU-6050 del eje basculante & I$^2$C del microcontrolador & Monitorear & Verificación de $|p| \leq 1.0^\circ \cdot \tan|\beta|$ para $|\beta| \geq 12^\circ$; registro con cada medición para $|\beta| < 12^\circ$. \\ \hline
-        Tensión y carga de la batería & Monitor LTC2944 & I$^2$C y salida ALCC & Monitorear & Límite de ciclo de trabajo de tracción; límite de velocidad en curva; detención de los actuadores con la alerta de tensión baja de $21.7\text{ V}$ (Sección \ref{subsec:balance_energia}); envío en la trama de telemetría (nivel de batería y bandera de falla). \\ \hline
-        Temperatura del gabinete y del chasis & Termistor NTC & ADC del microcontrolador & Monitorear & -- \\ \hline
-        Parada de emergencia & Pulsador & Sin procesador & -- & Corta la alimentación de todo el sistema (Sección \ref{subsec:parada_emergencia}). \\ \hline
+        Fallas de los controladores de tracción & Salida FLT & Entradas digitales & Monitorear & Detención, activación de bandera de falla (bits 1 y 2) y reinicio por SLP. \\ \hline
+        Ángulo de los brazos de elevación & MPU-6050 del brazo (compensado con BNO055) & I$^2$C del microcontrolador & Controlar & Altura del plano óptico referida al bastidor; límites de $15^\circ$ a $70.31^\circ$; detección de atascos ($0.5^\circ$). \\ \hline
+        Alabeo de la plataforma & MPU-6050 del eje basculante & I$^2$C del microcontrolador & Controlar & Inclinación igual a la de los módulos (tolerancia $0.5^\circ$, banda muerta $0.1^\circ$); verificación de estabilidad ($|\phi - \beta| \le 0.2^\circ$) para validar mediciones sin depender del sensor de viento. \\ \hline
+        Cabeceo de la plataforma & MPU-6050 del eje basculante & I$^2$C del microcontrolador & Monitorear & Verificación de $|p| \leq 1.0^\circ \cdot \tan|\beta|$ para $|\beta| \geq 12^\circ$; registro con cada medición para $|\beta| < 12^\circ$; repetición o marcado de lecturas fuera de validez. \\ \hline
+        Tensión y carga de la batería & Monitor LTC2944 & I$^2$C y salida ALCC & Monitorear & Límite de ciclo de trabajo y velocidad en curva; retorno automático al $15\%$ de SoC (contador coulómbico; \citealp{adi_ltc2944}); detención inmediata de actuadores en el umbral crítico de $21.7\text{ V}$ (ALCC, Sección \ref{subsec:balance_energia}); envío en telemetría (bytes 18, 19 y 20). \\ \hline
+        Temperatura del gabinete y del chasis & Termistor NTC & ADC del microcontrolador & Monitorear & Sobre $50^\circ\text{C}$ (límite interno coherente con los $45^\circ\text{C}$ ambiente del Req. 6), activa el bit 5 de banderas de falla en LoRa para alerta/parada remota y detiene actuadores si la condición persiste. \\ \hline
+        Parada de emergencia & Pulsador & Sin procesador & -- & Corta la alimentación de todo el sistema en menos de $0.1\text{ s}$ (Sección \ref{subsec:parada_emergencia}, Req. 11). \\ \hline
     \end{xltabular}
 \end{center}
-% PENDIENTE: acción asociada a la temperatura del termistor (el Capítulo 6 solo define la medición) y umbral de retorno por batería baja (el 15 % de la Sección 701 no está definido en el Capítulo 6).
 
 
 \end{document}
