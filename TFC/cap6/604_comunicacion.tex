@@ -51,7 +51,7 @@ Las terminales de la computadora asignadas al transceptor se indican en la Tabla
         Canal & 65 ($915.125\text{ MHz}$) & La frecuencia es de $850.125\text{ MHz}$ más el número de canal, en megahercios \\ \hline
         Tasa en el Aire & $2.4\text{ kbps}$ & Valor predeterminado; es la tasa con la que el fabricante especifica la sensibilidad, y una tasa mayor reduce el alcance \\ \hline
         Potencia de Transmisión & $30\text{ dBm}$ & Valor predeterminado y máximo del módulo \\ \hline
-        Longitud de Subpaquete & 200 bytes & Valor predeterminado; la trama de 21 bytes se envía en un solo paquete \\ \hline
+        Longitud de Subpaquete & 200 bytes & Valor predeterminado; la trama de 22 bytes se envía en un solo paquete \\ \hline
         Modo de Transmisión & Transparente & Valor predeterminado; el módulo transmite los datos de la UART sin encabezado de dirección \\ \hline
     \end{xltabular}
 \end{center}
@@ -93,12 +93,12 @@ La estación base queda fuera del alcance de este trabajo y la provee el operado
 
 \subsubsection{Estructura de la trama de telemetría}
 
-La trama de telemetría tiene $21$ bytes en formato binario, basado en el estándar Cayenne Low Power Payload, más compacto que un formato de texto. La Tabla \ref{tab:payload_mapping} detalla sus campos.
+La trama de telemetría tiene $22$ bytes en formato binario, basado en el estándar Cayenne Low Power Payload, más compacto que un formato de texto. La Tabla \ref{tab:payload_mapping} detalla sus campos.
 
 \begin{center}
     \footnotesize
     \begin{xltabular}{\textwidth}{|c|>{\centering\arraybackslash}p{2.5cm}|>{\raggedright\arraybackslash}X|c|}
-    \caption{Estructura y mapeo de bytes de la trama de telemetría de 21 bytes\label{tab:payload_mapping}} \\
+    \caption{Estructura y mapeo de bytes de la trama de telemetría de 22 bytes\label{tab:payload_mapping}} \\
     \hline
     \rowcolor[HTML]{D9E1F2} 
     \textbf{Bytes} & \textbf{Campo} & \textbf{Descripción y Escala} & \textbf{Tipo de Dato} \\ \hline
@@ -127,13 +127,14 @@ La trama de telemetría tiene $21$ bytes en formato binario, basado en el están
     14 al 17 & Longitud Geográfica & Coordenada satelital escalada a siete decimales & Entero con signo de 32 bits \\ \hline
     18 & Nivel de Batería & Estado de carga de la batería en porcentaje ($0$ a $100\%$) & Entero sin signo de 8 bits \\ \hline
     19 & Banderas de Falla & Máscara de bits de fallas y alertas operativas del sistema & Entero sin signo de 8 bits \\ \hline
-    20 & Verificación de Carga & Suma de redundancia para la capa de aplicación & Entero sin signo de 8 bits \\ \hline
+    20 & Estado Operativo & Código del estado de la misión (espera, recorrido, retorno por batería baja, cierre de ruta, detenido por software) & Entero sin signo de 8 bits \\ \hline
+    21 & Verificación de Carga & Suma de redundancia para la capa de aplicación & Entero sin signo de 8 bits \\ \hline
 \end{xltabular}
 \end{center}
 
-El byte 19 (\textit{Banderas de Falla}) codifica mediante una máscara de ocho bits las condiciones anómalas supervisadas por el sistema: alerta de batería baja por la salida ALCC del LTC2944 por debajo de $21.7\text{ V}$ (bit 0), falla enclavada FLT del controlador de tracción izquierdo (bit 1) y derecho (bit 2), sobrecorriente o bloqueo de rueda en tracción (bit 3), atasco detectado en el mecanismo de elevación (bit 4), sobretemperatura en el chasis o gabinete por encima de $50^\circ\text{C}$ según el termistor NTC (bit 5), error de comunicación con los buses de sensores Modbus RTU o I$^2$C (bit 6) y pérdida de fijación satelital GNSS (bit 7). De este modo, el centro de control identifica cualquier falla sin incrementar la longitud de la trama.
+El byte 19 (\textit{Banderas de Falla}) codifica mediante una máscara de ocho bits las condiciones anómalas supervisadas por el sistema: alerta de batería baja por la salida ALCC del LTC2944 por debajo de $21.7\text{ V}$ (bit 0), falla enclavada FLT del controlador de tracción izquierdo (bit 1) y derecho (bit 2), sobrecorriente o bloqueo de rueda en tracción (bit 3), atasco detectado en el mecanismo de elevación (bit 4), sobretemperatura en el chasis o gabinete por encima de $50^\circ\text{C}$ según el termistor NTC (bit 5), error de comunicación con los buses de sensores Modbus RTU o I$^2$C (bit 6) y pérdida de fijación satelital GNSS (bit 7). De este modo, el centro de control identifica cualquier falla sin incrementar la longitud de la trama. El byte 20 (\textit{Estado Operativo}) informa el estado actual del ciclo autónomo (en espera, en recorrido, retorno automático por batería baja al $15\%$, cierre de ruta completada o detenido por parada remota por software).
 
-A la tasa en el aire de $2.4\text{ kbps}$, los $168$ bits de la trama de $21\text{ bytes}$ ocupan $70\text{ ms}$, sin contar el preámbulo y el encabezado que añade el módulo, cuya duración el fabricante no indica, lo que permite enviar actualizaciones frecuentes sin saturar el canal de radiofrecuencia.
+A la tasa en el aire de $2.4\text{ kbps}$, los $176$ bits de la trama de $22\text{ bytes}$ ocupan $73.3\text{ ms}$, sin contar el preámbulo y el encabezado que añade el módulo, cuya duración el fabricante no indica, lo que permite enviar actualizaciones frecuentes sin saturar el canal de radiofrecuencia.
 
 \subsection{Receptor satelital GNSS}
 
