@@ -1,0 +1,216 @@
+\documentclass[../../General.tex]{subfiles}
+\begin{document}
+
+%----------------------------------------------------------------------------------------
+%	ESTIMACIÓN DE COSTOS DE IMPLEMENTACIÓN
+%----------------------------------------------------------------------------------------
+
+\section{Estimación de costos de implementación}\label{sec:estimacion_costos}
+
+En esta sección se consolida la lista de materiales (BOM) y la estructura presupuestaria para la fabricación, integración y puesta en marcha de una unidad prototipo del robot móvil de monitoreo climático diseñado en los Capítulos 5, 6 y 7, dando cumplimiento al objetivo específico de documentación económica del proyecto definitivo (Capítulo 1).
+
+\subsection{Criterios de costeo y alcance del presupuesto}\label{subsec:criterios_costeo}
+
+El presupuesto se estructura en \textbf{soles peruanos (PEN, S/)} como moneda principal, con su equivalente referencial en dólares estadounidenses (USD) al tipo de cambio de referencia de $\text{S/ }3.50\text{ por USD}$ (BCRP, 2026). Para garantizar transparencia y trazabilidad, el costeo adopta los siguientes criterios:
+% PENDIENTE: actualizar tipo de cambio oficial BCRP/SUNAT a la fecha de cierre de cotizaciones y agregar cita en biblio.bib.
+\begin{itemize}
+    \item \textbf{Alcance de prototipo unitario:} comprende los costos directos de materiales comerciales, materia prima, manufactura tercerizada (mecanizado CNC, corte láser, plegado, soldadura e impresión 3D), fabricación de la placa de circuito impreso de potencia y mano de obra técnica de ensamble, calibración y pruebas. No incluye costos de ingeniería de diseño académico ni licencias de software educativo.
+    \item \textbf{Fuentes de cotización y tributación:} los componentes disponibles localmente en Lima se cotizan en distribuidores locales con IGV incluido ($18\%$). Los componentes especializados importados se cotizan a precio de catálogo internacional convertido a PEN, incorporando una partida explícita por \textbf{flete, seguro y gastos de importación} puesta en Lima.
+    % PENDIENTE: definir porcentaje o monto exacto de flete e importación según cotización de courier/aduana.
+    \item \textbf{Separación entre plataforma mecatrónica e instrumentación meteorológica:} dado que la arquitectura del Capítulo 6 admite instrumentos Modbus RTU Clase A seleccionados o provistos por el operador de la planta solar, el presupuesto separa (i) la \textbf{plataforma mecatrónica autónoma base} y (ii) un juego referencial de \textbf{instrumentación meteorológica Clase A} (piranómetro ISO 9060 Clase A, anemómetro ultrasónico y sonda de temperatura/humedad).
+    \item \textbf{Reserva por imprevistos:} se considera una reserva porcentual sobre el subtotal directo de la plataforma base para cubrir variaciones de tipo de cambio, mermas de material o reemplazo de componentes durante la integración.
+    % PENDIENTE: confirmar porcentaje de imprevistos (p. ej. 10 %) al cerrar el presupuesto.
+\end{itemize}
+
+\subsection{Lista de materiales (BOM) y costos de componentes comerciales}\label{subsec:bom_comercial}
+
+Las Tablas \ref{tab:bom_mecanico} y \ref{tab:bom_electronico} agrupan los componentes comerciales de los subsistemas mecánicos (Capítulo 5) y electrónicos, energéticos y de control (Capítulo 6), manteniendo trazabilidad directa con los modelos seleccionados y las cantidades verificadas en los ensambles. Los ítems sin cotización formal definida al cierre de esta versión se consignan como \textit{Por cotizar}.
+
+\begin{center}
+    \footnotesize
+    \begin{xltabular}{\textwidth}{|>{\raggedright\arraybackslash}X|>{\centering\arraybackslash}p{1.2cm}|>{\centering\arraybackslash}p{1.5cm}|>{\raggedleft\arraybackslash}p{1.8cm}|>{\raggedleft\arraybackslash}p{2.0cm}|}
+        \caption{Lista de materiales y costos de componentes mecánicos comerciales\label{tab:bom_mecanico}} \\
+        \hline
+        \rowcolor[HTML]{D9E1F2}
+        \textbf{Componente y especificación} & \textbf{Cant.} & \textbf{Origen} & \textbf{P. unit. [S/]} & \textbf{Subtotal [S/]} \\ \hline
+        \endfirsthead
+
+        \multicolumn{5}{c}%
+        {{\bfseries \tablename\ \thetable{} -- Continuación de la página anterior}} \\
+        \hline
+        \rowcolor[HTML]{D9E1F2}
+        \textbf{Componente y especificación} & \textbf{Cant.} & \textbf{Origen} & \textbf{P. unit. [S/]} & \textbf{Subtotal [S/]} \\ \hline
+        \endhead
+
+        \hline
+        \endfoot
+
+        \hline
+        \endlastfoot
+
+        % PENDIENTE: cotizar todos los componentes mecánicos comerciales con enlace/proforma verificable.
+        Motorreductor planetario 24 V con encoder Hall (\texttt{CHP-42GP-775-02}, 67:1) & $2$ & Imp. & \textit{Por cotizar} & \textit{Por cotizar} \\ \hline
+        Servomotor digital de dirección \texttt{RDS3225} ($25\text{ kg}\cdot\text{cm}$, horn 25T) & $2$ & Local & \textit{Por cotizar} & \textit{Por cotizar} \\ \hline
+        Motor paso a paso NEMA 34 (\texttt{34HS31-6004S}, elevación) & $1$ & Imp. & \textit{Por cotizar} & \textit{Por cotizar} \\ \hline
+        Reductor sin fin--corona \texttt{NMRVS40} 50:1 + cubo con brida $\varnothing 14\text{ mm}$ & $1$ & Imp. & \textit{Por cotizar} & \textit{Por cotizar} \\ \hline
+        Motor paso a paso NEMA 17 (\texttt{17HS16-2004S1}, orientación) & $1$ & Local & \textit{Por cotizar} & \textit{Por cotizar} \\ \hline
+        Perfiles aluminio V-Slot 2020 ($7.0\text{ m}$ totales) y V-Slot 2040 ($1.0\text{ m}$) & $1\text{ lote}$ & Local & \textit{Por cotizar} & \textit{Por cotizar} \\ \hline
+        Ruedas $\varnothing 200 \times 40\text{ mm}$ con núcleo de $10\text{ mm}$ (traseras y delanteras) & $4$ & Imp. & \textit{Por cotizar} & \textit{Por cotizar} \\ \hline
+        Rodamientos y chumaceras ($4\times$ \texttt{SKF 6001-2RS}, $4\times$ \texttt{NTN 6800-2RS}, $8\times$ \texttt{KFL08}, $2\times$ \texttt{MR2010ZZ}, \texttt{MR125ZZ}, \texttt{F688-2RS}) & $20$ & Local & \textit{Por cotizar} & \textit{Por cotizar} \\ \hline
+        Bujes autolubricados \texttt{GGB DP4} ($2\times$ \texttt{BB0810DP4}, $2\times$ \texttt{BB1012DP4}) y acoples \texttt{MH2530-8-12} ($2$) & $1\text{ lote}$ & Imp. & \textit{Por cotizar} & \textit{Por cotizar} \\ \hline
+        Resortes de torsión (\texttt{LTL135T 03} y \texttt{LTR135T 03}, elevación) & $2$ & Imp. & \textit{Por cotizar} & \textit{Por cotizar} \\ \hline
+        Escuadras L internas ($53$), placas L externas ($8$), tuercas en T M5/M6 ($\approx 185$), pernería inox. A2-70, chavetas, anillos DIN 471/472, pasadores DIN 6325, insertos PEM y retenedor Loctite 638 & $1\text{ lote}$ & Local & \textit{Por cotizar} & \textit{Por cotizar} \\ \hline
+        \rowcolor[HTML]{EDF2F8}
+        \multicolumn{4}{|r|}{\textbf{Subtotal componentes mecánicos comerciales}} & \textit{Por definir} \\ \hline
+    \end{xltabular}
+\end{center}
+
+\begin{center}
+    \footnotesize
+    \begin{xltabular}{\textwidth}{|>{\raggedright\arraybackslash}X|>{\centering\arraybackslash}p{1.2cm}|>{\centering\arraybackslash}p{1.5cm}|>{\raggedleft\arraybackslash}p{1.8cm}|>{\raggedleft\arraybackslash}p{2.0cm}|}
+        \caption{Lista de materiales y costos de componentes electrónicos, energía y control\label{tab:bom_electronico}} \\
+        \hline
+        \rowcolor[HTML]{D9E1F2}
+        \textbf{Componente y especificación} & \textbf{Cant.} & \textbf{Origen} & \textbf{P. unit. [S/]} & \textbf{Subtotal [S/]} \\ \hline
+        \endfirsthead
+
+        \multicolumn{5}{c}%
+        {{\bfseries \tablename\ \thetable{} -- Continuación de la página anterior}} \\
+        \hline
+        \rowcolor[HTML]{D9E1F2}
+        \textbf{Componente y especificación} & \textbf{Cant.} & \textbf{Origen} & \textbf{P. unit. [S/]} & \textbf{Subtotal [S/]} \\ \hline
+        \endhead
+
+        \hline
+        \endfoot
+
+        \hline
+        \endlastfoot
+
+        % PENDIENTE: cotizar Raspberry Pi 4B 4 GB + microSD + bornera TinySine.
+        Raspberry Pi 4 Modelo B ($4\text{ GB}$) + microSD industrial $32\text{ GB}$ + bornera GPIO TinySine & $1$ & Local & \textit{Por cotizar} & \textit{Por cotizar} \\ \hline
+        % Precio de catálogo Naylamp Mechatronics Perú (S/ 140.00).
+        Microcontrolador Arduino Mega 2560 Pro embebido & $1$ & Local & $140.00$ & $140.00$ \\ \hline
+        % Precio de catálogo Naylamp Mechatronics Perú (DM542T, S/ 190.00).
+        Drivers paso a paso \texttt{Leadshine DM542} (elevación y orientación) & $2$ & Local & $190.00$ & $380.00$ \\ \hline
+        % Precio de catálogo Pololu (#2993: USD 56.95 x S/ 3.50).
+        Controladores de puente H \texttt{Pololu H2 36v11 CS} (tracción izq./der.) & $2$ & Imp. & $199.33$ & $398.65$ \\ \hline
+        % PENDIENTE: cotizar paquete custom CM Batteries 7S3P 25.2 V 9 Ah + cargador 29.4 V 4.5 A.
+        Paquete de batería Li-ion 7S3P $25.2\text{ V}$ $9\text{ Ah}$ (celdas Samsung 30Q + BMS $20\text{ A}$) + cargador $29.4\text{ V}$ $4.5\text{ A}$ & $1$ & Imp. & \textit{Por cotizar} & \textit{Por cotizar} \\ \hline
+        % Precio de catálogo DFRobot (SEN0374: USD 17.90 x S/ 3.50).
+        Unidad inercial primaria \texttt{DFRobot SEN0374} (Bosch BNO055) & $1$ & Imp. & $62.65$ & $62.65$ \\ \hline
+        % PENDIENTE: cotizar 2x GY-521 MPU-6050, SparkFun BOB-12009 y termistor NTCALUG02A.
+        Sensores secundarios ($2\times$ \texttt{GY-521 MPU-6050}, traslador \texttt{SparkFun BOB-12009}, termistor \texttt{NTCALUG02A}) & $1\text{ lote}$ & Imp. & \textit{Por cotizar} & \textit{Por cotizar} \\ \hline
+        % Precio de catálogo SparkFun (GPS-15210: USD 34.95 x S/ 3.50).
+        Receptor GNSS \texttt{SparkFun GPS-15210} (u-blox SAM-M8Q) & $1$ & Imp. & $122.33$ & $122.33$ \\ \hline
+        % PENDIENTE: cotizar Ebyte E220-900T30D + antena SMA en proveedor definido.
+        Transceptor LoRa \texttt{Ebyte E220-900T30D} ($915\text{ MHz}$, $30\text{ dBm}$) + antena SMA & $1$ & Local & \textit{Por cotizar} & \textit{Por cotizar} \\ \hline
+        % PENDIENTE: cotizar 2x Uvitron UV3383.
+        Conversores USB a RS-485 \texttt{Uvitron UV3383} (buses meteorológicos) & $2$ & Imp. & \textit{Por cotizar} & \textit{Por cotizar} \\ \hline
+        % PENDIENTE: cotizar gabinetes Ensto SPCP182510G, SABP182510G y DABP122009G + prensaestopas.
+        Gabinetes IP65/IK08 \texttt{Ensto} (\texttt{SPCP182510G}, \texttt{SABP182510G}, \texttt{DABP122009G}) y prensaestopas & $3$ & Imp. & \textit{Por cotizar} & \textit{Por cotizar} \\ \hline
+        % PENDIENTE: cotizar pulsador RY-ELE + interruptor principal + conmutador Grayhill/NKK.
+        Pulsador de parada de emergencia IP65/IK10 \texttt{RY-ELE}, interruptor principal y conmutador de panel & $1\text{ lote}$ & Local & \textit{Por cotizar} & \textit{Por cotizar} \\ \hline
+        % PENDIENTE: exportar BOM de KiCad (DigiKey/Mouser) para placa de potencia y placa de control.
+        Componentes discretos e integrados de placas de potencia y control (\texttt{LTC2944}, $2\times$ \texttt{LTC4364-2}, \texttt{TPS54560}, \texttt{TPS54540}, \texttt{LMR33630}, $2\times$ \texttt{LM1085}, \texttt{LM1084-3.3}, MOSFETs, disipadores Aavid, relé \texttt{T9GS2L14-12}, fusible $25\text{ A}$, borneras Phoenix/Würth, conectores JST XH/PH2.0, placa perforada y cableado AWG 12--24) & $1\text{ lote}$ & Imp. & \textit{Por cotizar} & \textit{Por cotizar} \\ \hline
+        % PENDIENTE: cotizar fabricación de PCB de potencia (4 capas, 2 oz) al cerrar Edge.Cuts en KiCad.
+        Fabricación de PCB de potencia (FR4, 4 capas, cobre exterior $2\text{ oz}$, lote mínimo $5\text{ und.}$) & $1\text{ lote}$ & Imp. & \textit{Por cotizar} & \textit{Por cotizar} \\ \hline
+        \rowcolor[HTML]{EDF2F8}
+        \multicolumn{4}{|r|}{\textbf{Subtotal componentes electrónicos, energía y control}} & \textit{Por definir} \\ \hline
+    \end{xltabular}
+\end{center}
+
+\subsection{Costos de fabricación, mecanizado y ensamble}\label{subsec:costos_fabricacion}
+
+Las piezas no comerciales detalladas en los planos de los cuatro subsistemas mecánicos (Capítulo 5) comprenden $16$ modelos de piezas para elevación (\texttt{L1}--\texttt{L16}), $10$ modelos para orientación (\texttt{O1}--\texttt{O10}, incluyendo el tornillo sin fin en AISI 1045, la corona en bronce SAE 660 y seis piezas impresas en ABS), $6$ modelos para la estructura y tracción trasera (\texttt{F1}, \texttt{F3}, \texttt{F4}, \texttt{T1}, \texttt{T2} y bridas) y $8$ modelos para los conjuntos soldados y torneados del pivote delantero (\texttt{F2}, \texttt{K1}--\texttt{K7}). La Tabla \ref{tab:costos_fabricacion} estructura las partidas de materia prima, manufactura en talleres locales y mano de obra técnica de integración y calibración.
+
+\begin{center}
+    \footnotesize
+    \begin{xltabular}{\textwidth}{|>{\raggedright\arraybackslash}p{3.8cm}|>{\raggedright\arraybackslash}X|>{\raggedleft\arraybackslash}p{2.2cm}|}
+        \caption{Partidas de materia prima, manufactura y mano de obra técnica\label{tab:costos_fabricacion}} \\
+        \hline
+        \rowcolor[HTML]{D9E1F2}
+        \textbf{Partida} & \textbf{Alcance y piezas comprendidas (Capítulo 5)} & \textbf{Costo [S/]} \\ \hline
+        \endfirsthead
+
+        \multicolumn{3}{c}%
+        {{\bfseries \tablename\ \thetable{} -- Continuación de la página anterior}} \\
+        \hline
+        \rowcolor[HTML]{D9E1F2}
+        \textbf{Partida} & \textbf{Alcance y piezas comprendidas (Capítulo 5)} & \textbf{Costo [S/]} \\ \hline
+        \endhead
+
+        \hline
+        \endfoot
+
+        \hline
+        \endlastfoot
+
+        % PENDIENTE: cotizar materia prima (Europer / Limatambo) y servicios de taller CNC, corte láser, soldadura e impresión 3D.
+        Materia prima metálica y polimérica & Tubo Al 6061-T6 ($31.75 \times 25.4 \times 2\text{ mm}$), planchas Al 6061-T6 y 5052-H32, barras calibradas AISI 4140, AISI 1045 y AISI 1018 HR, barra de bronce SAE 660 y barra POM-C. & \textit{Por cotizar} \\ \hline
+        Mecanizado CNC (torneado, fresado y tallado) & Ejes y pasadores (\texttt{O1}, \texttt{L4}--\texttt{L7}, \texttt{L15}--\texttt{L16}, \texttt{T2}, \texttt{K2}, \texttt{K3}, \texttt{K5}); soportes monolíticos \texttt{T1}, bridas traseras y \texttt{K6}, \texttt{F1}, \texttt{L14}; tornillo sin fin \texttt{O2} y tallado de corona \texttt{O3} con fresa madre. & \textit{Por cotizar} \\ \hline
+        Corte láser, plegado y soldadura estructural & Corte y plegado de \texttt{L8}, \texttt{F3} ($2$), \texttt{F4}, \texttt{L10}--\texttt{L12}, \texttt{O5}, \texttt{K7}; soldadura TIG/MIG, refrentado y escariado H7 post-soldadura de $2\times$ \texttt{K1} y $2\times$ \texttt{F2} en acero AISI 1018 HR. & \textit{Por cotizar} \\ \hline
+        Impresión 3D en ABS & Servicio FDM de alta densidad y postproceso para piezas del subsistema de orientación (\texttt{O4} [2], \texttt{O6} [2], \texttt{O7}, \texttt{O8}, \texttt{O9}, \texttt{O10}). & \textit{Por cotizar} \\ \hline
+        Mano de obra de ensamble, calibración y pruebas & Armado mecánico, soldadura SMD/THT de placas de potencia y control, cableado, calibración en seis posiciones y compensación térmica de ambos MPU-6050, ajuste Ackermann y pruebas integrales. & \textit{Por cotizar} \\ \hline
+        \rowcolor[HTML]{EDF2F8}
+        \multicolumn{2}{|r|}{\textbf{Subtotal fabricación, mecanizado y ensamble}} & \textit{Por definir} \\ \hline
+    \end{xltabular}
+\end{center}
+
+\subsection{Resumen del presupuesto y análisis costo-beneficio}\label{subsec:resumen_costos}
+
+Para la instrumentación meteorológica referencial de Clase A según IEC 61724-1 \citep{IEC61724-1_2021} considerada en los cálculos de masa y energía de los Capítulos 5 y 6 (piranómetro ISO 9060 Clase A ref. EKO MS-80, anemómetro ultrasónico Modbus ref. OTT Ventus y sonda de temperatura y humedad relativa ref. Omega HX94B), los montos se consignan en un rubro separado hasta disponer de cotizaciones formales de distribuidor. La Tabla \ref{tab:resumen_presupuesto} consolida la estructura del presupuesto completo.
+% PENDIENTE: solicitar cotizaciones formales de EKO MS-80, OTT Ventus y Omega HX94B (o instrumentos equivalentes) y actualizar Tabla tab:resumen_presupuesto.
+
+\begin{center}
+    \footnotesize
+    \begin{xltabular}{\textwidth}{|>{\raggedright\arraybackslash}X|>{\raggedleft\arraybackslash}p{2.3cm}|>{\raggedleft\arraybackslash}p{2.0cm}|>{\centering\arraybackslash}p{2.0cm}|}
+        \caption{Estructura del presupuesto de implementación (moneda base: PEN; TC = S/ 3.50 / USD)\label{tab:resumen_presupuesto}} \\
+        \hline
+        \rowcolor[HTML]{D9E1F2}
+        \textbf{Rubro} & \textbf{Monto [S/]} & \textbf{Equiv. [USD]} & \textbf{\% plat. base} \\ \hline
+        \endfirsthead
+
+        \multicolumn{4}{c}%
+        {{\bfseries \tablename\ \thetable{} -- Continuación de la página anterior}} \\
+        \hline
+        \rowcolor[HTML]{D9E1F2}
+        \textbf{Rubro} & \textbf{Monto [S/]} & \textbf{Equiv. [USD]} & \textbf{\% plat. base} \\ \hline
+        \endhead
+
+        \hline
+        \endfoot
+
+        \hline
+        \endlastfoot
+
+        % PENDIENTE: completar subtotales, totales y porcentajes una vez ingresadas todas las cotizaciones reales.
+        Componentes mecánicos comerciales (Tabla \ref{tab:bom_mecanico}) & \textit{Por definir} & \textit{Por definir} & -- \\ \hline
+        Componentes electrónicos, energía y control (Tabla \ref{tab:bom_electronico}) & \textit{Por definir} & \textit{Por definir} & -- \\ \hline
+        Fabricación, mecanizado, impresión 3D y ensamble (Tabla \ref{tab:costos_fabricacion}) & \textit{Por definir} & \textit{Por definir} & -- \\ \hline
+        Flete e importación sobre ítems importados & \textit{Por definir} & \textit{Por definir} & -- \\ \hline
+        \textit{Subtotal directo plataforma mecatrónica} & \textit{Por definir} & \textit{Por definir} & -- \\ \hline
+        Reserva por imprevistos & \textit{Por definir} & \textit{Por definir} & -- \\ \hline
+        \rowcolor[HTML]{EDF2F8}
+        \textbf{Total A: Plataforma mecatrónica autónoma base} & \textit{Por definir} & \textit{Por definir} & \textbf{100.0\%} \\ \hline
+        Instrumentación meteorológica referencial Clase A (incl. importación) & \textit{Por definir} & \textit{Por definir} & -- \\ \hline
+        \rowcolor[HTML]{D9E1F2}
+        \textbf{Total B: Sistema integral equipado (Plataforma + Sensores Clase A)} & \textit{Por definir} & \textit{Por definir} & -- \\ \hline
+    \end{xltabular}
+\end{center}
+
+% PENDIENTE: una vez completadas las cotizaciones reales, actualizar Recursos/Imagenes/ImagenesCostos/generar_grafico_costos.py, regenerar DistribucionCostos.png y descomentar la figura y el análisis numérico costo-beneficio.
+% \begin{figure}[H]
+% 	\captionsetup{justification=raggedright, singlelinecheck=false, labelsep=none}
+% 	\caption[Distribución de costos de la plataforma mecatrónica y comparación económica frente a estaciones fijas Clase A.]{}
+% 	\textit{Distribución de costos de la plataforma mecatrónica y comparación económica frente a estaciones fijas Clase A.} \par\medskip
+% 	\centering
+% 	\includegraphics[width=\textwidth]{Recursos/Imagenes/ImagenesCostos/DistribucionCostos.png} \par\medskip
+% 	\raggedright
+% 	\footnotesize \textit{Nota.} Elaboración propia.
+% 	\label{fig:DistribucionCostos}
+% \end{figure}
+
+Desde el punto de vista costo-beneficio, la literatura técnica reporta que adquirir e instalar múltiples estaciones meteorológicas fijas de grado comercial —con sensores calibrados, registrador de datos, mástil, cimentación y cableado— puede representar hasta el $1.6\%$ del presupuesto de ejecución material de un proyecto fotovoltaico \citep{Burriana5MW}. Al concentrar un único conjunto de instrumentos Clase A sobre una plataforma móvil autónoma (y permitir reutilizar sensores calibrados ya disponibles en planta), la arquitectura propuesta busca reducir la inversión requerida frente a densificar la red con varias estaciones fijas adicionales; el punto de equilibrio exacto quedará determinado al consolidar las cotizaciones pendientes de la Tabla \ref{tab:resumen_presupuesto}.
+
+\end{document}
