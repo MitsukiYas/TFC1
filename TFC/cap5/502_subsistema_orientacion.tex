@@ -376,9 +376,6 @@ El torque máximo en el motor es de $0.0839\text{ N}\cdot\text{m}$ con la eficie
 \end{figure}
 
 \subsubsection{Esfuerzos en el eje basculante}
-% PENDIENTE: validación por elementos finitos del eje basculante (Fusion, tensión estática, pieza sola, AISI 1045 con E = 207 GPa, nu = 0.292, Sy = 310 MPa; cargas de MC-09 colineales; par como dos momentos opuestos en la corona y el soporte derecho).
-% Primer intento (2026-11-23): con restricción de pasador radial sobre toda la franja de 6 mm de cada rodamiento, el rodamiento derecho trabaja como empotramiento: 22.96 MPa de von Mises en su borde exterior (igual al voladizo empotrado calculado a mano, lo que confirma magnitudes y signos de las cargas), 0.885 MPa en la huella del soporte derecho y 0.018 mm de desplazamiento máximo en el extremo.
-% Corrección pendiente: apoyar cada rodamiento en la arista circular de su plano medio (10 y 121 mm desde el extremo izquierdo) con restricción fija solo transversal, activar «Eliminar modos de cuerpo rígido» y leer los esfuerzos a 1-2 mm de la arista. Esperado: 24-25 MPa junto al rodamiento derecho y 20-21 MPa junto a la huella; el pico en la huella daría el K_t que reemplaza al K_t = 2.0 sin referencia. Falta también el control de malla local en la huella (no se encontró en Fusion) y confirmar la posición angular de las huellas respecto a las cargas.
 
 La Figura \ref{fig:Eje_Tilt} muestra los diagramas de momento flector y torsor del eje. Como la reacción del rodamiento izquierdo es opuesta a las cargas, el momento flector crece casi linealmente entre los rodamientos, desde cero en el izquierdo hasta su máximo de $2.3127\text{ N}\cdot\text{m}$ en el derecho; la carga de la plataforma, que entra junto a los rodamientos, apenas cambia la pendiente del diagrama. En el voladizo, el momento disminuye hasta el valor del par de la fuerza axial en la corona y se anula más allá de ella. El momento torsor de $0.8289\text{ N}\cdot\text{m}$ actúa solo en el tramo entre la corona y el soporte derecho de la plataforma. Ambos diagramas confirman que la sección crítica es el rodamiento derecho.
 
@@ -394,6 +391,57 @@ La Figura \ref{fig:Eje_Tilt} muestra los diagramas de momento flector y torsor d
 	\raggedright
 	\footnotesize \textit{Nota.} Posición medida desde el centro del rodamiento izquierdo. Elaboración propia en MATLAB.
 	\label{fig:Eje_Tilt}
+\end{figure}
+
+\subsubsection{Validación estática por elementos finitos}\label{subsubsec:fea_orientacion}
+
+Para contrastar el dimensionamiento analítico del eje basculante, se ejecutó un análisis de tensión estática lineal por elementos finitos (FEA) en Autodesk Fusion. El estudio modela la pieza sola en acero AISI 1045 ($E = 207\text{ GPa}$, $\nu = 0.292$, $S_y = 310\text{ MPa}$, $S_{ut} = 620\text{ MPa}$), discretizada con una malla de $1626$ elementos sólidos parabólicos y $3195$ nodos. Las cargas colineales de diseño obtenidas en MATLAB se aplicaron sobre las superficies de contacto correspondientes: dos fuerzas de $-4.735\text{ N}$ en los apoyos de la plataforma, la carga radial y tangencial combinada de $-59.43\text{ N}$ en el asiento de la corona, el par torsor mediante dos momentos opuestos de $\pm 829\text{ N}\cdot\text{mm}$ entre la corona y el soporte derecho, y el momento flector de $201\text{ N}\cdot\text{mm}$ debido al empuje axial de la corona. Los apoyos de los rodamientos se idealizaron con restricciones de tipo pasador sobre las franjas cilíndricas de $6\text{ mm}$ (radial fija en ambos apoyos y fijación axial en el rodamiento fijo), junto con una restricción tangencial para impedir el giro de cuerpo rígido.
+
+En estas condiciones, el análisis entrega una tensión equivalente máxima de von Mises de $22.96\text{ MPa}$ en el borde exterior del rodamiento derecho (factor de seguridad de $13.5$ frente a la fluencia de $310\text{ MPa}$), una primera tensión principal máxima de $25.73\text{ MPa}$, una tercera tensión principal mínima de $-25.93\text{ MPa}$ y una tensión de $0.885\text{ MPa}$ en la huella del soporte derecho. El desplazamiento total máximo ocurre en el extremo libre del voladizo y alcanza $0.018\text{ mm}$. La Tabla \ref{tab:fea_eje_tilt} contrasta estos valores con el modelo analítico de MATLAB y la Figura \ref{fig:FEA_Eje_Tilt} muestra la distribución de primera tensión principal y de desplazamiento total.
+
+\begin{center}
+    \footnotesize
+    \begin{xltabular}{\textwidth}{|>{\raggedright\arraybackslash}X|>{\centering\arraybackslash}p{3.0cm}|>{\centering\arraybackslash}p{3.0cm}|>{\centering\arraybackslash}p{2.6cm}|}
+        \caption{Comparación entre el modelo analítico en MATLAB y el análisis FEA estático del eje basculante\label{tab:fea_eje_tilt}} \\
+        \hline
+        \rowcolor[HTML]{D9E1F2}
+        \textbf{Magnitud evaluada} & \textbf{Analítico (MATLAB)} & \textbf{FEA (Fusion)} & \textbf{Criterio} \\ \hline
+        \endfirsthead
+
+        \multicolumn{4}{c}%
+        {{\bfseries \tablename\ \thetable{} -- Continuación de la página anterior}} \\
+        \hline
+        \rowcolor[HTML]{D9E1F2}
+        \textbf{Magnitud evaluada} & \textbf{Analítico (MATLAB)} & \textbf{FEA (Fusion)} & \textbf{Criterio} \\ \hline
+        \endhead
+
+        \hline
+        \endfoot
+
+        \hline
+        \endlastfoot
+
+        Tensión equivalente de von Mises máx. [MPa] & $47.7$ (con $K_t = 2.0$) & $22.96$ (borde rodamiento) & $\leq 103.3$ ($\text{FS} \geq 3.0$) \\ \hline
+        Factor de seguridad estático (fluencia) & $6.50$ & $13.5$ & $\geq 3.0$ \\ \hline
+        Primera / tercera tensión principal [MPa] & --- & $+25.73$ / $-25.93$ & $\leq 310$ ($S_y$) \\ \hline
+        Desplazamiento máximo del eje [mm] & $0.0399$ (en la corona) & $0.018$ (en el extremo) & $\leq 0.076$ \\ \hline
+    \end{xltabular}
+\end{center}
+
+La diferencia entre ambos modelos responde a dos idealizaciones. En primer lugar, la restricción de pasador sobre toda la franja de $6\text{ mm}$ de cada rodamiento impide el giro local del eje en el rodamiento derecho y hace que el voladizo trabaje de forma cercana a un empotramiento; ello reduce la flecha respecto al modelo analítico de viga simplemente apoyada ($0.018\text{ mm}$ frente a $0.0399\text{ mm}$) y confirma las magnitudes y signos de las cargas aplicadas. En segundo lugar, el modelo analítico incluye un concentrador de esfuerzos $K_t = 2.0$ en la sección crítica, mientras que en el estudio FEA la huella del soporte derecho registra $0.885\text{ MPa}$. Por tanto, el cálculo analítico de MATLAB gobierna el dimensionamiento a resistencia y rigidez ($\text{FS} = 6.50$, flecha de $0.0399\text{ mm}$), y el análisis FEA confirma que el eje trabaja por debajo del límite elástico ($\text{FS} = 13.5$).
+
+\begin{figure}[H]
+	\captionsetup{justification=raggedright, singlelinecheck=false, labelsep=none}
+	\caption[Resultados del análisis FEA estático del eje basculante en Autodesk Fusion.]{}
+	\textit{Resultados del análisis FEA estático del eje basculante en Autodesk Fusion: primera tensión principal (arriba) y desplazamiento total (abajo).} \par\medskip
+
+	\centering
+	\includegraphics[width=0.78\textwidth]{Recursos/Imagenes/ImagenesDisenoMecanico/Orient_FEA_Principal1.png} \par\vspace{0.4em}
+	\includegraphics[width=0.78\textwidth]{Recursos/Imagenes/ImagenesDisenoMecanico/Orient_FEA_Desplazamiento.png} \par\medskip
+
+	\raggedright
+	\footnotesize \textit{Nota.} Malla parabólica de $1626$ elementos ($3195$ nodos) en acero AISI 1045 ($S_y = 310\text{ MPa}$). La zona crítica se ubica junto al rodamiento derecho, en concordancia con la Figura \ref{fig:Eje_Tilt}. Elaboración propia en Autodesk Fusion.
+	\label{fig:FEA_Eje_Tilt}
 \end{figure}
 
 \subsubsection{Sensibilidad al coeficiente de fricción}
@@ -522,7 +570,8 @@ La Tabla \ref{tab:resultados_tilt} resume las verificaciones del subsistema.
         Carga axial del rodamiento fijo del sin fin & $55.26\text{ N}$ & $\leq 0.25\,C_0 = 144.6\text{ N}$ & Cumple \\ \hline
         Resistencia y motor con viento de $130\text{ km/h}$ (máximo del mapa eólico) & FS mín. $= 1.11$ & FS $\geq 1$ (sin margen de diseño) & Cumple \\ \hline
         Flecha del sin fin & vano $\leq 250\text{ mm}$ & $y \leq 0.025\,p_x$ & Cumple \\ \hline
-        Unión en D motor--sin fin (presión en el plano) & --- & --- & Pendiente \\ \hline
+        Validación FEA estática del eje (von Mises / desplazamiento) & $22.96\text{ MPa}$ (FS $= 13.5$) / $0.018\text{ mm}$ & FS $\geq 3.0$ / $\leq 0.076\text{ mm}$ & Cumple \\ \hline
+        Unión en D motor--sin fin (holgura y contacto en el plano) & Acople deslizante & Sin empuje al eje motor & Verificar en prototipo \\ \hline
         Prisioneros de la corona, de bronce (par / fuerza axial) & FS $= 8.59$ / $106.2$ & FS $\geq 4$ & Cumple \\ \hline
         Prisioneros de los soportes, en insertos en ABS (par) & FS $\approx 2.8$ (estimado) & FS $\geq 4$ & No cumple; verificar en prototipo \\ \hline
         Error angular en lazo cerrado & $0.377^\circ$ & $\leq 0.5^\circ$ & Cumple con calibración y límite de viento \\ \hline

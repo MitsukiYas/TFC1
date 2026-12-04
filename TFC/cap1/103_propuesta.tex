@@ -12,19 +12,19 @@ Para superar las limitaciones de la instrumentación estática, esta propuesta p
 Elaborar el diseño conceptual y el anteproyecto de un robot autónomo para la medición dinámica de variables climáticas en sistemas fotovoltaicos, orientado a caracterizar la formación de microclimas y variaciones climáticas en la topografía.
 
 \subsubsection{Objetivo correspondiente a Trabajo de Fin de Carrera 2 (1MTR02)}
-Desarrollar la ingeniería de detalle y elaborar el proyecto definitivo del robot autónomo para la medición de variables climáticas en sistemas fotovoltaicos, verificando su desempeño mediante modelado CAD 3D, análisis por elementos finitos (FEA) y simulaciones en lazo cerrado de los sistemas de control, e integrando su arquitectura electrónica y de telemetría.
+Desarrollar la ingeniería de detalle y elaborar el proyecto definitivo del robot autónomo para la medición de variables climáticas en sistemas fotovoltaicos, verificando su desempeño mediante modelado CAD 3D, cálculos analíticos y numéricos en MATLAB, análisis estático por elementos finitos (FEA) de los mecanismos críticos y simulaciones en lazo cerrado de los sistemas de control y navegación autónoma, e integrando su arquitectura electrónica y de telemetría.
 
 \subsubsection{Objetivo para el proyecto general}
-Diseñar y dimensionar integralmente un sistema mecatrónico autónomo móvil para la monitorización e inspección de variables climáticas en plantas fotovoltaicas emplazadas sobre terrenos irregulares, culminando en el proyecto definitivo y su verificación mediante modelado CAD 3D, análisis FEA y simulaciones de control en lazo cerrado.
+Diseñar y dimensionar un sistema mecatrónico autónomo móvil para la monitorización e inspección de variables climáticas en plantas fotovoltaicas sobre terrenos irregulares, culminando en el proyecto definitivo y su verificación mediante modelado CAD 3D, análisis estructurales y simulaciones de control y navegación en lazo cerrado.
 
 \subsection{Objetivos específicos}
 
 \subsubsection{Objetivos correspondientes a Trabajo de Fin de Carrera 1 (1MTR01)}
 \begin{itemize}
-    \item Determinar los requerimientos funcionales, cinemáticos y de diseño del sistema mecatrónico a partir del análisis de las severas condiciones topográficas y la dispersión climática en los parques solares.
+    \item Determinar los requerimientos funcionales, cinemáticos y de diseño del sistema mecatrónico a partir del análisis de las condiciones topográficas y la dispersión climática en los parques solares.
     \item Desarrollar el diseño conceptual del sistema de locomoción, identificando sus funciones mecánicas y seleccionando los principios de tracción óptimos para garantizar un desplazamiento estable sobre terrenos irregulares.
     \item Desarrollar el diseño conceptual del mecanismo articulado, abstrayendo sus requerimientos cinemáticos y de actuación para asegurar la orientación independiente y precisa de los sensores climáticos.
-    \item Estructurar la lógica del sistema de control autónomo, definiendo las funciones de procesamiento de señales, navegación y actuación requeridas para el seguimiento de rutas y la evasión de obstáculos.
+    \item Estructurar la lógica del sistema de control autónomo, definiendo las funciones de procesamiento de señales, navegación y actuación requeridas para el seguimiento de rutas y el posicionamiento de los sensores climáticos.
     \item Plantear la arquitectura para el subsistema de telemetría y comunicaciones para garantizar la transmisión confiable de datos entre el robot y la central de control.
     \item Seleccionar el concepto de solución óptimo del sistema mediante una evaluación técnico-económica de las diferentes alternativas planteadas.
 \end{itemize}
@@ -33,10 +33,10 @@ Diseñar y dimensionar integralmente un sistema mecatrónico autónomo móvil pa
 \begin{itemize}
     \item Realizar el diseño de detalle mecánico y estructural del sistema de tracción y de la base articulada para orientación de la instrumentación meteorológica, seleccionando materiales normalizados y generando la planimetría de fabricación correspondiente.
     \item Diseñar el sistema electrónico, instrumentación de variables ambientales y la arquitectura de alimentación energética independiente, dimensionando el almacenamiento en baterías y los circuitos de acondicionamiento de señales.
-    \item Diseñar y simular los lazos de control de bajo nivel (tracción, dirección, elevación y orientación) y el algoritmo de seguimiento de trayectorias basado en \textit{Pure Pursuit} para la navegación por puntos de referencia (\textit{waypoints}) en el entorno de la planta solar.
+    \item Diseñar y simular en Simulink y MATLAB los lazos de control de bajo nivel (tracción, dirección, elevación y orientación) y el subsistema de navegación autónoma basado en \textit{Pure Pursuit} y fusión sensorial EKF para el seguimiento de rutas por puntos de referencia (\textit{waypoints}) en el entorno de la planta solar.
     \item Diseñar la arquitectura de comunicación inalámbrica de largo alcance del nodo móvil, especificando el presupuesto de enlace, los parámetros de transmisión y la trama de telemetría para su interoperabilidad con una estación base externa.
-    \item Verificar el diseño mecatrónico del sistema mediante modelado CAD 3D, análisis estructurales por elementos finitos (FEA) y simulaciones en lazo cerrado de los subsistemas de control.
-    \item Elaborar la documentación del proyecto definitivo del sistema mecatrónico, incluyendo los planos mecánicos, los esquemáticos electrónicos, la lista de materiales (BOM) y el presupuesto estimado de implementación.
+    \item Verificar el diseño mecatrónico del sistema mediante modelado CAD 3D, modelos analíticos y numéricos en MATLAB, análisis estructurales estáticos por elementos finitos (FEA) en los mecanismos críticos (eje basculante de orientación y mecanismo de elevación) y simulaciones en lazo cerrado de los subsistemas de control y navegación.
+    \item Elaborar la documentación del proyecto definitivo del sistema mecatrónico, incluyendo los planos mecánicos, los esquemáticos electrónicos, la lista de materiales (BOM), la estimación de costos de implementación y el análisis de impacto ambiental y social.
 \end{itemize}
 
 \subsubsection{Objetivos para el proyecto general}

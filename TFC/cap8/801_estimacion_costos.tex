@@ -11,14 +11,14 @@ En esta sección se consolida la lista de materiales (BOM) y la estructura presu
 
 \subsection{Criterios de costeo y alcance del presupuesto}\label{subsec:criterios_costeo}
 
-El presupuesto se estructura en soles peruanos (PEN, S/) como moneda principal, con su equivalente referencial en dólares estadounidenses (USD) al tipo de cambio de referencia de $\text{S/ }3.50\text{ por USD}$ (BCRP, 2026). Para garantizar transparencia y trazabilidad, el costeo adopta los siguientes criterios:
+El presupuesto se estructura en soles peruanos (PEN, S/) como moneda principal, con su equivalente referencial en dólares estadounidenses (USD) al tipo de cambio de referencia de $\text{S/ }3.50\text{ por USD}$ (BCRP, 2026). El costeo adopta los siguientes criterios:
 % PENDIENTE: actualizar tipo de cambio oficial BCRP/SUNAT a la fecha de cierre de cotizaciones y agregar cita en biblio.bib.
 \begin{itemize}
-    \item \textbf{Alcance de prototipo unitario:} comprende los costos directos de materiales comerciales, materia prima, manufactura tercerizada (mecanizado CNC, corte láser, plegado, soldadura e impresión 3D), fabricación de la placa de circuito impreso de potencia y mano de obra técnica de ensamble, calibración y pruebas. No incluye costos de ingeniería de diseño académico ni licencias de software educativo.
-    \item \textbf{Fuentes de cotización y tributación:} los componentes disponibles localmente en Lima se cotizan en distribuidores locales con IGV incluido ($18\%$). Los componentes especializados importados se cotizan a precio de catálogo internacional convertido a PEN, incorporando una partida explícita por flete, seguro y gastos de importación puesta en Lima.
+    \item Alcance de prototipo unitario: comprende los costos directos de materiales comerciales, materia prima, manufactura tercerizada (mecanizado CNC, corte láser, plegado, soldadura e impresión 3D), fabricación de la placa de circuito impreso de potencia y mano de obra técnica de ensamble, calibración y pruebas. No incluye costos de ingeniería de diseño académico ni licencias de software educativo.
+    \item Fuentes de cotización y tributación: los componentes disponibles localmente en Lima se cotizan en distribuidores locales con IGV incluido ($18\%$). Los componentes especializados importados se cotizan a precio de catálogo internacional convertido a PEN, incorporando una partida explícita por flete, seguro y gastos de importación puesta en Lima.
     % PENDIENTE: definir porcentaje o monto exacto de flete e importación según cotización de courier/aduana.
-    \item \textbf{Separación entre plataforma mecatrónica e instrumentación meteorológica:} dado que la arquitectura del Capítulo 6 admite instrumentos Modbus RTU Clase A seleccionados o provistos por el operador de la planta solar, el presupuesto separa (i) la plataforma mecatrónica autónoma base y (ii) un juego referencial de instrumentación meteorológica Clase A (piranómetro ISO 9060 Clase A, anemómetro ultrasónico y sonda de temperatura/humedad).
-    \item \textbf{Reserva por imprevistos:} se considera una reserva porcentual sobre el subtotal directo de la plataforma base para cubrir variaciones de tipo de cambio, mermas de material o reemplazo de componentes durante la integración.
+    \item Separación entre plataforma mecatrónica e instrumentación meteorológica: dado que la arquitectura del Capítulo 6 admite instrumentos Modbus RTU Clase A seleccionados o provistos por el operador de la planta solar, el presupuesto separa (i) la plataforma mecatrónica autónoma base y (ii) un juego referencial de instrumentación meteorológica Clase A (piranómetro ISO 9060 Clase A, anemómetro ultrasónico y sonda de temperatura/humedad).
+    \item Reserva por imprevistos: se considera una reserva porcentual sobre el subtotal directo de la plataforma base para cubrir variaciones de tipo de cambio, mermas de material o reemplazo de componentes durante la integración.
     % PENDIENTE: confirmar porcentaje de imprevistos (p. ej. 10 %) al cerrar el presupuesto.
 \end{itemize}
 
@@ -151,7 +151,7 @@ Las piezas no comerciales detalladas en los planos de los cuatro subsistemas mec
         Mecanizado CNC (torneado, fresado y tallado) & Ejes y pasadores (\texttt{O1}, \texttt{L4}--\texttt{L7}, \texttt{L15}--\texttt{L16}, \texttt{T2}, \texttt{K2}, \texttt{K3}, \texttt{K5}); soportes monolíticos \texttt{T1}, bridas traseras y \texttt{K6}, \texttt{F1}, \texttt{L14}; tornillo sin fin \texttt{O2} y tallado de corona \texttt{O3} con fresa madre. & \textit{Por cotizar} \\ \hline
         Corte láser, plegado y soldadura estructural & Corte y plegado de \texttt{L8}, \texttt{F3} ($2$), \texttt{F4}, \texttt{L10}--\texttt{L12}, \texttt{O5}, \texttt{K7}; soldadura TIG/MIG, refrentado y escariado H7 post-soldadura de $2\times$ \texttt{K1} y $2\times$ \texttt{F2} en acero AISI 1018 HR. & \textit{Por cotizar} \\ \hline
         Impresión 3D en ABS & Servicio FDM de alta densidad y postproceso para piezas del subsistema de orientación (\texttt{O4} [2], \texttt{O6} [2], \texttt{O7}, \texttt{O8}, \texttt{O9}, \texttt{O10}). & \textit{Por cotizar} \\ \hline
-        Mano de obra de ensamble, calibración y pruebas & Armado mecánico, soldadura SMD/THT de placas de potencia y control, cableado, calibración en seis posiciones y compensación térmica de ambos MPU-6050, ajuste Ackermann y pruebas integrales. & \textit{Por cotizar} \\ \hline
+        Mano de obra de ensamble, calibración y pruebas & Armado mecánico, soldadura SMD/THT de placas de potencia y control, cableado, calibración en seis posiciones y compensación térmica de ambos MPU-6050, ajuste Ackermann y pruebas funcionales. & \textit{Por cotizar} \\ \hline
         \rowcolor[HTML]{EDF2F8}
         \multicolumn{2}{|r|}{\textbf{Subtotal fabricación, mecanizado y ensamble}} & \textit{Por definir} \\ \hline
     \end{xltabular}
@@ -195,7 +195,7 @@ Para la instrumentación meteorológica referencial de Clase A según IEC 61724-
         \textbf{Total A: Plataforma mecatrónica autónoma base} & \textit{Por definir} & \textit{Por definir} & \textbf{100.0\%} \\ \hline
         Instrumentación meteorológica referencial Clase A (incl. importación) & \textit{Por definir} & \textit{Por definir} & -- \\ \hline
         \rowcolor[HTML]{D9E1F2}
-        \textbf{Total B: Sistema integral equipado (Plataforma + Sensores Clase A)} & \textit{Por definir} & \textit{Por definir} & -- \\ \hline
+        \textbf{Total B: Sistema completo equipado (Plataforma + Sensores Clase A)} & \textit{Por definir} & \textit{Por definir} & -- \\ \hline
     \end{xltabular}
 \end{center}
 
@@ -211,6 +211,6 @@ Para la instrumentación meteorológica referencial de Clase A según IEC 61724-
 % 	\label{fig:DistribucionCostos}
 % \end{figure}
 
-Desde el punto de vista costo-beneficio, la literatura técnica reporta que adquirir e instalar múltiples estaciones meteorológicas fijas de grado comercial —con sensores calibrados, registrador de datos, mástil, cimentación y cableado— puede representar hasta el $1.6\%$ del presupuesto de ejecución material de un proyecto fotovoltaico \citep{Burriana5MW}. Al concentrar un único conjunto de instrumentos Clase A sobre una plataforma móvil autónoma (y permitir reutilizar sensores calibrados ya disponibles en planta), la arquitectura propuesta busca reducir la inversión requerida frente a densificar la red con varias estaciones fijas adicionales; el punto de equilibrio exacto quedará determinado al consolidar las cotizaciones pendientes de la Tabla \ref{tab:resumen_presupuesto}.
+En términos de costo-beneficio, la instalación de múltiples estaciones meteorológicas fijas de grado comercial (sensores calibrados, registrador de datos, mástil, cimentación y cableado) puede representar hasta el $1.6\%$ del presupuesto de ejecución material de un proyecto fotovoltaico \citep{Burriana5MW}. Al montar un único conjunto de instrumentos Clase A en una plataforma móvil, con la posibilidad de reutilizar sensores calibrados existentes en la planta, se reduce la inversión frente a desplegar varias estaciones fijas adicionales; el punto de equilibrio quedará definido al completar las cotizaciones pendientes de la Tabla \ref{tab:resumen_presupuesto}.
 
 \end{document}

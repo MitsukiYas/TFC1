@@ -272,7 +272,46 @@ Los perfiles del bastidor se unen con escuadras internas en L de $20 \times 20\t
 % PENDIENTE: añadir la referencia de la placa externa en L de 60 x 60 x 2 mm (\citep).
 % PENDIENTE: añadir la ficha de la tuerca en T M6 (\citep).
 
-\subsection{Simulación y validación}
-% PENDIENTE: validación por elementos finitos del bastidor (LC2 y LC4), del soporte monolítico trasero y del soporte de pivote soldado.
+\subsection{Simulación y validación}\label{subsec:validacion_estructura}
+
+La verificación estructural del bastidor y de los soportes asociados se realizó mediante el modelo numérico matricial y analítico implementado en MATLAB para los seis casos de carga definidos (LC1 a LC6, en configuraciones de elevación baja y alta), cuyos resultados detallados del pórtico se expusieron en la Tabla \ref{tab:resultados_bastidor}. La Tabla \ref{tab:resumen_verif_estructura} consolida los márgenes mínimos obtenidos en cada componente estructural del subsistema.
+
+\begin{center}
+    \footnotesize
+    \begin{xltabular}{\textwidth}{|>{\raggedright\arraybackslash}X|>{\centering\arraybackslash}p{3.0cm}|>{\centering\arraybackslash}p{2.9cm}|>{\centering\arraybackslash}p{2.2cm}|}
+        \caption{Resumen de verificaciones estructurales del bastidor y soportes en MATLAB\label{tab:resumen_verif_estructura}} \\
+        \hline
+        \rowcolor[HTML]{D9E1F2}
+        \textbf{Verificación} & \textbf{Resultado} & \textbf{Criterio} & \textbf{Estado} \\ \hline
+        \endfirsthead
+
+        \multicolumn{4}{c}%
+        {{\bfseries \tablename\ \thetable{} -- Continuación de la página anterior}} \\
+        \hline
+        \rowcolor[HTML]{D9E1F2}
+        \textbf{Verificación} & \textbf{Resultado} & \textbf{Criterio} & \textbf{Estado} \\ \hline
+        \endhead
+
+        \hline
+        \endfoot
+
+        \hline
+        \endlastfoot
+
+        Bastidor 6063-T5, esfuerzo máximo (LC2, elevación alta) & $33.9\text{ MPa}$ (FS $= 1.96$ adm. / $3.24$ fluencia) & $\leq 66.7\text{ MPa}$ & Cumple \\ \hline
+        Deflexión máxima del bastidor (LC1 reposo / LC2 dinámico) & $0.53\text{ mm}$ / $1.05\text{ mm}$ & Rigidez estructural & Cumple \\ \hline
+        Pandeo de postes verticales (compresión máxima) & $109\text{ N}$ & $\leq 9885\text{ N}$ & Cumple \\ \hline
+        Escuadras delanteras de base de elevación (tuerca en T) & $17.2\text{ N}$ & $\leq 350.8\text{ N}$ & Cumple \\ \hline
+        Soporte de motorreductor: tornillos M4 / tuerca en T & FS $= 23.6$ / FS $= 2.74$ & $\leq 351\text{ N}$ (tuerca en T) & Cumple \\ \hline
+        Soporte de pivote soldado (AISI 1018): brazos / soldaduras & $37.6\text{ MPa}$ (FS $= 5.85$) / $18.7\text{ MPa}$ (FS $= 4.69$) & $\leq 88.0\text{ MPa}$ (soldadura) & Cumple \\ \hline
+        Soporte de pivote: tuerca en T más cargada (carga lateral) & $298.0\text{ N}$ (FS $= 1.18$ adm. / $2.30$ última) & $\leq 350.8\text{ N}$ & Cumple (margen justo) \\ \hline
+        Soporte monolítico trasero (6061-T6): placa / alojamiento & $70.5\text{ MPa}$ (FS $= 2.06$) / $44.6\text{ MPa}$ (FS $= 3.3$) & Admisible 6061-T6 & Cumple \\ \hline
+        Soporte monolítico trasero: tuerca en T más cargada & $179.6\text{ N}$ (FS $= 1.95$) & $\leq 350.8\text{ N}$ & Cumple \\ \hline
+    \end{xltabular}
+\end{center}
+
+Todos los perfiles, placas, uniones atornilladas y cordones de soldadura satisfacen los esfuerzos y cargas admisibles en los casos evaluados. El margen más ajustado corresponde a la tuerca en T superior del soporte de pivote delantero bajo carga lateral combinada ($\text{FS} = 1.18$ frente al admisible y $2.30$ frente a la carga última), junto con el descargue transitorio de una rueda delantera en los casos de obstáculo (LC4) o viento lateral de diseño en pendiente (LC6), asumido como limitación de un chasis rígido sin suspensión.
+
+Dentro del alcance de TFC2, el análisis por elementos finitos (FEA) se limitó al eje basculante de orientación y al mecanismo de elevación (Secciones \ref{subsubsec:fea_orientacion} y \ref{subsubsec:fea_elevacion}). Antes de fabricar el prototipo, conviene complementar el modelo matricial con análisis FEA del bastidor en LC2 y LC4, del soporte monolítico trasero y del soporte de pivote soldado, y ensayar el deslizamiento de las tuercas en T bajo la carga de corte de las placas en L traseras de la base de elevación.
 
 \end{document}

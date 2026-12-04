@@ -530,6 +530,70 @@ La Figura \ref{fig:TorqueElevacion} muestra el torque en el eje de salida a lo l
 	\label{fig:TorqueElevacion}
 \end{figure}
 
+\subsubsection{Validación estática por elementos finitos}\label{subsubsec:fea_elevacion}
+
+Para verificar el comportamiento estructural del ensamble completo (brazos, acoplador superior, pasadores, placas de la base y varillas de los resortes), se realizó un análisis de tensión estática lineal por elementos finitos (FEA) en Autodesk Fusion con los brazos a $\theta = 30^\circ$. El modelo se discretizó con una malla de $372\,680$ elementos sólidos parabólicos y $644\,418$ nodos. Se definieron contactos rígidos (\textit{fijado}) en las uniones atornilladas y estructurales, y ocho contactos de deslizamiento entre los cuatro pasadores y las ocho chumaceras KFL08 para reproducir la articulación del paralelogramo. Se fijaron los desplazamientos en las caras inferiores de la base y en el eje conector de salida del reductor. Sobre el ensamble actuaron la gravedad ($9.807\text{ m/s}^2$), las cargas distribuidas en los cuatro brazos ($2.51\text{ N}$ cada uno) y el acoplador ($0.63\text{ N}$), la carga remota equivalente del subsistema de orientación, el piranómetro y el viento ($(3.97,\; -18.54,\; 0)\text{ N}$), y las tres fuerzas de reacción de los resortes de torsión sobre la varilla transversal, la varilla de anclaje y el pasador actuado.
+
+Como simplificación en la biblioteca de materiales de Fusion, todas las piezas ferrosas del ensamble (varilla de anclaje, varilla transversal y pasadores, especificados en acero AISI 4140 con $S_y = 415\text{ MPa}$, además de las chumaceras KFL08) se asignaron al acero genérico ($E = 210\text{ GPa}$, $\nu = 0.30$, $S_y = 207\text{ MPa}$), y los perfiles V-slot de la base se modelaron como aluminio 6061 ($E = 68.9\text{ GPa}$, $S_y = 275\text{ MPa}$) en lugar de 6063-T5 ($S_y = 145\text{ MPa}$). Para las varillas cargadas por los resortes, esta hipótesis es conservadora: el factor de seguridad mínimo de $1.946$ obtenido con $S_y = 207\text{ MPa}$ corresponde a $3.90$ con el límite de fluencia del AISI 4140. En los perfiles de aluminio, los brazos y las chumaceras, las tensiones no superan $20\text{ MPa}$, por debajo del límite elástico del aluminio 6063-T5.
+
+La Tabla \ref{tab:fea_elevacion} resume los resultados principales del estudio, mientras que las Figuras \ref{fig:FEA_Elev_VonMises} y \ref{fig:FEA_Elev_Desplazamiento} presentan las distribuciones de tensión equivalente de von Mises y de desplazamiento total, respectivamente.
+
+\begin{center}
+    \footnotesize
+    \begin{xltabular}{\textwidth}{|>{\raggedright\arraybackslash}X|>{\centering\arraybackslash}p{3.0cm}|>{\centering\arraybackslash}p{3.0cm}|>{\centering\arraybackslash}p{2.4cm}|}
+        \caption{Resultados del análisis FEA estático del mecanismo de elevación ($\theta = 30^\circ$)\label{tab:fea_elevacion}} \\
+        \hline
+        \rowcolor[HTML]{D9E1F2}
+        \textbf{Magnitud evaluada} & \textbf{Resultado FEA} & \textbf{Criterio / referencia} & \textbf{Estado} \\ \hline
+        \endfirsthead
+
+        \multicolumn{4}{c}%
+        {{\bfseries \tablename\ \thetable{} -- Continuación de la página anterior}} \\
+        \hline
+        \rowcolor[HTML]{D9E1F2}
+        \textbf{Magnitud evaluada} & \textbf{Resultado FEA} & \textbf{Criterio / referencia} & \textbf{Estado} \\ \hline
+        \endhead
+
+        \hline
+        \endfoot
+
+        \hline
+        \endlastfoot
+
+        Tensión máxima de von Mises (varillas de resortes) & $106.35\text{ MPa}$ & $\leq 207\text{ MPa}$ (genérico) / $415\text{ MPa}$ (4140) & Cumple \\ \hline
+        Factor de seguridad mínimo (acero genérico FEA) & $1.946$ & $\text{FS} \geq 1.5$ & Cumple \\ \hline
+        Factor de seguridad equivalente (AISI 4140 real) & $3.90$ & $\text{FS} \geq 1.5$ & Cumple \\ \hline
+        Tensión en brazos, postes y acoplador de aluminio & $< 20\text{ MPa}$ & $\leq 145\text{ MPa}$ (6063-T5) / $275\text{ MPa}$ (6061-T6) & Cumple \\ \hline
+        Desplazamiento total máximo (chapa superior del acoplador) & $0.479\text{ mm}$ & $\leq 1.0\text{ mm}$ (cota de presupuesto) & Cumple \\ \hline
+    \end{xltabular}
+\end{center}
+
+\begin{figure}[H]
+	\captionsetup{justification=raggedright, singlelinecheck=false, labelsep=none}
+	\caption[Distribución de tensión equivalente de von Mises en el mecanismo de elevación ($\theta = 30^\circ$).]{}
+	\textit{Distribución de tensión equivalente de von Mises en el mecanismo de elevación a $\theta = 30^\circ$.} \par\medskip
+
+	\centering
+	\includegraphics[width=0.76\textwidth]{Recursos/Imagenes/ImagenesDisenoMecanico/Elev_FEA_VonMises.png} \par\medskip
+
+	\raggedright
+	\footnotesize \textit{Nota.} Ensamble discretizado con $372\,680$ elementos parabólicos ($644\,418$ nodos). El pico de $106.345\text{ MPa}$ se concentra en la varilla de anclaje inferior y la varilla transversal de los resortes; brazos, postes y acoplador permanecen por debajo de $20\text{ MPa}$. Elaboración propia en Autodesk Fusion.
+	\label{fig:FEA_Elev_VonMises}
+\end{figure}
+
+\begin{figure}[H]
+	\captionsetup{justification=raggedright, singlelinecheck=false, labelsep=none}
+	\caption[Distribución de desplazamiento total en el mecanismo de elevación ($\theta = 30^\circ$).]{}
+	\textit{Distribución de desplazamiento total en el mecanismo de elevación a $\theta = 30^\circ$.} \par\medskip
+
+	\centering
+	\includegraphics[width=0.76\textwidth]{Recursos/Imagenes/ImagenesDisenoMecanico/Elev_FEA_Desplazamiento.png} \par\medskip
+
+	\raggedright
+	\footnotesize \textit{Nota.} El desplazamiento máximo de $0.479\text{ mm}$ se presenta en el centro de la chapa superior del acoplador, mientras que los extremos de los brazos se mantienen por debajo de $0.38\text{ mm}$, confirmando la rigidez del conjunto frente a la cota conservadora de $1.0\text{ mm}$. Elaboración propia en Autodesk Fusion.
+	\label{fig:FEA_Elev_Desplazamiento}
+\end{figure}
+
 \subsubsection{Presupuesto de error de altura}\label{subsubsec:error_altura_elev}
 % Resultados de memoria_10_error_altura.m.
 
@@ -539,10 +603,9 @@ La altura del plano óptico se obtiene del ángulo del brazo con la Ecuación \r
     \Delta H = L\cos\theta\left(\delta\theta_s + \delta\theta_b\right) + e_j + e_d
 \end{equation}
 
-donde $\delta\theta_s$ es el error angular del sensor, $\delta\theta_b$ la banda muerta del control, $e_j$ el juego en los agujeros de los nodos y $e_d$ la deformación elástica de los brazos y la base. El error del sensor depende de su selección y su tratamiento de la señal, que no forman parte de este capítulo; aquí se evalúan los términos mecánicos y el error angular que dejan disponible para el sensor.
+donde $\delta\theta_s$ es el error angular del sensor, $\delta\theta_b$ la banda muerta del control, $e_j$ el juego en los agujeros de los nodos y $e_d$ la deformación elástica de los brazos y la base. El error del sensor depende de su selección y su tratamiento de la señal, que se detallan en el Capítulo 7 (Sección \ref{subsec:calibracion_mpu6050}); aquí se evalúan los términos mecánicos y el error angular que dejan disponible para el sensor.
 
-% PENDIENTE: la banda muerta de 0.1°, el juego de 0.25 mm en los agujeros y la deformación elástica de 1.0 mm no tienen referencia; la deformación es un valor supuesto, no calculado. Añadir la fuente o el cálculo de cada uno.
-Los errores mecánicos son tres. La banda muerta del control se fija en $0.1^\circ$ del brazo. El juego entre la rosca de los pasadores y los agujeros de los nodos (Sección \ref{subsubsec:nodos_elev}) es de hasta $0.25\text{ mm}$ diametral en la base y en el acoplador, es decir, $0.50\text{ mm}$ en vertical en el peor caso. La deformación elástica de los brazos y la base no se calculó, porque las verificaciones de la Sección \ref{subsec:dimensionamiento_elev} son de resistencia, y se acota con un valor supuesto de $1.0\text{ mm}$. La Tabla \ref{tab:error_altura_elev} muestra estos términos a cuatro alturas.
+Los errores mecánicos son tres. La banda muerta del control se fija en $0.1^\circ$ del brazo (Sección \ref{subsec:lazo_altura}). El juego entre la rosca de los pasadores y los agujeros de los nodos (Sección \ref{subsubsec:nodos_elev}) es de hasta $0.25\text{ mm}$ diametral en la base y en el acoplador, es decir, $0.50\text{ mm}$ en vertical en el peor caso. Para la deformación elástica del mecanismo se adopta en la Tabla \ref{tab:error_altura_elev} una cota conservadora de $1.0\text{ mm}$, mayor que el desplazamiento total máximo de $0.479\text{ mm}$ obtenido en el análisis FEA de la Sección \ref{subsubsec:fea_elevacion} ($< 0.38\text{ mm}$ en los brazos). La Tabla \ref{tab:error_altura_elev} muestra estos términos a cuatro alturas.
 
 \begin{center}
     \footnotesize
@@ -573,7 +636,7 @@ Los errores mecánicos son tres. La banda muerta del control se fija en $0.1^\ci
     \end{xltabular}
 \end{center}
 
-Los errores mecánicos suman como máximo $2.5\text{ mm}$, en la posición baja, y consumen una parte pequeña de la tolerancia de $\pm 15\text{ mm}$. El resto, $12.5\text{ mm}$, queda para el sensor. Como el factor $L\cos\theta$ es máximo en la posición baja, el error angular admisible del sensor es de $12.5/(L\cos 15^\circ) = 1.23^\circ$ con la suma lineal de los términos. El presupuesto no incluye el cabeceo del chasis, que la lectura del sensor incorpora.
+Los errores mecánicos suman como máximo $2.5\text{ mm}$, en la posición baja, y consumen una parte pequeña de la tolerancia de $\pm 15\text{ mm}$. El resto, $12.5\text{ mm}$, queda para el sensor. Como el factor $L\cos\theta$ es máximo en la posición baja, el error angular admisible del sensor es de $12.5/(L\cos 15^\circ) = 1.23^\circ$ con la suma lineal de los términos. En el ángulo realimentado del brazo, el firmware compensa el cabeceo del chasis restando la lectura del BNO055 (Sección \ref{subsec:lazo_altura}); el presupuesto corresponde a la altura relativa al bastidor y no incluye la variación geométrica residual sobre el suelo en terreno inclinado, que es menor de $1\text{ mm}$ en tramos casi planos.
 
 \subsubsection{Presupuesto de masa}
 
@@ -686,6 +749,9 @@ La Tabla \ref{tab:resumen_fs_elev} resume las verificaciones del subsistema. Par
         Motor a $24\text{ V}$: \textit{pull-out} estimado & $1.93\text{ N}\cdot\text{m}$ & $\geq 0.67$ ($\eta_d$) / $1.17\text{ N}\cdot\text{m}$ ($\eta_s$) & Cumple; confirmar con prueba \\ \hline
         Autobloqueo en reposo & $\eta_s = 0.36$ & $\eta_s < 0.5$ & Cumple \\ \hline
         Autobloqueo en movimiento & $\eta_d = 0.63$ & $\eta_d < 0.4$ & No cumple; corriente de retención \\ \hline
+        \multicolumn{4}{|l|}{\textbf{Validación FEA estática ($\theta = 30^\circ$)}} \\ \hline
+        Tensión de von Mises máx. / FS mín. (acero genérico) & $106.35\text{ MPa}$ / FS $= 1.946$ & FS $\geq 1.5$ & Cumple (FS $= 3.90$ en AISI 4140) \\ \hline
+        Desplazamiento total máximo en acoplador & $0.479\text{ mm}$ & $\leq 1.0\text{ mm}$ (cota conservadora) & Cumple \\ \hline
     \end{xltabular}
 \end{center}
 
@@ -693,8 +759,8 @@ Los valores de los tornillos de la brida y de la fijación del reductor correspo
 
 El modelo de cálculo y el diseño tienen limitaciones que deben considerarse al interpretar estos resultados:
 \begin{itemize}
-    \item el subsistema no corrige el cabeceo del chasis, por lo que se mide con el robot detenido en tramos casi planos;
-    \item el presupuesto de error de altura no incluye el error del sensor del brazo, y la deformación elástica de $1.0\text{ mm}$ que incluye es un valor supuesto;
+    \item aunque el firmware compensa el cabeceo del chasis en el ángulo realimentado del brazo mediante el BNO055 (Sección \ref{subsec:lazo_altura}), el mecanismo no corrige físicamente el cabeceo de la plataforma respecto a la horizontal, por lo que las mediciones se realizan con el robot detenido en tramos casi planos;
+    \item el presupuesto de error de altura de la Tabla \ref{tab:error_altura_elev} adopta una cota conservadora de $1.0\text{ mm}$ para la deformación elástica (respaldada por el desplazamiento FEA de $0.479\text{ mm}$) y deja un margen angular de $1.23^\circ$ para el sensor del brazo, cuya exactitud en lazo cerrado se verifica en la Sección \ref{subsec:simulacion_lazos};
     \item la carcasa de aleación de zinc de las chumaceras KFL08 no tiene una capacidad publicada;
     \item la eficiencia y el juego del reductor se toman de un reductor equivalente, porque el fabricante no los publica, y la curva de torque del motor a $24\text{ V}$ se estimó a partir de la de $48\text{ V}$;
     \item la protección contra sobrecarga del reductor depende solo del software y del sensor del brazo;

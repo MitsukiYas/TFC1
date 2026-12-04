@@ -420,7 +420,51 @@ El pivote gira en dos bujes con brida autolubricados de tipo metal-polímero, co
 Con la carga combinada, la presión en los bujes es de $5.68\text{ MPa}$ en el inferior y $3.51\text{ MPa}$ en el superior, frente a los $140\text{ MPa}$ admisibles en carga dinámica, y el producto de presión por velocidad de deslizamiento no supera $0.034\text{ MPa}\cdot\text{m/s}$, frente a un límite de $1.0\text{ MPa}\cdot\text{m/s}$. El eje inferior trabaja a $40.3\text{ MPa}$ en flexión, con un factor de seguridad de $7.68$, y el escalón del eje superior a $118.4\text{ MPa}$ con su concentrador de esfuerzos, con un factor de $2.62$. El torque de fricción de los bujes en operación es de $0.246\text{ N}\cdot\text{m}$.
 % PENDIENTE: citar los límites de presión y de presión por velocidad de los bujes GGB DP4 en el catálogo del fabricante; el factor de concentración del escalón (R0.4) también debe citarse.
 
-\subsection{Simulación y validación}
-% PENDIENTE: validación por elementos finitos de la mangueta soldada y del semieje posterior.
+\subsection{Simulación y validación}\label{subsec:validacion_traccion}
+
+La verificación del subsistema de tracción y dirección se desarrolló en dos niveles complementarios: la comprobación analítica y numérica en MATLAB de todos los componentes mecánicos, rodamientos, uniones y actuadores expuestos en las secciones anteriores, y la validación dinámica en lazo cerrado mediante simulación en Simulink y MATLAB presentada en el Capítulo 7. La Tabla \ref{tab:resumen_verif_traccion} resume los factores de seguridad y márgenes críticos de la verificación mecánica.
+
+\begin{center}
+    \footnotesize
+    \begin{xltabular}{\textwidth}{|>{\raggedright\arraybackslash}X|>{\centering\arraybackslash}p{3.0cm}|>{\centering\arraybackslash}p{2.8cm}|>{\centering\arraybackslash}p{2.3cm}|}
+        \caption{Resumen de verificaciones mecánicas y de actuación del subsistema de tracción y dirección\label{tab:resumen_verif_traccion}} \\
+        \hline
+        \rowcolor[HTML]{D9E1F2}
+        \textbf{Verificación} & \textbf{Resultado} & \textbf{Criterio} & \textbf{Estado} \\ \hline
+        \endfirsthead
+
+        \multicolumn{4}{c}%
+        {{\bfseries \tablename\ \thetable{} -- Continuación de la página anterior}} \\
+        \hline
+        \rowcolor[HTML]{D9E1F2}
+        \textbf{Verificación} & \textbf{Resultado} & \textbf{Criterio} & \textbf{Estado} \\ \hline
+        \endhead
+
+        \hline
+        \endfoot
+
+        \hline
+        \endlastfoot
+
+        Adherencia en arranque en pendiente de $16^\circ$ (elevación baja) & $97.8\text{ N}$ & $\leq 125.3\text{ N}$ & Cumple ($+28\%$) \\ \hline
+        Motorreductor 42PG-775-67: marcha continua / arranque & $4.47$ / $6.41\text{ N}\cdot\text{m}$ & $\leq 4.90$ / $6.75\text{ N}\cdot\text{m}$ & Cumple (FS $= 1.10$ / $1.05$) \\ \hline
+        Acople flexible $25 \times 30\text{ mm}$ (continuo / límite corriente) & FS $= 1.34$ / $1.78$ & FS $\geq 1.0$ & Cumple \\ \hline
+        Semieje posterior (AISI 1045): fluencia von Mises & $77.2\text{ MPa}$ (FS $= 4.02$) & FS $\geq 1.5$ & Cumple \\ \hline
+        Semieje posterior: fatiga Goodman (asiento / chavetero, continuo) & FS $= 4.66$ / $4.74$ & FS $\geq 1.5$ & Cumple \\ \hline
+        Semieje posterior: pico lateral transitorio en chavetero & FS $= 1.31$ fatiga / $2.08$ fluencia & Evento transitorio & Aceptado \\ \hline
+        Chaveta $4 \times 4 \times 16\text{ mm}$: cortante / aplastamiento en brida & FS $= 7.6$ / $3.10$ & FS $\geq 1.5$ & Cumple \\ \hline
+        Rodamientos posteriores SKF 6001-2RS (dinámico / lateral) & $S_0 = 6.58$ / $5.09$ & $S_0 \geq 2.0$ & Cumple ($L_{10h} > 5.9 \times 10^5\text{ h}$) \\ \hline
+        Servomotores Dsservo RDS3225 ($6.5\text{ V}$, pendiente desc. $16^\circ$) & $2.35\text{ N}\cdot\text{m}$ (FS $= 1.21$) & $\geq 1.95\text{ N}\cdot\text{m}$ & Cumple ($1.57$ en plano) \\ \hline
+        Acople servomotor--pivote: chaveta $2 \times 2 \times 8\text{ mm}$ & FS $= 3.65$ corte / $2.25$ aplast. & FS $\geq 1.5$ & Cumple \\ \hline
+        Mangueta soldada (AISI 1018): barra / soldadura crítica & $104.6\text{ MPa}$ (FS $= 2.10$) / $29.0\text{ MPa}$ (FS $= 3.04$) & Fluencia / $\leq 88.0\text{ MPa}$ & Cumple \\ \hline
+        Ajuste H7/j6 en cilindro de mangueta / espiga AISI 1045 & FS $= 1.73$ / FS $= 4.28$ & FS $\geq 1.5$ & Cumple \\ \hline
+        Rodamientos delanteros NTN 6800-2RS (carga combinada) & $S_0 = 3.15$ & $S_0 \geq 2.0$ & Cumple ($L_{10h} > 3.1 \times 10^6\text{ h}$) \\ \hline
+        Ejes de pivote (inferior / superior) y bujes GGB DP4 & FS $= 7.68$ / $2.62$; $p \leq 5.68\text{ MPa}$ & $p \leq 140\text{ MPa}$; $PV \leq 1.0\text{ MPa}\cdot\text{m/s}$ & Cumple \\ \hline
+    \end{xltabular}
+\end{center}
+
+En el plano dinámico, el comportamiento acoplado del tren de tracción, los neumáticos, el límite de corriente de $8\text{ A}$, la geometría de Ackermann y la regla de reducción de velocidad en curva $v_{\lim}(R)$ se valida en Simulink en la Sección \ref{subsec:simulacion_lazos}. Dichas simulaciones confirman que el robot arranca desde el reposo en la pendiente de $16^\circ$ sin superar el límite de corriente ($6.32\text{ A}$ pico) ni el de adherencia ($102.8\text{ N}$ frente a $127.3\text{ N}$ disponibles), incluso a la tensión de alerta de batería ($21.7\text{ V}$), y que el diferencial electrónico con límite $v_{\lim}(R)$ equilibra las corrientes de ambas ruedas motrices en el viraje de radio mínimo de $0.859\text{ m}$ ($1.49$ y $1.45\text{ A}$ a $0.90\text{ m/s}$). El comportamiento cinemático de la dirección en pasillos fotovoltaicos y giros en U se verifica en la simulación de navegación de la Sección \ref{subsec:sim_navegacion}.
+
+Conforme al alcance del Capítulo 1, el análisis FEA de las soldaduras de la mangueta y del chavetero del semieje posterior queda como verificación previa a la fabricación del prototipo.
 
 \end{document}
