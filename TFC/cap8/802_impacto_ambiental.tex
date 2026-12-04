@@ -1,0 +1,89 @@
+\documentclass[../../General.tex]{subfiles}
+\begin{document}
+
+%----------------------------------------------------------------------------------------
+%	ANÁLISIS DE IMPACTO AMBIENTAL Y SOCIAL
+%----------------------------------------------------------------------------------------
+
+\section{Análisis de impacto ambiental y social}\label{sec:impacto_ambiental}
+
+Esta sección evalúa los aspectos e impactos ambientales asociados al robot móvil de monitoreo climático a lo largo de su ciclo de vida —fabricación, operación en planta fotovoltaica y fin de vida útil—, así como sus implicancias sociales y de seguridad ocupacional para el personal de operación y mantenimiento (O\&M).
+
+\subsection{Marco normativo y metodología de evaluación}\label{subsec:marco_ambiental}
+
+La identificación y valoración de aspectos ambientales sigue la estructura conceptual de la norma internacional ISO 14001:2015, que define el aspecto ambiental como el elemento de un producto o actividad que interactúa o puede interactuar con el medio ambiente (cláusula 3.2.2) y exige evaluar sus impactos asociados desde una \textit{perspectiva de ciclo de vida} (cláusula 6.1.2) para evitar que los impactos se trasladen inadvertidamente de una etapa a otra \citep{iso14001_2015}.
+
+Sobre ese enfoque se articula el marco legal y técnico aplicable en el Perú y en la selección de componentes electrónicos:
+\begin{itemize}
+    \item \textbf{Gestión integral de residuos sólidos (D.L. N.° 1278):} establece la jerarquía obligatoria de manejo de residuos en el Perú, priorizando en primer lugar la prevención o minimización en origen y, en segundo lugar, la recuperación y valorización material (reutilización y reciclaje), dejando la disposición final como última alternativa \citep{dl_1278_2016}.
+    \item \textbf{Régimen especial de RAEE (D.S. N.° 009-2019-MINAM):} regula los residuos de aparatos eléctricos y electrónicos y clasifica los equipos de medición, ensayo y monitoreo industrial en la Categoría 9 (Instrumentos de vigilancia y control, Anexo II). Establece además las operaciones de desmantelamiento/desensamblaje, descontaminación (separación de componentes con sustancias peligrosas) y manejo mediante Empresas Operadoras de Residuos Sólidos (EO-RS) autorizadas \citep{ds_009_2019_minam}.
+    \item \textbf{Restricción de sustancias peligrosas en electrónica (Directiva 2011/65/UE, RoHS):} fija límites máximos de concentración en peso en materiales homogéneos para equipos eléctricos y electrónicos —plomo, mercurio, cromo hexavalente, PBB y PBDE $\le 0.1\%$; cadmio $\le 0.01\%$ (Art. 4 y Anexo II)— con el fin de reducir riesgos ambientales y sanitarios durante su tratamiento al final de la vida útil \citep{rohs_2011_65_ue}.
+    \item \textbf{Seguridad, salud en el trabajo y ergonomía:} se consideran el principio preventivo de la Ley N.° 29783 \citep{ley_29783_2011} y los límites de manipulación manual de cargas y evaluación del ambiente térmico al aire libre con carga solar (índice WBGT) fijados en el Anexo 1 de la R.M. N.° 375-2008-TR \citep{rm_375_2008_tr}.
+\end{itemize}
+
+Para clasificar cada impacto identificado en la Sección \ref{subsec:matriz_impactos} se emplea una valoración cualitativa transparente basada en tres criterios: signo (positivo $+$ o negativo $-$), alcance temporal (puntual o continuo durante la etapa) y reversibilidad o controlabilidad (bajo, moderado o alto nivel de significancia, atendiendo al margen de mitigación mediante decisiones de diseño y gestión operativa).
+
+\subsection{Identificación y evaluación de impactos por etapa del ciclo de vida}\label{subsec:matriz_impactos}
+
+A partir del balance de masa y de la arquitectura diseñada en los Capítulos 5 y 6, el robot presenta una masa de diseño de $28.14\text{ kg}$ en orden de marcha (sin incluir el cableado; Sección \ref{sec:subsistema_estructura}), sin carcasa exterior envolvente —la protección ambiental recae exclusivamente en los tres gabinetes sellados de electrónica y batería—. De ese total, la batería Li-ion 7S3P (celdas Samsung INR18650-30Q) representa $1.56\text{ kg}$ ($5.5\%$), los tres gabinetes poliméricos Ensto (policarbonato y ABS) suman $1.83\text{ kg}$ ($6.5\%$), el conjunto electrónico interno se estima en $1.51\text{ kg}$ ($5.4\%$) y las cuatro ruedas suman $3.00\text{ kg}$ ($10.7\%$); el resto ($\approx 20.2\text{ kg}$, más del $70\%$ de la masa del vehículo) corresponde a subconjuntos metálicos y electromecánicos de aluminio (6063, 6061 y 5052), acero (AISI 1018, 1045 y 4140) y bronce SAE 660, junto con seis piezas menores impresas en ABS en el subsistema de orientación. La Tabla \ref{tab:matriz_impactos} sintetiza la evaluación por etapa del ciclo de vida.
+
+\begin{center}
+    \footnotesize
+    \begin{xltabular}{\textwidth}{|p{2.0cm}|p{2.8cm}|>{\raggedright\arraybackslash}X|>{\centering\arraybackslash}p{1.2cm}|>{\centering\arraybackslash}p{1.8cm}|}
+        \caption{Matriz de identificación y evaluación de aspectos e impactos ambientales por etapa del ciclo de vida\label{tab:matriz_impactos}} \\
+        \hline
+        \rowcolor[HTML]{D9E1F2}
+        \textbf{Etapa} & \textbf{Aspecto ambiental} & \textbf{Impacto ambiental asociado} & \textbf{Signo} & \textbf{Significancia} \\ \hline
+        \endfirsthead
+
+        \multicolumn{5}{c}%
+        {{\bfseries \tablename\ \thetable{} -- Continuación de la página anterior}} \\
+        \hline
+        \rowcolor[HTML]{D9E1F2}
+        \textbf{Etapa} & \textbf{Aspecto ambiental} & \textbf{Impacto ambiental asociado} & \textbf{Signo} & \textbf{Significancia} \\ \hline
+        \endhead
+
+        \hline
+        \endfoot
+
+        \hline
+        \endlastfoot
+
+        \multirow{2}{2.0cm}{Fabricación y ensamblaje} & Consumo de metales, polímeros y manufactura de PCB y celdas Li-ion & Demanda de energía y materias primas no renovables para aluminio, acero, FR4 (4 capas) y celdas de ion-litio; generación de virutas metálicas y retazos en talleres CNC y corte láser. & $-$ & Moderada (puntual) \\ \cline{2-5}
+        & Uso de sustancias restringidas en componentes electrónicos & Riesgo de contaminación por metales pesados (Pb, Cd, Hg) si se emplean componentes o soldaduras no conformes a RoHS \citep{rohs_2011_65_ue}. & $-$ & Baja (controlada por diseño) \\ \hline
+
+        \multirow{4}{2.0cm}{Operación en planta solar} & Propulsión 100\,\% eléctrica a baja velocidad ($1.0\text{ m/s}$) & Ausencia de emisiones gaseosas de combustión locales y de derrames de combustibles o aceites hidráulicos en el suelo de la planta; baja demanda energética de recarga ($226.8\text{ Wh}$ nominales por ciclo; Sección \ref{subsec:balance_energia}). & $+$ & Alta (positiva) \\ \cline{2-5}
+        & Diagnóstico espacial de irradiancia y \textit{soiling} (IEC 61724-1) & Permite detectar pérdidas localizadas por suciedad, sombras o degradación en plantas solares \citep{Darwish2013, IEC61724-1_2021, Figgis2025}, contribuyendo a sostener la generación limpia de energía renovable \citep{IEA_NZE_2021, AnalisisRendimiento69}. & $+$ & Alta (positiva) \\ \cline{2-5}
+        & Sustitución de estaciones meteorológicas fijas adicionales & Evita instalar infraestructura civil y de cableado asociada a múltiples estaciones meteorológicas fijas adicionales en planta \citep{Burriana5MW}. & $+$ & Moderada (positiva) \\ \cline{2-5}
+        & Rodadura sobre pasillos no pavimentados & Generación puntual de polvo superficial y compactación local mínima del suelo ($28.14\text{ kg}$ distribuidos en cuatro ruedas a $1.0\text{ m/s}$), muy inferior al tránsito de vehículos convencionales de O\&M. & $-$ & Baja (reversible) \\ \hline
+
+        \multirow{2}{2.0cm}{Fin de vida útil} & Descarte del paquete de batería Li-ion 7S3P ($1.56\text{ kg}$) y tarjetas electrónicas & Generación de residuos peligrosos y RAEE (Categoría 9; \citealp{ds_009_2019_minam}); riesgo de contaminación de suelos/aguas o fuga térmica si se disponen en vertederos comunes. & $-$ & Alta sin gestión (mitigable) \\ \cline{2-5}
+        & Descarte de la estructura metálica y gabinetes poliméricos & Aprovechamiento potencial elevado mediante desensamblaje y reciclaje de aluminio, acero y bronce ($> 70\%$ de la masa del robot) conforme a la valorización material del D.L. N.° 1278 \citep{dl_1278_2016}. & $+$ / $-$ & Moderada (alta valorización) \\ \hline
+    \end{xltabular}
+\end{center}
+
+El balance cualitativo muestra que los principales impactos negativos se concentran en la gestión al final de la vida útil de la batería Li-ion y las tarjetas electrónicas y, en menor grado, en el consumo material de fabricación, mientras que la fase operativa genera impactos netamente positivos al operar con propulsión eléctrica limpia, apoyar la eficiencia de generación fotovoltaica y evitar intervenciones civiles adicionales en el suelo de la planta.
+
+\subsection{Medidas de mitigación y gestión ambiental}\label{subsec:mitigacion_ambiental}
+
+Con base en la jerarquía de gestión del D.L. N.° 1278 \citep{dl_1278_2016}, el enfoque preventivo de la ISO 14001:2015 \citep{iso14001_2015} y el régimen RAEE \citep{ds_009_2019_minam}, se establecen medidas tanto incorporadas en el diseño mecatrónico como aplicables durante la operación y retiro del equipo:
+
+\begin{itemize}
+    \item \textbf{Diseño modular orientado al mantenimiento y desensamblaje:} la estructura utiliza perfiles de aluminio V-Slot y uniones mayoritariamente empernadas (tornillería ISO A2-70 y tuercas en T; Capítulo 5), evitando soldaduras masivas o adhesivos permanentes entre materiales disímiles (salvo el compuesto retenedor en los pasadores \texttt{K2} y \texttt{K5}). Esto prolonga la vida útil mediante el reemplazo puntual de componentes desgastados y facilita la separación por tipo de material al término de la vida útil (operación de desensamblaje definida en el Anexo I del D.S. N.° 009-2019-MINAM; \citealp{ds_009_2019_minam}).
+    \item \textbf{Conformidad RoHS y manufactura limpia:} la adquisición de módulos comerciales, componentes discretos, soldadura libre de plomo y fabricación de la placa de potencia de cuatro capas debe especificarse conforme a los límites de sustancias restringidas de la Directiva 2011/65/UE \citep{rohs_2011_65_ue}. Asimismo, los talleres de mecanizado CNC y corte láser deben segregar y reciclar las virutas y retazos de aluminio, acero y bronce.
+    \item \textbf{Protección y recarga eficiente de la batería:} el paquete Li-ion 7S3P ($226.8\text{ Wh}$ nominales) puede suministrarse con ensayos de seguridad UN38.3 e IEC 62133 según su fabricante \citep{cmbatteries_7s3p}, y el sistema electrónico incorpora protecciones redundantes contra sobredescarga (retorno automático al $15\%$ de SoC, corte de actuadores en $21.7\text{ V}$ y corte del limitador LTC4364 en $20.84\text{ V}$; Capítulo 6), lo que evita la degradación prematura de las celdas y extiende los ciclos útiles antes de su reemplazo. En operación en planta solar, la recarga ($226.8\text{ Wh}$ por ciclo) puede realizarse preferentemente con energía proveniente de la propia generación fotovoltaica.
+    \item \textbf{Manejo de RAEE y valorización al fin de vida útil:} al concluir su vida operativa, la batería Li-ion 7S3P y las placas electrónicas (Categoría 9) deben someterse a descontaminación y entregarse obligatoriamente a una Empresa Operadora de Residuos Sólidos (EO-RS) registrada para RAEE conforme al D.S. N.° 009-2019-MINAM \citep{ds_009_2019_minam}. En paralelo, las piezas de aluminio, acero y bronce se derivan a valorización material mediante reciclaje metálico conforme al Artículo 2 del D.L. N.° 1278 \citep{dl_1278_2016}.
+\end{itemize}
+
+\subsection{Impacto social y en seguridad ocupacional}\label{subsec:impacto_social}
+
+Desde la perspectiva social y de seguridad y salud en el trabajo \citep{ley_29783_2011}, la automatización del monitoreo climático en pasillos fotovoltaicos aporta beneficios directos al personal técnico de O\&M, al tiempo que introduce un criterio ergonómico específico que debe gestionarse en campo:
+
+\begin{itemize}
+    \item \textbf{Reducción de exposición a estrés térmico y radiación solar:} las plantas fotovoltaicas a gran escala ubicadas en zonas desérticas —como las instaladas en el sur del Perú \citep{gts_majes_2020}— operan bajo elevada radiación y temperaturas ambiente de hasta $45^\circ\text{C}$ \citep{ProyectoEjecutivo2024}, condiciones que exigen control del estrés térmico al aire libre con carga solar mediante el índice WBGT (Título VII, numeral 26 de la Norma Básica de Ergonomía; \citealp{rm_375_2008_tr}). Al delegar los recorridos repetitivos entre pasillos al vehículo autónomo con supervisión remota vía LoRa (Sección \ref{sec:diagrama_operaciones}), se reduce el tiempo de permanencia directa del operario bajo sol intenso durante las horas de mayor irradiancia.
+    \item \textbf{Seguridad operativa en interacción humano--máquina:} el robot opera a baja velocidad ($1.0\text{ m/s}$), cuenta con una parada de emergencia física que interrumpe toda la alimentación en menos de $0.1\text{ s}$ sin depender del software (requerimiento 11, Sección \ref{subsec:parada_emergencia}) y una parada remota por LoRa con latencia máxima de $2\text{ s}$ (requerimiento 7), reduciendo riesgos de atrapamiento o pérdida de control frente a equipos tripulados o de mayor porte.
+    \item \textbf{Criterio ergonómico para el traslado manual del equipo:} el Título III (numerales 4, 5 y 6) de la R.M. N.° 375-2008-TR establece un peso máximo general de manipulación manual de carga de $25\text{ kg}$ para varones ($85\%$ de población protegida) y de $15\text{ kg}$ para mujeres, disponiendo el uso de ayudas mecánicas apropiadas cuando la carga supere dichos límites \citep{rm_375_2008_tr}. Si bien la masa de diseño del robot ($28.14\text{ kg}$) satisface el límite de $30\text{ kg}$ del requerimiento 1 (Tabla \ref{tab:lista_requerimientos}), supera el umbral individual de carga manual, por lo que su carga y descarga en vehículos de transporte debe realizarse entre dos operarios o mediante una rampa plegable aprovechando la propia tracción eléctrica del robot, evitando levantamientos individuales por un solo técnico.
+    \item \textbf{Contribución tecnológica y de capacidades locales:} el proyecto integra criterios de ingeniería mecatrónica, control embebido y manufactura en talleres locales aplicados a la operación de energías renovables, generando una base técnica reproducible para el fortalecimiento del mantenimiento predictivo en el sector fotovoltaico peruano \citep{Figgis2025}.
+\end{itemize}
+
+\end{document}

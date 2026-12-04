@@ -119,8 +119,8 @@ La Figura \ref{fig:DCLEstructura} muestra las cargas y los apoyos del modelo.
 	\label{fig:DCLEstructura}
 \end{figure}
 
-La masa de cada pieza se obtiene del ensamble del robot, con el volumen de la pieza y la densidad de su material, o de la ficha del fabricante en los componentes comerciales. La suma da una masa de $28.14\text{ kg}$ en orden de marcha, sin la carcasa ni el cableado, de los cuales $9.72\text{ kg}$ corresponden a la base, la elevación y la orientación, $6.21\text{ kg}$ a la estructura y $3.00\text{ kg}$ a las cuatro ruedas. Esa masa se adopta como masa de diseño. La Tabla \ref{tab:cg_robot} da el centro de gravedad del robot en las dos posiciones de la elevación.
-% PENDIENTE: la carcasa y el cableado no tienen geometría ni masa y no están incluidos en la masa de diseño.
+La masa de cada pieza se obtiene del ensamble del robot, con el volumen de la pieza y la densidad de su material, o de la ficha del fabricante en los componentes comerciales. La suma da una masa de $28.14\text{ kg}$ en orden de marcha, sin el cableado, de los cuales $9.72\text{ kg}$ corresponden a la base, la elevación y la orientación, $6.21\text{ kg}$ a la estructura y $3.00\text{ kg}$ a las cuatro ruedas. Esa masa se adopta como masa de diseño. La Tabla \ref{tab:cg_robot} da el centro de gravedad del robot en las dos posiciones de la elevación.
+% PENDIENTE: el cableado no tiene geometría ni masa y no está incluido en la masa de diseño.
 % PENDIENTE: el contenido de cada gabinete (0.755 kg) es estimado (ver arriba).
 
 \begin{center}
@@ -271,10 +271,6 @@ Los perfiles del bastidor se unen con escuadras internas en L de $20 \times 20\t
 % PENDIENTE: añadir la referencia de los tornillos M5 de cabeza baja (\citep) y confirmar su material. El motorreductor de la elevación se fija a los perfiles de $20 \times 40\text{ mm}$ de la base con cuatro tornillos M6 y tuercas en T M6, que tienen las mismas propiedades y el mismo material que las M5.
 % PENDIENTE: añadir la referencia de la placa externa en L de 60 x 60 x 2 mm (\citep).
 % PENDIENTE: añadir la ficha de la tuerca en T M6 (\citep).
-
-\subsubsection{Diseño de la carcasa de protección}
-El bastidor se cubre con una carcasa de chapa de aluminio 5052-H32 que da sombra a los gabinetes de electrónica y reduce su calentamiento por radiación solar (Capítulo 6). La carcasa no tiene un grado de protección IP ni IK definido; la protección de la electrónica contra el polvo la dan los gabinetes.
-% PENDIENTE: confirmar en el Capítulo 6 el grado de protección de los gabinetes Ensto y añadir la referencia (\ref).
 
 \subsection{Simulación y validación}
 % PENDIENTE: validación por elementos finitos del bastidor (LC2 y LC4), del soporte monolítico trasero y del soporte de pivote soldado.
