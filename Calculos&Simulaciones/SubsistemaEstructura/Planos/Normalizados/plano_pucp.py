@@ -205,7 +205,7 @@ class Sheet:
     def draft_mark(self, x=25, y=78):
         self.text(x, y, "BORRADOR — no válido para fabricación", 3.5, ha="left", va="bottom", color="#c00000")
 
-    def title_block(self, nombre, material, numero, escala, ra_general, fecha="29-11-2026", excepciones=True, hoja="1 DE 1"):
+    def title_block(self, nombre, material, numero, escala, ra_general, fecha="29-11-2026", excepciones=True, hoja="1 DE 1", tol_general="ISO 2768 mK"):
         X0, Y0 = 180.0, 10.0
         g = lambda x, y: (X0 + x, Y0 + y)
         lw = 0.35 * MM2PT
@@ -218,14 +218,17 @@ class Sheet:
             self.ax.text(cx, cy, s, fontsize=fs(h), ha="center", va="center",
                          fontweight="bold" if bold else "normal", color=color)
 
-        box(0, 0, 50, 9); cell(0, 0, 50, 9, "ISO 2768 mK", 3.5)
+        box(0, 0, 50, 9); cell(0, 0, 50, 9, tol_general, 3.5)
         box(0, 9, 50, 18); cell(0, 9, 50, 18, "TOLERANCIA GENERAL")
         box(0, 18, 50, 32)
-        self.ra(X0 + 9, Y0 + 19.5, ra_general, h=2.5, bar=13)
-        if excepciones:                                   # (√): hay rugosidades distintas en el dibujo
-            self.text(X0 + 33, Y0 + 22, "(", 3.5)
-            self.ra(X0 + 37, Y0 + 22.5, "", h=1.8)
-            self.text(X0 + 42, Y0 + 22, ")", 3.5)
+        if ra_general in ("—", "-", None):
+            cell(0, 18, 50, 32, "—", 3.5)
+        else:
+            self.ra(X0 + 9, Y0 + 19.5, ra_general, h=2.5, bar=13)
+            if excepciones:                                   # (√): hay rugosidades distintas en el dibujo
+                self.text(X0 + 33, Y0 + 22, "(", 3.5)
+                self.ra(X0 + 37, Y0 + 22.5, "", h=1.8)
+                self.text(X0 + 42, Y0 + 22, ")", 3.5)
         box(0, 32, 50, 39); cell(0, 32, 50, 39, "ACABADO SUPERFICIAL")
         rows = [(0, 9, ["REVISADO POR:", "", "FECHA:", fecha, "FORMATO:", "A3", "N° DE HOJA:", hoja]),
                 (9, 18, ["ELABORADO POR:", "", "CÓDIGO:", "", "ESCALA:", escala, "UNIDADES:", "MM"])]
