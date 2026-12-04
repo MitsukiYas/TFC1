@@ -10,8 +10,6 @@ HERE = Path(__file__).resolve().parent
 MOD = HERE / "modelos" / "estructura"
 
 # (REF, prefijos del nombre en el STEP, DENOMINACION, DESIGNACION Y DATOS TECNICOS, OBSERVACIONES, corte, angulo, espaciado)
-# Orden (clase 7-8): partes mayores (perfiles, de mayor a menor), piezas propias, subconjuntos comerciales,
-# elementos de union.
 PARTES = [
     (1, ("V2020 - 460",), "PERFIL V-SLOT 20 × 20", "Al 6063-T5, L = 460", "cortar a medida", True, 45, 3.5),
     (2, ("V2020 - 360",), "PERFIL V-SLOT 20 × 20", "Al 6063-T5, L = 360", "cortar a medida", True, -45, 3.5),
@@ -29,13 +27,13 @@ PARTES = [
     (14, ("DABP122007B", "DABG122002L"), "GABINETE DE LA BATERÍA", "Ensto DABP122009G", "comercial", False, 0, 0),
     (15, ("CORNER_JOINT",), "ESCUADRA DE UNIÓN INTERNA", "Al, serie 20, 20 × 20", "comercial", False, 0, 0),
     (16, ("CORNER FLAT FITTING",), "PLACA DE UNIÓN EN L", "60 × 60 × 2, serie 20", "comercial", False, 0, 0),
-    (17, ("LOW PROFILE BOLT M5X8",), "TORNILLO DE CABEZA BAJA", "M5 × 8", "escuadras, placas, F4", False, 0, 0),
-    (18, ("LOW PROFILE BOLT M5X10",), "TORNILLO DE CABEZA BAJA", "M5 × 10", "soportes F3", False, 0, 0),
-    (19, ("T-NUT S20 M5",), "TUERCA EN T", "M5, serie 20", "comercial", False, 0, 0),
-    (20, ("ALLEN BOLT M4X70",), "TORNILLO ALLEN", "ISO 4762 – M4 × 70", "gabinetes 12, 13", False, 0, 0),
-    (21, ("NUT M4",), "TUERCA HEXAGONAL", "M4", "", False, 0, 0),
-    (22, ("VARILLA ROSCADA M3X90",), "VARILLA ROSCADA", "M3 × 90", "gabinete 14", False, 0, 0),
-    (23, ("NUT M3",), "TUERCA HEXAGONAL", "M3", "", False, 0, 0),
+    (17, ("LOW PROFILE BOLT M5X8",), "TORNILLO CABEZA BAJA", "DIN 7984 – M5 × 8 – A2-70", "escuadras, placas, F4", False, 0, 0),
+    (18, ("LOW PROFILE BOLT M5X10",), "TORNILLO CABEZA BAJA", "DIN 7984 – M5 × 10 – A2-70", "soportes F3", False, 0, 0),
+    (19, ("T-NUT S20 M5",), "TUERCA EN T", "M5, ranura 6 (serie 20) – A2-70", "comercial", False, 0, 0),
+    (20, ("ALLEN BOLT M4X70",), "TORNILLO CILÍNDRICO HEX. INT.", "ISO 4762 – M4 × 70 – A2-70", "gabinetes 12, 13", False, 0, 0),
+    (21, ("NUT M4",), "TUERCA HEXAGONAL", "ISO 4032 – M4 – A2-70", "", False, 0, 0),
+    (22, ("VARILLA ROSCADA M3X90",), "VARILLA ROSCADA", "DIN 975 – M3 × 90 – A2-70", "gabinete 14", False, 0, 0),
+    (23, ("NUT M3",), "TUERCA HEXAGONAL", "ISO 4032 – M3 – A2-70", "", False, 0, 0),
 ]
 SUBCONJ = {12, 13, 14}           # gabinetes: cuerpo + tapa = 1 unidad
 TORNILLERIA = {17, 18, 19, 20, 21, 22, 23}

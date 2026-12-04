@@ -32,7 +32,9 @@ slprj/
 *.autosave
 
 # Python
+.venv/
 __pycache__/
 *.pyc
 Calculos&Simulaciones/SubsistemaEstructura/Planos/Normalizados/modelos/traccion/cache_*.pkl
 Calculos&Simulaciones/SubsistemaEstructura/Planos/Normalizados/modelos/direccion/cache_*.pkl
+Calculos&Simulaciones/SubsistemaEstructura/Planos/Normalizados/modelos_E0/cache_*.pkl
