@@ -20,7 +20,7 @@ La computadora de alto nivel debe ejecutar una distribución de Linux embebido y
 \begin{center}
     \footnotesize
     \begin{xltabular}{\textwidth}{|p{3.5cm}|>{\centering\arraybackslash}p{2.5cm}|>{\centering\arraybackslash}p{2.5cm}|>{\centering\arraybackslash}X|}
-        \caption{Tabla comparativa de computadoras de placa reducida para el control de alto nivel\label{tab:comp_sbc}} \\
+        \caption{Tabla comparativa de computadoras de placa única para el control de alto nivel\label{tab:comp_sbc}} \\
         \hline
         \rowcolor[HTML]{D9E1F2} 
         \textbf{Especificación Técnica} & \textbf{Opción A (Raspberry Pi 4B)} & \textbf{Opción B (Jetson Nano)} & \textbf{Opción C (Orange Pi 5)} \\ \hline
@@ -54,33 +54,7 @@ Se selecciona la Raspberry Pi 4 Modelo B, que tiene el menor consumo de las tres
 
 La computadora recibe los $5.0\text{ V}$ por las terminales 2 y 4 de su conector de $40$ terminales, unidas a su barra de $5\text{ V}$; el fabricante pide una fuente de $5\text{ V}$ y $3\text{ A}$ y fija en $6.0\text{ V}$ la tensión de entrada máxima absoluta \citep{rpi4_datasheet}. Sus terminales de propósito general operan a $3.3\text{ V}$ y pueden asignarse a hasta seis puertos UART. El transceptor LoRa y el receptor GNSS usan los puertos UART3 y UART5, de modo que el puerto UART0 y el bus I$^2$C de la computadora quedan libres, y no se usan las terminales 27 y 28, reservadas para la memoria de identificación de placas de expansión. La Tabla \ref{tab:pines_rpi} resume la asignación.
 
-\begin{center}
-    \footnotesize
-    \begin{xltabular}{\textwidth}{|p{4.6cm}|>{\centering\arraybackslash}p{2.6cm}|>{\raggedright\arraybackslash}X|}
-        \caption{Asignación de terminales del conector de 40 terminales de la Raspberry Pi 4\label{tab:pines_rpi}} \\
-        \hline
-        \rowcolor[HTML]{D9E1F2}
-        \textbf{Función} & \textbf{Terminal} & \textbf{Recurso de la computadora} \\ \hline
-        \endfirsthead
-        \multicolumn{3}{c}%
-        {{\bfseries \tablename\ \thetable{} -- Continuación de la página anterior}} \\
-        \hline
-        \rowcolor[HTML]{D9E1F2}
-        \textbf{Función} & \textbf{Terminal} & \textbf{Recurso de la computadora} \\ \hline
-        \endhead
-        \hline
-        \endfoot
-        \hline
-        \endlastfoot
-        Alimentación de $5.0\text{ V}$ & 2, 4 & Barra de $5\text{ V}$ \\ \hline
-        Tierra & 6, 9, 14, 20, 25 & -- \\ \hline
-        Transceptor LoRa E220: TXD y RXD de la computadora & 7, 29 & GPIO4 y GPIO5 (UART3, función ALT4) \\ \hline
-        Transceptor LoRa E220: M0 y M1 & 15, 13 & GPIO22 y GPIO27, salidas digitales \\ \hline
-        Transceptor LoRa E220: AUX & 11 & GPIO17, entrada digital \\ \hline
-        Receptor GNSS SAM-M8Q: TXD y RXD de la computadora & 32, 33 & GPIO12 y GPIO13 (UART5, función ALT4) \\ \hline
-        Libres & Restantes & -- \\ \hline
-    \end{xltabular}
-\end{center}
+La Tabla \ref{tab:pines_rpi} se presenta en el Anexo \ref{anx:e_terminales}.
 
 \subsubsection{Microcontrolador en tiempo real (bajo nivel)}
 
@@ -128,41 +102,7 @@ Se selecciona la placa Arduino Mega 2560 Pro, versión compacta basada en el mis
 
 La Tabla \ref{tab:pines_mega} resume la asignación de terminales de la placa Arduino Mega 2560 Pro. Las salidas de pulsos de los motores paso a paso y las salidas PWM de tracción usan los comparadores de salida de temporizadores de 16 bits distintos, de modo que cada frecuencia se genera por hardware sin depender del programa principal. El temporizador 0 queda reservado para las funciones de tiempo de Arduino, la biblioteca de servomotores usa el temporizador 5, y el temporizador 2 genera la cuarta salida PWM de tracción a $20\text{ kHz}$ en modo PWM rápido con un período de $100$ cuentas. Las funciones de cada terminal se toman del diagrama de pines de la placa \citep{handsontec_mega2560pro}.
 
-\begin{center}
-    \footnotesize
-    \begin{xltabular}{\textwidth}{|p{4.6cm}|>{\centering\arraybackslash}p{2.6cm}|>{\raggedright\arraybackslash}X|}
-        \caption{Asignación de terminales del Arduino Mega 2560 Pro\label{tab:pines_mega}} \\
-        \hline
-        \rowcolor[HTML]{D9E1F2}
-        \textbf{Función} & \textbf{Terminal} & \textbf{Recurso del microcontrolador} \\ \hline
-        \endfirsthead
-        \multicolumn{3}{c}%
-        {{\bfseries \tablename\ \thetable{} -- Continuación de la página anterior}} \\
-        \hline
-        \rowcolor[HTML]{D9E1F2}
-        \textbf{Función} & \textbf{Terminal} & \textbf{Recurso del microcontrolador} \\ \hline
-        \endhead
-        \hline
-        \endfoot
-        \hline
-        \endlastfoot
-        Enlace USB con la computadora de placa única & 0, 1 & Puerto serial 0 (convertidor USB integrado) \\ \hline
-        Encoder izquierdo, canales A y B & 2, 3 & Interrupciones externas INT4 e INT5 \\ \hline
-        Encoder derecho, canales A y B & 18, 19 & Interrupciones externas INT3 e INT2 (puerto serial 1 fuera de uso) \\ \hline
-        Bus I$^2$C (BNO055, dos MPU-6050, LTC2944) & 20, 21 & SDA y SCL \\ \hline
-        Driver de orientación (M1): PUL, DIR, ENA & 11, 22, 23 & PUL en OC1A (temporizador 1) \\ \hline
-        Driver de elevación (M2): PUL, DIR, ENA & 5, 24, 25 & PUL en OC3A (temporizador 3) \\ \hline
-        Tracción izquierda (M5): PWMA, PWMB & 6, 7 & OC4A y OC4B (temporizador 4, $20\text{ kHz}$) \\ \hline
-        Tracción derecha (M6): PWMA, PWMB & 8, 9 & OC4C (temporizador 4) y OC2B (temporizador 2), ambos a $20\text{ kHz}$ \\ \hline
-        Corriente de tracción (CS izquierda y derecha) & A1, A2 & Convertidor analógico-digital \\ \hline
-        Fallas de tracción (FLT izquierda y derecha) & 28, 29 & Entradas digitales \\ \hline
-        Reinicio de los controladores de tracción (SLP común) & 30 & Salida digital \\ \hline
-        Servomotores de dirección (M3, M4) & 44, 45 & Biblioteca Servo (temporizador 5) \\ \hline
-        Termistor NTC & A0 & Convertidor analógico-digital \\ \hline
-        Alerta del monitor de batería (ALCC del LTC2944) & 31 & Entrada digital \\ \hline
-        Libres & 32 y restantes & -- \\ \hline
-    \end{xltabular}
-\end{center}
+La Tabla \ref{tab:pines_mega} se presenta en el Anexo \ref{anx:e_terminales}.
 
 La salida ALCC del monitor de batería se conecta a la línea de $5.0\text{ V}$ con una resistencia pull-up de $10\text{ k}\Omega$. Con ella, el LTC2944 absorbe $0.51\text{ mA}$ en nivel bajo, por debajo de los $3\text{ mA}$ con que se especifica su tensión de salida de $0.4\text{ V}$, y su fuga máxima de $1\text{ }\mu\text{A}$ produce una caída de $10\text{ mV}$ en nivel alto.
 
@@ -172,7 +112,7 @@ La computadora y el microcontrolador se comunican por USB, a través del convert
 
 A nivel de enlace de datos, el flujo de información se estructura mediante tramas binarias de longitud fija transmitidas a una velocidad de $115200\text{ baudios}$. En el sentido del microcontrolador hacia la computadora, la cabecera incluye dos bytes de sincronismo con valores hexadecimales \texttt{0xAA} y \texttt{0x55}, seguidos por un identificador de mensaje y un campo de carga útil de $56\text{ bytes}$ que empaqueta las lecturas inerciales, los pulsos acumulados de posición angular, las variables del monitor de batería y la temperatura del chasis. La trama concluye con una suma de comprobación por redundancia cíclica de 16 bits (CRC-16) y delimitadores de fin de línea. Este formato permite una tasa de actualización continua de $50\text{ tramas/s}$, lo que demanda un ancho de banda efectivo de $32\text{ kbps}$, muy por debajo de los $115.2\text{ kbps}$ del enlace.
 
-En el sentido inverso, de la computadora hacia el microcontrolador, se emplea el mismo formato binario a $50\text{ tramas/s}$ con cabecera \texttt{0xAA} y \texttt{0x55}, identificador de mensaje \texttt{0x01}, contador de secuencia de $1\text{ byte}$, carga útil de $10\text{ bytes}$, CRC-16 y delimitadores de fin de línea (alrededor de $8\text{ kbps}$ adicionales). La carga útil contiene la consigna de velocidad lineal $v^{*}$ en $\text{mm/s}$ (entero con signo de $16\text{ bits}$), el ángulo medio de dirección $\delta$ en centésimas de grado (entero con signo de $16\text{ bits}$), la consigna de altura $H^{*}$ en décimas de milímetro (entero sin signo de $16\text{ bits}$), la consigna de inclinación $\beta$ en centésimas de grado (entero con signo de $16\text{ bits}$), un byte de habilitaciones y comandos (máscara de bits para tracción, elevación, orientación, repliegue a transporte, parada remota por software y reinicio SLP de fallas) y un byte reservado. Como medida de seguridad, el microcontrolador incorpora un temporizador de vigilancia (\textit{watchdog}): si transcurren más de $200\text{ ms}$ sin recibir una trama válida desde la computadora, detiene automáticamente la tracción.
+En el sentido inverso, de la computadora hacia el microcontrolador, se emplea el mismo formato binario a $50\text{ tramas/s}$ con cabecera \texttt{0xAA} y \texttt{0x55}, identificador de mensaje \texttt{0x01}, contador de secuencia de $1\text{ byte}$, carga útil de $10\text{ bytes}$, CRC-16 y delimitadores de fin de línea (alrededor de $9\text{ kbps}$ adicionales). La carga útil contiene la consigna de velocidad lineal $v^{*}$ en $\text{mm/s}$ (entero con signo de $16\text{ bits}$), el ángulo medio de dirección $\delta$ en centésimas de grado (entero con signo de $16\text{ bits}$), la consigna de altura $H^{*}$ en décimas de milímetro (entero sin signo de $16\text{ bits}$), la consigna de inclinación $\beta$ en centésimas de grado (entero con signo de $16\text{ bits}$), un byte de habilitaciones y comandos (máscara de bits para tracción, elevación, orientación, repliegue a transporte, parada remota por software y reinicio SLP de fallas) y un byte reservado. Como medida de seguridad, el microcontrolador incorpora un temporizador de vigilancia (\textit{watchdog}): si transcurren más de $200\text{ ms}$ sin recibir una trama válida desde la computadora, detiene automáticamente la tracción.
 
 \subsubsection{Puertos de instrumentación meteorológica}\label{subsec:puertos_meteo}
 

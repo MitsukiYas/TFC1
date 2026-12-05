@@ -5,15 +5,16 @@
 \chapter*{\centering \large CONCLUSIONES} % No numerado, centrado
 \addcontentsline{toc}{chapter}{CONCLUSIONES} 
 \markboth{CONCLUSIONES}{CONCLUSIONES} % encabezado
+% PENDIENTE: actualizar las conclusiones a la versión final de la tesis.
 
 \begin{itemize}
     \item El diseño propuesto cumple los requisitos de monitoreo de la norma IEC 61724-1. El robot mide la irradiancia, la temperatura, la velocidad del viento y la humedad relativa en varios puntos de la planta, lo que permite caracterizar los microclimas de las topografías complejas y reducir la incertidumbre en el cálculo del índice de rendimiento.
     
     \item Se diseñó una base móvil de cuatro ruedas, con tracción en el eje posterior y dirección Ackermann en el eje frontal, para desplazarse sobre el relieve irregular de los parques solares con pendientes de hasta $16^\circ$. Además, el diseño integra mecanismos independientes de elevación y orientación para posicionar el sensor de irradiancia. Cada mecanismo tiene su propio actuador, manejado por un controlador de potencia aislado.
     
-    \item Se establecieron y estructuraron los algoritmos necesarios para dotar al vehículo de autonomía, utilizando como cerebro lógico una computadora de placa única. Mediante el procesamiento de datos satelitales e inerciales a través del algoritmo geométrico Pure Pursuit y un controlador PID, el robot sigue las rutas de inspección predefinidas por puntos de referencia.
+    \item Se establecieron y estructuraron los algoritmos necesarios para dotar al vehículo de autonomía, utilizando como cerebro lógico una computadora de placa única. Mediante el procesamiento de datos satelitales e inerciales a través del algoritmo geométrico Pure Pursuit y controladores PI de velocidad, el robot sigue las rutas de inspección predefinidas por puntos de referencia.
     
-    \item Se definió un enlace LoRa punto a punto y bidireccional entre el robot y la estación base, con una trama de telemetría de 21 bytes. El presupuesto de enlace da un margen de unos $70\text{ dB}$ a $10\text{ km}$ en línea de vista, muy por encima del alcance mínimo de 200 m del requerimiento 9.
+    \item Se definió un enlace LoRa punto a punto y bidireccional entre el robot y la estación base, con una trama de telemetría de 22 bytes. El presupuesto de enlace da un margen de unos $70\text{ dB}$ a $10\text{ km}$ en línea de vista, muy por encima del alcance mínimo de 200 m del requerimiento 9.
     
     \item La placa tiene puertos para conectar otros sensores meteorológicos externos, pero solo admite los niveles de alimentación y los protocolos de comunicación definidos en el diseño (RS-485 con Modbus RTU). Ampliar esa compatibilidad queda como mejora para la construcción del prototipo físico.
 \end{itemize}

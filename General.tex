@@ -81,6 +81,8 @@
 %	Capítulo 1 - PLANTEAMIENTO
 %----------------------------------------------------------------------------------------
 
+\subfile{TFC/intro}
+
 \subfile{TFC/cap1}
 
 %----------------------------------------------------------------------------------------
@@ -133,12 +135,6 @@
 
 \subfile{TFC/conclusiones} %Se agregan las conclusiones
 
-% PENDIENTE (revisión #6 y #11):
-% - Para la compilación final, descomentar cap2, cap3, cap4 (trabajo de TFC1: marco teórico, estado del arte, requerimientos), cap6, cap7 y las secciones 503, 504 y 505 en TFC/cap5.tex (descomentar cap2 también resuelve #33).
-% - Añadir análisis de impacto ambiental del sistema.
-% - Añadir costeo del sistema y lista de materiales (BOM).
-% - Añadir planos mecánicos, imágenes/simulaciones faltantes y diagramas de control (completar 704_subsistema_navegacion_autonoma.tex).
-% - Actualizar TFC/conclusiones.tex (versión actual es de TFC1) y redactar/incluir TFC/recomendaciones.tex.
 
 
 
@@ -152,12 +148,21 @@
 %	Anexos
 %----------------------------------------------------------------------------------------
 \appendix
-\renewcommand{\appendixname}{ANEXO}%
-\chapter*{\appendixname}
-\addcontentsline{toc}{chapter}{ANEXO} 
-\markboth{ANEXO}{ANEXO} % encabezado
-\thispagestyle{empty}
-\includepdf[pages=-]{Recursos/Anexos/EstructuraFunciones_v20.pdf}
+\renewcommand{\appendixname}{Anexo}
+\renewcommand*{\chaptername}{Anexo}
+\renewcommand*{\thechapter}{\Alph{chapter}}
+\renewcommand{\thesection}{\Alph{chapter}.\arabic{section}}
+\renewcommand{\thetable}{\Alph{chapter}.\arabic{table}}
+\renewcommand{\thefigure}{\Alph{chapter}.\arabic{figure}}
+\renewcommand{\theequation}{\Alph{chapter}.\arabic{equation}}
+
+\subfile{TFC/anexos/anexoA_estado_arte}
+\subfile{TFC/anexos/anexoB_estructura_funciones}
+\subfile{TFC/anexos/anexoC_matriz_morfologica}
+\subfile{TFC/anexos/anexoD_dimensionamiento_mecanico}
+\subfile{TFC/anexos/anexoE_diseno_electronico}
+\subfile{TFC/anexos/anexoF_programacion_control}
+\subfile{TFC/anexos/anexoG_listas_materiales}
 
 \phantomsection
 \end{document} 

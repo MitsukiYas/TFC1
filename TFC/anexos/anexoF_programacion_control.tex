@@ -1,0 +1,289 @@
+\documentclass[../../General.tex]{subfiles}
+\begin{document}
+
+\chapter{VARIABLES DE CONTROL Y SIMULACIONES}\label{anx:programacion_control}
+
+\section{Variables de control}\label{anx:variables_control}
+\begin{center}
+    \footnotesize
+    \begin{xltabular}{\textwidth}{|p{2.8cm}|p{2.6cm}|p{2.4cm}|>{\centering\arraybackslash}p{2.0cm}|>{\raggedright\arraybackslash}X|}
+        \caption{Variables por monitorear y controlar\label{tab:variables_monitoreo_control}} \\
+        \hline
+        \rowcolor[HTML]{D9E1F2}
+        \textbf{Variable} & \textbf{Dispositivo} & \textbf{Interfaz} & \textbf{Monitorear / Controlar} & \textbf{Acción} \\ \hline
+        \endfirsthead
+
+        \multicolumn{5}{c}%
+        {{\bfseries \tablename\ \thetable{} -- Continuación de la página anterior}} \\
+        \hline
+        \rowcolor[HTML]{D9E1F2}
+        \textbf{Variable} & \textbf{Dispositivo} & \textbf{Interfaz} & \textbf{Monitorear / Controlar} & \textbf{Acción} \\ \hline
+        \endhead
+
+        \hline
+        \endfoot
+
+        \hline
+        \endlastfoot
+
+        Irradiancia en el plano de los módulos & Piranómetro & RS-485, Modbus RTU & Monitorear & Registro y envío en la trama de telemetría. \\ \hline
+        Temperatura y humedad relativa & Sonda de temperatura y humedad & RS-485, Modbus RTU & Monitorear & Registro y envío en la trama de telemetría. \\ \hline
+        Velocidad y dirección del viento & Sensor de viento & RS-485, Modbus RTU & Monitorear & Registro y envío de la velocidad en la trama de telemetría. \\ \hline
+        Posición geográfica & Receptor GNSS SAM-M8Q & UART5 de la computadora & Monitorear & Fusión sensorial (EKF) para estimación de posición en Pure Pursuit y envío en la trama. \\ \hline
+        Guiñada, cabeceo y alabeo del chasis & BNO055 & I$^2$C del microcontrolador & Monitorear & Rumbo para el EKF, Pure Pursuit y registro de alineación $|\Delta\psi| \leq 0.5^\circ$ (Req. 12); compensación de cabeceo en el lazo de altura ($\theta_{\text{MPU}} - p_{\text{BNO055}}$). \\ \hline
+        Velocidad de cada rueda posterior & Encoder Hall integrado en cada motorreductor & Interrupciones externas & Controlar & PI por rueda con la consigna del diferencial electrónico; odometría y detección de deslizamiento. \\ \hline
+        Ángulo de dirección de cada rueda frontal & Servomotores RDS3225 & PWM a $50\text{ Hz}$ & Controlar & Ángulos de Ackermann (ley lineal calibrada, límite $\pm 35^\circ$ en rueda interior); lazo interno del servomotor. \\ \hline
+        Corriente de cada motor de tracción & Salida CS del controlador de puente H & ADC del microcontrolador & Monitorear & Reducción del ciclo de trabajo sobre $8\text{ A}$. \\ \hline
+        Fallas de los controladores de tracción & Salida FLT & Entradas digitales & Monitorear & Detención, activación de bandera de falla (bits 1 y 2) y reinicio por SLP. \\ \hline
+        Ángulo de los brazos de elevación & MPU-6050 del brazo (compensado con BNO055) & I$^2$C del microcontrolador & Controlar & Altura del plano óptico referida al bastidor; límites de $15^\circ$ a $70.31^\circ$; detección de atascos ($0.5^\circ$). \\ \hline
+        Alabeo de la plataforma & MPU-6050 del eje basculante & I$^2$C del microcontrolador & Controlar & Inclinación igual a la de los módulos (tolerancia $0.5^\circ$, banda muerta $0.1^\circ$); verificación de estabilidad ($|\phi - \beta| \le 0.2^\circ$) para validar mediciones sin depender del sensor de viento. \\ \hline
+        Cabeceo de la plataforma & MPU-6050 del eje basculante & I$^2$C del microcontrolador & Monitorear & Verificación de $|p| \leq 1.0^\circ \cdot \tan|\beta|$ para $|\beta| \geq 12^\circ$; registro con cada medición para $|\beta| < 12^\circ$; repetición o marcado de lecturas fuera de validez. \\ \hline
+        Tensión y carga de la batería & Monitor LTC2944 & I$^2$C y salida ALCC & Monitorear & Límite de ciclo de trabajo y velocidad en curva; retorno automático al $15\%$ de SoC (contador coulómbico; \citealp{adi_ltc2944}); detención inmediata de actuadores en el umbral crítico de $21.7\text{ V}$ (ALCC, Sección \ref{subsec:balance_energia}); envío en telemetría (bytes 18, 19 y 20). \\ \hline
+        Temperatura del gabinete y del chasis & Termistor NTC & ADC del microcontrolador & Monitorear & Sobre $50^\circ\text{C}$ (límite interno coherente con los $45^\circ\text{C}$ ambiente del Req. 6), activa el bit 5 de banderas de falla en LoRa para alerta/parada remota y detiene actuadores si la condición persiste. \\ \hline
+        Parada de emergencia & Pulsador & Sin procesador & -- & Corta la alimentación de todo el sistema en menos de $0.1\text{ s}$ (Sección \ref{subsec:parada_emergencia}, Req. 10). \\ \hline
+    \end{xltabular}
+\end{center}
+
+\section{Simulación de los lazos de control}\label{anx:sim_lazos}
+
+En los lazos de altura e inclinación, el motor paso a paso sigue los pulsos sin perder pasos, el ángulo avanza en múltiplos de la resolución por pulso y el juego del reductor se representa como un desplazamiento de medio juego, cuyo signo fija el momento externo sobre el eje. En la elevación, ese momento es el del peso de los brazos y el acoplador menos el de los resortes; en la orientación, el momento de retención del sensor y la placa menos el de la ráfaga, con las expresiones de la Sección \ref{sec:subsistema_orientacion}. El sensor se modela con el error de $0.1^\circ$ del sensor calibrado de la Sección \ref{sec:subsistema_orientacion} como desviación fija y con un ruido blanco obtenido de la densidad espectral de ruido del acelerómetro del MPU-6050, de $400\text{ }\mu g/\sqrt{\text{Hz}}$ \citep{invensense_mpu6050}, lo que da $0.091^\circ$ eficaces \citep{kester2008mt047}.
+
+En el lazo de traslación, cada motorreductor se modela con la relación lineal entre tensión, velocidad, corriente y torque de la Sección \ref{sec:subsistema_traccion}, con la inercia de la rueda y la fricción de los sellos de sus rodamientos, y el vehículo con el equilibrio longitudinal de la misma sección, con la masa de diseño de $28.14\text{ kg}$ y el centro de gravedad de la elevación baja, que es el caso más desfavorable para la adherencia. Los servomotores siguen la consigna a su velocidad bajo carga, de $169^\circ/\text{s}$ con el torque de $1.49\text{ N}\cdot\text{m}$ en terreno plano, obtenida de su velocidad sin carga de $0.13\text{ s}/60^\circ$ \citep{dsservo_rds3225} y del torque de bloqueo de $2.35\text{ N}\cdot\text{m}$. Los casos se evalúan con la batería cargada, $29.4\text{ V}$, y con la tensión mínima crítica de operación, $21.7\text{ V}$, por debajo de la cual la alerta ALCC detiene los actuadores (siendo el retorno automático previo al $15\%$ de estado de carga; Sección \ref{subsec:balance_energia}).
+
+Las simulaciones emplean los siguientes supuestos, que complementan los parámetros de los Capítulos V y VI:
+\begin{itemize}
+    \item el filtro digital interno (DLPF) del MPU-6050 se configura con un ancho de banda de $10\text{ Hz}$ (dentro del rango programable de $5$ a $260\text{ Hz}$ de su hoja de datos; \citealp{invensense_mpu6050}), y el firmware filtra la lectura inclinométrica \citep{pedley2013an3461} con una constante de tiempo $\tau_f = 0.2\text{ s}$, aplicando una espera de asentamiento de $5\,\tau_f = 1.0\text{ s}$ \citep{ogata1998control} y una banda muerta con histéresis de re-corrección \citep{astrom2006advanced} antes de cada corrección;
+    \item durante una parada de emergencia, sin corriente de retención, el brazo de elevación desciende a $0.1^\circ/\text{s}$, un caso supuesto para verificar la recuperación;
+    \item la fuerza longitudinal de cada neumático posterior crece en proporción al deslizamiento hasta el límite de adherencia, que se alcanza con un deslizamiento de $0.15$ (rango típico de suelos granulares; \citealp{wong2022ground, jazar2017vehicle});
+    \item la inductancia de los motores de tracción, que el fabricante no publica, se desprecia conforme al modelo simplificado de motor de corriente directa \citep{ogata1998control}, y la velocidad de los servomotores decrece en forma lineal con el torque;
+    \item cuando la corriente supera $8\text{ A}$, el ciclo de trabajo se reduce en $0.02$ por cada amperio de exceso.
+\end{itemize}
+
+\subsection{Resultados de los lazos de altura e inclinación}
+
+La Tabla \ref{tab:sim_altura_inclinacion} resume los resultados y la Figura \ref{fig:SimAltura} muestra el ajuste de altura. La subida termina en un solo movimiento; la bajada requiere dos, porque el brazo pasa la consigna y vuelve a subir para hacer el ajuste final en el mismo sentido. El error final es menor de $1\text{ mm}$, frente a la tolerancia de $\pm 15\text{ mm}$ de la Sección \ref{sec:subsistema_elevacion}.
+
+\begin{center}
+    \footnotesize
+    \begin{xltabular}{\textwidth}{|>{\raggedright\arraybackslash}X|>{\centering\arraybackslash}p{3.0cm}|>{\centering\arraybackslash}p{2.6cm}|>{\centering\arraybackslash}p{2.4cm}|}
+        \caption{Resultados de la simulación de los lazos de altura e inclinación\label{tab:sim_altura_inclinacion}} \\
+        \hline
+        \rowcolor[HTML]{D9E1F2}
+        \textbf{Caso} & \textbf{Tiempo hasta la banda muerta} & \textbf{Movimientos} & \textbf{Error final real} \\ \hline
+        \endfirsthead
+
+        \multicolumn{4}{c}%
+        {{\bfseries \tablename\ \thetable{} -- Continuación de la página anterior}} \\
+        \hline
+        \rowcolor[HTML]{D9E1F2}
+        \textbf{Caso} & \textbf{Tiempo hasta la banda muerta} & \textbf{Movimientos} & \textbf{Error final real} \\ \hline
+        \endhead
+
+        \hline
+        \endfoot
+
+        \hline
+        \endlastfoot
+
+        Altura de $1000$ a $1300\text{ mm}$ & $9.34\text{ s}$ & $1$ & $-0.27\text{ mm}$ \\ \hline
+        Altura de $1300$ a $1000\text{ mm}$ & $11.34\text{ s}$ & $2$ & $-0.99\text{ mm}$ \\ \hline
+        Altura de $1300\text{ mm}$ tras una parada de $60\text{ s}$ con descenso de $25\text{ mm}$ & $4.76\text{ s}$ tras el rearme & -- & $-0.41\text{ mm}$ \\ \hline
+        Inclinación de $0^\circ$ a $+20^\circ$ & $3.44\text{ s}$ & $1$ & $-0.070^\circ$ \\ \hline
+        Inclinación de $+20^\circ$ a $-12^\circ$ & $5.72\text{ s}$ & $2$ & $-0.115^\circ$ \\ \hline
+    \end{xltabular}
+\end{center}
+
+\begin{figure}[H]
+	\captionsetup{justification=raggedright, singlelinecheck=false, labelsep=none}
+	\caption[Simulación del ajuste de altura del plano óptico.]{}
+	\textit{Simulación del ajuste de altura del plano óptico.} \par\medskip
+	\centering
+	\includegraphics[width=\textwidth]{Recursos/Imagenes/ImagenesDisenoProgramacion/Ctrl_Elev_Ajuste.png} \par\medskip
+	\raggedright
+	\footnotesize \textit{Nota.} Izquierda, seguimiento de consigna en subida ($1000\text{ a }1300\text{ mm}$) y bajada ($1300\text{ a }1000\text{ mm}$); derecha, detalle del error en el asentamiento ($t = 8\text{ a }15\text{ s}$) con la tolerancia de $\pm 15\text{ mm}$. Elaboración propia.
+	\label{fig:SimAltura}
+\end{figure}
+
+Para elegir el umbral de detección de atascos se simularon $40$ movimientos de elevación, de subida y de bajada, con ruido de sensor distinto en cada uno. Sin atasco, la diferencia entre los pasos comandados y el giro medido llegó como máximo a $0.093^\circ$. Con el brazo trabado a $45^\circ$ durante la subida, la Tabla \ref{tab:sim_atascos} muestra el tiempo de detección y el giro que el motor sigue ordenando después de la traba. Con $0.5^\circ$ no hay falsas alarmas, el atasco se detecta en $0.18\text{ s}$ y el motor ordena $1.33^\circ$ de giro del brazo contra la traba.
+
+\begin{center}
+    \footnotesize
+    \begin{xltabular}{\textwidth}{|>{\centering\arraybackslash}X|>{\centering\arraybackslash}X|>{\centering\arraybackslash}X|>{\centering\arraybackslash}X|}
+        \caption{Umbral de detección de atascos de la elevación\label{tab:sim_atascos}} \\
+        \hline
+        \rowcolor[HTML]{D9E1F2}
+        \textbf{Umbral [$^\circ$]} & \textbf{Falsas alarmas en 40 movimientos} & \textbf{Tiempo de detección [s]} & \textbf{Giro ordenado tras la traba [$^\circ$]} \\ \hline
+        \endfirsthead
+
+        \multicolumn{4}{c}%
+        {{\bfseries \tablename\ \thetable{} -- Continuación de la página anterior}} \\
+        \hline
+        \rowcolor[HTML]{D9E1F2}
+        \textbf{Umbral [$^\circ$]} & \textbf{Falsas alarmas en 40 movimientos} & \textbf{Tiempo de detección [s]} & \textbf{Giro ordenado tras la traba [$^\circ$]} \\ \hline
+        \endhead
+
+        \hline
+        \endfoot
+
+        \hline
+        \endlastfoot
+
+        $0.25$ & $0$ & $0.12$ & $0.88$ \\ \hline
+        $0.50$ & $0$ & $0.18$ & $1.33$ \\ \hline
+        $1.00$ & $0$ & $0.28$ & $2.06$ \\ \hline
+        $2.00$ & $0$ & $0.44$ & $3.24$ \\ \hline
+    \end{xltabular}
+\end{center}
+
+Para verificar el lazo de inclinación en todo su rango se simularon $270$ ajustes, con consignas de $-30^\circ$ a $+30^\circ$ cada $2^\circ$, desde $-30^\circ$, $0^\circ$ y $+20^\circ$, con tres realizaciones distintas del ruido. Todos terminaron dentro de la banda muerta, en $1.7$ a $7.5\text{ s}$ y con dos movimientos como máximo, y el error real máximo fue de $0.145^\circ$. Como el modelo no incluye el montaje del sensor, la holgura de los rodamientos ni la torsión del eje, que suman $0.273^\circ$ en la Tabla \ref{tab:error_angular_tilt}, el error simulado debe quedar por debajo de $0.5 - 0.273 = 0.227^\circ$, lo que se cumple.
+
+La Figura \ref{fig:SimRafaga} muestra el error de inclinación ante una ráfaga de $15\text{ s}$. Con las ráfagas máximas de la envolvente mecánica de la Sección \ref{sec:subsistema_orientacion}, $33\text{ km/h}$ a $20^\circ$ y $21\text{ km/h}$ a $8^\circ$, el momento de la ráfaga no supera el de retención, la corona no cruza el juego y el error no cambia. Fuera de esa condición, con $33\text{ km/h}$ a $10^\circ$, la corona cruza el juego al empezar y al terminar la ráfaga; el MPU-6050 del eje detecta de inmediato el salto fuera de la banda de re-corrección ($0.2^\circ$) y el lazo lo corrige con un movimiento en cada caso, pero el error supera $0.5^\circ$ durante $2.7\text{ s}$ en total. Esto confirma que la supervisión directa del alabeo en el eje basta para invalidar o repetir las mediciones perturbadas sin depender del sensor de viento externo.
+
+\begin{figure}[H]
+	\captionsetup{justification=raggedright, singlelinecheck=false, labelsep=none}
+	\caption[Simulación del lazo de inclinación ante ráfagas.]{}
+	\textit{Simulación del lazo de inclinación ante ráfagas.} \par\medskip
+	\centering
+	\includegraphics[width=0.95\textwidth]{Recursos/Imagenes/ImagenesDisenoProgramacion/Ctrl_Orient_Rafaga.png} \par\medskip
+	\raggedright
+	\footnotesize \textit{Nota.} Comparación de los tres escenarios ante una ráfaga de $15\text{ s}$ (franja sombreada) con la tolerancia de $\pm 0.5^\circ$ (líneas de trazos): dos dentro de la envolvente mecánica ($M_{\text{ráf}} < M_{\text{ret}}$) y uno fuera de ella ($M_{\text{ráf}} > M_{\text{ret}}$). Elaboración propia.
+	\label{fig:SimRafaga}
+\end{figure}
+
+\subsection{Resultados del lazo de traslación}
+
+Con las ganancias de la Ecuación \ref{eq:pi_control}, en terreno plano la velocidad de las ruedas sigue la rampa y queda a $0.002\text{ m/s}$ de la consigna, con una corriente máxima de $2.21\text{ A}$ por motor. La Figura \ref{fig:SimPendiente} muestra el arranque desde el reposo en la pendiente de $16^\circ$. La corriente llega a $6.32\text{ A}$, por debajo del límite de $8\text{ A}$, y la fuerza de tracción máxima, de $102.8\text{ N}$, queda por debajo del límite de adherencia de $127.3\text{ N}$ en ese instante. Antes de que el integrador acumule el torque necesario, el robot retrocede unos $21.1\text{ mm}$. Con $21.7\text{ V}$, el ciclo de trabajo se satura y la rueda llega a $0.976\text{ m/s}$: con la relación lineal del motorreductor, los $4.47\text{ N}\cdot\text{m}$ continuos de la pendiente requieren unos $22.1\text{ V}$ de batería para mantener $1.0\text{ m/s}$.
+
+La velocidad de avance sobre el suelo es menor que la de la rueda, porque el neumático desliza para transmitir la fuerza: $2.0\%$ en terreno plano y $10.0\%$ en la pendiente con el neumático supuesto, y $3.4\%$ en la pendiente si el límite de adherencia se alcanzara con un deslizamiento de $0.05$. Ese deslizamiento es también un error de la odometría, que debe corregirse con la fusión de la posición del receptor GNSS y el rumbo del BNO055 (Sección \ref{sec:navegacion_autonoma}).
+
+\begin{figure}[H]
+	\captionsetup{justification=raggedright, singlelinecheck=false, labelsep=none}
+	\caption[Simulación del arranque en la pendiente de $16^\circ$.]{}
+	\textit{Simulación del arranque en la pendiente de $16^\circ$.} \par\medskip
+	\centering
+	\includegraphics[width=\textwidth]{Recursos/Imagenes/ImagenesDisenoProgramacion/Ctrl_Trac_Pendiente.png} \par\medskip
+	\raggedright
+	\footnotesize \textit{Nota.} Izquierda, consigna, velocidad de la rueda y velocidad sobre el suelo; derecha, corriente por motor con el límite de $8\text{ A}$, comparando batería cargada ($29.4\text{ V}$) y alerta de tensión baja ($21.7\text{ V}$). Elaboración propia.
+	\label{fig:SimPendiente}
+\end{figure}
+
+La Figura \ref{fig:SimViraje} compara cuatro formas de mandar un viraje de radio mínimo ($0.859\text{ m}$) pedido a $1.0\text{ m/s}$. Sin diferencial electrónico, las dos ruedas giran igual, la interior empuja con $5.87\text{ A}$ y la exterior frena con $-2.94\text{ A}$, de modo que las ruedas se arrastran. Con el diferencial de la Ecuación \ref{eq:diferencial_control} pero sin el límite de la Ecuación \ref{eq:vlim_control}, la rueda exterior no alcanza su consigna y las corrientes siguen desiguales, $2.58$ y $0.36\text{ A}$. Con el diferencial y el límite, el robot vira a $0.90\text{ m/s}$ sobre el suelo y las dos ruedas toman prácticamente la misma corriente, $1.49$ y $1.45\text{ A}$. Si además las consignas de ángulo se limitaran a la velocidad del servomotor, el pico de corriente al entrar en el viraje subiría de $3.72$ a $5.29\text{ A}$, porque el diferencial pierde la anticipación frente al retardo del PI; por ello, el diferencial usa la curvatura pedida y no la estimada de los servomotores, que alcanzan su posición en $0.20\text{ s}$.
+
+\begin{figure}[H]
+	\captionsetup{justification=raggedright, singlelinecheck=false, labelsep=none}
+	\caption[Simulación del viraje de radio mínimo.]{}
+	\textit{Simulación del viraje de radio mínimo.} \par\medskip
+	\centering
+	\includegraphics[width=0.9\textwidth]{Recursos/Imagenes/ImagenesDisenoProgramacion/Ctrl_Trac_Viraje.png} \par\medskip
+	\raggedright
+	\footnotesize \textit{Nota.} Corriente de los motores de la rueda interior y exterior; la franja sombreada es el viraje de $0.859\text{ m}$ de radio, con la batería en $29.4\text{ V}$. Elaboración propia.
+	\label{fig:SimViraje}
+\end{figure}
+
+\section{Simulación de la navegación autónoma}\label{anx:sim_navegacion}
+
+El circuito de prueba reproduce una maniobra representativa de inspección en planta solar: dos pasillos paralelos de $40\text{ m}$ separados $6.0\text{ m}$ (dentro del rango de $5$ a $9\text{ m}$ del Capítulo II) unidos por un giro en U en cabecera definido por los vértices de la polilínea ($86.0\text{ m}$ totales), dos puntos intermedios de medición con parada de $5\text{ s}$ en $(20,\; 0)\text{ m}$ y $(20,\; 6)\text{ m}$, una parada final en $(0,\; 6)\text{ m}$ y un error lateral inicial de $-0.50\text{ m}$ respecto al eje del primer pasillo. Los sensores se modelaron con los errores característicos de los Capítulos VI y VII: encoders con cuantización de $0.276\text{ mm/cuenta}$, deslizamiento longitudinal real de $2.0\%$ en terreno plano (Sección \ref{subsec:simulacion_lazos}) y sesgo mecánico residual de $0.15^\circ$ en el cero de dirección; rumbo BNO055 a $50\text{ Hz}$ con $\sigma_{\psi} = 0.5^\circ$; y receptor GNSS SAM-M8Q a $1\text{ Hz}$ con ruido gaussiano isotrópico $\sigma_{\text{GNSS}} = 2.12\text{ m}$ por eje ($\text{CEP}_{50} = 2.5\text{ m}$). Este modelo evalúa el rechazo del EKF al ruido aleatorio de cada época GNSS; eventuales sesgos satelitales de baja frecuencia (efemérides o multitrayecto en campo) no se eliminan únicamente con un EKF y mantienen la exactitud absoluta a largo plazo acotada por el receptor autónomo, como se indicó en la Sección \ref{subsec:fusion_ekf}.
+
+\subsection{Sintonización de \texorpdfstring{$k_{dd}$}{kdd}}
+
+Se compararon tres valores de la ganancia de anticipación, $k_{dd} \in \{0.6,\; 1.0,\; 1.6\}\text{ s}$, primero en condiciones nominales (pose exacta) para aislar el compromiso geométrico puro y luego con el EKF completo mediante un conjunto de $N = 30$ corridas Monte Carlo con distintas realizaciones de ruido sensorial. La Tabla \ref{tab:sim_barrido_kdd} resume las métricas obtenidas y la Figura \ref{fig:NavBarridoKdd} muestra la respuesta espacial y temporal.
+
+\begin{center}
+    \footnotesize
+    \begin{xltabular}{\textwidth}{|>{\centering\arraybackslash}p{1.3cm}|>{\centering\arraybackslash}p{1.8cm}|>{\centering\arraybackslash}p{2.0cm}|>{\centering\arraybackslash}p{1.7cm}|>{\centering\arraybackslash}p{2.2cm}|>{\centering\arraybackslash}p{2.1cm}|>{\centering\arraybackslash}X|}
+        \caption{Resultados del barrido de $k_{dd}$ en condiciones nominales y con fusión EKF ($N = 30$ corridas Monte Carlo)\label{tab:sim_barrido_kdd}} \\
+        \hline
+        \rowcolor[HTML]{D9E1F2}
+        \textbf{$k_{dd}$ [s]} & \textbf{$e_{\text{lat}}$ RMS nominal [m]} & \textbf{Desvío cabecera nominal [m]} & \textbf{$v_{\min}$ cabecera [m/s]} & \textbf{$e_{\text{lat}}$ RMS EKF (MC) [m]} & \textbf{Desvío cabecera EKF (MC) [m]} & \textbf{Tasa $|\dot{\delta}|$ RMS EKF [$^\circ$/s]} \\ \hline
+        \endfirsthead
+
+        \multicolumn{7}{c}%
+        {{\bfseries \tablename\ \thetable{} -- Continuación de la página anterior}} \\
+        \hline
+        \rowcolor[HTML]{D9E1F2}
+        \textbf{$k_{dd}$ [s]} & \textbf{$e_{\text{lat}}$ RMS nominal [m]} & \textbf{Desvío cabecera nominal [m]} & \textbf{$v_{\min}$ cabecera [m/s]} & \textbf{$e_{\text{lat}}$ RMS EKF (MC) [m]} & \textbf{Desvío cabecera EKF (MC) [m]} & \textbf{Tasa $|\dot{\delta}|$ RMS EKF [$^\circ$/s]} \\ \hline
+        \endhead
+
+        \hline
+        \endfoot
+
+        \hline
+        \endlastfoot
+
+        $0.6$ & $0.086$ & $0.378$ & $0.915$ & $0.184 \pm 0.053$ & $0.521$ & $45.00$ \\ \hline
+        $\mathbf{1.0}$ & $\mathbf{0.072}$ & $\mathbf{0.250}$ & $\mathbf{0.927}$ & $\mathbf{0.183} \boldsymbol{\pm} \mathbf{0.055}$ & $\mathbf{0.568}$ & $\mathbf{25.36}$ \\ \hline
+        $1.6$ & $0.089$ & $0.420$ & $1.000$ & $0.186 \pm 0.051$ & $0.712$ & $14.69$ \\ \hline
+    \end{xltabular}
+\end{center}
+
+\begin{figure}[H]
+	\captionsetup{justification=raggedright, singlelinecheck=false, labelsep=none}
+	\caption[Barrido de la ganancia de anticipación $k_{dd}$ sobre el circuito fotovoltaico (nominal y con EKF).]{}
+	\textit{Barrido de la ganancia de anticipación $k_{dd}$ sobre el circuito fotovoltaico (nominal y con EKF).} \par\medskip
+	\centering
+	\includegraphics[width=\textwidth]{Recursos/Imagenes/ImagenesDisenoProgramacion/Nav_Barrido_kdd.png} \par\medskip
+	\raggedright
+	\footnotesize \textit{Nota.} Elaboración propia a partir de la simulación en MATLAB.
+	\label{fig:NavBarridoKdd}
+\end{figure}
+
+El análisis de los resultados confirma el compromiso clásico de \textit{Pure Pursuit} y justifica la elección de $k_{dd} = 1.0\text{ s}$:
+\begin{itemize}
+    \item Con $k_{dd} = 0.6\text{ s}$, la distancia de anticipación en crucero ($l_d = 0.60\text{ m}$) es inferior al radio mínimo de giro del vehículo ($R_{\min} = 0.859\text{ m}$). Aunque corrige rápidamente el error inicial ($0.024\text{ m}$ de sobrepico), al abordar los vértices de $90^\circ$ en cabecera inicia el viraje demasiado tarde y sobrepasa el exterior de la esquina ($0.378\text{ m}$ en nominal). Además, con fusión EKF, la ganancia elevada $2/l_d^2$ amplifica las correcciones del GNSS e incrementa en $77\%$ la actividad del servo de dirección ($45.0^\circ/\text{s}$ frente a $25.4^\circ/\text{s}$).
+    \item Con $k_{dd} = 1.6\text{ s}$, la actuación de dirección es más suave ($14.7^\circ/\text{s}$), pero el aumento de $l_d$ a $1.60\text{ m}$ retarda la convergencia inicial (sobrepico de $0.072\text{ m}$) y acentúa el recorte interior de las esquinas en cabecera ($0.420\text{ m}$ en nominal y $0.712\text{ m}$ en media con EKF).
+    \item Con $k_{dd} = 1.0\text{ s}$ ($l_d = 1.00\text{ m} \approx 1.16\,R_{\min}$ a velocidad nominal), se obtienen el menor error lateral RMS nominal ($0.072\text{ m}$), el menor desvío en cabecera ($0.250\text{ m}$), una reducción de $44\%$ en la tasa de variación de $\delta$ frente a $k_{dd} = 0.6\text{ s}$ y un $100\%$ de corridas Monte Carlo dentro de la holgura del pasillo mínimo de $5\text{ m}$ ($2.18\text{ m}$).
+\end{itemize}
+
+\subsection{Evaluación de la fusión sensorial EKF y perfil longitudinal}
+
+Fijado $k_{dd} = 1.0\text{ s}$, se comparó el desempeño del lazo completo bajo tres esquemas de estimación de pose en el mismo circuito ($N = 30$ corridas Monte Carlo): (i) la fusión sensorial EKF diseñada, (ii) estima únicamente por odometría (sin BNO055 ni GNSS) y (iii) lecturas crudas del GNSS a $1\text{ Hz}$ (retenedor de orden cero) combinadas con el rumbo del BNO055. Los resultados estadísticos se resumen en la Tabla \ref{tab:sim_fusion_ekf} y una realización representativa del conjunto simulado se presenta en la Figura \ref{fig:NavFusionEKF}.
+
+\begin{center}
+    \footnotesize
+    \begin{xltabular}{\textwidth}{|>{\raggedright\arraybackslash}p{2.9cm}|>{\centering\arraybackslash}p{2.0cm}|>{\centering\arraybackslash}p{2.3cm}|>{\centering\arraybackslash}p{1.8cm}|>{\centering\arraybackslash}p{1.8cm}|>{\centering\arraybackslash}X|}
+        \caption{Comparación de estimadores de pose con $k_{dd} = 1.0\text{ s}$ ($N = 30$ corridas Monte Carlo)\label{tab:sim_fusion_ekf}} \\
+        \hline
+        \rowcolor[HTML]{D9E1F2}
+        \textbf{Estimador} & \textbf{$e_{\text{lat}}$ RMS [m]} & \textbf{$e_{\text{lat}}$ máx. media / p95 [m]} & \textbf{$e_{\text{est}}$ pos. RMS [m]} & \textbf{Tasa $|\dot{\delta}|$ RMS [$^\circ$/s]} & \textbf{Dentro de holgura ($5\text{ m}$ / $6\text{ m}$)} \\ \hline
+        \endfirsthead
+
+        \multicolumn{6}{c}%
+        {{\bfseries \tablename\ \thetable{} -- Continuación de la página anterior}} \\
+        \hline
+        \rowcolor[HTML]{D9E1F2}
+        \textbf{Estimador} & \textbf{$e_{\text{lat}}$ RMS [m]} & \textbf{$e_{\text{lat}}$ máx. media / p95 [m]} & \textbf{$e_{\text{est}}$ pos. RMS [m]} & \textbf{Tasa $|\dot{\delta}|$ RMS [$^\circ$/s]} & \textbf{Dentro de holgura ($5\text{ m}$ / $6\text{ m}$)} \\ \hline
+        \endhead
+
+        \hline
+        \endfoot
+
+        \hline
+        \endlastfoot
+
+        \textbf{Fusión EKF} & $\mathbf{0.183} \boldsymbol{\pm} \mathbf{0.055}$ & $\mathbf{0.605}$ / $\mathbf{1.198}$ & $\mathbf{0.382}$ & $\mathbf{25.36}$ & \textbf{100\% / 100\%} \\ \hline
+        Solo odometría & $4.429 \pm 0.018$ & $12.732$ / $12.808$ & $5.019$ & $11.72$ & $0\%$ / $0\%$ \\ \hline
+        GNSS crudo + BNO055 & $1.679 \pm 0.231$ & $4.565$ / $7.190$ & $3.117$ & $169.45$ & $0\%$ / $0\%$ \\ \hline
+    \end{xltabular}
+\end{center}
+
+\begin{figure}[H]
+	\captionsetup{justification=raggedright, singlelinecheck=false, labelsep=none}
+	\caption[Comparación de estimadores de pose (EKF, odometría pura y GNSS crudo) y perfil longitudinal con $k_{dd} = 1.0\text{ s}$.]{}
+	\textit{Comparación de estimadores de pose (EKF, odometría pura y GNSS crudo) y perfil longitudinal con $k_{dd} = 1.0\text{ s}$.} \par\medskip
+	\centering
+	\includegraphics[width=\textwidth]{Recursos/Imagenes/ImagenesDisenoProgramacion/Nav_Fusion_EKF.png} \par\medskip
+	\raggedright
+	\footnotesize \textit{Nota.} Elaboración propia a partir de la simulación en MATLAB.
+	\label{fig:NavFusionEKF}
+\end{figure}
+
+La comparación muestra el efecto de cada esquema de estimación:
+\begin{itemize}
+    \item Solo odometría: aun con un sesgo mecánico pequeño ($0.15^\circ$ en dirección) y $2.0\%$ de deslizamiento longitudinal, la integración sin referencias absolutas acumula una deriva progresiva de rumbo y posición que alcanza $12.73\text{ m}$ de error lateral máximo en $86\text{ m}$ de recorrido, invadiendo las filas de módulos en el $100\%$ de los casos.
+    \item GNSS crudo + BNO055: al aplicar directamente las muestras de $1\text{ Hz}$ ($\sigma_{\text{GNSS}} = 2.12\text{ m}$) sobre \textit{Pure Pursuit}, los saltos de posición provocan oscilaciones en la dirección ($|\dot{\delta}|_{\text{RMS}} = 169.5^\circ/\text{s}$), errores laterales de $4.57\text{ m}$ en media ($7.19\text{ m}$ en percentil 95) e impiden completar la ruta dentro del horizonte de simulación.
+    \item Fusión EKF: combina la suavidad local de los encoders y el rumbo absoluto del BNO055 con la corrección de deriva del GNSS, reduciendo el error de estimación de posición de $3.12\text{ m}$ a $0.38\text{ m}$ RMS y manteniendo el error lateral real en $0.183\text{ m}$ RMS ($1.198\text{ m}$ en percentil 95). El $100\%$ de las $30$ corridas permanece dentro de la holgura lateral de $2.18\text{ m}$ correspondiente al pasillo mínimo de $5\text{ m}$.
+\end{itemize}
+
+El panel inferior de la Figura \ref{fig:NavFusionEKF} verifica el funcionamiento coordinado del perfil longitudinal y del escalado dinámico de $l_d$ en la corrida con EKF ($T = 103.7\text{ s}$): el vehículo acelera con la rampa de $0.30\text{ m/s}^2$ hasta $v_{\text{nom}} = 1.0\text{ m/s}$, aplica el frenado anticipado ($d_{\text{freno}} = 1.67\text{ m}$) para detenerse durante los $5\text{ s}$ de cada punto de medición y en la parada final (con errores reales de parada de $0.32$ a $0.54\text{ m}$ acotados por la incertidumbre de la estimación GNSS), reduce automáticamente la velocidad hasta $0.917\text{ m/s}$ en ambos vértices de la cabecera mediante $v_{\lim}(R)$ al saturarse la dirección en $25.5^\circ$ (Sección \ref{subsec:lazo_traslacion}) y acota $l_d$ a $l_{d,\min} = 0.60\text{ m}$ durante el frenado y las paradas. Con la configuración validada ($k_{dd} = 1.0\text{ s}$, $l_d \in [0.60,\; 1.80]\text{ m}$, $r_{\text{llegada}} = 0.25\text{ m}$ y EKF a $50\text{ Hz}$/$1\text{ Hz}$), el subsistema satisface los requerimientos 3 y 8 (Tabla \ref{tab:lista_requerimientos}) dentro de los pasillos de una planta fotovoltaica convencional.
+
+\end{document}

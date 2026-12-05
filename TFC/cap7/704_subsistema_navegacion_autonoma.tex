@@ -3,7 +3,7 @@
 
 \section{Diseño del subsistema de navegación autónoma}\label{sec:navegacion_autonoma}
 
-El subsistema de navegación autónoma se ejecuta en la Raspberry Pi 4 (hilo de navegación y medición, Sección \ref{subsec:flujo_navegacion}) y resuelve el seguimiento de rutas predefinidas de puntos de referencia (\textit{waypoints}) a lo largo de los pasillos entre filas de módulos fotovoltaicos de inclinación fija, deteniendo el vehículo en cada punto de medición (requerimiento 8, Tabla \ref{tab:lista_requerimientos}). Conforme al alcance del proyecto (Sección \ref{sec:lazos_control} y Capítulo 1), este subsistema no contempla detección ni evasión automática de obstáculos y asume pasillos transitables con pendiente máxima de $16^\circ$.
+El subsistema de navegación autónoma se ejecuta en la Raspberry Pi 4 (hilo de navegación y medición, Sección \ref{subsec:flujo_navegacion}) y resuelve el seguimiento de rutas predefinidas de puntos de referencia (\textit{waypoints}) a lo largo de los pasillos entre filas de módulos fotovoltaicos de inclinación fija, deteniendo el vehículo en cada punto de medición (requerimiento 8, Tabla \ref{tab:lista_requerimientos}). Conforme al alcance del proyecto (Sección \ref{sec:lazos_control} y Capítulo I), este subsistema no contempla detección ni evasión automática de obstáculos y asume pasillos transitables con pendiente máxima de $16^\circ$.
 
 %----------------------------------------------------------------------------------------
 
@@ -38,7 +38,7 @@ Antes de energizar el vehículo, el técnico carga en la tarjeta microSD de la R
         \texttt{medir} & Booleano & $\{0, 1\}$ & $0$: punto de paso o curva en cabecera; $1$: parada y medición climática. \\ \hline
         \texttt{H\_ref} & Real [mm] & $893.1$ a $1302.7$ & Consigna de altura $H^{*}$ del plano óptico ($\ge 1300\text{ mm}$ en medición). \\ \hline
         \texttt{beta\_ref} & Real [$^\circ$] & $-30.0$ a $+30.0$ & Inclinación fija $\beta$ de los módulos fotovoltaicos de la fila. \\ \hline
-        \texttt{psi\_fila} & Real [$^\circ$] & $0.0$ a $360.0$ & Azimut de referencia de la fila para verificar $|\Delta\psi| \leq 0.5^\circ$ (Req. 13). \\ \hline
+        \texttt{psi\_fila} & Real [$^\circ$] & $0.0$ a $360.0$ & Azimut de referencia de la fila para verificar $|\Delta\psi| \leq 0.5^\circ$ (Req. 12). \\ \hline
     \end{xltabular}
 \end{center}
 
@@ -73,11 +73,11 @@ hasta comandar $v^{*} = 0$ cuando el vehículo ingresa en un radio de llegada $r
 El seguimiento estable de pasillos requiere conocer la pose del centro del eje posterior en el plano ENU, $\mathbf{x}_k = [x_k,\; y_k,\; \psi_k]^{T}$, a la misma frecuencia de $50\text{ Hz}$ ($T_s = 20\text{ ms}$) con que se intercambian las tramas con el microcontrolador. Ningún sensor embarcado resulta suficiente de forma aislada:
 \begin{itemize}
     \item Odometría por encoders ($50\text{ Hz}$): ofrece alta resolución ($0.276\text{ mm/cuenta}$, Sección \ref{sec:lazos_control}) y suavidad entre muestras, pero acumula deriva de posición por el deslizamiento longitudinal de los neumáticos ($2.0\%$ en terreno plano y hasta $10.0\%$ en pendiente de $16^\circ$, Sección \ref{subsec:simulacion_lazos}).
-    \item Receptor GNSS SAM-M8Q ($1\text{ Hz}$): entrega coordenadas globales sin deriva acumulada, pero con una exactitud horizontal de $2.5\text{ m}$ CEP ($50\%$ de probabilidad circular, Capítulo 6) \citep{ublox_samm8q}. Aplicado directamente a Pure Pursuit, ese ruido provocaría variaciones bruscas en el ángulo de dirección.
-    \item Unidad inercial BNO055 ($50\text{ Hz}$ vía Arduino): entrega el rumbo absoluto $\psi$ con fusión interna en chip (precisión declarada de $0.5^\circ$, Capítulo 6) \citep{bosch_bno055}, eliminando la deriva angular propia de la integración odométrica.
+    \item Receptor GNSS SAM-M8Q ($1\text{ Hz}$): entrega coordenadas globales sin deriva acumulada, pero con una exactitud horizontal de $2.5\text{ m}$ CEP ($50\%$ de probabilidad circular) \citep{ublox_samm8q}. Aplicado directamente a Pure Pursuit, ese ruido provocaría variaciones bruscas en el ángulo de dirección.
+    \item Unidad inercial BNO055 ($50\text{ Hz}$ vía Arduino): entrega el rumbo absoluto $\psi$ con fusión interna en chip (precisión declarada de $0.5^\circ$, Capítulo VI) \citep{bosch_bno055}, eliminando la deriva angular propia de la integración odométrica.
 \end{itemize}
 
-Para combinar las ventajas de los tres sensores se formula un Filtro de Kalman Extendido (EKF) en tiempo discreto sobre el modelo cinemático de bicicleta \citep{corke2011robotics}.
+Para combinar las ventajas de los tres sensores se formula un filtro de Kalman extendido (EKF) en tiempo discreto sobre el modelo cinemático de bicicleta \citep{corke2011robotics}.
 
 \subsubsection{Paso de predicción (odometría a 50 Hz)}
 
@@ -139,13 +139,13 @@ Las dos actualizaciones se ejecutan de forma asíncrona según la disponibilidad
 
 \subsubsection{Alcance y limitación de exactitud en pasillos}
 
-Los pasillos entre filas de una planta fotovoltaica miden entre $5$ y $9\text{ m}$ de ancho (Capítulo 2), mientras que el ancho exterior total del robot (vía de $600\text{ mm}$ más neumáticos de $40\text{ mm}$) es de $0.64\text{ m}$, lo que deja una holgura lateral de $2.18$ a $4.18\text{ m}$ a cada lado del eje central del pasillo. Al fusionar la odometría y el rumbo del BNO055 con el GNSS a $1\text{ Hz}$, el EKF atenúa la dispersión instantánea de las lecturas satelitales y evita cambios bruscos de trayectoria, siguiendo el enfoque de observadores EKF con GPS e IMU empleado en vehículos terrestres de inspección fotovoltaica \citep{Figgis2025}. No obstante, al usarse un receptor GNSS autónomo sin corrección diferencial ($\text{CEP}_{50} = 2.5\text{ m}$), la exactitud absoluta de posición en trayectos largos permanece acotada por el desempeño del receptor; para operar en pasillos más estrechos ($< 5\text{ m}$) o requerir precisión submétrica, una iteración futura debe incorporar un receptor GNSS con corrección diferencial o RTK (en sistemas comerciales de inspección solar, el RTK-GPS alcanza hasta $14\text{ mm}$ en condiciones ideales; \citealp{Figgis2025}).
+Los pasillos entre filas de una planta fotovoltaica miden entre $5$ y $9\text{ m}$ de ancho (Capítulo II), mientras que el ancho exterior total del robot (vía de $600\text{ mm}$ más neumáticos de $40\text{ mm}$) es de $0.64\text{ m}$, lo que deja una holgura lateral de $2.18$ a $4.18\text{ m}$ a cada lado del eje central del pasillo. Al fusionar la odometría y el rumbo del BNO055 con el GNSS a $1\text{ Hz}$, el EKF atenúa la dispersión instantánea de las lecturas satelitales y evita cambios bruscos de trayectoria, siguiendo el enfoque de observadores EKF con GPS e IMU empleado en vehículos terrestres de inspección fotovoltaica \citep{Figgis2025}. No obstante, al usarse un receptor GNSS autónomo sin corrección diferencial ($\text{CEP}_{50} = 2.5\text{ m}$), la exactitud absoluta de posición en trayectos largos permanece acotada por el desempeño del receptor; para operar en pasillos más estrechos ($< 5\text{ m}$) o requerir precisión submétrica, una iteración futura debe incorporar un receptor GNSS con corrección diferencial o RTK (en sistemas comerciales de inspección solar, el RTK-GPS alcanza hasta $14\text{ mm}$ en condiciones ideales; \citealp{Figgis2025}).
 
 %----------------------------------------------------------------------------------------
 
 \subsection{Seguimiento de trayectoria Pure Pursuit y selección de \texorpdfstring{$l_d$}{ld}}\label{subsec:pure_pursuit_ld}
 
-Para gobernar el ángulo de dirección sobre la ruta de \textit{waypoints} se adopta el algoritmo geométrico \textit{Pure Pursuit}, seleccionado en la matriz morfológica (Capítulo 3) e implementado sobre el modelo cinemático de bicicleta de la Sección \ref{sec:subsistema_traccion} \citep{snider2009automatic, corke2011robotics, mathworks_pure_pursuit}. A la velocidad nominal de operación del robot ($1.0\text{ m/s}$), los efectos dinámicos de deslizamiento lateral de los neumáticos son despreciables, por lo que el modelo geométrico aproxima el comportamiento del vehículo. Frente a otras estrategias geométricas como el método Stanley, \textit{Pure Pursuit} tolera mejor las discontinuidades entre segmentos de ruta y los cambios laterales en las transiciones entre pasillos rectos y giros en cabecera \citep{Figgis2025}, con un costo computacional bajo a $50\text{ Hz}$ en la Raspberry Pi 4 \citep{snider2009automatic}.
+Para gobernar el ángulo de dirección sobre la ruta de \textit{waypoints} se adopta el algoritmo geométrico \textit{Pure Pursuit}, seleccionado en la matriz morfológica (Capítulo III) e implementado sobre el modelo cinemático de bicicleta de la Sección \ref{sec:subsistema_traccion} \citep{snider2009automatic, corke2011robotics, mathworks_pure_pursuit}. A la velocidad nominal de operación del robot ($1.0\text{ m/s}$), los efectos dinámicos de deslizamiento lateral de los neumáticos son despreciables, por lo que el modelo geométrico aproxima el comportamiento del vehículo. Frente a otras estrategias geométricas como el método Stanley, \textit{Pure Pursuit} tolera mejor las discontinuidades entre segmentos de ruta y los cambios laterales en las transiciones entre pasillos rectos y giros en cabecera \citep{Figgis2025}, con un costo computacional bajo a $50\text{ Hz}$ en la Raspberry Pi 4 \citep{snider2009automatic}.
 
 \subsubsection{Formulación geométrica y ley de dirección}
 
@@ -212,110 +212,8 @@ donde $k_{dd}$ es la ganancia de tiempo de anticipación (en segundos). Se fija 
 
 \subsection{Validación por simulación en escenario de planta fotovoltaica}\label{subsec:sim_navegacion}
 
-Para sintonizar $k_{dd}$ y verificar el desempeño integrado del gestor de \textit{waypoints}, el algoritmo \textit{Pure Pursuit} y el Filtro de Kalman Extendido (EKF), se implementó una simulación en tiempo discreto en MATLAB ($T_s = 20\text{ ms}$, $50\text{ Hz}$) utilizando los mismos parámetros físicos y de control de la Sección \ref{sec:lazos_control}: $L_e = 0.410\text{ m}$, $b_w = 0.600\text{ m}$ (ancho exterior total $0.640\text{ m}$), $R_{\min} = 0.859\text{ m}$ ($\delta_{\max} = 25.5^\circ$), $v_{\text{nom}} = 1.0\text{ m/s}$, $a_{\text{ref}} = 0.30\text{ m/s}^2$, constante de tiempo del lazo de velocidad $\tau_{cl} = 0.20\text{ s}$ y tasa de giro limitada por el servomotor de dirección.
+Para sintonizar $k_{dd}$ y verificar el desempeño integrado del gestor de \textit{waypoints}, el algoritmo \textit{Pure Pursuit} y el filtro de Kalman extendido (EKF), se implementó una simulación en tiempo discreto en MATLAB ($T_s = 20\text{ ms}$, $50\text{ Hz}$) utilizando los mismos parámetros físicos y de control de la Sección \ref{sec:lazos_control}: $L_e = 0.410\text{ m}$, $b_w = 0.600\text{ m}$ (ancho exterior total $0.640\text{ m}$), $R_{\min} = 0.859\text{ m}$ ($\delta_{\max} = 25.5^\circ$), $v_{\text{nom}} = 1.0\text{ m/s}$, $a_{\text{ref}} = 0.30\text{ m/s}^2$, constante de tiempo del lazo de velocidad $\tau_{cl} = 0.20\text{ s}$ y tasa de giro limitada por el servomotor de dirección.
 
-El circuito de prueba reproduce una maniobra representativa de inspección en planta solar: dos pasillos paralelos de $40\text{ m}$ separados $6.0\text{ m}$ (dentro del rango de $5$ a $9\text{ m}$ del Capítulo 2) unidos por un giro en U en cabecera definido por los vértices de la polilínea ($86.0\text{ m}$ totales), dos puntos intermedios de medición con parada de $5\text{ s}$ en $(20,\; 0)\text{ m}$ y $(20,\; 6)\text{ m}$, una parada final en $(0,\; 6)\text{ m}$ y un error lateral inicial de $-0.50\text{ m}$ respecto al eje del primer pasillo. Los sensores se modelaron con los errores característicos de los Capítulos 6 y 7: encoders con cuantización de $0.276\text{ mm/cuenta}$, deslizamiento longitudinal real de $2.0\%$ en terreno plano (Sección \ref{subsec:simulacion_lazos}) y sesgo mecánico residual de $0.15^\circ$ en el cero de dirección; rumbo BNO055 a $50\text{ Hz}$ con $\sigma_{\psi} = 0.5^\circ$; y receptor GNSS SAM-M8Q a $1\text{ Hz}$ con ruido gaussiano isotrópico $\sigma_{\text{GNSS}} = 2.12\text{ m}$ por eje ($\text{CEP}_{50} = 2.5\text{ m}$). Este modelo evalúa el rechazo del EKF al ruido aleatorio de cada época GNSS; eventuales sesgos satelitales de baja frecuencia (efemérides o multitrayecto en campo) no se eliminan únicamente con un EKF y mantienen la exactitud absoluta a largo plazo acotada por el receptor autónomo, como se indicó en la Sección \ref{subsec:fusion_ekf}.
-
-\subsubsection{Sintonización de \texorpdfstring{$k_{dd}$}{kdd}}
-
-Se compararon tres valores de la ganancia de anticipación, $k_{dd} \in \{0.6,\; 1.0,\; 1.6\}\text{ s}$, primero en condiciones nominales (pose exacta) para aislar el compromiso geométrico puro y luego con el EKF completo mediante un conjunto de $N = 30$ corridas Monte Carlo con distintas realizaciones de ruido sensorial. La Tabla \ref{tab:sim_barrido_kdd} resume las métricas obtenidas y la Figura \ref{fig:NavBarridoKdd} muestra la respuesta espacial y temporal.
-
-\begin{center}
-    \footnotesize
-    \begin{xltabular}{\textwidth}{|>{\centering\arraybackslash}p{1.3cm}|>{\centering\arraybackslash}p{1.8cm}|>{\centering\arraybackslash}p{2.0cm}|>{\centering\arraybackslash}p{1.7cm}|>{\centering\arraybackslash}p{2.2cm}|>{\centering\arraybackslash}p{2.1cm}|>{\centering\arraybackslash}X|}
-        \caption{Resultados del barrido de $k_{dd}$ en condiciones nominales y con fusión EKF ($N = 30$ corridas Monte Carlo)\label{tab:sim_barrido_kdd}} \\
-        \hline
-        \rowcolor[HTML]{D9E1F2}
-        \textbf{$k_{dd}$ [s]} & \textbf{$e_{\text{lat}}$ RMS nominal [m]} & \textbf{Desvío cabecera nominal [m]} & \textbf{$v_{\min}$ cabecera [m/s]} & \textbf{$e_{\text{lat}}$ RMS EKF (MC) [m]} & \textbf{Desvío cabecera EKF (MC) [m]} & \textbf{Tasa $|\dot{\delta}|$ RMS EKF [$^\circ$/s]} \\ \hline
-        \endfirsthead
-
-        \multicolumn{7}{c}%
-        {{\bfseries \tablename\ \thetable{} -- Continuación de la página anterior}} \\
-        \hline
-        \rowcolor[HTML]{D9E1F2}
-        \textbf{$k_{dd}$ [s]} & \textbf{$e_{\text{lat}}$ RMS nominal [m]} & \textbf{Desvío cabecera nominal [m]} & \textbf{$v_{\min}$ cabecera [m/s]} & \textbf{$e_{\text{lat}}$ RMS EKF (MC) [m]} & \textbf{Desvío cabecera EKF (MC) [m]} & \textbf{Tasa $|\dot{\delta}|$ RMS EKF [$^\circ$/s]} \\ \hline
-        \endhead
-
-        \hline
-        \endfoot
-
-        \hline
-        \endlastfoot
-
-        $0.6$ & $0.086$ & $0.378$ & $0.915$ & $0.184 \pm 0.053$ & $0.521$ & $45.00$ \\ \hline
-        $\mathbf{1.0}$ & $\mathbf{0.072}$ & $\mathbf{0.250}$ & $\mathbf{0.927}$ & $\mathbf{0.183} \boldsymbol{\pm} \mathbf{0.055}$ & $\mathbf{0.568}$ & $\mathbf{25.36}$ \\ \hline
-        $1.6$ & $0.089$ & $0.420$ & $1.000$ & $0.186 \pm 0.051$ & $0.712$ & $14.69$ \\ \hline
-    \end{xltabular}
-\end{center}
-
-\begin{figure}[H]
-	\captionsetup{justification=raggedright, singlelinecheck=false, labelsep=none}
-	\caption[Barrido de la ganancia de anticipación $k_{dd}$ sobre el circuito fotovoltaico (nominal y con EKF).]{}
-	\textit{Barrido de la ganancia de anticipación $k_{dd}$ sobre el circuito fotovoltaico (nominal y con EKF).} \par\medskip
-	\centering
-	\includegraphics[width=\textwidth]{Recursos/Imagenes/ImagenesDisenoProgramacion/Nav_Barrido_kdd.png} \par\medskip
-	\raggedright
-	\footnotesize \textit{Nota.} Elaboración propia a partir de la simulación en MATLAB.
-	\label{fig:NavBarridoKdd}
-\end{figure}
-
-El análisis de los resultados confirma el compromiso clásico de \textit{Pure Pursuit} y justifica la elección de $k_{dd} = 1.0\text{ s}$:
-\begin{itemize}
-    \item Con $k_{dd} = 0.6\text{ s}$, la distancia de anticipación en crucero ($l_d = 0.60\text{ m}$) es inferior al radio mínimo de giro del vehículo ($R_{\min} = 0.859\text{ m}$). Aunque corrige rápidamente el error inicial ($0.024\text{ m}$ de sobrepico), al abordar los vértices de $90^\circ$ en cabecera inicia el viraje demasiado tarde y sobrepasa el exterior de la esquina ($0.378\text{ m}$ en nominal). Además, con fusión EKF, la ganancia elevada $2/l_d^2$ amplifica las correcciones del GNSS e incrementa en $77\%$ la actividad del servo de dirección ($45.0^\circ/\text{s}$ frente a $25.4^\circ/\text{s}$).
-    \item Con $k_{dd} = 1.6\text{ s}$, la actuación de dirección es más suave ($14.7^\circ/\text{s}$), pero el aumento de $l_d$ a $1.60\text{ m}$ retarda la convergencia inicial (sobrepico de $0.072\text{ m}$) y acentúa el recorte interior de las esquinas en cabecera ($0.420\text{ m}$ en nominal y $0.712\text{ m}$ en media con EKF).
-    \item Con $k_{dd} = 1.0\text{ s}$ ($l_d = 1.00\text{ m} \approx 1.16\,R_{\min}$ a velocidad nominal), se obtienen el menor error lateral RMS nominal ($0.072\text{ m}$), el menor desvío en cabecera ($0.250\text{ m}$), una reducción de $44\%$ en la tasa de variación de $\delta$ frente a $k_{dd} = 0.6\text{ s}$ y un $100\%$ de corridas Monte Carlo dentro de la holgura del pasillo mínimo de $5\text{ m}$ ($2.18\text{ m}$).
-\end{itemize}
-
-\subsubsection{Evaluación de la fusión sensorial EKF y perfil longitudinal}
-
-Fijado $k_{dd} = 1.0\text{ s}$, se comparó el desempeño del lazo completo bajo tres esquemas de estimación de pose en el mismo circuito ($N = 30$ corridas Monte Carlo): (i) la fusión sensorial EKF diseñada, (ii) estima únicamente por odometría (sin BNO055 ni GNSS) y (iii) lecturas crudas del GNSS a $1\text{ Hz}$ (retenedor de orden cero) combinadas con el rumbo del BNO055. Los resultados estadísticos se resumen en la Tabla \ref{tab:sim_fusion_ekf} y una realización representativa del conjunto simulado se presenta en la Figura \ref{fig:NavFusionEKF}.
-
-\begin{center}
-    \footnotesize
-    \begin{xltabular}{\textwidth}{|>{\raggedright\arraybackslash}p{2.9cm}|>{\centering\arraybackslash}p{2.0cm}|>{\centering\arraybackslash}p{2.3cm}|>{\centering\arraybackslash}p{1.8cm}|>{\centering\arraybackslash}p{1.8cm}|>{\centering\arraybackslash}X|}
-        \caption{Comparación de estimadores de pose con $k_{dd} = 1.0\text{ s}$ ($N = 30$ corridas Monte Carlo)\label{tab:sim_fusion_ekf}} \\
-        \hline
-        \rowcolor[HTML]{D9E1F2}
-        \textbf{Estimador} & \textbf{$e_{\text{lat}}$ RMS [m]} & \textbf{$e_{\text{lat}}$ máx. media / p95 [m]} & \textbf{$e_{\text{est}}$ pos. RMS [m]} & \textbf{Tasa $|\dot{\delta}|$ RMS [$^\circ$/s]} & \textbf{Dentro de holgura ($5\text{ m}$ / $6\text{ m}$)} \\ \hline
-        \endfirsthead
-
-        \multicolumn{6}{c}%
-        {{\bfseries \tablename\ \thetable{} -- Continuación de la página anterior}} \\
-        \hline
-        \rowcolor[HTML]{D9E1F2}
-        \textbf{Estimador} & \textbf{$e_{\text{lat}}$ RMS [m]} & \textbf{$e_{\text{lat}}$ máx. media / p95 [m]} & \textbf{$e_{\text{est}}$ pos. RMS [m]} & \textbf{Tasa $|\dot{\delta}|$ RMS [$^\circ$/s]} & \textbf{Dentro de holgura ($5\text{ m}$ / $6\text{ m}$)} \\ \hline
-        \endhead
-
-        \hline
-        \endfoot
-
-        \hline
-        \endlastfoot
-
-        \textbf{Fusión EKF} & $\mathbf{0.183} \boldsymbol{\pm} \mathbf{0.055}$ & $\mathbf{0.605}$ / $\mathbf{1.198}$ & $\mathbf{0.382}$ & $\mathbf{25.36}$ & \textbf{100\% / 100\%} \\ \hline
-        Solo odometría & $4.429 \pm 0.018$ & $12.732$ / $12.808$ & $5.019$ & $11.72$ & $0\%$ / $0\%$ \\ \hline
-        GNSS crudo + BNO055 & $1.679 \pm 0.231$ & $4.565$ / $7.190$ & $3.117$ & $169.45$ & $0\%$ / $0\%$ \\ \hline
-    \end{xltabular}
-\end{center}
-
-\begin{figure}[H]
-	\captionsetup{justification=raggedright, singlelinecheck=false, labelsep=none}
-	\caption[Comparación de estimadores de pose (EKF, odometría pura y GNSS crudo) y perfil longitudinal con $k_{dd} = 1.0\text{ s}$.]{}
-	\textit{Comparación de estimadores de pose (EKF, odometría pura y GNSS crudo) y perfil longitudinal con $k_{dd} = 1.0\text{ s}$.} \par\medskip
-	\centering
-	\includegraphics[width=\textwidth]{Recursos/Imagenes/ImagenesDisenoProgramacion/Nav_Fusion_EKF.png} \par\medskip
-	\raggedright
-	\footnotesize \textit{Nota.} Elaboración propia a partir de la simulación en MATLAB.
-	\label{fig:NavFusionEKF}
-\end{figure}
-
-La comparación muestra el efecto de cada esquema de estimación:
-\begin{itemize}
-    \item Solo odometría: aun con un sesgo mecánico pequeño ($0.15^\circ$ en dirección) y $2.0\%$ de deslizamiento longitudinal, la integración sin referencias absolutas acumula una deriva progresiva de rumbo y posición que alcanza $12.73\text{ m}$ de error lateral máximo en $86\text{ m}$ de recorrido, invadiendo las filas de módulos en el $100\%$ de los casos.
-    \item GNSS crudo + BNO055: al aplicar directamente las muestras de $1\text{ Hz}$ ($\sigma_{\text{GNSS}} = 2.12\text{ m}$) sobre \textit{Pure Pursuit}, los saltos de posición provocan oscilaciones en la dirección ($|\dot{\delta}|_{\text{RMS}} = 169.5^\circ/\text{s}$), errores laterales de $4.57\text{ m}$ en media ($7.19\text{ m}$ en percentil 95) e impiden completar la ruta dentro del horizonte de simulación.
-    \item Fusión EKF: combina la suavidad local de los encoders y el rumbo absoluto del BNO055 con la corrección de deriva del GNSS, reduciendo el error de estimación de posición de $3.12\text{ m}$ a $0.38\text{ m}$ RMS y manteniendo el error lateral real en $0.183\text{ m}$ RMS ($1.198\text{ m}$ en percentil 95). El $100\%$ de las $30$ corridas permanece dentro de la holgura lateral de $2.18\text{ m}$ correspondiente al pasillo mínimo de $5\text{ m}$.
-\end{itemize}
-
-El panel inferior de la Figura \ref{fig:NavFusionEKF} verifica el funcionamiento coordinado del perfil longitudinal y del escalado dinámico de $l_d$ en la corrida con EKF ($T = 103.7\text{ s}$): el vehículo acelera con la rampa de $0.30\text{ m/s}^2$ hasta $v_{\text{nom}} = 1.0\text{ m/s}$, aplica el frenado anticipado ($d_{\text{freno}} = 1.67\text{ m}$) para detenerse durante los $5\text{ s}$ de cada punto de medición y en la parada final (con errores reales de parada de $0.32$ a $0.54\text{ m}$ acotados por la incertidumbre de la estimación GNSS), reduce automáticamente la velocidad hasta $0.917\text{ m/s}$ en ambos vértices de la cabecera mediante $v_{\lim}(R)$ al saturarse la dirección en $25.5^\circ$ (Sección \ref{subsec:lazo_traslacion}) y acota $l_d$ a $l_{d,\min} = 0.60\text{ m}$ durante el frenado y las paradas. Con la configuración validada ($k_{dd} = 1.0\text{ s}$, $l_d \in [0.60,\; 1.80]\text{ m}$, $r_{\text{llegada}} = 0.25\text{ m}$ y EKF a $50\text{ Hz}$/$1\text{ Hz}$), el subsistema satisface los requerimientos 3 y 8 (Tabla \ref{tab:lista_requerimientos}) dentro de los pasillos de una planta fotovoltaica convencional.
+El circuito de prueba, la sintonización de $k_{dd}$ y la comparación de estimadores de pose se detallan en el Anexo \ref{anx:sim_navegacion}. De los tres valores evaluados, $k_{dd} = 1.0\text{ s}$ da el menor error lateral RMS nominal ($0.072\text{ m}$) y el menor desvío en cabecera ($0.250\text{ m}$). Con el EKF, el error lateral real queda en $0.183\text{ m}$ RMS y el $100\%$ de las $30$ corridas Monte Carlo permanece dentro de la holgura lateral de $2.18\text{ m}$ del pasillo mínimo de $5\text{ m}$, mientras que la odometría sola acumula hasta $12.73\text{ m}$ de error lateral. Con la configuración validada ($k_{dd} = 1.0\text{ s}$, $l_d \in [0.60,\; 1.80]\text{ m}$, $r_{\text{llegada}} = 0.25\text{ m}$ y EKF a $50\text{ Hz}$/$1\text{ Hz}$), el subsistema satisface los requerimientos 3 y 8 (Tabla \ref{tab:lista_requerimientos}).
 
 \end{document}

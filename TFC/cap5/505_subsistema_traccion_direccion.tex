@@ -233,21 +233,7 @@ Para la dirección, considerando la inercia de la mangueta, la aceleración angu
 
 \subsection{Dimensionamiento de componentes}
 
-\subsubsection{Tracción}
-
-En la pendiente máxima de $16^\circ$, con la masa de diseño de $28.14\text{ kg}$, la componente del peso paralela a la rampa es de $76.1\text{ N}$ y la resistencia a la rodadura de $13.3\text{ N}$, de modo que la fuerza de tracción continua es de $89.4\text{ N}$. En el arranque, con una aceleración de $0.30\text{ m/s}^2$, la fuerza asciende a $97.8\text{ N}$.
-Con la transferencia de peso y la elevación baja, que es el caso más desfavorable para la adherencia, la carga sobre el eje posterior es de $208.8\text{ N}$ en el arranque, y con un coeficiente de adherencia de $0.60$ el límite de tracción sin patinamiento es de $125.3\text{ N}$, un 28~\% por encima de la fuerza de arranque. En marcha continua, la carga posterior es de $203.2\text{ N}$ y el límite, de $121.9\text{ N}$, frente a los $89.4\text{ N}$ requeridos. Con la elevación alta, el centro de gravedad se desplaza hacia atrás y el margen sube a 47~\%. La adherencia no limita la tracción con la aceleración de $0.30\text{ m/s}^2$.
-% PENDIENTE: la aceleración de 0.30 m/s2 es una decisión de diseño; justificarla (requisito de operación o margen de adherencia) y citar el método \citep{jazar2017vehicle}.
-
-Con ruedas de $200\text{ mm}$ de diámetro y la fuerza repartida entre los dos motorreductores, cada uno debe entregar $4.47\text{ N}\cdot\text{m}$ en marcha continua. En el arranque, con el factor de seguridad de $1.30$, la inercia de la rueda y la fricción de los sellos de sus rodamientos, el torque es de $6.41\text{ N}\cdot\text{m}$; la inercia y la fricción aportan menos de $0.05\text{ N}\cdot\text{m}$. A $1.0\text{ m/s}$, cada rueda gira a $95.5\text{ rpm}$, y la potencia mecánica por rueda en la pendiente es de $44.7\text{ W}$.
-
-El coeficiente de rodadura de $0.05$ corresponde a un camino natural en buen estado; en un camino natural sin mantenimiento el coeficiente va de $0.08$ a $0.16$. Con el motorreductor seleccionado, el torque de arranque llega al límite de corriente del controlador con un coeficiente de unos $0.070$ y el torque continuo llega al nominal con unos $0.083$. Por ello, el robot se diseña para caminos en buen estado, y esa es una condición de operación.
-
-En un viraje con el radio mínimo de $0.859\text{ m}$, la rueda posterior exterior debe girar $1.349$ veces la velocidad media y la interior $0.651$ veces; a $1.0\text{ m/s}$, la rueda exterior requiere $128.9\text{ rpm}$.
-
-\subsubsection{Dirección}
-
-Con la elevación baja, que deja más carga adelante, cada rueda delantera soporta $58.6\text{ N}$ en terreno plano. Detenido en una pendiente descendente de $16^\circ$, la transferencia de peso eleva esa carga a $81.7\text{ N}$, que es el caso crítico para la dirección. Con un radio de huella de $25\text{ mm}$, un coeficiente de adherencia de $0.60$ y el levantamiento del vehículo al girar la rueda $35^\circ$ con el pivote inclinado, el torque de pivoteo es de $0.815\text{ N}\cdot\text{m}$ en terreno plano y de $1.134\text{ N}\cdot\text{m}$ en la pendiente. Con la eficiencia de $0.90$, el factor de seguridad de $1.30$, la inercia de la mangueta y la fricción de los bujes, cada servomotor requiere $1.49\text{ N}\cdot\text{m}$ ($15.2\text{ kg}\cdot\text{cm}$) en terreno plano y $1.95\text{ N}\cdot\text{m}$ ($19.9\text{ kg}\cdot\text{cm}$) en la pendiente. Con la huella real del neumático de $40\text{ mm}$ de ancho, de $20\text{ mm}$ de radio, el caso crítico baja a $1.72\text{ N}\cdot\text{m}$.
+El cálculo de la fuerza de tracción, del torque de cada motorreductor y del torque de cada servomotor de dirección se detalla en el Anexo \ref{anx:dim_traccion}.
 
 \subsection{Selección de componentes}
 
@@ -256,7 +242,6 @@ Con la elevación baja, que deja más carga adelante, cada rueda delantera sopor
 Cada motorreductor debe entregar $4.47\text{ N}\cdot\text{m}$ de forma continua a no menos de $95.5\text{ rpm}$ y $6.41\text{ N}\cdot\text{m}$ en el arranque, operar con la batería 7S de $21.0$ a $29.4\text{ V}$ y tener una corriente compatible con el controlador de puente H. En la Tabla \ref{tab:comp_motorreductores} se comparan tres motorreductores planetarios de corriente directa.
 
 % PENDIENTE: reemplazar el StepperOnline PB65 y el goBILDA por las alternativas que defina el usuario (rango de especificaciones válidas en 505_PROPAGACION_ESQUEMA.md, sección 5).
-% PENDIENTE: las citas stepperonline_pb65, gobilda_5304, savox_sw0231mg y feetech_fs5115m no tienen entrada en ningún .bib (salen sin definir); añadirlas a TFC/biblio.bib.
 % PENDIENTE: confirmar en la página del fabricante la tensión nominal del goBILDA 5304-8002-0139 (la serie Yellow Jacket es de 12 V).
 % PENDIENTE: verificar precios y fecha de consulta.
 \begin{center}
@@ -296,7 +281,7 @@ Cada motorreductor debe entregar $4.47\text{ N}\cdot\text{m}$ de forma continua 
     \end{xltabular}
 \end{center}
 
-Los tres modelos cumplen el torque continuo a la velocidad requerida. Se selecciona el E-S Motor 42PG-775-67 de $24\text{ V}$ con encoder integrado: es el de menor costo y su fabricante publica la corriente en vacío, la nominal y la de bloqueo, lo que permite modelar la relación entre corriente y torque y fijar el límite de corriente del controlador. Su corriente nominal de $6.0\text{ A}$ está dentro de los $11\text{ A}$ del controlador Pololu H2 36v11 CS (Capítulo 6, Tabla \ref{tab:comp_driver_traccion}), mientras que el goBILDA, con $11\text{ A}$ nominales y $60\text{ A}$ de bloqueo, lo excede. El PB65 ofrece protección IP66, pero casi duplica el precio.
+Los tres modelos cumplen el torque continuo a la velocidad requerida. Se selecciona el E-S Motor 42PG-775-67 de $24\text{ V}$ con encoder integrado: es el de menor costo y su fabricante publica la corriente en vacío, la nominal y la de bloqueo, lo que permite modelar la relación entre corriente y torque y fijar el límite de corriente del controlador. Su corriente nominal de $6.0\text{ A}$ está dentro de los $11\text{ A}$ del controlador Pololu H2 36v11 CS (Capítulo VI, Tabla \ref{tab:comp_driver_traccion}), mientras que el goBILDA, con $11\text{ A}$ nominales y $60\text{ A}$ de bloqueo, lo excede. El PB65 ofrece protección IP66, pero casi duplica el precio.
 
 Según el fabricante, el 42PG-775-67 gira a $120\text{ rpm}$ en vacío con $0.7\text{ A}$ y entrega $50\text{ kg}\cdot\text{cm}$ ($4.90\text{ N}\cdot\text{m}$) a $105\text{ rpm}$ con $6.0\text{ A}$. Con una relación lineal entre corriente y torque a partir de esos dos puntos, en la pendiente de $16^\circ$ cada motor entrega los $4.47\text{ N}\cdot\text{m}$ continuos con unos $5.5\text{ A}$ a $106.3\text{ rpm}$, por encima de los $95.5\text{ rpm}$ requeridos, con un factor de $1.10$ frente al torque nominal. El límite de corriente de $8\text{ A}$ por firmware equivale a unos $6.75\text{ N}\cdot\text{m}$, y el arranque requiere $6.41\text{ N}\cdot\text{m}$ con unos $7.6\text{ A}$. El margen del arranque es de $1.05$: es justo, pero el arranque dura solo hasta alcanzar la velocidad de marcha, y el límite de corriente impide que el motor supere su punto de diseño.
 
@@ -329,24 +314,19 @@ Cada rueda posterior se monta sobre un semieje propio, de modo que el eje del mo
 	\label{fig:TraccionConjunto}
 \end{figure}
 
-El torque pasa del eje en D de $8\text{ mm}$ del motorreductor al semieje a través de un acople flexible de $25\text{ mm}$ de diámetro y $30\text{ mm}$ de largo, para ejes de $8$ y $12\text{ mm}$, con un torque nominal de $6.0\text{ N}\cdot\text{m}$ y uno máximo de $12.0\text{ N}\cdot\text{m}$. En marcha continua transmite $4.47\text{ N}\cdot\text{m}$, con un factor de $1.34$ frente al nominal, y al límite de corriente $6.75\text{ N}\cdot\text{m}$, con un factor de $1.78$ frente al máximo. Su flexibilidad absorbe la desalineación entre el eje del motor y el semieje, de modo que el motor no recibe cargas radiales.
-% PENDIENTE: añadir la ficha del acople flexible de 25 x 30 mm (8 a 12 mm) a la bibliografía (\citep).
-
-En el extremo exterior, una brida de arrastre de aluminio 6061-T6, con un centrador de $25\text{ mm}$ en ajuste g6 \citep{iso286_2_2010}, transmite el torque del semieje a la rueda mediante una chaveta de $4 \times 4 \times 16\text{ mm}$ según la norma DIN 6885 y cuatro tornillos M4 en un círculo de $40\text{ mm}$. Al límite de corriente, la chaveta trabaja a $23.4\text{ MPa}$ en cortante, con un factor de seguridad de $7.6$, y a $46.9\text{ MPa}$ de aplastamiento en la brida, con un factor de $3.10$ frente al admisible del 6061-T6 \citep{aluminum2005manual}; cada tornillo M4 recibe $84.4\text{ N}$.
-Con la carga vertical dinámica de $169.3\text{ N}$ por rueda (elevación alta) y la carga lateral de deslizamiento, el rodamiento exterior recibe $358.5\text{ N}$ y $463.9\text{ N}$, con factores de seguridad estática de $6.58$ y $5.09$, por encima del mínimo de $2.0$; su vida nominal supera las $5.9 \times 10^5\text{ h}$ a $95.5\text{ rpm}$ aun con la carga dinámica \citep{iso281_2007}. El semieje trabaja a $77.2\text{ MPa}$ de von Mises en el caso más desfavorable, con un factor de seguridad de $4.02$ frente a la fluencia. En fatiga, con el criterio de Goodman y los factores de Marin \citep{Shigley11th}, el factor en el asiento del rodamiento exterior es de $4.66$ en marcha continua, $3.25$ con la carga dinámica y $1.96$ con la carga lateral; en el chavetero es de $4.74$ y $3.22$. Solo el pico de carga lateral da un factor de $1.31$ en el chavetero, por debajo de $1.5$, con un factor de $2.08$ frente a la fluencia; se acepta porque el deslizamiento lateral es un evento transitorio, no una carga que se repita en cada vuelta.
-% PENDIENTE: justificar con una fuente que la carga lateral de deslizamiento no se trate como carga de fatiga (o reducir el concentrador del chavetero).
+Las verificaciones del acople flexible, de la brida de arrastre, de los rodamientos y del semieje se detallan en el Anexo \ref{anx:dim_traccion}.
 
 \subsubsection{Selección de neumáticos y ruedas}
 Las cuatro ruedas son iguales: de $200\text{ mm}$ de diámetro y $40\text{ mm}$ de ancho, con $0.75\text{ kg}$ de masa, un núcleo de $10\text{ mm}$ de espesor con un agujero de $25\text{ mm}$ y cuatro agujeros M4 en un círculo de $40\text{ mm}$, sin rodamientos propios. Al ser iguales los diámetros delanteros y posteriores, el bastidor queda nivelado.
 % PENDIENTE: ficha de la rueda (referencia provisional) (\citep).
 
 \subsubsection{Odometría}
-Cada motorreductor incluye un encoder incremental de efecto Hall de dos canales con $17$ pulsos por revolución del motor. Con la reducción de $67:1$, la rueda da $1139$ pulsos por revolución, y con la decodificación de los dos flancos de un canal que se emplea en el microcontrolador (Capítulo 6), $2278$ cuentas por revolución, es decir, $0.276\text{ mm}$ de avance por cuenta. A los $128.9\text{ rpm}$ de la rueda exterior en el viraje de radio mínimo, la frecuencia de pulsos es de unos $2.45\text{ kHz}$.
-% PENDIENTE: comparar la frecuencia de 2.45 kHz con la entrada del microcontrolador (Capítulo 6) y definir la protección del encoder contra el polvo.
+Cada motorreductor incluye un encoder incremental de efecto Hall de dos canales con $17$ pulsos por revolución del motor. Con la reducción de $67:1$, la rueda da $1139$ pulsos por revolución, y con la decodificación de los dos flancos de un canal que se emplea en el microcontrolador (Capítulo VI), $2278$ cuentas por revolución, es decir, $0.276\text{ mm}$ de avance por cuenta. A los $128.9\text{ rpm}$ de la rueda exterior en el viraje de radio mínimo, la frecuencia de pulsos es de unos $2.45\text{ kHz}$.
+% PENDIENTE: comparar la frecuencia de 2.45 kHz con la entrada del microcontrolador (Capítulo VI) y definir la protección del encoder contra el polvo.
 
 \subsubsection{Selección del actuador de dirección}
 
-Cada servomotor debe entregar $1.95\text{ N}\cdot\text{m}$ ($19.9\text{ kg}\cdot\text{cm}$) en el caso crítico y operar con la línea de $6.5\text{ V}$ del convertidor dedicado (Capítulo 6), cuya corriente de diseño es de $5\text{ A}$ para los dos servomotores. En la Tabla \ref{tab:comp_servomotores} se comparan tres servomotores digitales. Como los fabricantes publican el torque de bloqueo a tensiones fijas, el valor a $6.5\text{ V}$ se interpola linealmente entre ellas.
+Cada servomotor debe entregar $1.95\text{ N}\cdot\text{m}$ ($19.9\text{ kg}\cdot\text{cm}$) en el caso crítico y operar con la línea de $6.5\text{ V}$ del convertidor dedicado (Capítulo VI), cuya corriente de diseño es de $5\text{ A}$ para los dos servomotores. En la Tabla \ref{tab:comp_servomotores} se comparan tres servomotores digitales. Como los fabricantes publican el torque de bloqueo a tensiones fijas, el valor a $6.5\text{ V}$ se interpola linealmente entre ellas.
 
 \begin{center}
     \footnotesize
@@ -406,23 +386,21 @@ El servomotor solo transmite el torque de viraje: el empuje vertical de la rueda
 
 \subsubsection{Diseño de las manguetas de dirección}
 La mangueta es un conjunto soldado de acero AISI 1018 de $221\text{ g}$, formado por una barra vertical de $14 \times 8\text{ mm}$, dos brazos de $14 \times 6\text{ mm}$ que llegan a los ejes del pivote, y un cilindro inferior que aloja la espiga de la rueda. Las piezas se sueldan con filetes de $3\text{ mm}$ y la distancia entre las caras de apoyo de los bujes se mecaniza después de soldar a $38.00 \pm 0.05\text{ mm}$.
-Con la carga combinada de $81.7\text{ N}$ vertical y $49.0\text{ N}$ lateral, la barra vertical trabaja a $104.6\text{ MPa}$, con un factor de seguridad de $2.10$ frente a la fluencia del AISI 1018 \citep{Shigley11th}; los brazos, a factores de $9.37$ y $13.26$; y la soldadura más cargada, entre la barra y el cilindro de la espiga, a $29.0\text{ MPa}$ frente a los $88.0\text{ MPa}$ admisibles, con un factor de $3.04$.
+La verificación de la mangueta y de sus soldaduras se detalla en el Anexo \ref{anx:dim_traccion}.
 
 \subsubsection{Selección de la espiga y rodamientos de rueda delantera}
 Cada rueda delantera gira sobre un cubo de aluminio 6061-T6 de $26\text{ mm}$ de largo que aloja dos rodamientos rígidos de bolas NTN 6800-2RS separados $21\text{ mm}$, con una capacidad de carga dinámica de $2.03\text{ kN}$ y estática de $925\text{ N}$. Los rodamientos giran sobre una espiga escalonada de acero AISI 1045 de $10$ y $14\text{ mm}$, fija en la mangueta con un ajuste H7/j6 y un adhesivo de retención anaeróbico, y retenida además por un tornillo M5 trasero. Con la máxima interferencia del ajuste, la presión de contacto da un esfuerzo de von Mises de $127.5\text{ MPa}$ en el cilindro de la mangueta, con un factor de seguridad de $1.73$ \citep{Shigley11th}. Una tuerca autoblocante M10 fija el cubo en el extremo de la espiga.
 % PENDIENTE: añadir la ficha de los rodamientos NTN 6800-2RS y del adhesivo de retención (Loctite 638) a la bibliografía (\citep).
-Con la carga combinada, el rodamiento más cargado recibe $293.7\text{ N}$, con un factor de seguridad estática de $3.15$, y la vida nominal supera los $3.1 \times 10^6\text{ h}$. La espiga trabaja a $72.4\text{ MPa}$ en su raíz, con un factor de seguridad de $4.28$.
-% PENDIENTE: citar las capacidades de carga de los rodamientos NTN 6800-2RS en el catálogo del fabricante.
+La verificación de los rodamientos y de la espiga se detalla en el Anexo \ref{anx:dim_traccion}.
 
 \subsubsection{Selección de los ejes de pivote y bujes}
 El pivote gira en dos bujes con brida autolubricados de tipo metal-polímero, con respaldo de acero y una capa de bronce sinterizado impregnada de PTFE, que funcionan en seco con movimiento oscilante. El buje inferior, de $8 \times 10 \times 9.5\text{ mm}$, va en la mangueta y gira sobre un eje corto de $8\text{ mm}$ fijado en el soporte con un ajuste H7/js6 y adhesivo de retención; con la máxima interferencia, el esfuerzo en el cilindro del soporte es de $102.6\text{ MPa}$, con un factor de seguridad de $2.14$. El buje superior, de $10 \times 12 \times 12\text{ mm}$ con brida de $18\text{ mm}$, va en el soporte y aloja el eje escalonado de $10$ y $8\text{ mm}$ que recibe al servomotor; el escalón de ese eje se apoya en la mangueta y cierra el apriete de su tornillo M5 sin trabar el soporte. Los dos bujes quedan separados $40.45\text{ mm}$. La cadena de tolerancias entre el soporte, de $40.20 \pm 0.05\text{ mm}$, la mangueta y las bridas de los bujes deja una holgura axial nominal de $0.35\text{ mm}$, entre $0.10$ y $0.60\text{ mm}$ en el peor caso, de modo que el pivote nunca queda trabado.
 % PENDIENTE: añadir la ficha de los bujes GGB DP4 (BB0810DP4 y BB1012DP4) a la bibliografía (\citep).
-Con la carga combinada, la presión en los bujes es de $5.68\text{ MPa}$ en el inferior y $3.51\text{ MPa}$ en el superior, frente a los $140\text{ MPa}$ admisibles en carga dinámica, y el producto de presión por velocidad de deslizamiento no supera $0.034\text{ MPa}\cdot\text{m/s}$, frente a un límite de $1.0\text{ MPa}\cdot\text{m/s}$. El eje inferior trabaja a $40.3\text{ MPa}$ en flexión, con un factor de seguridad de $7.68$, y el escalón del eje superior a $118.4\text{ MPa}$ con su concentrador de esfuerzos, con un factor de $2.62$. El torque de fricción de los bujes en operación es de $0.246\text{ N}\cdot\text{m}$.
-% PENDIENTE: citar los límites de presión y de presión por velocidad de los bujes GGB DP4 en el catálogo del fabricante; el factor de concentración del escalón (R0.4) también debe citarse.
+La verificación de los bujes y de los ejes del pivote se detalla en el Anexo \ref{anx:dim_traccion}.
 
 \subsection{Simulación y validación}\label{subsec:validacion_traccion}
 
-La verificación del subsistema de tracción y dirección se desarrolló en dos niveles complementarios: la comprobación analítica y numérica en MATLAB de todos los componentes mecánicos, rodamientos, uniones y actuadores expuestos en las secciones anteriores, y la validación dinámica en lazo cerrado mediante simulación en Simulink y MATLAB presentada en el Capítulo 7. La Tabla \ref{tab:resumen_verif_traccion} resume los factores de seguridad y márgenes críticos de la verificación mecánica.
+La verificación del subsistema de tracción y dirección se desarrolló en dos niveles complementarios: la comprobación analítica y numérica en MATLAB de todos los componentes mecánicos, rodamientos, uniones y actuadores expuestos en las secciones anteriores, y la validación dinámica en lazo cerrado mediante simulación en Simulink y MATLAB presentada en el Capítulo VII. La Tabla \ref{tab:resumen_verif_traccion} resume los factores de seguridad y márgenes críticos de la verificación mecánica.
 
 \begin{center}
     \footnotesize
@@ -465,6 +443,6 @@ La verificación del subsistema de tracción y dirección se desarrolló en dos 
 
 En el plano dinámico, el comportamiento acoplado del tren de tracción, los neumáticos, el límite de corriente de $8\text{ A}$, la geometría de Ackermann y la regla de reducción de velocidad en curva $v_{\lim}(R)$ se valida en Simulink en la Sección \ref{subsec:simulacion_lazos}. Dichas simulaciones confirman que el robot arranca desde el reposo en la pendiente de $16^\circ$ sin superar el límite de corriente ($6.32\text{ A}$ pico) ni el de adherencia ($102.8\text{ N}$ frente a $127.3\text{ N}$ disponibles), incluso a la tensión de alerta de batería ($21.7\text{ V}$), y que el diferencial electrónico con límite $v_{\lim}(R)$ equilibra las corrientes de ambas ruedas motrices en el viraje de radio mínimo de $0.859\text{ m}$ ($1.49$ y $1.45\text{ A}$ a $0.90\text{ m/s}$). El comportamiento cinemático de la dirección en pasillos fotovoltaicos y giros en U se verifica en la simulación de navegación de la Sección \ref{subsec:sim_navegacion}.
 
-Conforme al alcance del Capítulo 1, el análisis FEA de las soldaduras de la mangueta y del chavetero del semieje posterior queda como verificación previa a la fabricación del prototipo.
+Conforme al alcance del Capítulo I, el análisis FEA de las soldaduras de la mangueta y del chavetero del semieje posterior queda como verificación previa a la fabricación del prototipo.
 
 \end{document}

@@ -1,0 +1,183 @@
+\documentclass[../../General.tex]{subfiles}
+\begin{document}
+
+\chapter{LISTAS DE MATERIALES Y COSTOS}\label{anx:bom}
+
+Los precios están en soles (S/). Los ítems con origen local incluyen el IGV; los importados se consignan a precio de catálogo, y su flete, seguro e importación se calcula aparte en la Tabla \ref{tab:resumen_presupuesto}. Los precios con asterisco ($^{*}$) son estimados a partir de productos equivalentes o de la suma de sus componentes, porque el proveedor no publica el precio del modelo o porque se trata de un lote; deben confirmarse con una proforma antes de la compra.
+
+\section{Componentes mecánicos comerciales}
+\begin{center}
+    \footnotesize
+    \begin{xltabular}{\textwidth}{|>{\raggedright\arraybackslash}X|>{\centering\arraybackslash}p{1.2cm}|>{\centering\arraybackslash}p{1.5cm}|>{\raggedleft\arraybackslash}p{1.8cm}|>{\raggedleft\arraybackslash}p{2.0cm}|}
+        \caption{Lista de materiales y costos de componentes mecánicos comerciales\label{tab:bom_mecanico}} \\
+        \hline
+        \rowcolor[HTML]{D9E1F2}
+        \textbf{Componente y especificación} & \textbf{Cant.} & \textbf{Origen} & \textbf{P. unit. [S/]} & \textbf{Subtotal [S/]} \\ \hline
+        \endfirsthead
+
+        \multicolumn{5}{c}%
+        {{\bfseries \tablename\ \thetable{} -- Continuación de la página anterior}} \\
+        \hline
+        \rowcolor[HTML]{D9E1F2}
+        \textbf{Componente y especificación} & \textbf{Cant.} & \textbf{Origen} & \textbf{P. unit. [S/]} & \textbf{Subtotal [S/]} \\ \hline
+        \endhead
+
+        \hline
+        \endfoot
+
+        \hline
+        \endlastfoot
+
+        % RobotShop (42PG-775-67): USD 43.95
+        Motorreductor planetario 24 V con encoder Hall (\texttt{CHP-42GP-775-02}, 67:1) & $2$ & Imp. & $153.83$ & $307.66$ \\ \hline
+        % Estimado con margen local; referencia USD 17-31 (DS3225)
+        Servomotor digital de dirección \texttt{RDS3225} ($25\text{ kg}\cdot\text{cm}$, horn 25T) & $2$ & Local & $95.00^{*}$ & $190.00^{*}$ \\ \hline
+        % StepperOnline: USD 34.90
+        Motor paso a paso NEMA 34 (\texttt{34HS31-6004S}, elevación) & $1$ & Imp. & $122.15$ & $122.15$ \\ \hline
+        % Referencia NMRV040 50:1 (Oyostepper): USD 51.99
+        Reductor sin fin--corona \texttt{NMRVS40} 50:1 + cubo con brida $\varnothing 14\text{ mm}$ & $1$ & Imp. & $181.97^{*}$ & $181.97^{*}$ \\ \hline
+        % StepperOnline: USD 9.13
+        Motor paso a paso NEMA 17 (\texttt{17HS16-2004S1}, orientación) & $1$ & Imp. & $31.96$ & $31.96$ \\ \hline
+        % USD 12/m (2020 x 7 m) + USD 18 (2040 x 1 m); referencias USD 6.6-21/m
+        Perfiles aluminio V-Slot 2020 ($7.0\text{ m}$ totales) y V-Slot 2040 ($1.0\text{ m}$) & $1\text{ lote}$ & Local & $357.00^{*}$ & $357.00^{*}$ \\ \hline
+        % Referencia AndyMark 8 in: USD 17
+        Ruedas $\varnothing 200 \times 40\text{ mm}$ con núcleo de $10\text{ mm}$ (traseras y delanteras) & $4$ & Imp. & $59.50^{*}$ & $238.00^{*}$ \\ \hline
+        % USD 3 (6001, 6800, MR2010, F688), 1.5 (MR125), 5 (KFL08)
+        Rodamientos y chumaceras ($4\times$ \texttt{SKF 6001-2RS}, $4\times$ \texttt{NTN 6800-2RS}, $8\times$ \texttt{KFL08}, $2\times$ \texttt{MR2010ZZ}, \texttt{MR125ZZ}, \texttt{F688-2RS}) & $1\text{ lote}$ & Local & $260.75^{*}$ & $260.75^{*}$ \\ \hline
+        % USD 7 por buje (ref. DU/DP4B USD 5.8-10.7) + 2 acoples USD 6
+        Bujes autolubricados \texttt{GGB DP4} ($2\times$ \texttt{BB0810DP4}, $2\times$ \texttt{BB1012DP4}) y acoples \texttt{MH2530-8-12} ($2$) & $1\text{ lote}$ & Imp. & $140.00^{*}$ & $140.00^{*}$ \\ \hline
+        % Lee Spring: LTL020D03S USD 8.33; resorte mayor estimado USD 15
+        Resortes de torsión (\texttt{LTL135T 03} y \texttt{LTR135T 03}, elevación) & $2$ & Imp. & $52.50^{*}$ & $105.00^{*}$ \\ \hline
+        % Escuadras 21.2 + placas 12 + tuercas T 27.8 + pernería 40 + resto 30 (USD)
+        Escuadras L internas ($53$), placas L externas ($8$), tuercas en T M5/M6 ($\approx 185$), pernería inox. A2-70, chavetas, anillos DIN 471/472, pasadores DIN 6325, insertos PEM y retenedor Loctite 638 & $1\text{ lote}$ & Local & $458.50^{*}$ & $458.50^{*}$ \\ \hline
+        \rowcolor[HTML]{EDF2F8}
+        \multicolumn{4}{|r|}{\textbf{Subtotal componentes mecánicos comerciales}} & $2\,392.99$ \\ \hline
+    \end{xltabular}
+\end{center}
+
+\section{Componentes electrónicos, de energía y control}
+\begin{center}
+    \footnotesize
+    \begin{xltabular}{\textwidth}{|>{\raggedright\arraybackslash}X|>{\centering\arraybackslash}p{1.2cm}|>{\centering\arraybackslash}p{1.5cm}|>{\raggedleft\arraybackslash}p{1.8cm}|>{\raggedleft\arraybackslash}p{2.0cm}|}
+        \caption{Lista de materiales y costos de componentes electrónicos, energía y control\label{tab:bom_electronico}} \\
+        \hline
+        \rowcolor[HTML]{D9E1F2}
+        \textbf{Componente y especificación} & \textbf{Cant.} & \textbf{Origen} & \textbf{P. unit. [S/]} & \textbf{Subtotal [S/]} \\ \hline
+        \endfirsthead
+
+        \multicolumn{5}{c}%
+        {{\bfseries \tablename\ \thetable{} -- Continuación de la página anterior}} \\
+        \hline
+        \rowcolor[HTML]{D9E1F2}
+        \textbf{Componente y especificación} & \textbf{Cant.} & \textbf{Origen} & \textbf{P. unit. [S/]} & \textbf{Subtotal [S/]} \\ \hline
+        \endhead
+
+        \hline
+        \endfoot
+
+        \hline
+        \endlastfoot
+
+        % Digikey RPi 4 4GB USD 75 + microSD 20 + bornera 15
+        Raspberry Pi 4 Modelo B ($4\text{ GB}$) + microSD industrial $32\text{ GB}$ + bornera GPIO TinySine & $1\text{ lote}$ & Imp. & $385.00^{*}$ & $385.00^{*}$ \\ \hline
+        % Naylamp: S/ 140.00
+        Microcontrolador Arduino Mega 2560 Pro embebido & $1$ & Local & $140.00$ & $140.00$ \\ \hline
+        % Naylamp (DM542T): S/ 190.00
+        Drivers paso a paso \texttt{Leadshine DM542} (elevación y orientación) & $2$ & Local & $190.00$ & $380.00$ \\ \hline
+        % Pololu #2993: USD 56.95
+        Controladores de puente H \texttt{Pololu H2 36v11 CS} (tracción izq./der.) & $2$ & Imp. & $199.33$ & $398.66$ \\ \hline
+        % 21 celdas 73.5 + BMS 15 + armado 40 + cargador 35 (USD); CM Batteries sin precio publicado
+        Paquete de batería Li-ion 7S3P $25.2\text{ V}$ $9\text{ Ah}$ (celdas Samsung 30Q + BMS $20\text{ A}$) + cargador $29.4\text{ V}$ $4.5\text{ A}$ & $1\text{ lote}$ & Imp. & $577.50^{*}$ & $577.50^{*}$ \\ \hline
+        % DFRobot: USD 17.90
+        Unidad inercial primaria \texttt{DFRobot SEN0374} (Bosch BNO055) & $1$ & Imp. & $62.65$ & $62.65$ \\ \hline
+        % GY-521 2x4 + BOB-12009 4 + NTC 3 (USD)
+        Sensores secundarios ($2\times$ \texttt{GY-521 MPU-6050}, traslador \texttt{SparkFun BOB-12009}, termistor \texttt{NTCALUG02A}) & $1\text{ lote}$ & Imp. & $52.50^{*}$ & $52.50^{*}$ \\ \hline
+        % SparkFun: USD 34.95
+        Receptor GNSS \texttt{SparkFun GPS-15210} (u-blox SAM-M8Q) & $1$ & Imp. & $122.33$ & $122.33$ \\ \hline
+        % RobotShop USD 9.66 + antena USD 5
+        Transceptor LoRa \texttt{Ebyte E220-900T30D} ($915\text{ MHz}$, $30\text{ dBm}$) + antena SMA & $1$ & Imp. & $51.31^{*}$ & $51.31^{*}$ \\ \hline
+        % Sin listado; referencia Waveshare USD 18; estimado USD 25
+        Conversores USB a RS-485 \texttt{Uvitron UV3383} (buses meteorológicos) & $2$ & Imp. & $87.50^{*}$ & $175.00^{*}$ \\ \hline
+        % Ref. SPCM182510G EUR 49-87; estimado 55+45+35+15 prensaestopas (USD)
+        Gabinetes IP66/IP67 \texttt{Ensto} (\texttt{SPCP182510G}, \texttt{SABP182510G}, \texttt{DABP122009G}) y prensaestopas & $1\text{ lote}$ & Imp. & $525.00^{*}$ & $525.00^{*}$ \\ \hline
+        % Pulsador 12 + interruptor 15 + conmutador 20 (USD)
+        Pulsador de parada de emergencia IP65/IK10 \texttt{RY-ELE}, interruptor principal y conmutador de panel & $1\text{ lote}$ & Imp. & $164.50^{*}$ & $164.50^{*}$ \\ \hline
+        % Suma estimada por familia de componentes (USD 190); exportar BOM de KiCad para cotizar
+        Componentes discretos e integrados de placas de potencia y control (\texttt{LTC2944}, $2\times$ \texttt{LTC4364-2}, \texttt{TPS54560}, \texttt{TPS54540}, \texttt{LMR33630}, $2\times$ \texttt{LM1085}, \texttt{LM1084-3.3}, MOSFETs, disipadores Aavid, relé \texttt{T9GS2L14-12}, fusible $25\text{ A}$, borneras Phoenix/Würth, conectores JST XH/PH2.0, placa perforada y cableado AWG 12--24) & $1\text{ lote}$ & Imp. & $665.00^{*}$ & $665.00^{*}$ \\ \hline
+        % JLCPCB 4 capas desde USD 7 (10x10 cm) + 2 oz + tamaño; estimado USD 45
+        Fabricación de PCB de potencia (FR4, 4 capas, cobre exterior $2\text{ oz}$, lote mínimo $5\text{ und.}$) & $1\text{ lote}$ & Imp. & $157.50^{*}$ & $157.50^{*}$ \\ \hline
+        \rowcolor[HTML]{EDF2F8}
+        \multicolumn{4}{|r|}{\textbf{Subtotal componentes electrónicos, energía y control}} & $3\,856.95$ \\ \hline
+    \end{xltabular}
+\end{center}
+
+\section{Materia prima, manufactura y mano de obra técnica}
+% PENDIENTE: revisar la remisión a los planos (L1-L16, O1-O10, F, T y K): hoy no están en los anexos.
+Las piezas no comerciales detalladas en los planos de los cuatro subsistemas mecánicos (Capítulo V) comprenden $16$ modelos de piezas para elevación (\texttt{L1}--\texttt{L16}), $10$ modelos para orientación (\texttt{O1}--\texttt{O10}, incluyendo el tornillo sin fin en AISI 1045, la corona en bronce SAE 660 y seis piezas impresas en ABS), $6$ modelos para la estructura y tracción trasera (\texttt{F1}, \texttt{F3}, \texttt{F4}, \texttt{T1}, \texttt{T2} y bridas) y $8$ modelos para los conjuntos soldados y torneados del pivote delantero (\texttt{F2}, \texttt{K1}--\texttt{K7}). La Tabla \ref{tab:costos_fabricacion} estructura las partidas de materia prima, manufactura en talleres locales y mano de obra técnica de integración y calibración. Todos los montos de esta tabla son estimados; la mano de obra se calcula con $96\text{ h}$ de trabajo técnico a S/ $25$ por hora.
+\begin{center}
+    \footnotesize
+    \begin{xltabular}{\textwidth}{|>{\raggedright\arraybackslash}p{3.8cm}|>{\raggedright\arraybackslash}X|>{\raggedleft\arraybackslash}p{2.2cm}|}
+        \caption{Partidas de materia prima, manufactura y mano de obra técnica\label{tab:costos_fabricacion}} \\
+        \hline
+        \rowcolor[HTML]{D9E1F2}
+        \textbf{Partida} & \textbf{Alcance y piezas comprendidas (Capítulo V)} & \textbf{Costo [S/]} \\ \hline
+        \endfirsthead
+
+        \multicolumn{3}{c}%
+        {{\bfseries \tablename\ \thetable{} -- Continuación de la página anterior}} \\
+        \hline
+        \rowcolor[HTML]{D9E1F2}
+        \textbf{Partida} & \textbf{Alcance y piezas comprendidas (Capítulo V)} & \textbf{Costo [S/]} \\ \hline
+        \endhead
+
+        \hline
+        \endfoot
+
+        \hline
+        \endlastfoot
+
+        Materia prima metálica y polimérica & Tubo Al 6061-T6 ($31.75 \times 25.4 \times 2\text{ mm}$), planchas Al 6061-T6 y 5052-H32, barras calibradas AISI 4140, AISI 1045 y AISI 1018 HR, barra de bronce SAE 660 y barra POM-C. & $1\,400.00$ \\ \hline
+        Mecanizado CNC (torneado, fresado y tallado) & Ejes y pasadores (\texttt{O1}, \texttt{L4}--\texttt{L7}, \texttt{L15}--\texttt{L16}, \texttt{T2}, \texttt{K2}, \texttt{K3}, \texttt{K5}); soportes monolíticos \texttt{T1}, bridas traseras y \texttt{K6}, \texttt{F1}, \texttt{L14}; tornillo sin fin \texttt{O2} y tallado de corona \texttt{O3} con fresa madre. & $2\,950.00$ \\ \hline
+        Corte láser, plegado y soldadura estructural & Corte y plegado de \texttt{L8}, \texttt{F3} ($2$), \texttt{F4}, \texttt{L10}--\texttt{L12}, \texttt{O5}, \texttt{K7}; soldadura TIG/MIG, refrentado y escariado H7 post-soldadura de $2\times$ \texttt{K1} y $2\times$ \texttt{F2} en acero AISI 1018 HR. & $1\,590.00$ \\ \hline
+        Impresión 3D en ABS & Servicio FDM de alta densidad y postproceso para piezas del subsistema de orientación (\texttt{O4} [2], \texttt{O6} [2], \texttt{O7}, \texttt{O8}, \texttt{O9}, \texttt{O10}). & $280.00$ \\ \hline
+        Mano de obra de ensamble, calibración y pruebas & Armado mecánico, soldadura SMD/THT de placas de potencia y control, cableado, calibración en seis posiciones y compensación térmica de ambos MPU-6050, ajuste Ackermann y pruebas funcionales. & $2\,400.00$ \\ \hline
+        \rowcolor[HTML]{EDF2F8}
+        \multicolumn{2}{|r|}{\textbf{Subtotal fabricación, mecanizado y ensamble}} & $8\,620.00$ \\ \hline
+    \end{xltabular}
+\end{center}
+
+\section{Instrumentación meteorológica referencial}
+\begin{center}
+    \footnotesize
+    \begin{xltabular}{\textwidth}{|>{\raggedright\arraybackslash}X|>{\centering\arraybackslash}p{1.2cm}|>{\centering\arraybackslash}p{1.5cm}|>{\raggedleft\arraybackslash}p{1.8cm}|>{\raggedleft\arraybackslash}p{2.0cm}|}
+        \caption{Lista de materiales y costos de la instrumentación meteorológica referencial Clase A\label{tab:bom_instrumentos}} \\
+        \hline
+        \rowcolor[HTML]{D9E1F2}
+        \textbf{Componente y especificación} & \textbf{Cant.} & \textbf{Origen} & \textbf{P. unit. [S/]} & \textbf{Subtotal [S/]} \\ \hline
+        \endfirsthead
+
+        \multicolumn{5}{c}%
+        {{\bfseries \tablename\ \thetable{} -- Continuación de la página anterior}} \\
+        \hline
+        \rowcolor[HTML]{D9E1F2}
+        \textbf{Componente y especificación} & \textbf{Cant.} & \textbf{Origen} & \textbf{P. unit. [S/]} & \textbf{Subtotal [S/]} \\ \hline
+        \endhead
+
+        \hline
+        \endfoot
+
+        \hline
+        \endlastfoot
+
+        % RS GBP 3,424.81 (MS-80S-E) = USD 4,550
+        Piranómetro ISO 9060 Clase A con salida Modbus RTU (ref. \texttt{EKO MS-80S}) & $1$ & Imp. & $15\,925.00^{*}$ & $15\,925.00^{*}$ \\ \hline
+        % Fondriest: USD 3,320 (modelo multiparamétrico; cotizar)
+        Anemómetro ultrasónico Modbus (ref. \texttt{OTT Ventus}) & $1$ & Imp. & $11\,620.00^{*}$ & $11\,620.00^{*}$ \\ \hline
+        % Omega: USD 500.35
+        Sonda de temperatura y humedad relativa (ref. \texttt{Omega HX94B}) & $1$ & Imp. & $1\,751.23$ & $1\,751.23$ \\ \hline
+        \rowcolor[HTML]{EDF2F8}
+        \multicolumn{4}{|r|}{\textbf{Subtotal instrumentación meteorológica referencial}} & $29\,296.23$ \\ \hline
+    \end{xltabular}
+\end{center}
+
+\end{document}

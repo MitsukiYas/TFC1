@@ -40,11 +40,11 @@ Dado que el objetivo del vehículo es recolectar datos climáticos con validez i
 
 \textbf{Clasificación} & Define las exigencias de exactitud y el diseño general para la recolección de datos. & Determina el rigor técnico y económico de la monitorización. & Alta exactitud (plantas grandes o a escala de red). & Exactitud media (instalaciones comerciales pequeñas o medianas). \\ \hline
 
-\textbf{Intervalos} & Frecuencia de adquisición física (muestreo) y almacenamiento (registro). & Una alta frecuencia captura fluctuaciones rápidas y reduce la incertidumbre. & Muestreo máximo cada 5 segundos; Registro máximo cada 5 minutos, recomendado cada 1 minuto. & Muestreo máximo cada 1 minuto; Registro máximo cada 5 minutos. \\ \hline
+\textbf{Intervalos} & Frecuencia de adquisición física (muestreo) y almacenamiento (registro). & Una alta frecuencia captura fluctuaciones rápidas y reduce la incertidumbre. & Muestreo máximo cada 5 segundos; registro máximo cada 5 minutos, recomendado cada 1 minuto. & Muestreo máximo cada 1 minuto; registro máximo cada 5 minutos. \\ \hline
 
 \textbf{Irradiancia} & Exigencias para los sensores de radiación incidente frontal y posterior. & Su exactitud define la incertidumbre final de la auditoría de rendimiento. & Piranómetro Clase A, espectralmente plano, incertidumbre menor al 2\%. & Piranómetro Clase C, incertidumbre menor al 3\%. \\ \hline
 
-\textbf{Temperatura} & Medición térmica en la cara posterior del módulo y del aire circundante. & Dato vital para el cálculo de eficiencia corregido por temperatura. & \multicolumn{2}{p{5.6cm}|}{Resolución menor a $0,1^{\circ}\text{C}$ e incertidumbre entre $ \pm 1^{\circ}\text{C}$. El sensor de ambiente debe estar a 1 metro de distancia de fuentes térmicas.} \\ \hline
+\textbf{Temperatura} & Medición térmica en la cara posterior del módulo y del aire circundante. & Dato vital para el cálculo de eficiencia corregido por temperatura. & \multicolumn{2}{p{5.6cm}|}{Resolución menor a $0.1^{\circ}\text{C}$ e incertidumbre de $\pm 1^{\circ}\text{C}$. El sensor de ambiente debe estar a 1 metro de distancia de fuentes térmicas.} \\ \hline
 
 \textbf{Mitigación ambiental} & Protocolos de limpieza (\textit{soiling}) y sistemas contra rocío o escarcha. & Evita mediciones artificialmente bajas que afectarían el índice de rendimiento. & \multicolumn{2}{p{5.6cm}|}{Limpieza semanal o uso de tecnología automatizada de detección de \textit{soiling}} \\ \hline
 
@@ -56,7 +56,7 @@ Dado que el objetivo del vehículo es recolectar datos climáticos con validez i
 \end{center}
 
 \subsection{Condiciones topográficas y geográficas}
-Las plantas solares a gran escala se pueden instalar en terrenos irregulares y montañosos que presentan una topografía compleja, lo cual propicia la generación de microclimas y fluctuaciones espaciales en la radiación incidente. El diseño de la base móvil y el sistema de locomoción del robot están directamente condicionados por las severas exigencias de este entorno natural; como los desniveles pronunciados, que pueden alcanzar hasta los 15.8° \citep{Salinas2025}, como se puede observar en la Figura \ref{fig:PlantaPendiente}; o los obstáculos geológicos, que incluye maleza, arena suelta, rocas, zanjas profundas causadas por erosión y charcos de lodo \citep{Figgis2025}. Estas complejas condiciones justifican la adopción de sistemas de tracción con alta adaptabilidad y agarre, como los sistemas de orugas, necesarios para superar áreas inestables.
+Las plantas solares a gran escala se pueden instalar en terrenos irregulares y montañosos que presentan una topografía compleja, lo cual propicia la generación de microclimas y fluctuaciones espaciales en la radiación incidente. El diseño de la base móvil y el sistema de locomoción del robot están directamente condicionados por las severas exigencias de este entorno natural; como los desniveles pronunciados, que pueden alcanzar hasta los 15.8° \citep{Salinas2025}, como se puede observar en la Figura \ref{fig:PlantaPendiente}; o los obstáculos geológicos, que incluyen maleza, arena suelta, rocas, zanjas profundas causadas por erosión y charcos de lodo \citep{Figgis2025}. Estas condiciones exigen sistemas de tracción con alta adaptabilidad y agarre; entre ellos, los sistemas de orugas son una opción para superar áreas inestables.
 
 \begin{figure}[H]
 	% Fuerza la alineación izquierda y quita los ":" después del número
@@ -77,6 +77,6 @@ Las plantas solares a gran escala se pueden instalar en terrenos irregulares y m
 \subsection{Entorno operativo y tecnológico}
 El contexto operativo y tecnológico define las estrechas interacciones del vehículo autónomo con la infraestructura civil y electromecánica propia de la planta. En el caso de estudio adoptado en este trabajo, la instalación emplea estructuras de inclinación fija dispuestas en filas paralelas separadas por pasillos transitables que oscilan entre los $5$ y $9\text{ m}$ de ancho \citep{ProyectoEjecutivo2024}.
 
-En este escenario, la circulación del vehículo se desarrolla a lo largo de pasillos predefinidos, restringida por elementos propios del terreno y de la planta —como bandejas de cableado, zanjas erosivas y desniveles de hasta $16^\circ$— que impiden el cruce transversal libre entre filas \citep{Figgis2025}. Todo ello exige que el robot siga con precisión las rutas de puntos de referencia (\textit{waypoints}) definidas sobre los pasillos transitables, dentro de las limitaciones operativas fijadas en el alcance del proyecto.
+En este escenario, la circulación del vehículo se desarrolla a lo largo de pasillos predefinidos, restringida por elementos propios del terreno y de la planta, como bandejas de cableado, zanjas erosivas y desniveles de hasta $16^\circ$, que impiden el cruce transversal libre entre filas \citep{Figgis2025}. Todo ello exige que el robot siga con precisión las rutas de puntos de referencia (\textit{waypoints}) definidas sobre los pasillos transitables, dentro de las limitaciones operativas fijadas en el alcance del proyecto.
 
 \end{document}
